@@ -1,0 +1,66 @@
+{
+  "clb": "CL-0001",
+  "titulo": "Cajuína: a bebida, o saber e como se sabe",
+  "minutos_por_aula": 50,
+  "carimbo": {
+    "versao_ficha": "ficha da cajuína de 30/10/2026 (versão do piloto)",
+    "nivel": "rascunho de aula: fontes reunidas e lidas, sem revisão de especialista; nenhuma norma de duração de aula foi aberta (não conferido)",
+    "data": "2026-11-28",
+    "como_citar": "Programa de aulas sobre a cajuína (rascunho de 28/11/2026, não publicado), para uso de Vicente e das turmas; cite as fontes listadas nas referências de cada aula."
+  },
+  "cuidados": [
+    "Nenhum nome de quem pratica o saber: as pessoas aparecem por código (P-1, P-2). O código é proteção provisória enquanto não há consentimento; não apaga a autoria de quem sabe nem diminui o saber dessas pessoas (F-0032).",
+    "Crianças e adolescentes: nunca imagem, voz ou nome, nem nas tarefas.",
+    "Povos e comunidades podem ser nomeados; o detalhe do rito ou do preparo ritual não entra (F-0033; F-0024 na parte das outras bebidas de caju).",
+    "Em escola indígena ou quilombola, a escuta da comunidade vem antes de qualquer aula (ainda não feita).",
+    "Nada aqui é orientação sanitária nem jurídica e nada é receita: tempos, medidas e normas aparecem só como o que a fonte diz. Preparar ou provar a bebida em aula é escolha do educador.",
+    "Há estudantes de municípios produtores que vão se ver descritos de fora: acolher o desconforto, convidar a corrigir e completar o que as fontes dizem, e lembrar que a voz deles vale como fonte própria.",
+    "Muitas afirmações vêm de uma fonte só, ainda sem confirmação independente; as aulas dizem isso, e o educador pode dizê-lo de novo.",
+    "Habilidades da BNCC só como sugestão; as do ensino fundamental não foram lidas.",
+    "Rascunho, não publicado: uso de Vicente e das turmas."
+  ],
+  "faltas": [
+    "F-0027 a F-0031: a compreensão de quem pratica não foi captada em vários períodos; só aparece onde há fala direta nas fontes, e a fala de um lugar não vale como prática comum de outro.",
+    "F-0032: não se sabe se as falas de quem pratica, guardadas só por código, deixam a pessoa reconhecível pelo contexto no documento público (vale para publicar).",
+    "F-0033: o que o registro oficial atribui ao povo Tremembé sobre a bebida fermentada ritual de caju fica fora das aulas, por precaução (vale para publicar).",
+    "F-0024: o que se diz de outras bebidas de caju (caoi ou caoim, vinho de caju) precisa de triagem antes de publicar; elas seguem como bebidas candidatas, não como parte desta.",
+    "F-0026: não se sabe se a resina do cajueiro, a cola de sapateiro e a gelatina são insumos nativos ou aculturados.",
+    "F-0025: o nome do autor de algumas das primeiras fontes não consta nos registros (vale para publicar).",
+    "Ainda sem código: o caju no Ceará de hoje (cajucultura, clone) não foi lido; a cena atual da gastronomia cearense e o Guia Alimentar não foram lidos; a ilustração técnica do modo de fazer não existe; a escuta de comunidades não foi feita."
+  ],
+  "blocos": [
+    {"id": "abertura", "titulo": "Abertura: o programa em tópicos", "minutos": 15,
+     "proposicoes": ["PR-0001", "PR-0254", "PR-0178", "PR-0267", "PR-0306"]},
+    {"id": "abertura-curta", "titulo": "Abertura curta", "minutos": 5,
+     "proposicoes": ["PR-0001", "PR-0254"]},
+    {"id": "panorama", "titulo": "Panorama: a bebida em quatro olhares", "minutos": 35,
+     "proposicoes": ["PR-0001", "PR-0002", "PR-0022", "PR-0093", "PR-0058", "PR-0103", "PR-0098", "PR-0114", "PR-0019", "PR-0054", "PR-0138"]},
+    {"id": "registro-curto", "titulo": "A ficha de fonte, para fazer em casa", "minutos": 10,
+     "proposicoes": []},
+    {"id": "caju", "titulo": "O caju: o insumo e o território", "minutos": 20,
+     "proposicoes": ["PR-0022", "PR-0048", "PR-0411", "PR-0064", "PR-0261", "PR-0142", "PR-0032", "PR-0283", "PR-0299"]},
+    {"id": "registro", "titulo": "Como registrar uma fonte", "minutos": 15,
+     "proposicoes": []},
+    {"id": "origem", "titulo": "Antes da cajuína: de onde vem", "minutos": 25,
+     "proposicoes": ["PR-0020", "PR-0011", "PR-0019", "PR-0412", "PR-0401", "PR-0247", "PR-0298", "PR-0402", "PR-0113"]},
+    {"id": "tempo", "titulo": "Desde quando: a bebida no tempo", "minutos": 20,
+     "proposicoes": ["PR-0114", "PR-0081", "PR-0238", "PR-0082", "PR-0119", "PR-0225", "PR-0054", "PR-0235", "PR-0408"]},
+    {"id": "modo-a", "titulo": "O modo de fazer I: do suco ao corte e ao filtro", "minutos": 25,
+     "proposicoes": ["PR-0042", "PR-0265", "PR-0093", "PR-0058", "PR-0099", "PR-0268", "PR-0086", "PR-0127", "PR-0065", "PR-0116"]},
+    {"id": "modo-b", "titulo": "O modo de fazer II: garrafas, banho-maria e variações", "minutos": 25,
+     "proposicoes": ["PR-0103", "PR-0271", "PR-0117", "PR-0180", "PR-0104", "PR-0132", "PR-0133", "PR-0134", "PR-0101", "PR-0176", "PR-0102"]},
+    {"id": "saber", "titulo": "Quem sabe e como o saber passa", "minutos": 25,
+     "proposicoes": ["PR-0060", "PR-0061", "PR-0098", "PR-0135", "PR-0071", "PR-0240", "PR-0288", "PR-0076", "PR-0291", "PR-0073", "PR-0349"]},
+    {"id": "lugares", "titulo": "Lugares e variações", "minutos": 20,
+     "proposicoes": ["PR-0112", "PR-0236", "PR-0105", "PR-0106", "PR-0308", "PR-0282", "PR-0215", "PR-0045", "PR-0404", "PR-0147"]},
+    {"id": "hoje", "titulo": "A cajuína hoje", "minutos": 25,
+     "proposicoes": ["PR-0036", "PR-0037", "PR-0035", "PR-0137", "PR-0165", "PR-0167", "PR-0203", "PR-0138", "PR-0143", "PR-0075", "PR-0358"]},
+    {"id": "projeto", "titulo": "Projeto: um líquido da nossa cultura", "minutos": 20,
+     "proposicoes": ["PR-0200", "PR-0192", "PR-0152"]}
+  ],
+  "montagens": {
+    "1": [["abertura-curta", "panorama", "registro-curto"]],
+    "3": [["abertura", "caju", "registro"], ["origem", "modo-a"], ["saber", "hoje"]],
+    "5": [["abertura", "caju", "registro"], ["origem", "tempo"], ["modo-a", "modo-b"], ["saber", "lugares"], ["hoje", "projeto"]]
+  }
+}
