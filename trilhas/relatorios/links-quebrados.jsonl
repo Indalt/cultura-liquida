@@ -23,3 +23,12 @@
 {"data": "2026-11-28", "entrada": "EN-50215", "url": "http://repositorio.ipen.br/handle/123456789/17855", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
 {"data": "2026-11-28", "entrada": "EN-50216", "url": "http://repositorio.ipen.br/handle/123456789/26078", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
 {"data": "2026-11-28", "entrada": "EN-50219", "url": "http://hdl.handle.net/11449/27446", "detalhe": "TimeoutError: The read operation timed out", "versao": "links-0.1"}
+{"data": "2026-11-29", "entrada": "EN-50226", "url": "https://doi.org/10.11606/D.8.2010.tde-12032010-172014", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-11-29", "entrada": "EN-50228", "url": "https://doi.org/10.11606/T.46.2011.tde-07022012-082107", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-11-29", "entrada": "EN-50229", "url": "http://repositorio.utfpr.edu.br/jspui/handle/1/11223", "detalhe": "HTTP 404", "versao": "links-0.1"}
+{"data": "2026-11-29", "entrada": "EN-50231", "url": "https://doi.org/10.11606/D.85.2015.tde-07102015-090727", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-11-29", "entrada": "EN-50232", "url": "https://doi.org/10.11606/T.11.2017.tde-29082017-090337", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-11-29", "entrada": "EN-50233", "url": "https://oasisbr.ibict.br/vufind/Record/UECE-0_8c8760e6ac4fb7435e864b0afef9a3e3", "detalhe": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "versao": "links-0.1"}
+{"data": "2026-11-29", "entrada": "EN-50235", "url": "https://doi.org/10.11606/T.9.2017.tde-08062017-112859", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-11-29", "entrada": "EN-50237", "url": "http://www.repositorio.ufc.br/handle/riufc/61675", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-11-29", "entrada": "EN-50243", "url": "https://repositorio.inpa.gov.br/handle/1/3164", "detalhe": "HTTP 404", "versao": "links-0.1"}
