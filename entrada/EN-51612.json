@@ -1,0 +1,37 @@
+{
+  "id": "EN-51612",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50013"
+  ],
+  "data_entrada": "2026-11-30",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UFSM-27_7684412123c98fc29c8ed8f77d830462",
+  "identificador": "AM-0022:UFSM-27_7684412123c98fc29c8ed8f77d830462",
+  "titulo": "ENTRAVES AO DESENVOLVIMENTO DA CAJUCULTURA NO NORDESTE: MARGENS DE COMERCIALIZAÇÃO OU AUMENTOS DE PRODUTIVIDADE E DE ESCALA?",
+  "ano": "2009",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "O artigo revela que a produção de caju no Nordeste está relativamente estagnada desde a década de 80 e que as políticas visando a modernização do setor não…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-11-30",
+    "execucao": "EX-50054",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

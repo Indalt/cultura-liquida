@@ -4,18 +4,20 @@
   "consulta": "CO-0001",
   "periodo": "1996-2011",
   "modo": "termo",
-  "cursor": 8,
+  "cursor": 11,
   "total_informado": 1076,
-  "total_visto": 700,
-  "saturacao": "não exaurido: 700 de 1076 visto(s)",
-  "erros": [],
-  "proxima_acao": "retomar do cursor 8 com teto novo",
+  "total_visto": 1000,
+  "saturacao": "saturada: a página 4 repete a anterior: a fonte não entrega além de 1000 de 1076; janela dividida em 1996-2003 e 2004-2011",
+  "erros": [
+    "a página 4 repete a anterior: a fonte não entrega além de 1000 de 1076"
+  ],
+  "proxima_acao": "não conta como pegada: valem os Recortes da janela dividida",
   "teto": {
     "chamadas": 120,
     "divisoes_janela": 1
   },
-  "estado": "interrompido por teto",
-  "data": "2026-11-13",
+  "estado": "aberto",
+  "data": "2026-11-30",
   "origem_registro": {
     "criado_por": "scripts/recorte.py",
     "data": "2026-11-12",

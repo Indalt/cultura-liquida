@@ -1,0 +1,37 @@
+{
+  "id": "EN-51644",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50013"
+  ],
+  "data_entrada": "2026-11-30",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UFCG-1_b1e012393eb31445bcbde9a605f102d2",
+  "identificador": "AM-0022:UFCG-1_b1e012393eb31445bcbde9a605f102d2",
+  "titulo": "Desenvolvimento de plantas adultas de cajueiro anão precoce irrigadas com águas salinas",
+  "ano": "2005",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…são comuns em regiões áridas e semi-áridas como o Nordeste do Brasil, onde grandes segmentos populacionais têm, no caju, importante fonte de renda. Com o objetivo de avaliar a influência da salinidade no cultivo de cajueiro…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-11-30",
+    "execucao": "EX-50054",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

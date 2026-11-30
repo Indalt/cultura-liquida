@@ -1,0 +1,37 @@
+{
+  "id": "EN-51608",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50013"
+  ],
+  "data_entrada": "2026-11-30",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/PUC_RS-22_e0632cb9f4b6b6badb4397495108e606",
+  "identificador": "AM-0022:PUC_RS-22_e0632cb9f4b6b6badb4397495108e606",
+  "titulo": "Análise em microscopia eletrônica de varredura da superfície do esmalte dentário submetido à ação de sucos de frutas cítricas",
+  "ano": "2006",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…ao contato por 5 minutos com: sucos diluídos (300 ml de suco + 300 ml de água) das frutas: G1 – abacaxi; G2 – caju; G3 – acerola; G4 – laranja; G5 – limão; e com sucos puros das frutas: G1’ – abacaxi; G2’ – caju; G3’ – acerola; G4’…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-11-30",
+    "execucao": "EX-50054",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

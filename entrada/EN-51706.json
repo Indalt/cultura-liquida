@@ -1,0 +1,36 @@
+{
+  "id": "EN-51706",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50014"
+  ],
+  "data_entrada": "2026-11-30",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/BRCRIS_9264da03b09e3243fb31d40107b25806",
+  "identificador": "AM-0022:BRCRIS_9264da03b09e3243fb31d40107b25806",
+  "titulo": "Efeitos da combinação de altas temperaturas e altas velocidades do ar de secagem na qualidade comercial de amêndoas de castanha-de-caju",
+  "ano": "2019",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no título (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-11-30",
+    "execucao": "EX-50054",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

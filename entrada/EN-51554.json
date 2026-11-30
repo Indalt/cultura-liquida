@@ -1,0 +1,37 @@
+{
+  "id": "EN-51554",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0021",
+  "recortes": [
+    "RC-0012"
+  ],
+  "data_entrada": "2026-11-30",
+  "url_ou_arquivo": "https://bdtd.ibict.br/vufind/Record/UFOR_0ea1b1b736ed9c0a683fddf9a5959066",
+  "identificador": "AM-0021:UFOR_0ea1b1b736ed9c0a683fddf9a5959066",
+  "titulo": "Building supply chain sustainability through social capital: a study In the food sector",
+  "ano": "2021",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…organizacional para a sustentabilidade. O segundo artigo é um estudo de caso na cadeia de suprimentos da castanha de caju. Este artigo mostra que as relações entre os membros da cadeia de suprimentos podem apresentar uma cadeia de…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-11-30",
+    "execucao": "EX-50053",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

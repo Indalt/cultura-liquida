@@ -1,0 +1,37 @@
+{
+  "id": "EN-51575",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50013"
+  ],
+  "data_entrada": "2026-11-30",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/SBCS-1_72092bdd27da5398595a719615ae24f9",
+  "identificador": "AM-0022:SBCS-1_72092bdd27da5398595a719615ae24f9",
+  "titulo": "Qualidade do solo na cultura do cajueiro anão precoce cultivado sob diferentes sistemas de manejo",
+  "ano": "2007",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "O Brasil é o principal exportador de castanha de caju, estando a maioria de sua produção concentrada no Nordeste (97 %). Todavia, essa produção tem sido reduzida nos…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-11-30",
+    "execucao": "EX-50054",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

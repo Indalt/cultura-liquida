@@ -1,0 +1,37 @@
+{
+  "id": "EN-51651",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50013"
+  ],
+  "data_entrada": "2026-11-30",
+  "url_ou_arquivo": "http://dspace.sti.ufcg.edu.br:8080/jspui/handle/riufcg/25223",
+  "identificador": "AM-0022:dspace.sti.ufcg.edu.br/handle/riufcg/25223",
+  "titulo": "Multiplicação vegetativa por enraizamento de estacas no cajueiro (Anacardium occidentale Linn).",
+  "ano": "1998",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…a propagação assexuada e extremamente importante. Mediante isso, este trabalho estudou o enraizamento de estacas de caju, de indivíduos adultos com ramos coletados na parte basal da copa Os tratamentos consistiam de seis ( 6 )…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-11-30",
+    "execucao": "EX-50054",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

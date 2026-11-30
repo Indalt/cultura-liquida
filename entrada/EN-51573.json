@@ -1,0 +1,37 @@
+{
+  "id": "EN-51573",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50013"
+  ],
+  "data_entrada": "2026-11-30",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/USP_ebc36a0bcc0818bf918e8fbc446f23b8",
+  "identificador": "AM-0022:USP_ebc36a0bcc0818bf918e8fbc446f23b8",
+  "titulo": "Propriedades antioxidantes de clones do pedúnculo de Anacardium occidentale L.: feito sobre a lipoperoxidação e enzimas participantes do sistema antioxidante de defesa do organismo animal",
+  "ano": "2007",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…transmissíveis tais como: cardiovasculares, câncer, aterosclerose, entre outras. Considerando a elevada produção de caju em território brasileiro e a possibilidade da existência de compostos com potencial antioxidante no pedúnculo de…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-11-30",
+    "execucao": "EX-50054",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

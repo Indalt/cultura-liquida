@@ -5,9 +5,9 @@
   "periodo": "todo",
   "modo": "descritores",
   "cursor": null,
-  "total_informado": 10,
-  "total_visto": 10,
-  "saturacao": "exaurido: 10 de 10 visto(s), passada completa e não saturada",
+  "total_informado": 11,
+  "total_visto": 11,
+  "saturacao": "exaurido: 11 de 11 visto(s), passada completa e não saturada",
   "erros": [],
   "proxima_acao": "monitoramento: repetir e anotar só o não visto",
   "teto": {
@@ -15,7 +15,7 @@
     "divisoes_janela": 4
   },
   "estado": "percorrido pela busca",
-  "data": "2026-11-13",
+  "data": "2026-11-30",
   "origem_registro": {
     "criado_por": "scripts/recorte.py",
     "data": "2026-10-23",

@@ -1,0 +1,37 @@
+{
+  "id": "EN-51645",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50013"
+  ],
+  "data_entrada": "2026-11-30",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/ABRASCO-2_155956f9dfb3a1c8346f0a8c265fefa9",
+  "identificador": "AM-0022:ABRASCO-2_155956f9dfb3a1c8346f0a8c265fefa9",
+  "titulo": "Prevalência da síndrome metabólica e seus fatores associados em área rural de Minas Gerais (MG, Brasil)",
+  "ano": "2011",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…Trata-se de um estudo transversal, de base populacional, conduzido nas comunidades rurais de Virgem das Graças e Caju, Vale do Jequitinhonha, Minas Gerais. Foram coletas informações sobre características demográficas, do estilo de…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-11-30",
+    "execucao": "EX-50054",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

@@ -5,9 +5,9 @@
   "periodo": "1964-1995",
   "modo": "termo",
   "cursor": null,
-  "total_informado": 41,
-  "total_visto": 41,
-  "saturacao": "exaurido: 41 de 41 visto(s), passada completa e não saturada",
+  "total_informado": 44,
+  "total_visto": 44,
+  "saturacao": "exaurido: 44 de 44 visto(s), passada completa e não saturada",
   "erros": [],
   "proxima_acao": "monitoramento: repetir e anotar só o não visto",
   "teto": {
@@ -15,7 +15,7 @@
     "divisoes_janela": 2
   },
   "estado": "percorrido pela busca",
-  "data": "2026-11-13",
+  "data": "2026-11-30",
   "origem_registro": {
     "criado_por": "scripts/recorte.py",
     "data": "2026-10-24",

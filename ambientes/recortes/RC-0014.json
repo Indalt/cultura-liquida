@@ -4,22 +4,25 @@
   "consulta": "CO-0001",
   "periodo": "2012-2026",
   "modo": "termo",
-  "cursor": null,
-  "total_informado": 915,
-  "total_visto": 915,
-  "saturacao": "exaurido: 915 de 915 visto(s), passada completa e não saturada",
+  "cursor": 4,
+  "total_informado": 928,
+  "total_visto": 300,
+  "saturacao": "não exaurido: 300 de 928 visto(s)",
   "erros": [],
-  "proxima_acao": "monitoramento: repetir e anotar só o não visto",
+  "proxima_acao": "retomar do cursor 4 com teto novo",
   "teto": {
     "chamadas": 120,
     "divisoes_janela": 1
   },
-  "estado": "percorrido pela busca",
-  "data": "2026-11-06",
+  "estado": "interrompido por teto",
+  "data": "2026-11-30",
   "origem_registro": {
     "criado_por": "scripts/recorte.py",
     "data": "2026-10-24",
     "execucao": "EX-0029",
     "versao_regra": "recorte-0.2"
-  }
+  },
+  "faltas": [
+    "F-50012"
+  ]
 }
