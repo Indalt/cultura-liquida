@@ -3,7 +3,8 @@
   "canal": "monitoramento e escavação",
   "ambiente": "AM-0021",
   "recortes": [
-    "RC-0012"
+    "RC-0012",
+    "RC-0014"
   ],
   "data_entrada": "2026-11-30",
   "url_ou_arquivo": "https://bdtd.ibict.br/vufind/Record/UFOR_0ea1b1b736ed9c0a683fddf9a5959066",

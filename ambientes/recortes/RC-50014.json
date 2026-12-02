@@ -4,9 +4,9 @@
   "consulta": "CO-0001",
   "periodo": "2012-2026",
   "modo": "termo",
-  "cursor": 11,
+  "cursor": 12,
   "total_informado": 2487,
-  "total_visto": 1000,
+  "total_visto": 1100,
   "saturacao": "não exaurido: 1000 de 2487 visto(s)",
   "erros": [],
   "proxima_acao": "retomar do cursor 11 com teto novo",
@@ -14,8 +14,8 @@
     "chamadas": 120,
     "divisoes_janela": 1
   },
-  "estado": "interrompido por teto",
-  "data": "2026-11-30",
+  "estado": "em curso",
+  "data": "2026-12-02",
   "origem_registro": {
     "criado_por": "scripts/recorte.py",
     "data": "2026-11-12",

@@ -4,7 +4,10 @@
   "ambiente": "AM-0021",
   "recortes": [
     "RC-0012",
-    "RC-0015"
+    "RC-0015",
+    "RC-0014",
+    "RC-0017",
+    "RC-0019"
   ],
   "data_entrada": "2026-11-30",
   "url_ou_arquivo": "http://repositorio.ufc.br/handle/riufc/84160",
