@@ -3,7 +3,8 @@
   "canal": "monitoramento e escavação",
   "ambiente": "AM-0022",
   "recortes": [
-    "RC-50013"
+    "RC-50013",
+    "RC-50017"
   ],
   "data_entrada": "2026-11-30",
   "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UFMG-27_dcb60e515f7cc7d8e27e80f902584a77",

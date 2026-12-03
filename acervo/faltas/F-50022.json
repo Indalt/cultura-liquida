@@ -1,0 +1,11 @@
+{
+  "id": "F-50022",
+  "tipo": "outro",
+  "o_que_falta": "busca interrompida por teto: RC-50030 (AM-0022 × CO-0002, 2004-2011)",
+  "por_que": "teto de 120 chamadas da rodada (cota desta janela: 1)",
+  "onde_aparece": [
+    "RC-50030"
+  ],
+  "criada_por": "scripts/recorte.py (EX-50057)",
+  "data": "2026-12-03"
+}

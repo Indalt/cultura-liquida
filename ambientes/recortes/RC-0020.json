@@ -6,16 +6,16 @@
   "modo": "termo",
   "cursor": null,
   "total_informado": 367,
-  "total_visto": 0,
-  "saturacao": "não exaurido: 0 de 367 visto(s)",
+  "total_visto": 367,
+  "saturacao": "exaurido: 367 de 367 visto(s), passada completa e não saturada",
   "erros": [],
-  "proxima_acao": "dividir a janela com teto novo",
+  "proxima_acao": "monitoramento: repetir e anotar só o não visto",
   "teto": {
     "chamadas": 120,
     "divisoes_janela": 1
   },
-  "estado": "interrompido por teto",
-  "data": "2026-11-07",
+  "estado": "percorrido pela busca",
+  "data": "2026-12-03",
   "origem_registro": {
     "criado_por": "scripts/recorte.py",
     "data": "2026-10-24",

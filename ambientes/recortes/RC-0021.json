@@ -4,21 +4,22 @@
   "consulta": "CO-0002",
   "periodo": "2012-2026",
   "modo": "termo",
-  "cursor": null,
-  "total_informado": 1020,
-  "total_visto": 0,
-  "saturacao": "não exaurido: 0 de 1020 visto(s)",
+  "cursor": 11,
+  "total_informado": 1034,
+  "total_visto": 1000,
+  "saturacao": "saturada: a página 11 repete a anterior: a fonte não entrega além de 1000 de 1034; janela dividida em 2012-2019 e 2020-2026",
   "erros": [
     "a página 11 repete a anterior: a fonte não entrega além de 1000 de 1030",
-    "a página 11 repete a anterior: a fonte não entrega além de 1000 de 1020"
+    "a página 11 repete a anterior: a fonte não entrega além de 1000 de 1020",
+    "a página 11 repete a anterior: a fonte não entrega além de 1000 de 1034"
   ],
-  "proxima_acao": "dividir a janela com teto novo",
+  "proxima_acao": "não conta como pegada: valem os Recortes da janela dividida",
   "teto": {
     "chamadas": 120,
     "divisoes_janela": 1
   },
-  "estado": "interrompido por teto",
-  "data": "2026-11-07",
+  "estado": "aberto",
+  "data": "2026-12-03",
   "origem_registro": {
     "criado_por": "scripts/recorte.py",
     "data": "2026-10-24",

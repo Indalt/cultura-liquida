@@ -45,3 +45,7 @@
 {"data": "2026-11-30", "entrada": "EN-0380", "url": "http://dspace.sti.ufcg.edu.br:8080/jspui/handle/riufcg/28167", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
 {"data": "2026-12-02", "entrada": "EN-0434", "url": "http://www.repositorio.ufc.br/handle/riufc/18977", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
 {"data": "2026-12-02", "entrada": "EN-0435", "url": "http://www.repositorio.ufal.br/handle/riufal/3315", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-03", "entrada": "EN-51482", "url": "https://oasisbr.ibict.br/vufind/Record/UFOR_c74b4e3e17cb69fb60e3e81f397a0000", "detalhe": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1011)>", "versao": "links-0.1"}
+{"data": "2026-12-03", "entrada": "EN-51483", "url": "http://repositorio.ipea.gov.br/handle/11058/5088", "detalhe": "RuntimeError: HTTP 502 no robots.txt de https://repositorio.ipea.gov.br: erro da fonte, nada pedido além dele", "versao": "links-0.1"}
+{"data": "2026-12-03", "entrada": "EN-51487", "url": "https://repositorio.inpa.gov.br/handle/1/22002", "detalhe": "HTTP 404", "versao": "links-0.1"}
+{"data": "2026-12-03", "entrada": "EN-51490", "url": "https://repositorio.inpa.gov.br/handle/1/13380", "detalhe": "HTTP 404", "versao": "links-0.1"}

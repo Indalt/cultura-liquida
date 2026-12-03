@@ -3,469 +3,511 @@
   <title>Cultura Líquida — Entradas novas</title>
   <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/feed.xml</id>
   <link href="https://github.com/Indalt/cultura-liquida/tree/main/entrada"/>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-03T00:00:00Z</updated>
   <generator>scripts/feed.py (feed-0.1)</generator>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51909.json</id>
+    <title>EN-51909 — Avaliação dos parâmetros físico-químicos e viabilidade de cultura lática nativa com potencial probiótico em bebida vegetal fermentada adicionada de albúmen de coco verde como estabilizante</title>
+    <link href="https://repositorio.uepb.edu.br/handle/123456789/78296"/>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0008</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51908.json</id>
+    <title>EN-51908 — Conservação pós-colheita de caju CCP 76 tratado em pré-colheita com giberelina e armazenado sob atmosfera modificada e refrigeração</title>
+    <link href="http://repositorio.ufc.br/handle/riufc/88511"/>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0003, CO-0004</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51907.json</id>
+    <title>EN-51907 — Bebidas não alcoólicas : ciência e tecnologia</title>
+    <link href="https://oasisbr.ibict.br/vufind/Record/SLMC-1_47379d0e2bd7fc33690a756edfd391d3"/>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0002</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51906.json</id>
+    <title>EN-51906 — Análise da venda da castanha de caju na cidade de Junco do Seridó-PB</title>
+    <link href="https://repositorio.uepb.edu.br/handle/123456789/55301"/>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51905.json</id>
+    <title>EN-51905 — Aguardente de caju (Anacardium occidentale L.): produção e análise sensorial</title>
+    <link href="http://repositorio.ufc.br/handle/riufc/85631"/>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51904.json</id>
+    <title>EN-51904 — DESENVOLVIMENTO DE METODOLOGIA DE PREPARO DE AMOSTRA PARA DETERMINAÇÃO DE Cu, Fe e Mn EM CASTANHA DE CAJU (Anacardium occidentale L.) POR ICP OES</title>
+    <link href="https://oasisbr.ibict.br/vufind/Record/BRCRIS_6d15966a3f0ceea0f21676221f1d6471"/>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
+  </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51903.json</id>
     <title>EN-51903 — Dinâmica da perda e formação de compostos voláteis durante a concentração de suco de cajú (anacardium occidentale) e impacto sobre o perfil sensorial da bebida.</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/BRCRIS_469ba7490ac9c315b6383a8fd9028323"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51902.json</id>
     <title>EN-51902 — ESTUDOS IN VITRO E IN SILICO DE MOLÉCULAS CANDIDATAS A NOVOS FILTROS ULTRAVIOLETAS DERIVADAS DA CASTANHA DE CAJU E INCLUSÃO EM LIPOSSOMAS</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/BRCRIS_367342296f12f713810a7877816e3c01"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51901.json</id>
     <title>EN-51901 — DESENVOLVIMETO DE UMA BEBIDA FUNCIONAL A BASE DE CAJU (Anacardium occidentale L.) COM Lactobacillus casei DN 114-001 LIVRE E MICROENCAPSULADO</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/BRCRIS_4229bf706d25e4489f85e088580969a1"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51900.json</id>
     <title>EN-51900 — DESENVOLVIMENTO DE EXTRATO HIDROSSOLÚVEL DA AMÊNDOA DA CASTANHA DE CAJU INCORPORADO COM ACHOCOLATADO EM PÓ, LEITE DE COCO E BANANA E AVALIAÇÃO DA BIOACESSIBILIDADE DE CÁLCIO E FÓSFORO</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/BRCRIS_9228c2dfd0dedd237a02f6968fd6f872"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51899.json</id>
     <title>EN-51899 — ISOLAMENTO, NANOENCAPSULAMENTO E ATIVIDADES BIOLÓGICAS DO ÁCIDO ANACÁRDICO E CARDOL ISOLADOS DO LÍQUIDO DA CASCA DA CASTANHA DE CAJU (Anacardium Occidentale L.)</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/BRCRIS_b60665b9dc312c892795599a268dc905"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51898.json</id>
     <title>EN-51898 — Crescimento e nutrição mineral de mudas de mangaba (Hancornia Speciosa Gomes) e caju-de-árvore-do-cerrado (Anacardium othonianum Rizz.) em solução nutritiva</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/BRCRIS_18c6db21d156b450fa010fb270245518"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51897.json</id>
     <title>EN-51897 — Avaliação da ¿carne¿ básica de caju (Anacardium occidentale, L.) submetida a diferentes métodos de cocção e aceitação sensorial de novos produtos.</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/BRCRIS_b1efd7c763bb05c542c792f863966157"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51896.json</id>
     <title>EN-51896 — EFEITOS DE DIETAS CONTENDO CASTANHA DE CAJU SOBRE O DESENVOLVIMENTO PONDERAL, PARÂMETROS SEMINAIS E PROTEOMA DO PLASMA SEMINAL DE CARNEIROS MORADA NOVA</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/BRCRIS_e276c7911416dd29545d694809f7f934"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51895.json</id>
     <title>EN-51895 — EFEITOS DO CONSUMO DOS SUBPRODUTOS DE ACEROLA, CAJU E GOIABA SOBRE A ADIPOSIDADE E HOMEOSTASE REDOX DO TECIDO ADIPOSO E O PERFIL METABÓLICO DE RATOS OBESOS</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/BRCRIS_d98887a35c87dacdffb12a254edef2f4"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51894.json</id>
     <title>EN-51894 — Coberturas Comestíveis à Base de Quitosana e Fécula de Mandioca: Desenvolvimento e Impacto Sobre a Qualidade Sensorial e Vida de Prateleira do Caju (Anacardium Microcarpum).</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/BRCRIS_0203d483a1b9585692e00464f3a47171"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51893.json</id>
     <title>EN-51893 — AÇÃO CICATRIZANTE DE FORMULAÇÃO CONTENDO ÁCIDOS ANACÁRDICOS ISOLADOS DO LÍQUIDO DA CASTANHA DO CAJU (LCC) SOBRE FERIDAS CUTÂNEAS EM CAMUNDONGOS</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/BRCRIS_4d8f5c94bd96e19e3d5053e8fd78285a"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51892.json</id>
     <title>EN-51892 — BISCOITOS CONTENDO FARINHA DA CASTANHA DE CAJU (Anacardium occidentale L.): ACEITAÇÃO GLOBAL E INTENÇÃO DE CONSUMO</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UNIPAR-1_3c4063d38351d30aa325fecd0c080bf2"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51891.json</id>
     <title>EN-51891 — Avaliação do potencial antimicrobiano do extrato do líquido da casca da castanha de caju (Nacardium Occidentale) contra cepas de Enterococcus Faecalis.</title>
     <link href="https://dspace.sti.ufcg.edu.br/handle/riufcg/39138"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51890.json</id>
     <title>EN-51890 — Produção, caracterização físico-química e análise sensorial de fermentados de caju desenvolvidos por técnicas distintas</title>
     <link href="https://repositorio.ufersa.edu.br/handle/prefix/6061"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51889.json</id>
     <title>EN-51889 — Tratamento de castanha de caju por radiação UV-C de led para redução de bolores / Treatment of cashew nuts by UV-C led radiation to reduce mold</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/VERACRUZ-0_50d98486cad2bea2c7b873630bc0548d"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51888.json</id>
     <title>EN-51888 — Líquido de castanha de caju: controle de patogênicos na cultura de soja: Cashew nut liquid: control of pathogens in soybean culture</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/VERACRUZ-0_79d29e16bdaa37fa98672cb05db68b05"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51887.json</id>
     <title>EN-51887 — Produção e caracterização físico-química do fermentado de caju / Production and physical and chemical characterization of cashew fermented</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/VERACRUZ-0_6a2f345977f64c4e4176c9475d9cafd7"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51886.json</id>
     <title>EN-51886 — Teor de minerais, baseado na Ingestão Diária Recomendada, em castanhas de caju obtidas dos cultivos convencional e orgânico em diferentes etapas de processamento</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UEL-11_158d8ce7b5f1604b8efd88f4d5a84b48"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51885.json</id>
     <title>EN-51885 — Cardanol extraído do líquido da casca da castanha de caju técnico: encapsulamento, caracterização espectral de seus constituintes e influência do número de insaturações nas suas atividades biológicas</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UECE-0_35b9b9ed121af31e4582b3c0d96959f8"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51884.json</id>
     <title>EN-51884 — Aspectos técnicos e avaliação de ciclo de vida da extração de nanocristais de celulose bacteriana produzida em suco de caju</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UECE-0_b58af3cdac939f0b86541b80c18ca8a8"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51883.json</id>
     <title>EN-51883 — Histopatologia pulmonar de camundongos expostos ao MP4.0 e PTS provenientes da combustão da casca da castanha de cajú (CCC)</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UECE-0_d66490ef234bbfdd84c783224edc9cc5"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51882.json</id>
     <title>EN-51882 — Occurrence of two autochthonous cases of American cutaneous leishmaniasis in the neighborhood of Caju, city of Rio de Janeiro, Brazil</title>
     <link href="https://arca.fiocruz.br/handle/icict/10464"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51881.json</id>
     <title>EN-51881 — Avaliação ecotoxicogenética do tensoativo do liquido da casca da castanha de caju (TALCC-20) proposto como larvicida para o controle do Aedes aegypti</title>
     <link href="http://repositorio.ufgd.edu.br/jspui/handle/prefix/4768"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51880.json</id>
     <title>EN-51880 — Cultivo do cogumelo comestível Pleurotus sajor-caju em bagaço de cajá pela técnica Jun-Cao</title>
     <link href="http://repositorio.ufgd.edu.br/jspui/handle/prefix/4172"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51879.json</id>
     <title>EN-51879 — Caracterização da farinha industrial residual de milho antes e após a bioconversão por fungo Pleorotus sajor-caju</title>
     <link href="http://repositorio.ufgd.edu.br/jspui/handle/prefix/4108"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51878.json</id>
     <title>EN-51878 — Narrative about the creation of the Presidente Kennedy Indigenous State School in the Community of Caju-Uiramutã-RR</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UECE-6_61eecb803fc37ef59bdad57e62dca1e1"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51877.json</id>
     <title>EN-51877 — Efeito da Expectativa com Relação às Informações sobre Néctar e Suco Tropical de Caju na Aceitação do Consumidor</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/IFCE-1_d1eb343cfc3caecc9779165d9a90d493"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51876.json</id>
     <title>EN-51876 — Caracterização da diversidade e estrutura genética de acessos do banco ativo de germoplasma e de um teste de progênies de meios-irmãos de polinização aberta de caju.</title>
     <link href="http://www.alice.cnptia.embrapa.br/alice/handle/doc/1002753"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51875.json</id>
     <title>EN-51875 — Características físicas da carne de ovinos Morada Nova alimentados com farelos de biscoito e de castanha de caju como fontes alternativas de energia.</title>
     <link href="http://www.alice.cnptia.embrapa.br/alice/handle/doc/1059889"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51874.json</id>
     <title>EN-51874 — Digestibilidade aparente de dietas contendo pedúnculo de caju e níveis crescentes de óleo de soja fornecidas a cabras leiteiras.</title>
     <link href="http://www.alice.cnptia.embrapa.br/alice/handle/doc/1004340"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51873.json</id>
     <title>EN-51873 — Suco de caju como fonte de carbono para a produção de celulose bacteriana: uma investigação preliminar sobre o tema.</title>
     <link href="http://www.alice.cnptia.embrapa.br/alice/handle/doc/1029326"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51872.json</id>
     <title>EN-51872 — Relação macho:fêmea de Haemonchus contortus parasitos de pequenos ruminantes submetidos a dietas com diferentes níveis de bagaço de caju.</title>
     <link href="http://www.alice.cnptia.embrapa.br/alice/handle/doc/1120840"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51871.json</id>
     <title>EN-51871 — Efeito de dieta formulada com bagaço de caju na redução da fertilidade de fêmeas de Haemonchus contortus parasitas de ovinos.</title>
     <link href="http://www.alice.cnptia.embrapa.br/alice/handle/doc/1120744"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51870.json</id>
     <title>EN-51870 — Redução do potencial biótico de fêmeas de Haemonchus contortus de caprinos alimentados com dieta contendo resíduo agroindustrial de caju.</title>
     <link href="http://www.alice.cnptia.embrapa.br/alice/handle/doc/1120681"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51869.json</id>
     <title>EN-51869 — Relato de caso: Caracterização físico-química e aceitabilidade de paçoca produzida com amêndoa de castanha-de-caju e sua comparação com produtos comerciais.</title>
     <link href="http://www.alice.cnptia.embrapa.br/alice/handle/doc/1047050"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51868.json</id>
     <title>EN-51868 — Digestibilidade aparente dos nutrientes da silagem de capim elefante com diferentes níveis de subprodutos da indústria do suco de caju.</title>
     <link href="http://www.alice.cnptia.embrapa.br/alice/handle/doc/1041190"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51867.json</id>
     <title>EN-51867 — Consumo de nutrientes da silagem de capim elefante com diferentes níveis de subprodutos da indústria do suco de caju.</title>
     <link href="http://www.alice.cnptia.embrapa.br/alice/handle/doc/1041080"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51866.json</id>
     <title>EN-51866 — Práticas de gestão financeira em micro e pequenas empresas: um estudo descritivo em indústrias de castanha de caju do Estado do Rio Grande do Norte</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UNIFOR-2_8696a783ab1554ab7394fd39fa32153c"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51865.json</id>
     <title>EN-51865 — Perfil hematobioquímico e produção de leite de vacas mestiças Girolando suplementadas com resíduo de caju desidratado</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UEL-11_cfb945afbfc43444d20b4028ce7c6157"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51864.json</id>
     <title>EN-51864 — Teor de minerais, baseado na Ingestão Diária Recomendada, em castanhas de caju obtidas dos cultivos convencional e orgânico em diferentes etapas de processamento</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UEL-11_2015e9d899fbe235c9e7d1da58df8890"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51863.json</id>
     <title>EN-51863 — Glicerina e óleos de caju e mamona nas dietas para bovinos não castrados terminados em confinamento: comportamento ingestivo</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UEL-11_f866579949c2f66ed7f9cf767771300a"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51862.json</id>
     <title>EN-51862 — Barra de cereal adicionada de farinha integral de feijão-caupi, castanha de caju e banana passa</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UFC-2_e8e16bb172a459a630013c21b3c08316"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51861.json</id>
     <title>EN-51861 — Obtenção de bebida dietética à base de caju (Anacardium occidentale, L.) Evaluation of cashew (Anacardium occidentale, L.) dietetic beverage formulations.</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UFC-2_ab2b0aaf0344eaa7d1c3e9db1793cf21"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51860.json</id>
     <title>EN-51860 — Características químicas da amêndoa da castanha de diferentes clones do caju (Anacardium occidentale L.) Chemical characteristics of several clones of kernel cashew nut.</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UFC-2_382187642068bc89c0a695e4a4023e0e"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51859.json</id>
     <title>EN-51859 — Caracterização microbiológica de cremes de amêndoa da castanha de caju (Anacardium occidentale L.) Microbiological characterization of kernel of cashew nut butter (Anacardium occidentale L.).</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UFC-2_ac559ba01434daa552d6b12cef5cb028"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51858.json</id>
     <title>EN-51858 — Armazenamento de amêndoas de castanha de caju: influência de embalagem e da salga Cashew nut cernel storage: influence of packaging and salting</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UFC-2_0a368aead5018607c39f517825545155"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51857.json</id>
     <title>EN-51857 — Uso da cinza da casca de castanha de caju, Anacardium occidentale L., como fonte de fósforo para a cultura do milho, (Zea mays L.)</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UFC-2_69bb3b6812318f523d8e10b325c1cdee"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51856.json</id>
     <title>EN-51856 — Uso da cinza da casca de castanha de caju, Anacardium occidentale L., como fonte de fósforo para a cultura do sorgo, Sorghum bicolor (L.) Walp</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UFC-2_43c57cb6ec863cb31885b92fc62059a8"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51855.json</id>
     <title>EN-51855 — Avaliação dos efeitos de uma dieta à base de castanha de caju durante a gestação e lactação sobre a murinometria e perfil bioquímico da prole.</title>
     <link href="http://dspace.sti.ufcg.edu.br:8080/jspui/handle/riufcg/8805"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51854.json</id>
     <title>EN-51854 — Desenvolvimento e análise físico-química de paçoca de amendoim e castanha de caju adicionada de ora-pro-nóbis (Pereskia aculeata Miller).</title>
     <link href="http://dspace.sti.ufcg.edu.br:8080/jspui/handle/riufcg/16704"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51853.json</id>
     <title>EN-51853 — Elaboração de biscoito tipo “cookie” a partir da farinha do pedúnculo do caju (anacardium occidentale L.): Caracterização física, físico-química e sensorial.</title>
     <link href="http://dspace.sti.ufcg.edu.br:8080/jspui/handle/riufcg/8180"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51852.json</id>
     <title>EN-51852 — Efeitos de dietas à base de castanha de caju durante a gestação e lactação sobre o desenvolvimento comportamental da prole de ratos.</title>
     <link href="http://dspace.sti.ufcg.edu.br:8080/jspui/handle/riufcg/8883"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51851.json</id>
     <title>EN-51851 — AVALIAÇÃO DO PERFIL METABÓLICO DE CAJU PROVENIENTE DE ACESSOS DE Anacardium occidentale L. USANDO UPLC-QToF-MS, NIR E QUIMIOMETRIA</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UECE-0_43085a4b562e746278474f4eb148e19e"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51850.json</id>
     <title>EN-51850 — Modificação química dos constituintes do líquido da casca da castanha de caju e avaliação das suas atividades antimicrobianas para o controle in vitro de patógenos</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UECE-0_f71fba0e3b6442e64d4ebcfb7e535675"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51849.json</id>
     <title>EN-51849 — Marcadores inflamatórios, características metabólicas e de adiposidade em adolescentes com obesidade: ensaio clínico randomizado de suplementação com castanha de caju</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UECE-0_802c8a46964d6e840e46463e97968bbc"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51848.json</id>
     <title>EN-51848 — POTENCIAL FUNGICIDA DO LÍQUIDO DA CASCA DA CASTANHA DE CAJU E SEUS CONSTITUINTES FRENTE AO FITOPATÓGENO LASIODIPLODIA THEOBROMAE</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UECE-0_c76c74f881d3fb60551b413d0279d2b2"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51847.json</id>
     <title>EN-51847 — EFLUENTE DE BENEFICIAMENTO DA CASTANHA DE CAJU COMO FONTE DE BACTÉRIAS DEGRADADORAS DE COMPOSTOS FENÓLICOS E PRODUÇÃO DE BIOSSURFACTANTES</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UECE-0_67aa79cc6d960c4e5845840c8849424d"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51846.json</id>
     <title>EN-51846 — ISOLAMENTO, NANOENCAPSULAMENTO E ATIVIDADES BIOLÓGICAS DO ÁCIDO ANACÁRDICO E CARDOL ISOLADOS DO LÍQUIDO DA CASCA DA CASTANHA DE CAJU (Anacardium Occidentale L.)</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UECE-0_bf95b3642d113b3e6437a1713652c4aa"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51845.json</id>
     <title>EN-51845 — ALTERAÇÕES PULMONARES OCASIONADAS POR POLUENTES GASOSOS DA COMBUSTÃO DE BIOMASSA RESIDUAL DO PROCESSAMENTO DA CASTANHA DE CAJU</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UECE-0_a32cafd898f424d61de43750a4d6f3c4"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51844.json</id>
     <title>EN-51844 — ALTERAÇÕES NO SISTEMA RESPIRATÓRIO DE CAMUNDONGOS EXPOSTOS AO MP4.0 E PTS PROVENIENTES DA QUEIMA DE BIOMASSA RESIDUAL DO PROCESSO DE BENEFICIAMENTO DA CASTANHA DO CAJU</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UECE-0_1ea35174fc4ccbbf28554e2026acae70"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51843.json</id>
     <title>EN-51843 — COMPOSTOS VOLÁTEIS RESPONSÁVEIS PELA QUALIDADE SENSORIAL DE FERMENTADOS ESPUMANTES DE DIFERENTES CLONES DE CAJU (ANACARDIUM OCCIDENTALE L.)</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UECE-0_ec8c1a24de613abd257b6110f39928ac"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51842.json</id>
     <title>EN-51842 — ANÁLISE TEMPORAL DO PERFIL DE TEMPERATURA DE FORNO DE COMBUSTÃO DE PELLETS DE BIOMASSA: CASCA DE COCO E DA CASTANHA DE CAJU</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UECE-0_8fcc0dec0dd6e399c5bcb04ae71b2b01"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51841.json</id>
     <title>EN-51841 — ANÁLISE DOS GASES DE EXAUSTÃO DA COMBUSTÃO DE PELLETS DE BIOMASSA: CASCA DO COCO E CASCA DA CASTANHA DE CAJU</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UECE-0_feab15b7cfe52e603e06c7a3d2233a5f"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51840.json</id>
     <title>EN-51840 — ANÁLISE DA MECÂNICA PULMONAR DE CAMUNDONGOS EXPOSTOS A PARTÍCULAS TOTAIS SUSPENSAS (PTS) PROVENIENTES DA COMBUSTÃO DA BIOMASSA RESIDUAL DO BENEFICIAMENTO DA CASTANHA DE CAJU</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UECE-0_1f236932cb3886b20fd83e45655c5339"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51839.json</id>
     <title>EN-51839 — ESTUDO DA CINÉTICA DE SECAGEM DE PRODUTO ELABORADO A BASE DE FRUTAS TROPICAIS - CAJU (Anacardium occidentale L.) E MANGA (Mangifera indica L.)</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UECE-0_308671f2b285b449cba7388e65c69abc"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51838.json</id>
     <title>EN-51838 — Práticas de gestão financeira em micro e pequenas empresas: um estudo descritivo em indústrias de castanha de caju do Estado do Rio Grande do Norte</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UNIFOR-2_60a88e7e2d50b77aeaa184774a1ae9d7"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51837.json</id>
@@ -479,230 +521,188 @@
     <title>EN-51836 — Avaliação do potencial de biomodificação dentinária do líquido da casca da castanha de caju/ Evaluation of dental biomodification potential of cashew nut shell liquid</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/BJRH-0_9e3a06813197a78c6b4d2996fc8b5e93"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51835.json</id>
     <title>EN-51835 — Quantificação de compostos fenólicos e ácido ascórbico em frutos e polpas congeladas de acerola, caju, goiaba e morango</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UFSM-2_159e123dd2bb72b078e0cb53e8e9893f"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51834.json</id>
     <title>EN-51834 — Desenvolvimento de mistura em pó para o preparo de bebida à base de amêndoa da castanha-de-caju e pólen apícola de Apis mellifera.</title>
     <link href="http://www.alice.cnptia.embrapa.br/alice/handle/doc/1172598"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51833.json</id>
     <title>EN-51833 — Allelopathic activity of “caju-de-árvore-do-cerrado” on lettuce and radish germination and growth</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UNIFEI_5ca5619632241615af8d560239ce39cf"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51832.json</id>
     <title>EN-51832 — Distribuição das atividades de consumo e ruminação ao longo do dia de ovinos sem padrão racial definido alimentados com farelo de castanha de caju.</title>
     <link href="http://www.alice.cnptia.embrapa.br/alice/handle/doc/952744"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51831.json</id>
     <title>EN-51831 — Perfil de ácidos graxos e potencial antioxidante do leite de cabras leiteiras alimentadas com pedúnculo de caju e níveis crescentes de óleo de soja.</title>
     <link href="http://www.alice.cnptia.embrapa.br/alice/handle/doc/952311"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51830.json</id>
     <title>EN-51830 — Compostos bioativos e atividade antioxidante total de pedúnculos de caju (Anacardium occidentale L.) durante o amadurecimento de clones de cajueiro anão-precoce.</title>
     <link href="http://www.alice.cnptia.embrapa.br/alice/handle/doc/927976"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51829.json</id>
     <title>EN-51829 — Consumo e digestibilidade dos nutrientes dietéticos em cordeiros de diferentes grupos genéticos alimentados com farelo de castanha de caju.</title>
     <link href="http://www.alice.cnptia.embrapa.br/alice/handle/doc/975798"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51828.json</id>
     <title>EN-51828 — A educação física do/no campo : um olhar sobre os saberes locais da Escola Estadual Santo Antonio (Pé de Caju) no munícipio de Confresa/MT</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UFMT_58f4aca9a4076296552574c6847d55e8"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51827.json</id>
     <title>EN-51827 — Uso de monensina e óleos funcionais de mamona e caju em dietas com elevada proporção de concentrado fornecidas de forma abrupta para bovinos Nelore confinados</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/USP_5f3325556bcbeb70bb830ec546d1d46f"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51826.json</id>
     <title>EN-51826 — Efeito da monensina, da virginiamicina e dos óleos funcionais de mamona e caju em bovinos Nelore submetidos a mudança abrupta para dietas com elevado teor de concentrado</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/USP_05ab2067f5b158a46df11b166d578e37"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51825.json</id>
     <title>EN-51825 — Métodos de redução da adstringência de pedúnculos de caju in natura e seus efeitos sobre a qualidade físico-química, nutricional e aromática</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/USP_aece952a877456ab1084c19a950dbb2b"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51824.json</id>
     <title>EN-51824 — Utilização de cocultura de melanócitos e queratinócitos para avaliação da ação do líquido da castanha de caju (LCC) na pigmentação epidérmica</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/USP_aa26d7a1a9ef9a277b5564aa4f2bdfca"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51823.json</id>
     <title>EN-51823 — Métodos de biologia molecular para a deteção de alergénios do caju (Anarcardium occidentable): avaliação do efeito da matriz e do processamento</title>
     <link href="https://repositorio-aberto.up.pt/handle/10216/86943"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51822.json</id>
     <title>EN-51822 — Avaliação técnica da substituição do filler calcário por cinza da casca da castanha de caju no concreto autoadensável</title>
     <link href="https://doi.org/10.21814/ecum.4180"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51821.json</id>
     <title>EN-51821 — Bioremediation of distillery effluent by Pleurotus sajor-caju : evaluation of the influence of pH in vinasse derived from molasses</title>
     <link href="http://hdl.handle.net/1822/31921"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51820.json</id>
     <title>EN-51820 — Estudo do comportamento térmico de resinas fenólicas à base de óleo da casca da castanha de caju (CNSL)</title>
     <link href="http://hdl.handle.net/10362/117848"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51819.json</id>
     <title>EN-51819 — Efeito do controle de pH sobre a descoloração de corantes em soluções aquosas utilizando lacases produzidas por Pleurotus sajor-caju PS-2001 em processo submerso</title>
     <link href="http://hdl.handle.net/10183/92339"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51818.json</id>
     <title>EN-51818 — CRESCIMENTO E PRODUÇÃO DE LACASES DE Pleurotus sajor-caju PS-2001 SOB DIFERENTES CONDIÇÕES DE pH EM BIORREATOR COM AGITAÇÃO MECÂNICA</title>
     <link href="http://hdl.handle.net/10183/91920"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51817.json</id>
     <title>EN-51817 — INFLUÊNCIA DO pH E DA TEMPERATURA SOBRE A DESCOLORAÇÃO DE CORANTES DE DIFERENTES GRUPOS CROMÓFOROS UTILIZANDO LACASES DE Pleurotus sajor-caju PS-2001</title>
     <link href="http://hdl.handle.net/10183/63838"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51816.json</id>
     <title>EN-51816 — INFLUÊNCIA DA CONCENTRAÇÃO DO MEDIADOR SIRINGALDAZINA SOBRE A DESCOLORAÇÃO DE CORANTES ANTRAQUINONA, AZO E TRIFENILMETANO POR LACASES DE Pleurotus sajor-caju PS-2001</title>
     <link href="http://hdl.handle.net/10183/135992"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51815.json</id>
     <title>EN-51815 — EFEITO DA TEMPERATURA SOBRE O CRESCIMENTO E A PRODUÇÃO DE LACASES EM CULTIVOS SUBMERSOS DE Pleurotus sajor-caju PS-2001 EM BIORREATOR AIRLIFT DE CIRCULAÇÃO INTERNA</title>
     <link href="http://hdl.handle.net/10183/135990"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51814.json</id>
     <title>EN-51814 — Comércio internacional : o impacto das exportações da castanha de caju para o desenvolvimento social e econômico da Guiné-Bissau : período 1990 – 2012</title>
     <link href="http://hdl.handle.net/10183/116272"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51813.json</id>
     <title>EN-51813 — Questões de Identidade e Distinção Social através do consumo de caranguejo, peixe e caju no litoral piauiense na primeira metade do século XX</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UNESP-21_b673c33885b281805b0be443e508d0c5"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51812.json</id>
     <title>EN-51812 — NO QUEBRA-QUEBRA DA CASTANHA: A PRECARIZAÇÃO DO TRABALHO NO PROCESSO DE BENEFICIAMENTO DA CASTANHA DE CAJU NO ESPAÇO AGRÁRIO NO AGRESTE SERGIPANO</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/UFS-13_00b6c3310c3450539b219b1de8ae5b3a"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51811.json</id>
     <title>EN-51811 — Sistema educativa dos povos bantu de Angola: o caso do Dilongo no município de Samba-Caju, província do Cuanza-Norte</title>
     <link href="https://repositorio.unilab.edu.br/jspui/handle/123456789/5726"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51810.json</id>
     <title>EN-51810 — Entre o mpam-pam e o cajueiro: as implicações da produção de caju para o cultivo de arroz mpam-pam como modo de vida dos Bijagó na Ilha de Sogá</title>
     <link href="https://repositorio.unilab.edu.br/jspui/handle/123456789/4125"/>
     <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51809.json</id>
-    <title>EN-51809 — Estratégias de legitimidade de Suchman evidenciadas no cadastro da justiça do Paraná – CAJU, referente a atividade de perito contábil</title>
-    <link href="https://oasisbr.ibict.br/vufind/Record/SINSESP_92b1475cbc2729202d75cc492cd6b512"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51808.json</id>
-    <title>EN-51808 — O preço de castanhas em cooperativas de caju e sua relação com o preço justo nos anos 2012 a 2018 no Piauí</title>
-    <link href="https://oasisbr.ibict.br/vufind/Record/SINSESP_63d7281b0d1a6888e3e01ee5f26642dc"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51807.json</id>
-    <title>EN-51807 — Multifunctions of Pleurotus sajor-caju (Fr.) Singer: a highly nutritious food and a source for bioactive compounds</title>
-    <link href="http://hdl.handle.net/10198/15073"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51806.json</id>
-    <title>EN-51806 — Efeito do consumo da amêndoa da castanha de caju associado à atividade de educação nutricional nas concentrações plasmáticas de cobre e zinco em adolescentes com obesidade</title>
-    <link href="https://oasisbr.ibict.br/vufind/Record/UECE-0_3e2db00ca86b35d562221fb156b4f8cb"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51805.json</id>
-    <title>EN-51805 — Efeitos do consumo dos subprodutos de acerola, caju e goiaba Sobre a adiposidade e homeostase redox do Tecido adiposo e o perfil metabólico de ratos obesos</title>
-    <link href="https://oasisbr.ibict.br/vufind/Record/UECE-0_b1a6f2e3e2decbb833a72861b5e6de32"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51804.json</id>
-    <title>EN-51804 — Combustão de pellets da palha do milho e da casca da castanha de caju nos cenários residencial e industrial: análises química, energética e de emissões</title>
-    <link href="https://oasisbr.ibict.br/vufind/Record/UECE-0_7b4f256bd5446aee067bd032b9630958"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>
 </feed>

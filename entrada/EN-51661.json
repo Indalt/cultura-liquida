@@ -3,7 +3,8 @@
   "canal": "monitoramento e escavação",
   "ambiente": "AM-0022",
   "recortes": [
-    "RC-50013"
+    "RC-50013",
+    "RC-50017"
   ],
   "data_entrada": "2026-11-30",
   "url_ou_arquivo": "http://dx.doi.org/10.1590/S0101-20612011000400018",
