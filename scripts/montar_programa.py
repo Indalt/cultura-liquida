@@ -5,15 +5,21 @@ A IA escreve só o texto dos blocos; este script faz o resto, sem IA:
             palavras e a citação curta prontos (a IA não abre o acervo).
   montar    junta os blocos em N aulas (1, 3, 5... conforme as montagens do programa), põe as
             referências de cada aula, e grava a nota do educador (rastreio, cuidados, carimbo,
-            espaço para anotar) e o kit do professor com as referências.
+            espaço para anotar) e o kit do professor com as referências. Cada aula leva uma só
+            previsão de duração (a soma das previsões dos blocos), sem aviso: o tempo é proposta
+            para organizar e submeter o plano, e na sala é elástico (D-064).
   conferir  barra a invenção: toda marca <!-- PR-nnnn --> existe no acervo e pertence ao material do
             bloco; toda data, número e nome próprio do bloco aparece no material; nenhum dado pessoal.
+  pdf       converte os .md de uma pasta montada (aulas, nota, kit) em HTML e PDF para imprimir ou
+            enviar, em <pasta>/impressao/ (fora do Git). O PDF sai pelo navegador da máquina (Edge,
+            Chrome ou Chromium, sem janela); sem navegador, sai só o HTML, que abre em qualquer um.
 
 O programa é um JSON na pasta do programa (programa.json):
   {"clb": "CL-0001", "titulo": "...", "minutos_por_aula": 50,
    "carimbo": {"versao_ficha": "...", "nivel": "...", "data": "AAAA-MM-DD", "como_citar": "..."},
    "cuidados": ["texto simples", ...], "faltas": ["F-nnnn: o que falta", ...],
    "blocos": [{"id": "abertura", "titulo": "...", "minutos": 15, "proposicoes": ["PR-nnnn", ...]}, ...],
+  ("minutos_por_aula" e "minutos" são previsões, não limites.)
    "montagens": {"1": [["abertura", "b1"]], "3": [["abertura", "b1"], ["b2"], ["b3"]]}}
 Os blocos ficam em <pasta>/blocos/<id>.md; o kit, em <pasta>/blocos/kit.md (opcional).
 Cada frase com fato leva logo depois a marca invisível <!-- PR-nnnn --> da afirmação.
@@ -22,21 +28,27 @@ Uso:
     python scripts/montar_programa.py material <programa.json> [--saida DIR]
     python scripts/montar_programa.py montar   <programa.json> --aulas 3 [--saida DIR]
     python scripts/montar_programa.py conferir <programa.json>
+    python scripts/montar_programa.py pdf      <pasta montada> [--saida DIR] [--sem-pdf]
 Código 0 = feito ou conferido; 1 = reprovado (a conferência diz o quê); 2 = erro de entrada.
 """
 from __future__ import annotations
 
 import argparse
+import html
 import json
+import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comum import RAIZ  # noqa: E402
 from procurar_dado_pessoal import achar  # noqa: E402
 
-VERSAO = "montar-programa-0.1"
+VERSAO = "montar-programa-0.2"
 ACERVO = RAIZ / "acervo"
 MARCA = re.compile(r"<!--\s*(PR-\d{4})\s*-->")
 COMENTARIO = re.compile(r"<!--.*?-->", re.S)
@@ -108,7 +120,7 @@ def cmd_material(prog: dict, saida: Path | None = None) -> int:
     pasta = (saida or prog["_pasta"]) / "material"
     pasta.mkdir(parents=True, exist_ok=True)
     for b in prog["blocos"]:
-        linhas = [f"# Material do bloco {b['id']}: {b['titulo']} ({b.get('minutos', '?')} min)", "",
+        linhas = [f"# Material do bloco {b['id']}: {b['titulo']} (previsão: {b.get('minutos', '?')} min)", "",
                   "Só estas afirmações entram no bloco. O que não está aqui não entra na aula. "
                   "Depois de cada frase com fato, ponha a marca invisível <!-- PR-nnnn -->. "
                   "Use o grau em palavras e a citação como estão.", ""]
@@ -150,25 +162,21 @@ def cmd_montar(prog: dict, n: int, saida: Path | None = None) -> int:
     if not montagem:
         print(f"erro: o programa não tem montagem para {n} aula(s); há: {sorted(prog.get('montagens', {}))}")
         return 2
-    pasta, limite = (saida or prog["_pasta"]), prog.get("minutos_por_aula", 50)
+    pasta = saida or prog["_pasta"]
     pasta.mkdir(parents=True, exist_ok=True)
     nota = [f"> Rascunho, não publicado. Nota do educador — {prog['titulo']} em {n} aula(s).", "",
             f"# Nota do educador: {prog['titulo']}", "",
             "Esta nota é só do educador: diz de onde vem cada frase das aulas, os cuidados e onde adaptar. "
             "As aulas não dependem dela para serem dadas.", "",
-            "## Ajuste ao público e ao educador", "Público: ______________________________",
-            "Educador (formação, lugar, pertencimento, língua; se é quem sabe fazer): ______________________________",
+            "## Ajuste ao público e ao educador", "", "Público: ______________________________", "",
+            "Educador (formação, lugar, pertencimento, língua; se é quem sabe fazer): ______________________________", "",
             "O que muda nas aulas: ______________________________", ""]
-    avisos = 0
     for k, ids in enumerate(montagem, 1):
         textos = [_ler_bloco(prog, i) for i in ids]
-        minutos = sum(prog["_blocos"][i].get("minutos", 0) for i in ids)
-        if minutos > limite:
-            print(f"aviso: a aula {k} soma {minutos} min, acima de {limite}")
-            avisos += 1
+        minutos = sum(prog["_blocos"][i].get("minutos", 0) for i in ids) or prog.get("minutos_por_aula")
         titulo = " · ".join(prog["_blocos"][i]["titulo"] for i in ids)
         corpo = [f"> Rascunho, não publicado.", "", f"# Aula {k} de {n} — {titulo}", "",
-                 f"Duração prevista: {minutos} minutos.", ""]
+                 *([f"Previsão: cerca de {minutos} minutos.", ""] if minutos else [])]
         for i, t in zip(ids, textos):
             corpo += [t.rstrip(), ""]
         refs = _referencias(textos)
@@ -203,7 +211,7 @@ def cmd_montar(prog: dict, n: int, saida: Path | None = None) -> int:
     for velho in sorted(pasta.glob("aula-*.md")):
         if int(re.search(r"\d+", velho.stem).group()) > n:
             velho.unlink()
-    print(f"{VERSAO}: {n} aula(s), nota do educador{' e kit' if kit.exists() else ''} em {pasta}; avisos: {avisos}")
+    print(f"{VERSAO}: {n} aula(s), nota do educador{' e kit' if kit.exists() else ''} em {pasta}")
     return 0
 
 
@@ -281,17 +289,178 @@ def cmd_conferir(prog: dict) -> int:
     return 0 if not total else 1
 
 
+# --- pdf: o .md montado vira HTML e PDF, para imprimir ou enviar (sem IA) ---
+
+# a arroba vai separada da palavra porque o procurar_dado_pessoal.py lê "arroba + palavra" como perfil
+CSS = "@" + """page { size: A4; margin: 2cm; }  /* fim da regra da página */
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 12pt; line-height: 1.45; color: #111;
+       background: #fff; max-width: 46em; margin: 0 auto; padding: 1em; }
+h1 { font-size: 18pt; margin: 1.2em 0 .4em; break-after: avoid; }
+h2 { font-size: 14pt; margin: 1em 0 .3em; break-after: avoid; }
+h3, h4 { font-size: 12pt; margin: .8em 0 .2em; break-after: avoid; }
+blockquote { margin: 0 0 1em; padding: .3em .8em; border-left: 3px solid #999; color: #444; }
+table { border-collapse: collapse; width: 100%; font-size: 10pt; margin: .5em 0; }
+th, td { border: 1px solid #999; padding: .25em .4em; text-align: left; vertical-align: top; }
+li { margin: .15em 0; }
+hr { border: 0; border-top: 1px solid #bbb; margin: 1.5em 0; }
+code { font-family: Consolas, monospace; font-size: 10pt; }
+a { color: #114; overflow-wrap: anywhere; }
+"""
+ITEM = re.compile(r"^(\s*)([-*]|\d+[.)])\s+(.*)$")
+INICIO_DE_BLOCO = re.compile(r"^(\s*([-*]|\d+[.)])\s|#{1,4}\s|>|\s*\||\s*(-{3,}|\*{3,})\s*$)")
+
+
+def _inline(s: str) -> str:
+    s = html.escape(s, quote=False)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)
+    s = re.sub(r"(?<![\"'>])(https?://[^\s<>()]+?)([.,;:]?)(?=\s|$|\))", r'<a href="\1">\1</a>\2', s)
+    return s
+
+
+def md_para_html(md: str, titulo: str) -> str:
+    """Converte o markdown simples das aulas (títulos, listas, tabelas, citação, ênfase) em HTML."""
+    linhas = COMENTARIO.sub("", md).splitlines()
+    out: list[str] = []
+    pilha: list[tuple[str, int]] = []          # listas abertas: (ul|ol, recuo)
+
+    def fechar(ate: int = -1) -> None:
+        while pilha and pilha[-1][1] > ate:
+            out.append(f"</li></{pilha.pop()[0]}>")
+
+    i = 0
+    while i < len(linhas):
+        ln = linhas[i]
+        if m := ITEM.match(ln):
+            recuo, tipo, texto = len(m.group(1)), ("ul" if m.group(2) in "-*" else "ol"), m.group(3)
+            fechar(recuo)
+            if pilha and pilha[-1][1] == recuo:
+                if pilha[-1][0] == tipo:
+                    out.append("</li>")
+                else:
+                    out.append(f"</li></{pilha.pop()[0]}><{tipo}>")
+                    pilha.append((tipo, recuo))
+            else:
+                out.append(f"<{tipo}>")
+                pilha.append((tipo, recuo))
+            out.append(f"<li>{_inline(texto)}")
+            i += 1
+            continue
+        if pilha and ln.strip() and (ln.startswith(" ") or not INICIO_DE_BLOCO.match(ln)) and linhas[i - 1].strip():
+            out.append(" " + _inline(ln.strip()))
+            i += 1
+            continue
+        fechar()
+        if not ln.strip():
+            i += 1
+        elif m := re.match(r"^(#{1,4})\s+(.*)$", ln):
+            n = len(m.group(1))
+            out.append(f"<h{n}>{_inline(m.group(2))}</h{n}>")
+            i += 1
+        elif re.match(r"^\s*(-{3,}|\*{3,})\s*$", ln):
+            out.append("<hr>")
+            i += 1
+        elif ln.startswith(">"):
+            bloco = []
+            while i < len(linhas) and linhas[i].startswith(">"):
+                bloco.append(linhas[i].lstrip(">").strip())
+                i += 1
+            out.append(f"<blockquote><p>{'<br>'.join(_inline(b) for b in bloco)}</p></blockquote>")
+        elif ln.lstrip().startswith("|"):
+            tab = []
+            while i < len(linhas) and linhas[i].lstrip().startswith("|"):
+                tab.append(linhas[i].strip().strip("|"))
+                i += 1
+            celulas = [[c.strip() for c in r.split("|")] for r in tab if not re.fullmatch(r"[\s|:-]+", r)]
+            if celulas:
+                cab, *corpo = celulas
+                out.append("<table><thead><tr>" + "".join(f"<th>{_inline(c)}</th>" for c in cab) + "</tr></thead><tbody>")
+                out += ["<tr>" + "".join(f"<td>{_inline(c)}</td>" for c in r) + "</tr>" for r in corpo]
+                out.append("</tbody></table>")
+        else:
+            par = [ln.strip()]
+            i += 1
+            while i < len(linhas) and linhas[i].strip() and not INICIO_DE_BLOCO.match(linhas[i]):
+                par.append(linhas[i].strip())
+                i += 1
+            out.append(f"<p>{' '.join(_inline(x) for x in par)}</p>")
+    fechar()
+    return ('<!doctype html>\n<html lang="pt-BR"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            f"<title>{html.escape(titulo)}</title><style>{CSS}</style></head>\n<body>\n"
+            + "\n".join(out) + "\n</body></html>\n")
+
+
+def _navegador() -> str | None:
+    """O navegador da máquina que imprime em PDF sem janela (CLB_NAVEGADOR escolhe outro)."""
+    if os.environ.get("CLB_NAVEGADOR"):
+        return os.environ["CLB_NAVEGADOR"]
+    for nome in ("msedge", "chrome", "google-chrome", "chromium", "chromium-browser"):
+        if achado := shutil.which(nome):
+            return achado
+    for var in ("ProgramFiles(x86)", "ProgramFiles", "LOCALAPPDATA"):
+        base = os.environ.get(var)
+        for rel in ("Microsoft/Edge/Application/msedge.exe", "Google/Chrome/Application/chrome.exe"):
+            if base and (Path(base) / rel).exists():
+                return str(Path(base) / rel)
+    return None
+
+
+def cmd_pdf(pasta: Path, saida: Path | None = None, sem_pdf: bool = False) -> int:
+    if not pasta.is_dir():
+        print(f"erro: {pasta} não é uma pasta montada")
+        return 2
+    mds = sorted(pasta.glob("*.md"))
+    if not mds:
+        print(f"erro: nenhum .md em {pasta}")
+        return 2
+    destino = saida or pasta / "impressao"
+    destino.mkdir(parents=True, exist_ok=True)
+    nav = None if sem_pdf else _navegador()
+    pdfs, falhas = 0, []
+    for md in mds:
+        texto = md.read_text(encoding="utf-8")
+        m = re.search(r"^#\s+(.*)$", texto, re.M)
+        arq_html = destino / f"{md.stem}.html"
+        arq_html.write_text(md_para_html(texto, m.group(1) if m else md.stem), encoding="utf-8")
+        if not nav:
+            continue
+        arq_pdf = (destino / f"{md.stem}.pdf").resolve()
+        arq_pdf.unlink(missing_ok=True)
+        try:
+            with tempfile.TemporaryDirectory() as perfil:
+                subprocess.run([nav, "--headless", "--disable-gpu", "--no-first-run", f"--user-data-dir={perfil}",
+                                "--no-pdf-header-footer", f"--print-to-pdf={arq_pdf}", arq_html.resolve().as_uri()],
+                               capture_output=True, timeout=120)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            falhas.append(f"{md.name}: {type(e).__name__}")
+            continue
+        if arq_pdf.exists() and arq_pdf.stat().st_size > 0:
+            pdfs += 1
+        else:
+            falhas.append(f"{md.name}: o navegador não gerou o PDF")
+    print(f"{VERSAO}: {len(mds)} HTML e {pdfs} PDF em {destino}"
+          + ("" if nav or sem_pdf else " (sem navegador: só HTML, que abre e imprime em qualquer navegador)"))
+    for f in falhas:
+        print(f"aviso: {f}")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("acao", choices=["material", "montar", "conferir"])
-    ap.add_argument("programa", type=Path)
+    ap.add_argument("acao", choices=["material", "montar", "conferir", "pdf"])
+    ap.add_argument("programa", type=Path, help="o programa.json (no pdf: a pasta montada)")
     ap.add_argument("--aulas", type=int)
-    ap.add_argument("--saida", type=Path, help="pasta de saída (padrão: a pasta do programa)")
+    ap.add_argument("--saida", type=Path, help="pasta de saída (padrão: a pasta do programa; no pdf, <pasta>/impressao)")
+    ap.add_argument("--sem-pdf", action="store_true", help="no pdf: só o HTML, sem chamar o navegador")
     a = ap.parse_args()
     caminho = a.programa if a.programa.is_absolute() else RAIZ / a.programa
     try:
-        prog = carregar_programa(caminho)
         saida = (a.saida if a.saida.is_absolute() else RAIZ / a.saida) if a.saida else None
+        if a.acao == "pdf":
+            return cmd_pdf(caminho, saida, a.sem_pdf)
+        prog = carregar_programa(caminho)
         if a.acao == "material":
             return cmd_material(prog, saida)
         if a.acao == "montar":

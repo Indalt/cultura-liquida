@@ -2,7 +2,7 @@
 
 # Aula 5 de 5 — A cajuína hoje · Projeto: um líquido da nossa cultura
 
-Duração prevista: 45 minutos.
+Previsão: cerca de 45 minutos.
 
 # A cajuína hoje (25 min)
 

@@ -2,7 +2,7 @@
 
 # Aula 1 de 3 — Abertura: o programa em tópicos · O caju: o insumo e o território · Como registrar uma fonte
 
-Duração prevista: 50 minutos.
+Previsão: cerca de 50 minutos.
 
 # Abertura: o programa em tópicos (15 min)
 

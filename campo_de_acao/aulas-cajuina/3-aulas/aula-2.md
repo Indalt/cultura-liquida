@@ -2,7 +2,7 @@
 
 # Aula 2 de 3 — Antes da cajuína: de onde vem · O modo de fazer I: do suco ao corte e ao filtro
 
-Duração prevista: 50 minutos.
+Previsão: cerca de 50 minutos.
 
 # Antes da cajuína: de onde vem (25 min)
 

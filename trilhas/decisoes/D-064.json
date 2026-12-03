@@ -1,0 +1,29 @@
+{
+  "id": "D-064",
+  "data": "2026-12-03",
+  "essencia": "O tempo da aula é previsão, não cronômetro: serve para organizar, gerir e submeter o plano, e na sala é elástico. A aula leva uma só previsão, a da aula inteira, e a soma das partes não se confere. A abertura do programa, que a D-063 punha em no máximo 15 minutos, também é previsão. Os momentos da aula se dividem por assunto, e cada um começa pelo que precisa ser dito. No plano de aula vai só o que é preciso para a aula acontecer, sem orientação sobre o sistema. As aulas também saem em HTML e PDF, para imprimir ou enviar, porque nem todo educador lida com .md.",
+  "diretriz": "(1) **Tempo:** os minutos do programa (da aula e de cada bloco) são previsão para organizar, gerir e submeter o plano, não limite; o tempo real é elástico. Cada aula montada leva só a previsão da aula inteira (a soma das previsões dos blocos), posta pelo `scripts/montar_programa.py`, sem conferir nem avisar quando a soma passa da duração. Altera a D-063 na parte (3): a apresentação do programa abre a aula 1 com previsão de uns 15 minutos (menos num programa curto), e não mais 'em no máximo 15 minutos'. (2) **Forma:** o texto do bloco se divide em momentos nomeados pelo assunto; cada momento começa pelo que precisa ser dito e segue com como conduzir, sem faixas de minutos nem previsão por momento. (3) **Só o que a aula precisa:** no plano de aula vai só o que é preciso para a aula acontecer; nada sobre o sistema, sobre como tratar o tempo ou sobre o formato do arquivo. (4) **Entrega:** o `montar_programa.py pdf` converte, sem IA, os arquivos montados (aulas, nota do educador, kit do professor) em HTML e PDF para imprimir ou enviar, em `impressao/` ao lado deles e fora do Git; o PDF sai pelo navegador da máquina, e sem navegador sai só o HTML. O conversor não é condição do K-121. (5) A habilidade `planejar-aulas` passa à 0.3.0 com estas regras; o resto da D-063 segue.",
+  "confirmada_por_vicente": true,
+  "data_confirmacao": "2026-12-03",
+  "fala_original_ref": "trilhas/planejamento/rodadas/2026-11-27_K-004/revisao-aulas/falas-vicente.md, falas 11 a 14 (03/12/2026)",
+  "palavras_conferidas": [
+    {
+      "palavra": "previsão",
+      "sentido_confirmado": "da aula inteira, não de cada momento; a soma das previsões é previsão e não se confere (fala 13)"
+    },
+    {
+      "palavra": "15 minutos da abertura",
+      "sentido_confirmado": "previsão, como os outros tempos (fala 13); altera a D-063, que dizia 'em no máximo 15 minutos'"
+    },
+    {
+      "palavra": "o que estamos falando",
+      "sentido_confirmado": "a conversa sobre o tempo e sobre o formato do arquivo não entra no texto da aula; no plano vai só o que a aula precisa para acontecer (falas 13 e 14)"
+    },
+    {
+      "palavra": "conversor de PDF",
+      "sentido_confirmado": "feito por script, sem IA, fora da condição de pronto do K-121 (fala 14)"
+    }
+  ],
+  "substitui": "D-063, só na parte (3) sobre o tempo da abertura",
+  "marcador": "VIGENTE"
+}

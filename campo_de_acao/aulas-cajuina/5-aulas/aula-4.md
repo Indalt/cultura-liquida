@@ -2,7 +2,7 @@
 
 # Aula 4 de 5 — Quem sabe e como o saber passa · Lugares e variações
 
-Duração prevista: 45 minutos.
+Previsão: cerca de 45 minutos.
 
 # Quem sabe e como o saber passa (25 min)
 

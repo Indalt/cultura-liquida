@@ -2,7 +2,7 @@
 
 # Aula 1 de 1 — Abertura curta · Panorama: a bebida em quatro olhares · A ficha de fonte, para fazer em casa
 
-Duração prevista: 50 minutos.
+Previsão: cerca de 50 minutos.
 
 # Abertura curta (5 min)
 

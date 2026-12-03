@@ -2,7 +2,7 @@
 
 # Aula 2 de 5 — Antes da cajuína: de onde vem · Desde quando: a bebida no tempo
 
-Duração prevista: 45 minutos.
+Previsão: cerca de 45 minutos.
 
 # Antes da cajuína: de onde vem (25 min)
 

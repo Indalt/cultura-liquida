@@ -5,7 +5,7 @@ description: Planeja, sob demanda, um programa de aulas sobre uma cultura líqui
 
 # planejar-aulas
 
-**Versão do harness:** 0.2.0 (28/11/2026, D-063) · **Quem usa:** campo-de-acao · **Script:** `scripts/montar_programa.py` (montar-programa-0.1) · **Estado:** casos de teste do script em `exemplos/casos.json`; sem par real aprovado ainda (o primeiro é o programa da cajuína, depois da revisão de Vicente).
+**Versão do harness:** 0.3.0 (03/12/2026, D-063 e D-064) · **Quem usa:** campo-de-acao · **Script:** `scripts/montar_programa.py` (montar-programa-0.2) · **Estado:** casos de teste do script em `exemplos/casos.json`; sem par real aprovado ainda (o primeiro é o programa da cajuína, depois da revisão de Vicente).
 
 ## Objetivo
 Aulas que um professor dá com gosto e uma turma acompanha com interesse: sobre a CLB (no programa da cajuína, o caju entra como parte dela: o insumo), seu modo de fazer, seu tempo, quem sabe e o hoje, e sobre **como se sabe** o que se diz dela. A ciência entra como modo de olhar, com o nome que tem na área. O sistema que reuniu as fontes fica fora da sala de aula.
@@ -16,16 +16,17 @@ Aulas que um professor dá com gosto e uma turma acompanha com interesse: sobre 
 | **IA (esta habilidade)** | divide o assunto em blocos e escreve o texto de cada bloco e do kit; adapta ao público e ao educador quando o pedido os define |
 | **`montar_programa.py material`** | o material fechado de cada bloco: só as afirmações do bloco, com o grau em palavras e a citação curta prontos |
 | **`montar_programa.py conferir`** | barra a invenção: marca fora do material, data, número ou nome próprio que não aparece no material, dado pessoal |
-| **`montar_programa.py montar --aulas N`** | as N aulas a partir das montagens, a lista de referências de cada aula, a nota do educador (rastreio, cuidados, carimbo, ajuste, espaço para anotar) e o kit com referências |
+| **`montar_programa.py montar --aulas N`** | as N aulas a partir das montagens, a previsão de duração de cada aula, a lista de referências, a nota do educador (rastreio, cuidados, carimbo, ajuste, espaço para anotar) e o kit com referências |
+| **`montar_programa.py pdf <pasta montada>`** | o HTML e o PDF de cada arquivo montado, para imprimir ou enviar (em `impressao/`, fora do Git) |
 
 **Não faça à mão o que o script faz:** não abra as fichas do acervo para escrever referências, tabelas, graus ou carimbos, e não escreva a nota do educador.
 
 ## Passos
-1. **O programa (`programa.json` na pasta do programa).** Divida o assunto em blocos (cada um com id, título, minutos e as afirmações `PR-nnnn` que ele usa, escolhidas da ficha da CLB e do desenho que o curador passar). O primeiro bloco é a **abertura**: o programa apresentado em tópicos, em até 15 minutos (menos quando o programa é curto), para encantar quem vai seguir. Declare as **montagens**: quais blocos formam cada aula para cada número de aulas pedido (1, 3, 5 ou outro), sem passar da duração da aula. Cuidados e "o que as fontes ainda não dizem" em palavras simples, com o código da Falta entre parênteses só aqui. O carimbo (versão da ficha, nível, data, como citar).
+1. **O programa (`programa.json` na pasta do programa).** Divida o assunto em blocos (cada um com id, título, a previsão em minutos e as afirmações `PR-nnnn` que ele usa, escolhidas da ficha da CLB e do desenho que o curador passar). O primeiro bloco é a **abertura**: o programa apresentado em tópicos, com previsão de uns 15 minutos (menos quando o programa é curto), para encantar quem vai seguir. Declare as **montagens**: quais blocos formam cada aula para cada número de aulas pedido (1, 3, 5 ou outro), pela previsão de duração da aula. Os minutos são previsão para organizar, gerir e submeter o plano, não limite: na sala o tempo é elástico, e o script não confere a soma. Cuidados e "o que as fontes ainda não dizem" em palavras simples, com o código da Falta entre parênteses só aqui. O carimbo (versão da ficha, nível, data, como citar).
 2. **O material:** `python scripts/montar_programa.py material <programa.json>`. Leia só `material/<bloco>.md`.
 3. **Os blocos:** escreva `blocos/<id>.md`, um por bloco, e `blocos/kit.md`. Depois de cada frase com fato, a marca invisível `<!-- PR-nnnn -->`. Grave cada arquivo assim que terminar.
 4. **A conferência:** `python scripts/montar_programa.py conferir <programa.json>`. Corrija cada ponto reprovado no texto (não no material). Se um nome ou número vier de fato do material com outra grafia, use a grafia do material.
-5. **A montagem:** `python scripts/montar_programa.py montar <programa.json> --aulas N` para o número pedido.
+5. **A montagem:** `python scripts/montar_programa.py montar <programa.json> --aulas N` para o número pedido; depois, `python scripts/montar_programa.py pdf <pasta montada>` para o HTML e o PDF.
 6. **A autoconferência** (abaixo) e o bloco LOG.
 
 ## Regras do texto dos blocos
@@ -34,7 +35,7 @@ Aulas que um professor dá com gosto e uma turma acompanha com interesse: sobre 
 3. **A ciência pelo nome da área, em palavras simples.** Por exemplo (ilustram, não limitam): fonte primária e secundária, sempre "em relação a qual pergunta"; quem fala na fonte e de que lugar; fontes independentes que concordam, ou uma que copia a outra; fontes que divergem, lado a lado, sem dizer quem tem razão; o que nenhuma fonte diz, dito e não completado.
 4. **O grau e a citação como o material traz:** "uma fonte só, ainda sem confirmação independente", "fontes independentes concordam", "as fontes divergem", "as fontes não bastam para afirmar nem negar"; a citação curta entre parênteses. "Possivelmente" e outras ressalvas da fonte ficam.
 5. **Cada bloco cuida só do seu assunto.** Uma frase de ligação basta; não recapitula nem antecipa outro bloco.
-6. **Roteiro em minutos** dentro do bloco, com tempo real para a tarefa.
+6. **Momentos por assunto, sem cronômetro.** O bloco se divide em momentos nomeados pelo assunto. Cada momento começa pelo **que precisa ser dito** (dois a quatro pontos) e segue com **como conduzir** (os passos, nomeados pelo que se faz, sem faixas de minutos). A previsão de tempo é só da aula inteira, e quem a põe é o script. No texto vai só o que é preciso para a aula acontecer: nada sobre o sistema, sobre como tratar o tempo ou sobre o formato do arquivo.
 7. **Tarefa possível com o que o estudante tem.** Registro de fonte: campos que servem a um objeto ou papel de casa (o que é, quem fez, quando, onde fica guardado, sem endereço) e a um site ou vídeo (link, data de acesso, página ou minuto); uma afirmação por linha; "a fonte diz" e "eu digo" em colunas; "não dito" no que não se sabe; "primária ou secundária para a pergunta da aula?"; uma linha para o que a fonte não diz.
 8. **Pessoas:** nunca imagem, voz ou nome de criança ou adolescente; pessoas de casa por código (P-1) e só com consentimento, com um texto curto que o estudante possa ler a quem o ensinou (é tarefa da escola, não será gravada nem publicada; posso anotar sem o seu nome?). O código protege enquanto não há consentimento e não apaga a autoria de quem sabe.
 9. **Povos e comunidades:** nomear o povo pode; o detalhe do rito ou do preparo ritual não entra.
@@ -58,7 +59,7 @@ Ilustram, não limitam (D-017).
 ## Autoconferência (antes de entregar; sem segunda leitura)
 1. `conferir` passa.
 2. Releia cada bloco como um professor de fora: há palavra que só faz sentido dentro do sistema? Há relação ou conclusão que o material não diz? Reescreva.
-3. A abertura encanta e cabe no tempo; nenhum bloco faz o trabalho de outro; cada montagem cabe na duração.
+3. A abertura encanta; nenhum bloco faz o trabalho de outro; cada momento começa pelo que precisa ser dito, sem faixas de minutos.
 
 ## Teto e custo
 Uma chamada para o programa e o material e os primeiros blocos; outra para o resto, o kit, a conferência e a montagem (teto de 25 turnos do agente). Grave cada arquivo ao terminar.
@@ -70,5 +71,6 @@ Não produz sem pedido (princípio 15); não publica; não dá parecer jurídico
 `agente: "campo-de-acao"`, `habilidade: "planejar-aulas"`, `entrada_ref` (o pedido e a pasta do programa).
 
 ## Histórico
+- 0.3.0 (03/12/2026, D-064): os minutos são previsão, não limite (a da abertura também); a aula leva só a previsão inteira, posta pelo script, sem aviso de soma; os blocos se dividem por assunto, cada momento começando pelo que precisa ser dito, sem roteiro em minutos; no texto só o que a aula precisa; o `montar_programa.py pdf` dá o HTML e o PDF.
 - 0.2.0 (28/11/2026, D-063): número de aulas livre (montagens); o programa é da CLB; adaptação a qualquer público e educador; a IA escreve só os blocos e o `montar_programa.py` faz material, montagem, referências, nota e conferência contra invenção.
 - 0.1.0 (28/11/2026, D-063): primeira versão.

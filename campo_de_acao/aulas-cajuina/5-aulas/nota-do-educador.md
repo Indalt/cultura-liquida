@@ -5,8 +5,11 @@
 Esta nota é só do educador: diz de onde vem cada frase das aulas, os cuidados e onde adaptar. As aulas não dependem dela para serem dadas.
 
 ## Ajuste ao público e ao educador
+
 Público: ______________________________
+
 Educador (formação, lugar, pertencimento, língua; se é quem sabe fazer): ______________________________
+
 O que muda nas aulas: ______________________________
 
 ## Aula 1: Abertura: o programa em tópicos · O caju: o insumo e o território · Como registrar uma fonte
@@ -271,4 +274,4 @@ Digite aqui:
 - **Data:** 2026-11-28
 - **Como citar:** Programa de aulas sobre a cajuína (rascunho de 28/11/2026, não publicado), para uso de Vicente e das turmas; cite as fontes listadas nas referências de cada aula.
 - **Aviso:** não é orientação jurídica nem sanitária.
-- **Montado por:** scripts/montar_programa.py (montar-programa-0.1)
+- **Montado por:** scripts/montar_programa.py (montar-programa-0.2)

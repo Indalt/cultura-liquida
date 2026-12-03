@@ -2,7 +2,7 @@
 
 # Aula 3 de 3 — Quem sabe e como o saber passa · A cajuína hoje
 
-Duração prevista: 50 minutos.
+Previsão: cerca de 50 minutos.
 
 # Quem sabe e como o saber passa (25 min)
 

@@ -20,3 +20,6 @@ wiki-local/
 
 # Saída dos testes do montar_programa.py (recriada a cada rodada)
 .saida-testes/
+
+# HTML e PDF das aulas, gerados por scripts/montar_programa.py pdf (D-064)
+campo_de_acao/**/impressao/

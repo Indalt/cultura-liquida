@@ -2,7 +2,7 @@
 
 # Aula 3 de 5 — O modo de fazer I: do suco ao corte e ao filtro · O modo de fazer II: garrafas, banho-maria e variações
 
-Duração prevista: 50 minutos.
+Previsão: cerca de 50 minutos.
 
 # O modo de fazer I: do suco ao corte e ao filtro (25 min)
 

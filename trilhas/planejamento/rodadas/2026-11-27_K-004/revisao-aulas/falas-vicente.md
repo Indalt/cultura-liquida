@@ -40,3 +40,17 @@ Depois, a 2ª crítica de outra LLM, sobre o kit (em [critica-llm-2-kit.md](crit
 1. A encomenda do O3 (`sprint-1.md`, seção 3, "O pedido") mandava o fio das aulas seguir as dimensões da ferramenta, praticar "o rigor da casa" com códigos de decisão, dizer o μ em aula e marcar cada frase com PR. O agente cumpriu a encomenda.
 2. O campo-de-acao só tinha a habilidade do kit, escrita na língua interna do sistema; não havia habilidade de planejar aula.
 3. A conferência do O3 olhou marcas, dado pessoal e carimbo; não olhou se a aula tratava do assunto. Não havia script próprio do campo de ação: a conferência estava escrita no prompt.
+
+## Fala 11 (03/12), revisando `campo_de_acao/aulas-cajuina/1-aula/aula-1.md`
+"os programas de aula parecem tentar fechar o tempo exatamente, mas isso não é possível acho melhor trazer o que precisa ser dito em primeiro lugar que o tempo e fazer a previsao de tempo ao inves de cronometrar. acho que dividir os momentos da aula por assunto e nao por tempo pode ser melhor, mas olhar como fica isso entao..pode olhar esses logs para saber, mas se eles nao ajudarem, podemos seguir"
+
+(A sessão fez uma amostra da aula 1 de 1 por assunto, fora do repositório; os logs "desconhecido" não ajudaram: só a linha mínima do hook, sem agente nem tokens.)
+
+## Fala 12 (03/12)
+"como esses .md virariam .pdf para impressao ou para envio mesmo que o educador use equipamentos ao inves de papel? porque eu acho que nem todo mundo tem familiaridade com .md  isso ja foi pensado? por hora a aula 1 ficou melhor"
+
+## Fala 13 (03/12), às três perguntas da sessão (previsão por momento ou da aula; aviso da soma; os 15 min da abertura)
+"previsao de tempo para aula toda. a soma das previsoes é uma previsao nao precisa avisar. os 15min da abertura tb é previsao. os tempos de aulas sao propostas para organizar, gerir, submeter planos. mas na realidade o tempo pode ser um pouco mais elastico. o que estamos falando nao precisa necessariamente entrar nos planos de aula. o que precisa estar no plano é o que precisa estar para a aula acontecer. nao precisa dar orientacoes sobre o sistema nos planos de aula"
+
+## Fala 14 (03/12), ao entendido devolvido pela sessão
+"ajustar ja agora o montar programa e o planejar aula que decisao que altera a d-063? nao precisa levar ao k-121. podemos ter o convertor de pdf."
