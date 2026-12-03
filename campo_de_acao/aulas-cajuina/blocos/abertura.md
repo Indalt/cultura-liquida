@@ -1,12 +1,33 @@
-# Abertura: o programa em tópicos (15 min)
+# Abertura: o programa em tópicos
 
-**Para que serve:** mostrar à turma o que vem pela frente e despertar a vontade de seguir. Apresente só os tópicos que a sua montagem inclui; os outros ficam para outro dia.
+## Momento: O que a turma já sabe da cajuína
 
-## Roteiro
-- 0 a 4 min: comece por uma pergunta à turma: "Alguém aqui já viu fazer, já provou ou já ouviu falar de cajuína? Onde, com quem?" Anote as respostas no quadro, sem corrigir. Quem conhece já é fonte; quem não conhece escuta. Não é preciso provar a bebida: provar em aula é escolha do educador, e nada aqui depende disso.
-- 4 a 9 min: leia em voz alta as cinco cenas abaixo. Depois de cada uma, peça à turma uma pergunta que a cena desperta, e anote.
-- 9 a 13 min: escreva no quadro o programa em tópicos (abaixo) e ligue cada pergunta anotada ao tópico que a responderá.
-- 13 a 15 min: combine com a turma as três perguntas que faremos a toda frase que ouvirmos, e o cuidado com as pessoas (última seção).
+**O que precisa ser dito**
+- Esta abertura mostra à turma o que vem pela frente e desperta a vontade de seguir.
+- Apresente só os tópicos que a sua montagem inclui; os outros ficam para outro dia.
+- Quem já conhece a cajuína já é fonte; quem não conhece escuta.
+
+**Como conduzir**
+- *A pergunta à turma.* Pergunte: "Alguém aqui já viu fazer, já provou ou já ouviu falar de cajuína? Onde, com quem?" Anote as respostas no quadro, sem corrigir. Não é preciso provar a bebida: provar em aula é escolha do educador, e nada aqui depende disso.
+
+## Momento: Cinco cenas que despertam perguntas
+
+**O que precisa ser dito**
+- As cinco cenas abaixo mostram a cajuína como as fontes contam, cada uma com o seu grau de apoio.
+- Cada cena desperta uma pergunta, e as perguntas da turma ligam-se aos tópicos do programa.
+
+**Como conduzir**
+- *A leitura das cenas.* Leia em voz alta as cinco cenas abaixo. Depois de cada uma, peça à turma uma pergunta que a cena desperta, e anote.
+- *O programa no quadro.* Escreva no quadro o programa em tópicos (abaixo) e ligue cada pergunta anotada ao tópico que a responderá.
+
+## Momento: O combinado da turma
+
+**O que precisa ser dito**
+- Há três perguntas que faremos a toda frase que ouvirmos.
+- Há um cuidado com as pessoas que se combina antes de começar.
+
+**Como conduzir**
+- *O combinado.* Combine com a turma as três perguntas que faremos a toda frase que ouvirmos, e o cuidado com as pessoas (última seção).
 
 ## Cinco cenas, como as fontes contam
 1. A cajuína é a bebida refrescante do suco da maçã do caju, clarificado e esterilizado no interior do recipiente (fontes independentes concordam) (Universidade Federal do Ceará, Programa de Pós-Graduação em Biotecnologia, 2021; Universidade Federal do Ceará, Programa de Pós-Graduação em Biotecnologia, 2025; Embrapa Agroindústria Tropical, 2010). <!-- PR-0001 -->

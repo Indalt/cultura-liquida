@@ -4,19 +4,50 @@
 
 Previsão: cerca de 50 minutos.
 
-# O modo de fazer I: do suco ao corte e ao filtro (25 min)
-
-**Para que serve:** olhar como as fontes contam a primeira metade do modo de fazer, do suco ao corte e ao filtro, e aprender a comparar uma fonte de instituição (um fluxo escrito) com uma fonte de quem faz (um relato de casa). A segunda metade, das garrafas em diante, fica em outro bloco.
+# O modo de fazer I: do suco ao corte e ao filtro
 
 **Cuidado do educador:** tudo aqui é o que as fontes dizem. Nenhuma frase é instrução de preparo, e a turma não deve usá-las para fazer a bebida. Se o educador quiser preparar ou provar cajuína em aula, é escolha dele, fora deste material.
 
-## Roteiro
-- 0 a 3 min: pergunte à turma: "Se você tivesse que explicar como se faz cajuína, o que diria?" Anote as respostas no quadro, sem corrigir.
-- 3 a 8 min: o fluxo escrito. Escreva cada etapa do fluxo (abaixo) em um cartão, embaralhe e peça a cinco ou seis estudantes que ponham os cartões na ordem que acham. Depois leia a fonte e confira, sem corrigir ninguém: a turma só nota onde adivinhou e onde não.
-- 8 a 12 min: leia o relato da tia. Pergunte: "O fluxo escrito e o relato falam da mesma coisa? Quem fala em cada um, e de que lugar?" Anote duas diferenças.
-- 12 a 19 min: em quatro grupos, cada grupo recebe um cartão do corte e do filtro e escreve em três colunas: a fonte diz; quem fala ali; eu digo. Cada grupo apresenta em um minuto e meio.
-- 19 a 23 min: a interdição da água. A turma lê os quatro cartões da água juntos e anota quantas razões diferentes aparecem para a mesma regra, e quantas fontes sustentam cada uma.
-- 23 a 25 min: cada estudante escreve uma frase de fecho, "a fonte diz..., mas não diz...", e uma pergunta para quem faz cajuína.
+## Momento: O fluxo escrito e o relato de casa
+
+**O que precisa ser dito**
+- Este bloco olha a primeira metade do modo de fazer, do suco ao corte e ao filtro; a segunda metade, das garrafas em diante, fica em outro bloco.
+- Uma fonte de instituição (um fluxo escrito) e uma fonte de quem faz (um relato de casa) contam o modo de fazer de maneiras diferentes, e vale comparar as duas.
+
+**Como conduzir**
+- *As respostas da turma.* Pergunte: "Se você tivesse que explicar como se faz cajuína, o que diria?" Anote as respostas no quadro, sem corrigir.
+- *O fluxo em cartões.* Escreva cada etapa do fluxo (abaixo) em um cartão, embaralhe e peça a cinco ou seis estudantes que ponham os cartões na ordem que acham. Depois leia a fonte e confira, sem corrigir ninguém: a turma só nota onde adivinhou e onde não.
+- *O relato da tia.* Leia o relato da tia. Pergunte: "O fluxo escrito e o relato falam da mesma coisa? Quem fala em cada um, e de que lugar?" Anote duas diferenças.
+
+## Momento: O corte e o filtro
+
+**O que precisa ser dito**
+- Em cada afirmação sobre o corte e o filtro, vale separar o que a fonte diz, quem fala ali e o que a turma diz.
+- Uma fonte pode contradizer a outra; nesse caso, são duas vozes lado a lado.
+
+**Como conduzir**
+- *Os quatro grupos.* Em quatro grupos, cada grupo recebe um cartão do corte e do filtro e escreve em três colunas: a fonte diz; quem fala ali; eu digo.
+- *A apresentação.* Cada grupo apresenta o que escreveu.
+
+## Momento: A interdição da água
+
+**O que precisa ser dito**
+- A fonte fala de uma interdição: o caju não deve receber água natural.
+- Para a mesma regra aparecem razões diferentes, cada uma sustentada por um número diferente de fontes.
+
+**Como conduzir**
+- *A leitura dos cartões.* A turma lê junta os quatro cartões da água.
+- *A contagem.* Anote quantas razões diferentes aparecem para a mesma regra, e quantas fontes sustentam cada uma.
+
+## Momento: O fecho: o que a fonte diz e o que não diz
+
+**O que precisa ser dito**
+- Cada fonte diz uma parte; o que ela não diz também é informação.
+- Quem faz cajuína é quem pode responder o que as fontes não respondem.
+
+**Como conduzir**
+- *A frase de fecho.* Cada estudante escreve uma frase de fecho: "a fonte diz..., mas não diz...".
+- *A pergunta a quem faz.* Cada estudante escreve uma pergunta para quem faz cajuína.
 
 ## O que as fontes dizem
 **O fluxo escrito e o relato de casa**
@@ -42,18 +73,52 @@ Previsão: cerca de 50 minutos.
 - A fonte chama a camada de tanino de "segredo". A turma diz quem, na frase, conhece esse segredo, e o que isso mostra sobre quem sabe.
 - O que as fontes que temos não dizem: como cada pessoa faz hoje, passo a passo. Não completamos.
 
-# O modo de fazer II: garrafas, banho-maria e variações (25 min)
-
-**Para que serve:** olhar o que as fontes contam do cozimento das garrafas e dos recipientes, e aprender a ler números e tempos de fonte: de quem eles são, e por que fontes diferentes dão números diferentes sem que uma tenha de estar errada. Este bloco cuida só do que vem depois do filtro; o corte e o filtro estão em outro bloco.
+# O modo de fazer II: garrafas, banho-maria e variações
 
 **Cuidado do educador:** tempos, durações e recipientes aparecem aqui só como o que cada fonte diz. Não é instrução de preparo, e nada aqui serve para reproduzir a bebida em casa ou na escola. Se a turma perguntar "e qual é o certo?", a resposta honesta é que as fontes que temos não decidem isso.
 
-## Roteiro
-- 0 a 3 min: pergunte à turma: "Quanto tempo vocês acham que uma garrafa de cajuína fica no fogo? Quem seria a pessoa a dizer isso?" Anote as respostas, sem corrigir.
-- 3 a 11 min: os tempos. Escreva no quadro uma tabela de três colunas: quem diz; o que diz; de que lugar diz (produtores, curso, uma produtora). Em grupos, a turma preenche uma linha por cartão, com as quatro primeiras afirmações do cozimento. Pergunte: os números batem? Se não batem, o que significa "batem"?
-- 11 a 15 min: a cor. A turma lê a afirmação sobre a cor e diz o que um produtor pode ver que o relógio não mostra. Ligue ao relato da produtora que acompanha olhando.
-- 15 a 21 min: os recipientes. Em duplas, cada dupla lê dois cartões do cozimento e dos recipientes e responde: o que o recipiente conta sobre quem fazia e quanto podia gastar? Cada dupla diz uma frase.
-- 21 a 25 min: o fecho. Cada estudante escolhe um objeto de casa ligado a líquidos (uma garrafa, um recipiente, uma panela) e escreve três linhas para a ficha de fonte: o que é, quem fez, o que ele conta. Combine o prazo.
+## Momento: Quanto tempo, e quem diz
+
+**O que precisa ser dito**
+- Este bloco olha o que as fontes contam do cozimento das garrafas e dos recipientes; o corte e o filtro estão em outro bloco.
+- Fontes diferentes dão números diferentes sem que uma tenha de estar errada: cada número é de alguém, de um lugar.
+- Para ler um número ou um tempo de fonte, pergunta-se de quem ele é e por que essa pessoa o diz.
+
+**Como conduzir**
+- *O palpite da turma.* Pergunte à turma: "Quanto tempo vocês acham que uma garrafa de cajuína fica no fogo? Quem seria a pessoa a dizer isso?" Anote as respostas, sem corrigir.
+- *A tabela dos tempos.* Escreva no quadro uma tabela de três colunas: quem diz; o que diz; de que lugar diz (produtores, curso, uma produtora). Em grupos, a turma preenche uma linha por cartão, com as quatro primeiras afirmações do cozimento.
+- *Os números batem?* Pergunte: os números batem? Se não batem, o que significa "batem"?
+
+## Momento: A cor
+
+**O que precisa ser dito**
+- A cor da cajuína muda conforme as garrafas cozinham em banho-maria.
+- Um produtor pode ver coisas que o relógio não mostra.
+
+**Como conduzir**
+- *A leitura da cor.* A turma lê a afirmação sobre a cor e diz o que um produtor pode ver que o relógio não mostra.
+- *A ligação com a produtora.* Ligue ao relato da produtora que acompanha olhando.
+
+## Momento: Os recipientes
+
+**O que precisa ser dito**
+- As garrafas e os recipientes do cozimento também são fonte: contam sobre quem fazia e o que podia gastar.
+- Um objeto conta o que um texto nem sempre conta.
+
+**Como conduzir**
+- *As duplas.* Em duplas, cada dupla lê dois cartões do cozimento e dos recipientes e responde: o que o recipiente conta sobre quem fazia e quanto podia gastar?
+- *Uma frase de cada dupla.* Cada dupla diz uma frase.
+
+## Momento: O fecho: um objeto de casa
+
+**O que precisa ser dito**
+- Um objeto de casa ligado a líquidos pode ser uma fonte.
+- A ficha de fonte registra o que é, quem fez e o que ele conta.
+
+**Como conduzir**
+- *A escolha do objeto.* Cada estudante escolhe um objeto de casa ligado a líquidos (uma garrafa, um recipiente, uma panela).
+- *As três linhas.* Cada estudante escreve três linhas para a ficha de fonte: o que é, quem fez, o que ele conta.
+- *O prazo.* Combine o prazo.
 
 ## O que as fontes dizem
 **Quanto tempo, e quem diz**

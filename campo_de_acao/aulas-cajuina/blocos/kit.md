@@ -1,7 +1,7 @@
 # O kit do professor: Cajuína, a bebida, o saber e como se sabe
 
 ## O que é o programa
-É um conjunto de aulas sobre a cajuína, uma bebida de caju do Nordeste, e sobre como se sabe o que se diz dela. A turma aprende a bebida (o caju, o modo de fazer, o tempo, quem sabe, o hoje) e, junto, aprende a ler uma afirmação: quem diz, de que lugar, quantas fontes a sustentam, o que ninguém diz. Cada aula traz o roteiro em minutos, as frases das fontes já com o seu grau e a sua citação, perguntas para conversar e uma tarefa que a turma consegue fazer com o que tem em casa.
+É um conjunto de aulas sobre a cajuína, uma bebida de caju do Nordeste, e sobre como se sabe o que se diz dela. A turma aprende a bebida (o caju, o modo de fazer, o tempo, quem sabe, o hoje) e, junto, aprende a ler uma afirmação: quem diz, de que lugar, quantas fontes a sustentam, o que ninguém diz. Cada aula traz momentos por assunto, cada um com o que precisa ser dito e como conduzir, as frases das fontes já com o seu grau e a sua citação, perguntas para conversar e uma tarefa que a turma consegue fazer com o que tem em casa.
 
 O programa não exige que alguém saiba fazer cajuína, nem que a turma prove a bebida. Preparar ou provar é escolha de quem dá a aula, e nada nas aulas depende disso.
 
@@ -75,7 +75,30 @@ Ao preparar aulas sobre uma bebida, a pergunta foi esta: como dizer o que se sab
 ## Um breve comentário sobre a didática
 As aulas não despejam a informação: partem de uma pergunta da turma, trazem frases curtas com a fonte à vista, pedem uma tarefa que cabe no tempo e fecham dizendo o que não se sabe. É uma aposta, não uma garantia: ainda não foi testada com turmas, e quem der as aulas é quem melhor sabe o que adaptar.
 
-## Roteiro da aula
-- 0 a 5 min: pergunte ao público: "Como você sabe o que sabe sobre uma bebida, uma comida ou um lugar?"
-- 5 a 30 min: as cinco escolhas, uma a cada cinco minutos: o problema, o método, o que ainda não se sabe, e uma pergunta ao público sobre a sua própria área.
-- 30 a 40 min: conversa. Peça a cada pessoa um exemplo, da sua área, de uma frase repetida sem fonte, e como a escolha 1 ou 2 a ajudaria.
+## Momento: A pergunta de abertura
+
+**O que precisa ser dito**
+- Cada pessoa sabe coisas sobre uma bebida, uma comida ou um lugar, e vale perguntar como sabe.
+- Os métodos que vamos ver existem há muito tempo e qualquer pessoa pode usá-los na sua área.
+
+**Como conduzir**
+- *A pergunta ao público.* Pergunte ao público: "Como você sabe o que sabe sobre uma bebida, uma comida ou um lugar?"
+
+## Momento: As cinco escolhas
+
+**O que precisa ser dito**
+- Cada escolha resolve um problema e tem o nome de um método que já existe.
+- Para cada escolha, dizemos também o que ainda não se sabe.
+
+**Como conduzir**
+- *Uma escolha de cada vez.* Para cada uma das cinco escolhas, diga o problema, o método e o que ainda não se sabe.
+- *A pergunta sobre a própria área.* Ao fim de cada escolha, faça ao público uma pergunta sobre a sua própria área.
+
+## Momento: A conversa
+
+**O que precisa ser dito**
+- Aplicar um método reforça o que se sabe, sem dar certeza.
+- Cada pessoa pode usar as escolhas na sua própria área.
+
+**Como conduzir**
+- *Um exemplo de cada pessoa.* Peça a cada pessoa um exemplo, da sua área, de uma frase repetida sem fonte, e como a escolha 1 ou 2 a ajudaria.

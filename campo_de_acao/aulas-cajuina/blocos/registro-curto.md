@@ -1,11 +1,25 @@
-# A ficha de fonte, para fazer em casa (10 min)
+# A ficha de fonte, para fazer em casa
 
-**Para que serve:** num programa de uma aula só, deixar a turma com uma ferramenta simples para guardar de onde vem o que acha. A ficha é feita em casa; na sala se explica e se começa.
+## Momento: A ficha, explicada com um objeto da sala
 
-## Roteiro
-- 0 a 4 min: explique a ficha abaixo, com um objeto da sala (uma embalagem, um rótulo, um papel qualquer) preenchendo as três primeiras linhas no quadro.
-- 4 a 9 min: cada estudante escolhe o objeto ou papel de casa, ou o site ou vídeo, que vai registrar e escreve na sala só a primeira linha. O resto da ficha é tarefa para casa: sete campos não cabem em cinco minutos.
-- 9 a 10 min: combine o prazo e onde entregar. Nada é enviado: a ficha fica no caderno ou com o educador.
+**O que precisa ser dito**
+- Quem pesquisa guarda de onde veio cada coisa que acha; a ficha abaixo serve para isso.
+- A ficha é feita em casa; na sala se explica e se começa.
+- Uma mesma fonte pode ser primária para uma pergunta e secundária para outra.
+
+**Como conduzir**
+- *A ficha com um objeto da sala.* Explique a ficha abaixo com um objeto da sala (uma embalagem, um rótulo, um papel qualquer), preenchendo as três primeiras linhas no quadro.
+
+## Momento: O que cada estudante vai registrar em casa
+
+**O que precisa ser dito**
+- Cada estudante escolhe o objeto ou papel de casa, ou o site ou vídeo, que vai registrar.
+- Na sala se escreve só a primeira linha; o resto da ficha é tarefa para casa, porque sete campos não cabem na sala.
+- Nada é enviado: a ficha fica no caderno ou com o educador.
+
+**Como conduzir**
+- *A escolha e a primeira linha.* Cada estudante escolhe o que vai registrar e escreve na sala só a primeira linha.
+- *O prazo e a entrega.* Combine o prazo e onde entregar. Nada é enviado: a ficha fica no caderno ou com o educador.
 
 ## A ficha (uma por fonte)
 1. **O que é a fonte:** livro, documento, site, vídeo ou áudio que já existe, embalagem, rótulo ou objeto de casa. Título ou descrição curta.

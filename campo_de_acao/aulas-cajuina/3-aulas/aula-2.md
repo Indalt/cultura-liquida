@@ -4,18 +4,59 @@
 
 Previsão: cerca de 50 minutos.
 
-# Antes da cajuína: de onde vem (25 min)
-
-**Para que serve:** olhar o que as fontes dizem sobre as bebidas de caju de antes da cajuína e aprender o que fazer quando as fontes divergem ou não bastam. Este bloco cuida só da origem; o tempo e o modo de fazer vêm em outros blocos.
+# Antes da cajuína: de onde vem
 
 **Cuidado do educador:** o que se diz aqui de outras bebidas de caju fica no que as fontes contam. Não entre no preparo de nenhuma bebida fermentada, nem no detalhe de rito de povo nenhum: isso não está neste material e não será completado. Povos podem ser nomeados quando a fonte os nomeia; o detalhe do rito, não.
 
-## Roteiro
-- 0 a 3 min: pergunte à turma: "De onde vem a cajuína? Quem fez primeiro?" Anote os palpites e peça de cada um: "como você sabe?".
-- 3 a 9 min: leia as três afirmações sobre as bebidas de antes. Peça à turma que separe o que a fonte diz do que se imagina ao ouvir, e que note quantas fontes sustentam cada frase.
-- 9 a 17 min: cinco cartões, em grupos: cada grupo lê todos e responde no caderno, em duas linhas: o que os cartões dizem sobre uma ligação entre a bebida fermentada e a cajuína; e o que eles não dizem. Cada grupo diz se vê uma linha de continuidade só, duas, ou nenhuma, e o que o levou a isso.
-- 17 a 22 min: a afirmação sobre os indígenas, que aparece com fontes divergindo. Leia a frase. Se puder, antes da aula, abra as três fontes citadas e leia à turma um trecho curto de cada (o local de cada trecho está na nota do educador). Ponha os dois lados no quadro, lado a lado, sem dizer quem tem razão.
-- 22 a 25 min: escreva com a turma uma frase de fecho, na forma "as fontes que temos não dizem se...", e uma pergunta para quem souber.
+## Momento: Quem fez primeiro? Os palpites da turma
+
+**O que precisa ser dito**
+- Vamos olhar o que as fontes dizem sobre as bebidas de caju de antes da cajuína.
+- Vamos aprender o que fazer quando as fontes divergem ou não bastam.
+- Este bloco cuida só da origem; o tempo e o modo de fazer vêm em outros blocos.
+
+**Como conduzir**
+- *A pergunta sobre a origem.* Pergunte à turma: "De onde vem a cajuína? Quem fez primeiro?" Anote os palpites e peça de cada um: "como você sabe?".
+
+## Momento: As bebidas de antes da cajuína
+
+**O que precisa ser dito**
+- As três afirmações abaixo falam de bebidas de caju de antes, e cada uma tem o seu grau de apoio.
+- O que a fonte diz é diferente do que se imagina ao ouvir; vale notar quantas fontes sustentam cada frase.
+
+**Como conduzir**
+- *A leitura das três afirmações.* Leia as três afirmações sobre as bebidas de antes. Peça à turma que separe o que a fonte diz do que se imagina ao ouvir, e que note quantas fontes sustentam cada frase.
+
+## Momento: Cinco cartões sobre uma possível ligação
+
+**O que precisa ser dito**
+- Há cartões que falam de uma possível ligação entre a bebida fermentada e a cajuína.
+- Quando as fontes não bastam para afirmar nem negar, dizemos isso, e não completamos.
+
+**Como conduzir**
+- *A leitura dos cartões em grupos.* Em grupos, cada grupo lê os cinco cartões e responde no caderno, em duas linhas: o que os cartões dizem sobre uma ligação entre a bebida fermentada e a cajuína; e o que eles não dizem.
+- *A linha de continuidade.* Cada grupo diz se vê uma linha de continuidade só, duas, ou nenhuma, e o que o levou a isso.
+
+## Momento: A frase em que as fontes divergem
+
+**O que precisa ser dito**
+- A afirmação sobre os indígenas aparece com as fontes divergindo.
+- Quando as fontes divergem, mostram-se os dois lados, lado a lado, sem dizer quem tem razão.
+
+**Como conduzir**
+- *A leitura da frase.* Leia a frase.
+- *As fontes abertas.* Se puder, antes da aula, abra as três fontes citadas e leia à turma um trecho curto de cada (o local de cada trecho está na nota do educador).
+- *Os dois lados no quadro.* Ponha os dois lados no quadro, lado a lado, sem dizer quem tem razão.
+
+## Momento: O fecho: o que as fontes que temos não dizem
+
+**O que precisa ser dito**
+- O que as fontes não dizem também é informação, e dizemos que não dizem.
+- Fechamos com uma frase "as fontes que temos não dizem se..." e uma pergunta para quem souber.
+
+**Como conduzir**
+- *A frase de fecho.* Escreva com a turma uma frase de fecho, na forma "as fontes que temos não dizem se...".
+- *A pergunta para quem souber.* Escreva também uma pergunta para quem souber.
 
 ## O que as fontes dizem
 **As bebidas de antes**
@@ -40,19 +81,50 @@ Previsão: cerca de 50 minutos.
 - Duas das frases dizem "o caju foi descoberto pelos nativos" e "bebida indígena já encontrada pelos portugueses". Quem é a voz em cada uma: a dos nativos, ou a de quem escreveu sobre eles? Anote na ficha de fonte.
 - O que as fontes que temos não dizem: se a cajuína vem de uma bebida mais antiga. As fontes não bastam para afirmar nem negar. Não completamos.
 
-# O modo de fazer I: do suco ao corte e ao filtro (25 min)
-
-**Para que serve:** olhar como as fontes contam a primeira metade do modo de fazer, do suco ao corte e ao filtro, e aprender a comparar uma fonte de instituição (um fluxo escrito) com uma fonte de quem faz (um relato de casa). A segunda metade, das garrafas em diante, fica em outro bloco.
+# O modo de fazer I: do suco ao corte e ao filtro
 
 **Cuidado do educador:** tudo aqui é o que as fontes dizem. Nenhuma frase é instrução de preparo, e a turma não deve usá-las para fazer a bebida. Se o educador quiser preparar ou provar cajuína em aula, é escolha dele, fora deste material.
 
-## Roteiro
-- 0 a 3 min: pergunte à turma: "Se você tivesse que explicar como se faz cajuína, o que diria?" Anote as respostas no quadro, sem corrigir.
-- 3 a 8 min: o fluxo escrito. Escreva cada etapa do fluxo (abaixo) em um cartão, embaralhe e peça a cinco ou seis estudantes que ponham os cartões na ordem que acham. Depois leia a fonte e confira, sem corrigir ninguém: a turma só nota onde adivinhou e onde não.
-- 8 a 12 min: leia o relato da tia. Pergunte: "O fluxo escrito e o relato falam da mesma coisa? Quem fala em cada um, e de que lugar?" Anote duas diferenças.
-- 12 a 19 min: em quatro grupos, cada grupo recebe um cartão do corte e do filtro e escreve em três colunas: a fonte diz; quem fala ali; eu digo. Cada grupo apresenta em um minuto e meio.
-- 19 a 23 min: a interdição da água. A turma lê os quatro cartões da água juntos e anota quantas razões diferentes aparecem para a mesma regra, e quantas fontes sustentam cada uma.
-- 23 a 25 min: cada estudante escreve uma frase de fecho, "a fonte diz..., mas não diz...", e uma pergunta para quem faz cajuína.
+## Momento: O fluxo escrito e o relato de casa
+
+**O que precisa ser dito**
+- Este bloco olha a primeira metade do modo de fazer, do suco ao corte e ao filtro; a segunda metade, das garrafas em diante, fica em outro bloco.
+- Uma fonte de instituição (um fluxo escrito) e uma fonte de quem faz (um relato de casa) contam o modo de fazer de maneiras diferentes, e vale comparar as duas.
+
+**Como conduzir**
+- *As respostas da turma.* Pergunte: "Se você tivesse que explicar como se faz cajuína, o que diria?" Anote as respostas no quadro, sem corrigir.
+- *O fluxo em cartões.* Escreva cada etapa do fluxo (abaixo) em um cartão, embaralhe e peça a cinco ou seis estudantes que ponham os cartões na ordem que acham. Depois leia a fonte e confira, sem corrigir ninguém: a turma só nota onde adivinhou e onde não.
+- *O relato da tia.* Leia o relato da tia. Pergunte: "O fluxo escrito e o relato falam da mesma coisa? Quem fala em cada um, e de que lugar?" Anote duas diferenças.
+
+## Momento: O corte e o filtro
+
+**O que precisa ser dito**
+- Em cada afirmação sobre o corte e o filtro, vale separar o que a fonte diz, quem fala ali e o que a turma diz.
+- Uma fonte pode contradizer a outra; nesse caso, são duas vozes lado a lado.
+
+**Como conduzir**
+- *Os quatro grupos.* Em quatro grupos, cada grupo recebe um cartão do corte e do filtro e escreve em três colunas: a fonte diz; quem fala ali; eu digo.
+- *A apresentação.* Cada grupo apresenta o que escreveu.
+
+## Momento: A interdição da água
+
+**O que precisa ser dito**
+- A fonte fala de uma interdição: o caju não deve receber água natural.
+- Para a mesma regra aparecem razões diferentes, cada uma sustentada por um número diferente de fontes.
+
+**Como conduzir**
+- *A leitura dos cartões.* A turma lê junta os quatro cartões da água.
+- *A contagem.* Anote quantas razões diferentes aparecem para a mesma regra, e quantas fontes sustentam cada uma.
+
+## Momento: O fecho: o que a fonte diz e o que não diz
+
+**O que precisa ser dito**
+- Cada fonte diz uma parte; o que ela não diz também é informação.
+- Quem faz cajuína é quem pode responder o que as fontes não respondem.
+
+**Como conduzir**
+- *A frase de fecho.* Cada estudante escreve uma frase de fecho: "a fonte diz..., mas não diz...".
+- *A pergunta a quem faz.* Cada estudante escreve uma pergunta para quem faz cajuína.
 
 ## O que as fontes dizem
 **O fluxo escrito e o relato de casa**

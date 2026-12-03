@@ -1,14 +1,47 @@
-# Projeto: um líquido da nossa cultura (20 min)
-
-**Para que serve:** fechar o programa com um projeto da turma: cada grupo escolhe um líquido da sua própria cultura (uma bebida, ou um líquido de comer ou de beber) e planeja como vai investigá-lo com o que aprendeu sobre fontes. Nesta aula se planeja; o trabalho acontece depois, no prazo que o educador combinar. Este bloco cuida só do plano do projeto; os temas da cajuína ficaram nos outros blocos.
+# Projeto: um líquido da nossa cultura
 
 **Cuidado do educador:** o líquido escolhido é da cultura do grupo e quem o conhece é gente da comunidade da turma. A escuta vem antes de qualquer registro: pessoas de casa só por código (P-1, P-2) e só com consentimento, com o texto curto lido na aula sobre quem sabe. Nunca imagem, voz ou nome de criança ou adolescente, em nenhuma etapa do projeto. O que um povo ou uma comunidade guarda como rito ou preparo ritual não entra no projeto; o povo pode ser nomeado, o detalhe não. Provar ou preparar o líquido é escolha do educador.
 
-## Roteiro
-- 0 a 4 min: leia os três cartões abaixo como exemplo de como um documento organiza uma preocupação em um plano: eixos de trabalho, um problema que várias pessoas apontam, e um problema de organização entre quem produz. Pergunte: o que um plano precisa dizer para poder ser feito?
-- 4 a 8 min: em grupos de quatro ou cinco, cada grupo escolhe o líquido que vai investigar. Se houver dúvida, o grupo escolhe o que tem mais gente por perto para ouvir, por código.
-- 8 a 16 min: cada grupo preenche a folha do plano (abaixo). Circule: a pergunta central é boa se uma fonte primária e uma secundária puderem respondê-la, e se algo puder ficar "não dito".
-- 16 a 20 min: cada grupo lê em voz alta a sua pergunta central e o que acha que não vai encontrar. Combine prazo, formato da entrega e onde o produto fica guardado (nada é publicado).
+## Momento: Como um documento organiza um plano
+
+**O que precisa ser dito**
+- Este bloco fecha o programa com um projeto da turma: cada grupo escolhe um líquido da sua própria cultura (uma bebida, ou um líquido de comer ou de beber) e planeja como vai investigá-lo com o que aprendeu sobre fontes.
+- Nesta aula se planeja; o trabalho acontece depois, no prazo que o educador combinar.
+- Os temas da cajuína ficaram nos outros blocos; aqui os cartões servem só de exemplo de como um documento organiza uma preocupação em um plano.
+
+**Como conduzir**
+- *A leitura dos três cartões.* Leia os três cartões abaixo como exemplo de como um documento organiza uma preocupação em um plano: eixos de trabalho, um problema que várias pessoas apontam, e um problema de organização entre quem produz.
+- *A pergunta sobre o plano.* Pergunte: o que um plano precisa dizer para poder ser feito?
+
+## Momento: A escolha do líquido
+
+**O que precisa ser dito**
+- Cada grupo escolhe um líquido da cultura da turma.
+- Vale escolher o líquido que tem mais gente por perto para ouvir, por código.
+
+**Como conduzir**
+- *Os grupos.* Forme grupos de quatro ou cinco; cada grupo escolhe o líquido que vai investigar.
+- *A dúvida.* Se houver dúvida, o grupo escolhe o que tem mais gente por perto para ouvir, por código.
+
+## Momento: A folha do plano
+
+**O que precisa ser dito**
+- A pergunta central é boa se uma fonte primária e uma secundária puderem respondê-la, e se algo puder ficar "não dito".
+- O que o grupo espera não achar é parte do plano.
+
+**Como conduzir**
+- *O preenchimento.* Cada grupo preenche a folha do plano (abaixo).
+- *A ronda do educador.* Circule entre os grupos e confira se a pergunta central pode ser respondida por uma fonte primária e uma secundária, e se algo pode ficar "não dito".
+
+## Momento: A pergunta central e o combinado
+
+**O que precisa ser dito**
+- Dizer em voz alta a pergunta central e o que não se espera achar ajuda o grupo a ver o próprio plano.
+- Prazo, formato da entrega e lugar onde o produto fica guardado se combinam agora; nada é publicado.
+
+**Como conduzir**
+- *A leitura em voz alta.* Cada grupo lê em voz alta a sua pergunta central e o que acha que não vai encontrar.
+- *O combinado.* Combine prazo, formato da entrega e onde o produto fica guardado.
 
 ## O que as fontes dizem
 **Três cartões sobre como se organiza um plano**

@@ -1,16 +1,47 @@
-# O modo de fazer I: do suco ao corte e ao filtro (25 min)
-
-**Para que serve:** olhar como as fontes contam a primeira metade do modo de fazer, do suco ao corte e ao filtro, e aprender a comparar uma fonte de instituição (um fluxo escrito) com uma fonte de quem faz (um relato de casa). A segunda metade, das garrafas em diante, fica em outro bloco.
+# O modo de fazer I: do suco ao corte e ao filtro
 
 **Cuidado do educador:** tudo aqui é o que as fontes dizem. Nenhuma frase é instrução de preparo, e a turma não deve usá-las para fazer a bebida. Se o educador quiser preparar ou provar cajuína em aula, é escolha dele, fora deste material.
 
-## Roteiro
-- 0 a 3 min: pergunte à turma: "Se você tivesse que explicar como se faz cajuína, o que diria?" Anote as respostas no quadro, sem corrigir.
-- 3 a 8 min: o fluxo escrito. Escreva cada etapa do fluxo (abaixo) em um cartão, embaralhe e peça a cinco ou seis estudantes que ponham os cartões na ordem que acham. Depois leia a fonte e confira, sem corrigir ninguém: a turma só nota onde adivinhou e onde não.
-- 8 a 12 min: leia o relato da tia. Pergunte: "O fluxo escrito e o relato falam da mesma coisa? Quem fala em cada um, e de que lugar?" Anote duas diferenças.
-- 12 a 19 min: em quatro grupos, cada grupo recebe um cartão do corte e do filtro e escreve em três colunas: a fonte diz; quem fala ali; eu digo. Cada grupo apresenta em um minuto e meio.
-- 19 a 23 min: a interdição da água. A turma lê os quatro cartões da água juntos e anota quantas razões diferentes aparecem para a mesma regra, e quantas fontes sustentam cada uma.
-- 23 a 25 min: cada estudante escreve uma frase de fecho, "a fonte diz..., mas não diz...", e uma pergunta para quem faz cajuína.
+## Momento: O fluxo escrito e o relato de casa
+
+**O que precisa ser dito**
+- Este bloco olha a primeira metade do modo de fazer, do suco ao corte e ao filtro; a segunda metade, das garrafas em diante, fica em outro bloco.
+- Uma fonte de instituição (um fluxo escrito) e uma fonte de quem faz (um relato de casa) contam o modo de fazer de maneiras diferentes, e vale comparar as duas.
+
+**Como conduzir**
+- *As respostas da turma.* Pergunte: "Se você tivesse que explicar como se faz cajuína, o que diria?" Anote as respostas no quadro, sem corrigir.
+- *O fluxo em cartões.* Escreva cada etapa do fluxo (abaixo) em um cartão, embaralhe e peça a cinco ou seis estudantes que ponham os cartões na ordem que acham. Depois leia a fonte e confira, sem corrigir ninguém: a turma só nota onde adivinhou e onde não.
+- *O relato da tia.* Leia o relato da tia. Pergunte: "O fluxo escrito e o relato falam da mesma coisa? Quem fala em cada um, e de que lugar?" Anote duas diferenças.
+
+## Momento: O corte e o filtro
+
+**O que precisa ser dito**
+- Em cada afirmação sobre o corte e o filtro, vale separar o que a fonte diz, quem fala ali e o que a turma diz.
+- Uma fonte pode contradizer a outra; nesse caso, são duas vozes lado a lado.
+
+**Como conduzir**
+- *Os quatro grupos.* Em quatro grupos, cada grupo recebe um cartão do corte e do filtro e escreve em três colunas: a fonte diz; quem fala ali; eu digo.
+- *A apresentação.* Cada grupo apresenta o que escreveu.
+
+## Momento: A interdição da água
+
+**O que precisa ser dito**
+- A fonte fala de uma interdição: o caju não deve receber água natural.
+- Para a mesma regra aparecem razões diferentes, cada uma sustentada por um número diferente de fontes.
+
+**Como conduzir**
+- *A leitura dos cartões.* A turma lê junta os quatro cartões da água.
+- *A contagem.* Anote quantas razões diferentes aparecem para a mesma regra, e quantas fontes sustentam cada uma.
+
+## Momento: O fecho: o que a fonte diz e o que não diz
+
+**O que precisa ser dito**
+- Cada fonte diz uma parte; o que ela não diz também é informação.
+- Quem faz cajuína é quem pode responder o que as fontes não respondem.
+
+**Como conduzir**
+- *A frase de fecho.* Cada estudante escreve uma frase de fecho: "a fonte diz..., mas não diz...".
+- *A pergunta a quem faz.* Cada estudante escreve uma pergunta para quem faz cajuína.
 
 ## O que as fontes dizem
 **O fluxo escrito e o relato de casa**

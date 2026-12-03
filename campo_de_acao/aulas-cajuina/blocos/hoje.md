@@ -1,15 +1,54 @@
-# A cajuína hoje (25 min)
-
-**Para que serve:** olhar o que as fontes dizem da cajuína em tempos recentes (estudos, mercado, registro, preocupações de quem produz) e aprender que o "hoje" de uma fonte é a data dela, e que cada voz fala de um lugar diferente. Este bloco cuida só do que as fontes dizem do tempo recente; a origem, o tempo longo e o modo de fazer vêm em outros blocos.
+# A cajuína hoje
 
 **Cuidado do educador:** as frases sobre regras e registros são o que cada fonte diz. Este material não explica norma nenhuma nem orienta ninguém sobre como cumpri-la, e não é parecer. Quem quiser saber o que vale hoje deve consultar o órgão responsável. Se alguém na turma ou na família tem uma pequena produção, não pergunte pela situação dela.
 
-## Roteiro
-- 0 a 3 min: pergunte à turma: "Onde vocês viram ou compraram cajuína, ou uma bebida parecida? Quem fez?" Anote só os lugares, sem nomes de pessoas.
-- 3 a 9 min: a universidade e a bebida. Leia os dois primeiros cartões. Pergunte: quando uma pesquisa de laboratório fala de uma bebida, de que ela é fonte? E do que ela não é fonte?
-- 9 a 17 min: o mercado e o registro. Em quatro grupos, cada grupo lê um dos cinco cartões desta parte e preenche um quadro de vozes: quem fala; sobre quem fala; o que diz. Ao fim, ponha os quadros lado a lado: as vozes concordam? Falam do mesmo "hoje"?
-- 17 a 23 min: as preocupações e as sugestões. A turma lê os quatro cartões e escreve em colunas: o que a fonte diz que preocupa; quem diz; o que a fonte sugere. Nenhuma coluna diz quem tem razão.
-- 23 a 25 min: cada estudante escreve uma frase, "o que as fontes dizem do hoje é de que ano?", e uma pergunta para quem vive o hoje da cajuína.
+## Momento: Onde vimos cajuína
+
+**O que precisa ser dito**
+- Este bloco olha o que as fontes dizem da cajuína em tempos recentes: estudos, mercado, registro, preocupações de quem produz; a origem, o tempo longo e o modo de fazer vêm em outros blocos.
+- O "hoje" de uma fonte é a data dela, e cada voz fala de um lugar diferente.
+
+**Como conduzir**
+- *A pergunta de entrada.* Pergunte à turma: "Onde vocês viram ou compraram cajuína, ou uma bebida parecida? Quem fez?"
+- *Só os lugares.* Anote só os lugares, sem nomes de pessoas.
+
+## Momento: A universidade e a bebida
+
+**O que precisa ser dito**
+- Uma pesquisa de laboratório que fala de uma bebida é fonte de uma coisa e não de outra.
+
+**Como conduzir**
+- *A leitura dos dois cartões.* Leia os dois primeiros cartões.
+- *A pergunta sobre a fonte.* Pergunte: quando uma pesquisa de laboratório fala de uma bebida, de que ela é fonte? E do que ela não é fonte?
+
+## Momento: O mercado e o registro
+
+**O que precisa ser dito**
+- Cada fonte desta parte fala de quem fala, sobre quem fala e o que diz; as vozes podem não concordar nem falar do mesmo "hoje".
+
+**Como conduzir**
+- *O quadro de vozes.* Em quatro grupos, cada grupo lê um dos cinco cartões desta parte e preenche um quadro de vozes: quem fala; sobre quem fala; o que diz.
+- *Os quadros lado a lado.* Ao fim, ponha os quadros lado a lado: as vozes concordam? Falam do mesmo "hoje"?
+
+## Momento: As preocupações e as sugestões
+
+**O que precisa ser dito**
+- As fontes registram o que preocupa quem fala e o que sugerem; quem diz importa tanto quanto o que se diz.
+- Nenhuma coluna diz quem tem razão.
+
+**Como conduzir**
+- *A leitura dos quatro cartões.* A turma lê os quatro cartões desta parte.
+- *As colunas.* A turma escreve em colunas: o que a fonte diz que preocupa; quem diz; o que a fonte sugere.
+
+## Momento: De que ano é o hoje
+
+**O que precisa ser dito**
+- O que as fontes dizem do hoje é de um ano; cada frase tem o seu.
+- Quem vive o hoje da cajuína pode responder o que as fontes não respondem.
+
+**Como conduzir**
+- *A frase do ano.* Cada estudante escreve uma frase: "o que as fontes dizem do hoje é de que ano?".
+- *A pergunta a quem vive o hoje.* Cada estudante escreve uma pergunta para quem vive o hoje da cajuína.
 
 ## O que as fontes dizem
 **A universidade e a bebida**

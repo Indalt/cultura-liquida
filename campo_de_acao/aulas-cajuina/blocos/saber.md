@@ -1,15 +1,56 @@
-# Quem sabe e como o saber passa (25 min)
-
-**Para que serve:** olhar o que as fontes dizem de quem sabe fazer cajuína e de como esse saber passa de uma pessoa a outra, e aprender a notar quem é ouvido numa fonte e quem não é. Este bloco cuida só de quem sabe e do caminho do saber; o modo de fazer tem outros blocos.
+# Quem sabe e como o saber passa
 
 **Cuidado do educador:** neste bloco a turma pode querer falar de pessoas conhecidas. Ninguém é nomeado em aula: quem pratica o saber aparece por código (P-1, P-2). O código é uma proteção provisória enquanto não há consentimento; ele não apaga a autoria de quem sabe nem diminui o saber dessa pessoa. Nunca imagem, voz ou nome de criança ou adolescente, nem nas tarefas. Em escola de comunidade tradicional, a escuta da própria comunidade vem antes desta aula.
 
-## Roteiro
-- 0 a 3 min: pergunte à turma: "Quem, perto de vocês, sabe fazer uma comida ou uma bebida que mais ninguém da turma sabe? Como essa pessoa aprendeu?" Sem dizer nomes: a turma responde "uma pessoa de casa".
-- 3 a 10 min: os caminhos do saber. Leia os seis primeiros cartões (casa, mulheres, família, livrinho, curso, vídeo). Em grupos, a turma escreve cada caminho em uma coluna do quadro: dentro de casa; por um livro ou um curso; por uma imagem ou pela internet.
-- 10 a 15 min: os cartões sobre o trabalho e a autoria. Leia os dois cartões e pergunte: "Quem fazia? Quem aparece como quem fazia?" A turma discute o que isso mostra sobre quem é lembrado numa fonte.
-- 15 a 20 min: a frase em que as fontes divergem. Antes da aula, o educador abre a fonte citada e lê à turma um trecho curto, para que a turma veja o que cada lado diz; o material desta aula não resume os lados. Ponha os dois lados no quadro, sem dizer quem tem razão.
-- 20 a 25 min: a tarefa para casa, uma conversa com uma pessoa que sabe fazer algo (qualquer comida, bebida ou ofício). Leia com a turma o texto abaixo, que cada estudante diz a quem vai ouvir, e peça que a pessoa seja anotada por código (P-1).
+## Momento: Quem, perto de nós, sabe fazer
+
+**O que precisa ser dito**
+- Este bloco olha o que as fontes dizem de quem sabe fazer cajuína e de como esse saber passa de uma pessoa a outra; o modo de fazer tem outros blocos.
+- Numa fonte, vale notar quem é ouvido e quem não é.
+
+**Como conduzir**
+- *A pergunta de entrada.* Pergunte à turma: "Quem, perto de vocês, sabe fazer uma comida ou uma bebida que mais ninguém da turma sabe? Como essa pessoa aprendeu?"
+- *Sem nomes.* A turma responde "uma pessoa de casa"; ninguém diz nomes.
+
+## Momento: Os caminhos do saber
+
+**O que precisa ser dito**
+- As fontes mostram caminhos diferentes pelos quais o saber chega a uma pessoa: dentro de casa, por um livro ou um curso, por uma imagem ou pela internet.
+- Os caminhos aparecem em cartões, cada um com a sua voz e o seu grau.
+
+**Como conduzir**
+- *A leitura dos cartões.* Leia os cartões das duas primeiras partes, sobre onde o saber vive e como cada pessoa aprendeu (casa, mulheres, família, livrinho, curso, vídeo).
+- *As colunas do quadro.* Em grupos, a turma escreve cada caminho em uma coluna do quadro: dentro de casa; por um livro ou um curso; por uma imagem ou pela internet.
+
+## Momento: Quem fazia e quem aparece como quem fazia
+
+**O que precisa ser dito**
+- Quem fazia o trabalho e quem a fonte reconhece como produtor podem não ser a mesma pessoa.
+- O que a turma vê nisso mostra quem é lembrado numa fonte.
+
+**Como conduzir**
+- *A leitura dos dois cartões.* Leia os dois cartões do trabalho e da autoria e pergunte: "Quem fazia? Quem aparece como quem fazia?"
+- *A discussão.* A turma discute o que isso mostra sobre quem é lembrado numa fonte.
+
+## Momento: A frase em que as fontes divergem
+
+**O que precisa ser dito**
+- Quando as fontes divergem, mostram-se os dois lados, sem dizer quem tem razão.
+- Esta frase traz uma só fonte nomeada na citação; para ver o que cada lado diz, é preciso abrir a fonte.
+
+**Como conduzir**
+- *A fonte aberta antes da aula.* Antes da aula, o educador abre a fonte citada e lê à turma um trecho curto, para que a turma veja o que cada lado diz; esta aula não resume os lados.
+- *Os dois lados no quadro.* Ponha os dois lados no quadro, sem dizer quem tem razão.
+
+## Momento: A conversa com quem sabe, em casa
+
+**O que precisa ser dito**
+- A tarefa para casa é uma conversa com uma pessoa que sabe fazer algo (qualquer comida, bebida ou ofício).
+- Só depois de ouvir um sim a pessoa é anotada, por código (P-1).
+
+**Como conduzir**
+- *O texto para ler.* Leia com a turma o texto abaixo, que cada estudante diz a quem vai ouvir.
+- *O código.* Peça que a pessoa seja anotada por código (P-1).
 
 ## O que as fontes dizem
 **Onde o saber vive**

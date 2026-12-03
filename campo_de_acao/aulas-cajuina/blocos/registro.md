@@ -1,11 +1,34 @@
-# Como registrar uma fonte (15 min)
+# Como registrar uma fonte
 
-**Para que serve:** dar à turma uma ficha simples para guardar de onde veio cada coisa que acharem, nas tarefas deste e dos outros temas. Este bloco cuida só da ficha; o assunto dela vem dos outros blocos.
+## Momento: Para que serve registrar uma fonte
 
-## Roteiro
-- 0 a 4 min: explique para que serve registrar: quem lê a ficha precisa achar de novo o que você achou, e separar o que a fonte disse do que você pensou. Mostre no quadro, com um objeto da sala (uma embalagem, um rótulo, um papel qualquer), as quatro primeiras linhas da ficha, preenchidas juntos.
-- 4 a 12 min: em duplas, cada dupla escolhe um objeto ou papel de casa ou da sala e preenche na sala só as quatro primeiras linhas e uma linha da tabela de afirmações. Os sete campos da ficha não cabem em oito minutos: o resto é tarefa para casa.
-- 12 a 15 min: uma dupla lê uma linha "a fonte diz" e a linha "eu digo" correspondente. A turma aponta onde uma passou para a outra. Combine o prazo: a ficha completa vem na próxima aula.
+**O que precisa ser dito**
+- A turma recebe uma ficha simples para guardar de onde veio cada coisa que achar, nas tarefas deste e dos outros temas.
+- Quem lê a ficha precisa achar de novo o que você achou, e separar o que a fonte disse do que você pensou.
+- Este bloco cuida só da ficha; o assunto dela vem dos outros blocos.
+
+**Como conduzir**
+- *A explicação no quadro.* Explique para que serve registrar. Mostre no quadro, com um objeto da sala (uma embalagem, um rótulo, um papel qualquer), as quatro primeiras linhas da ficha, preenchidas juntos.
+
+## Momento: A ficha em duplas
+
+**O que precisa ser dito**
+- Na sala se preenchem só as quatro primeiras linhas e uma linha da tabela de afirmações; os sete campos da ficha não cabem na sala.
+- O resto da ficha é tarefa para casa.
+
+**Como conduzir**
+- *A escolha do objeto ou papel.* Em duplas, cada dupla escolhe um objeto ou papel de casa ou da sala.
+- *O preenchimento na sala.* Cada dupla preenche na sala só as quatro primeiras linhas e uma linha da tabela de afirmações.
+
+## Momento: Onde a fonte diz e onde eu digo
+
+**O que precisa ser dito**
+- A coluna "a fonte diz" e a coluna "eu digo" não são a mesma coisa; é fácil uma passar para a outra sem a gente notar.
+- A ficha completa é tarefa para casa, com prazo combinado.
+
+**Como conduzir**
+- *A leitura de uma linha.* Uma dupla lê uma linha "a fonte diz" e a linha "eu digo" correspondente. A turma aponta onde uma passou para a outra.
+- *O prazo.* Combine o prazo: a ficha completa vem na próxima aula.
 
 ## A ficha (uma por fonte)
 Serve a um objeto ou papel de casa e a um site ou vídeo que já existe.

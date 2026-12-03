@@ -4,18 +4,59 @@
 
 Previsão: cerca de 45 minutos.
 
-# Antes da cajuína: de onde vem (25 min)
-
-**Para que serve:** olhar o que as fontes dizem sobre as bebidas de caju de antes da cajuína e aprender o que fazer quando as fontes divergem ou não bastam. Este bloco cuida só da origem; o tempo e o modo de fazer vêm em outros blocos.
+# Antes da cajuína: de onde vem
 
 **Cuidado do educador:** o que se diz aqui de outras bebidas de caju fica no que as fontes contam. Não entre no preparo de nenhuma bebida fermentada, nem no detalhe de rito de povo nenhum: isso não está neste material e não será completado. Povos podem ser nomeados quando a fonte os nomeia; o detalhe do rito, não.
 
-## Roteiro
-- 0 a 3 min: pergunte à turma: "De onde vem a cajuína? Quem fez primeiro?" Anote os palpites e peça de cada um: "como você sabe?".
-- 3 a 9 min: leia as três afirmações sobre as bebidas de antes. Peça à turma que separe o que a fonte diz do que se imagina ao ouvir, e que note quantas fontes sustentam cada frase.
-- 9 a 17 min: cinco cartões, em grupos: cada grupo lê todos e responde no caderno, em duas linhas: o que os cartões dizem sobre uma ligação entre a bebida fermentada e a cajuína; e o que eles não dizem. Cada grupo diz se vê uma linha de continuidade só, duas, ou nenhuma, e o que o levou a isso.
-- 17 a 22 min: a afirmação sobre os indígenas, que aparece com fontes divergindo. Leia a frase. Se puder, antes da aula, abra as três fontes citadas e leia à turma um trecho curto de cada (o local de cada trecho está na nota do educador). Ponha os dois lados no quadro, lado a lado, sem dizer quem tem razão.
-- 22 a 25 min: escreva com a turma uma frase de fecho, na forma "as fontes que temos não dizem se...", e uma pergunta para quem souber.
+## Momento: Quem fez primeiro? Os palpites da turma
+
+**O que precisa ser dito**
+- Vamos olhar o que as fontes dizem sobre as bebidas de caju de antes da cajuína.
+- Vamos aprender o que fazer quando as fontes divergem ou não bastam.
+- Este bloco cuida só da origem; o tempo e o modo de fazer vêm em outros blocos.
+
+**Como conduzir**
+- *A pergunta sobre a origem.* Pergunte à turma: "De onde vem a cajuína? Quem fez primeiro?" Anote os palpites e peça de cada um: "como você sabe?".
+
+## Momento: As bebidas de antes da cajuína
+
+**O que precisa ser dito**
+- As três afirmações abaixo falam de bebidas de caju de antes, e cada uma tem o seu grau de apoio.
+- O que a fonte diz é diferente do que se imagina ao ouvir; vale notar quantas fontes sustentam cada frase.
+
+**Como conduzir**
+- *A leitura das três afirmações.* Leia as três afirmações sobre as bebidas de antes. Peça à turma que separe o que a fonte diz do que se imagina ao ouvir, e que note quantas fontes sustentam cada frase.
+
+## Momento: Cinco cartões sobre uma possível ligação
+
+**O que precisa ser dito**
+- Há cartões que falam de uma possível ligação entre a bebida fermentada e a cajuína.
+- Quando as fontes não bastam para afirmar nem negar, dizemos isso, e não completamos.
+
+**Como conduzir**
+- *A leitura dos cartões em grupos.* Em grupos, cada grupo lê os cinco cartões e responde no caderno, em duas linhas: o que os cartões dizem sobre uma ligação entre a bebida fermentada e a cajuína; e o que eles não dizem.
+- *A linha de continuidade.* Cada grupo diz se vê uma linha de continuidade só, duas, ou nenhuma, e o que o levou a isso.
+
+## Momento: A frase em que as fontes divergem
+
+**O que precisa ser dito**
+- A afirmação sobre os indígenas aparece com as fontes divergindo.
+- Quando as fontes divergem, mostram-se os dois lados, lado a lado, sem dizer quem tem razão.
+
+**Como conduzir**
+- *A leitura da frase.* Leia a frase.
+- *As fontes abertas.* Se puder, antes da aula, abra as três fontes citadas e leia à turma um trecho curto de cada (o local de cada trecho está na nota do educador).
+- *Os dois lados no quadro.* Ponha os dois lados no quadro, lado a lado, sem dizer quem tem razão.
+
+## Momento: O fecho: o que as fontes que temos não dizem
+
+**O que precisa ser dito**
+- O que as fontes não dizem também é informação, e dizemos que não dizem.
+- Fechamos com uma frase "as fontes que temos não dizem se..." e uma pergunta para quem souber.
+
+**Como conduzir**
+- *A frase de fecho.* Escreva com a turma uma frase de fecho, na forma "as fontes que temos não dizem se...".
+- *A pergunta para quem souber.* Escreva também uma pergunta para quem souber.
 
 ## O que as fontes dizem
 **As bebidas de antes**
@@ -40,15 +81,38 @@ Previsão: cerca de 45 minutos.
 - Duas das frases dizem "o caju foi descoberto pelos nativos" e "bebida indígena já encontrada pelos portugueses". Quem é a voz em cada uma: a dos nativos, ou a de quem escreveu sobre eles? Anote na ficha de fonte.
 - O que as fontes que temos não dizem: se a cajuína vem de uma bebida mais antiga. As fontes não bastam para afirmar nem negar. Não completamos.
 
-# Desde quando: a bebida no tempo (20 min)
+# Desde quando: a bebida no tempo
 
-**Para que serve:** aprender a separar a data de um documento da época de que ele fala, e o que se comprova do que se imagina. Este bloco cuida só do tempo; o modo de fazer e as pessoas vêm em outros blocos.
+## Momento: O que se comprova e o que se imagina
 
-## Roteiro
-- 0 a 3 min: pergunte à turma: "Desde quando existe a cajuína?" Anote os palpites e peça, de cada um, "como você sabe?".
-- 3 a 8 min: leia as três primeiras afirmações (o que se comprova, o que se imagina). Peça à turma que diga a diferença entre "comprovada" e "sempre se fez", e de quem é a voz em cada uma.
-- 8 a 17 min: linha do tempo no quadro, em grupos. Cada grupo recebe três das outras seis afirmações e as põe na linha, com duas datas por cartão: a época de que a fonte fala e o ano da fonte (está entre parênteses). Os grupos explicam por que a data da fonte nem sempre é a da época.
-- 17 a 20 min: cada grupo diz qual cartão ficou sem lugar certo e por quê. Termine com a pergunta: o que nenhuma fonte que temos diz sobre o começo? Escreva a resposta como lacuna, sem completar.
+**O que precisa ser dito**
+- A data de um documento não é a da época de que ele fala; é preciso separar as duas.
+- O que se comprova não é o mesmo que o que se imagina, e em cada afirmação vale saber de quem é a voz.
+- Este bloco cuida só do tempo; o modo de fazer e as pessoas vêm em outros blocos.
+
+**Como conduzir**
+- *Os palpites.* Pergunte à turma: "Desde quando existe a cajuína?" Anote os palpites e peça, de cada um, "como você sabe?".
+- *A diferença entre comprovar e imaginar.* Leia as três primeiras afirmações (o que se comprova, o que se imagina). Peça à turma que diga a diferença entre "comprovada" e "sempre se fez", e de quem é a voz em cada uma.
+
+## Momento: A linha do tempo
+
+**O que precisa ser dito**
+- Cada afirmação tem duas datas: a época de que a fonte fala e o ano da fonte (está entre parênteses).
+- A data da fonte nem sempre é a da época de que ela fala.
+
+**Como conduzir**
+- *A linha no quadro.* Desenhe a linha do tempo no quadro. Em grupos, cada grupo recebe três das outras seis afirmações e as põe na linha, com duas datas por cartão: a época de que a fonte fala e o ano da fonte.
+- *A explicação dos grupos.* Os grupos explicam por que a data da fonte nem sempre é a da época.
+
+## Momento: O que nenhuma fonte diz sobre o começo
+
+**O que precisa ser dito**
+- Um cartão que fica sem lugar certo também ensina: mostra onde a fonte não basta.
+- O que nenhuma fonte que temos diz sobre o começo fica como lacuna, sem completar.
+
+**Como conduzir**
+- *O cartão sem lugar.* Cada grupo diz qual cartão ficou sem lugar certo e por quê.
+- *A lacuna.* Termine com a pergunta: o que nenhuma fonte que temos diz sobre o começo? Escreva a resposta como lacuna, sem completar.
 
 ## O que as fontes dizem
 **O que se comprova e o que se imagina**

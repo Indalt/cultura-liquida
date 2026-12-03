@@ -4,15 +4,36 @@
 
 Previsão: cerca de 50 minutos.
 
-# Abertura: o programa em tópicos (15 min)
+# Abertura: o programa em tópicos
 
-**Para que serve:** mostrar à turma o que vem pela frente e despertar a vontade de seguir. Apresente só os tópicos que a sua montagem inclui; os outros ficam para outro dia.
+## Momento: O que a turma já sabe da cajuína
 
-## Roteiro
-- 0 a 4 min: comece por uma pergunta à turma: "Alguém aqui já viu fazer, já provou ou já ouviu falar de cajuína? Onde, com quem?" Anote as respostas no quadro, sem corrigir. Quem conhece já é fonte; quem não conhece escuta. Não é preciso provar a bebida: provar em aula é escolha do educador, e nada aqui depende disso.
-- 4 a 9 min: leia em voz alta as cinco cenas abaixo. Depois de cada uma, peça à turma uma pergunta que a cena desperta, e anote.
-- 9 a 13 min: escreva no quadro o programa em tópicos (abaixo) e ligue cada pergunta anotada ao tópico que a responderá.
-- 13 a 15 min: combine com a turma as três perguntas que faremos a toda frase que ouvirmos, e o cuidado com as pessoas (última seção).
+**O que precisa ser dito**
+- Esta abertura mostra à turma o que vem pela frente e desperta a vontade de seguir.
+- Apresente só os tópicos que a sua montagem inclui; os outros ficam para outro dia.
+- Quem já conhece a cajuína já é fonte; quem não conhece escuta.
+
+**Como conduzir**
+- *A pergunta à turma.* Pergunte: "Alguém aqui já viu fazer, já provou ou já ouviu falar de cajuína? Onde, com quem?" Anote as respostas no quadro, sem corrigir. Não é preciso provar a bebida: provar em aula é escolha do educador, e nada aqui depende disso.
+
+## Momento: Cinco cenas que despertam perguntas
+
+**O que precisa ser dito**
+- As cinco cenas abaixo mostram a cajuína como as fontes contam, cada uma com o seu grau de apoio.
+- Cada cena desperta uma pergunta, e as perguntas da turma ligam-se aos tópicos do programa.
+
+**Como conduzir**
+- *A leitura das cenas.* Leia em voz alta as cinco cenas abaixo. Depois de cada uma, peça à turma uma pergunta que a cena desperta, e anote.
+- *O programa no quadro.* Escreva no quadro o programa em tópicos (abaixo) e ligue cada pergunta anotada ao tópico que a responderá.
+
+## Momento: O combinado da turma
+
+**O que precisa ser dito**
+- Há três perguntas que faremos a toda frase que ouvirmos.
+- Há um cuidado com as pessoas que se combina antes de começar.
+
+**Como conduzir**
+- *O combinado.* Combine com a turma as três perguntas que faremos a toda frase que ouvirmos, e o cuidado com as pessoas (última seção).
 
 ## Cinco cenas, como as fontes contam
 1. A cajuína é a bebida refrescante do suco da maçã do caju, clarificado e esterilizado no interior do recipiente (fontes independentes concordam) (Universidade Federal do Ceará, Programa de Pós-Graduação em Biotecnologia, 2021; Universidade Federal do Ceará, Programa de Pós-Graduação em Biotecnologia, 2025; Embrapa Agroindústria Tropical, 2010). <!-- PR-0001 -->
@@ -36,15 +57,39 @@ Previsão: cerca de 50 minutos.
 - **Pessoas:** quando alguém de casa for fonte, aparece por código (P-1, P-2), nunca com nome, e só se a pessoa consentir. Nunca imagem, voz ou nome de criança ou adolescente.
 - **Receita:** nada aqui é receita nem orientação de saúde. As aulas contam o que as fontes dizem.
 
-# O caju: o insumo e o território (20 min)
+# O caju: o insumo e o território
 
-**Para que serve:** conhecer o caju de onde a cajuína vem e aprender a ler uma frase de fonte perguntando quem fala e de que lugar. Este bloco cuida só do caju; a bebida vem nas outras aulas.
+## Momento: O caju, o nome e o território
 
-## Roteiro
-- 0 a 3 min: pergunte à turma: "O caju é uma fruta? Qual parte a gente come?" Anote as respostas; elas voltam no fim.
-- 3 a 8 min: leia em voz alta as três primeiras afirmações (o nome, o pedúnculo, o território). Pare em "possivelmente" e peça à turma que diga com as próprias palavras o que essa palavra muda na frase.
-- 8 a 16 min: em duplas, cada dupla recebe duas das outras seis afirmações e responde em três linhas no caderno, uma para cada pedaço: o que a fonte diz; quem diz isso, e de que lugar; o que eu me pergunto. Circule pela sala; quem terminar troca de afirmação com outra dupla.
-- 16 a 20 min: cada dupla lê uma das suas três linhas. No quadro, separe o que a fonte diz do que a turma só imagina. Volte à pergunta do começo e deixe uma pergunta para levar: "Que caju existe perto de você, e quem poderia contar de onde ele veio?"
+**O que precisa ser dito**
+- Vamos conhecer o caju de onde a cajuína vem, e aprender a ler uma frase de fonte perguntando quem fala e de que lugar.
+- Este bloco cuida só do caju; a bebida vem nas outras aulas.
+- A palavra "possivelmente", quando a fonte a usa, muda o que a frase afirma, e fica na frase.
+
+**Como conduzir**
+- *A pergunta sobre o caju.* Pergunte à turma: "O caju é uma fruta? Qual parte a gente come?" Anote as respostas; elas voltam no fim.
+- *A leitura das três primeiras afirmações.* Leia em voz alta as três primeiras afirmações (o nome, o pedúnculo, o território). Pare em "possivelmente" e peça à turma que diga com as próprias palavras o que essa palavra muda na frase.
+
+## Momento: Seis afirmações lidas em duplas
+
+**O que precisa ser dito**
+- Cada afirmação pode ser lida em três pedaços: o que a fonte diz; quem diz isso, e de que lugar; o que eu me pergunto.
+- Separar o que a fonte diz do que a gente imagina é o primeiro passo para ler uma fonte.
+
+**Como conduzir**
+- *As duas afirmações de cada dupla.* Em duplas, cada dupla recebe duas das outras seis afirmações e responde em três linhas no caderno, uma para cada pedaço: o que a fonte diz; quem diz isso, e de que lugar; o que eu me pergunto.
+- *A circulação pela sala.* Circule pela sala; quem terminar troca de afirmação com outra dupla.
+
+## Momento: O que a turma leva do caju
+
+**O que precisa ser dito**
+- O que a fonte diz é uma coisa; o que a turma só imagina é outra, e as duas se separam no quadro.
+- O que as fontes que temos não dizem sobre o caju perto da turma fica como pergunta, e não se completa.
+
+**Como conduzir**
+- *As linhas lidas.* Cada dupla lê uma das suas três linhas. No quadro, separe o que a fonte diz do que a turma só imagina.
+- *A volta à pergunta do começo.* Volte à pergunta do começo.
+- *A pergunta para levar.* Deixe uma pergunta para levar: "Que caju existe perto de você, e quem poderia contar de onde ele veio?"
 
 ## O que as fontes dizem
 **O nome, o pedúnculo e o território**
@@ -67,14 +112,37 @@ Previsão: cerca de 50 minutos.
 - Tradicionais e novos atores preferem cajus diferentes. São duas vozes, lado a lado, sem dizer qual está certa.
 - O que as fontes que temos não dizem: como está hoje o caju da cajucultura e o caju clonado. Não completamos.
 
-# Como registrar uma fonte (15 min)
+# Como registrar uma fonte
 
-**Para que serve:** dar à turma uma ficha simples para guardar de onde veio cada coisa que acharem, nas tarefas deste e dos outros temas. Este bloco cuida só da ficha; o assunto dela vem dos outros blocos.
+## Momento: Para que serve registrar uma fonte
 
-## Roteiro
-- 0 a 4 min: explique para que serve registrar: quem lê a ficha precisa achar de novo o que você achou, e separar o que a fonte disse do que você pensou. Mostre no quadro, com um objeto da sala (uma embalagem, um rótulo, um papel qualquer), as quatro primeiras linhas da ficha, preenchidas juntos.
-- 4 a 12 min: em duplas, cada dupla escolhe um objeto ou papel de casa ou da sala e preenche na sala só as quatro primeiras linhas e uma linha da tabela de afirmações. Os sete campos da ficha não cabem em oito minutos: o resto é tarefa para casa.
-- 12 a 15 min: uma dupla lê uma linha "a fonte diz" e a linha "eu digo" correspondente. A turma aponta onde uma passou para a outra. Combine o prazo: a ficha completa vem na próxima aula.
+**O que precisa ser dito**
+- A turma recebe uma ficha simples para guardar de onde veio cada coisa que achar, nas tarefas deste e dos outros temas.
+- Quem lê a ficha precisa achar de novo o que você achou, e separar o que a fonte disse do que você pensou.
+- Este bloco cuida só da ficha; o assunto dela vem dos outros blocos.
+
+**Como conduzir**
+- *A explicação no quadro.* Explique para que serve registrar. Mostre no quadro, com um objeto da sala (uma embalagem, um rótulo, um papel qualquer), as quatro primeiras linhas da ficha, preenchidas juntos.
+
+## Momento: A ficha em duplas
+
+**O que precisa ser dito**
+- Na sala se preenchem só as quatro primeiras linhas e uma linha da tabela de afirmações; os sete campos da ficha não cabem na sala.
+- O resto da ficha é tarefa para casa.
+
+**Como conduzir**
+- *A escolha do objeto ou papel.* Em duplas, cada dupla escolhe um objeto ou papel de casa ou da sala.
+- *O preenchimento na sala.* Cada dupla preenche na sala só as quatro primeiras linhas e uma linha da tabela de afirmações.
+
+## Momento: Onde a fonte diz e onde eu digo
+
+**O que precisa ser dito**
+- A coluna "a fonte diz" e a coluna "eu digo" não são a mesma coisa; é fácil uma passar para a outra sem a gente notar.
+- A ficha completa é tarefa para casa, com prazo combinado.
+
+**Como conduzir**
+- *A leitura de uma linha.* Uma dupla lê uma linha "a fonte diz" e a linha "eu digo" correspondente. A turma aponta onde uma passou para a outra.
+- *O prazo.* Combine o prazo: a ficha completa vem na próxima aula.
 
 ## A ficha (uma por fonte)
 Serve a um objeto ou papel de casa e a um site ou vídeo que já existe.

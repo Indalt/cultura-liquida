@@ -1,15 +1,56 @@
-# Lugares e variações (20 min)
-
-**Para que serve:** olhar o que as fontes dizem de lugares diferentes onde se faz, se fez ou se conheceu a cajuína, e aprender a não tomar o que se diz de um lugar como se valesse para outro. Este bloco cuida só dos lugares; o modo de fazer e a história têm outros blocos.
+# Lugares e variações
 
 **Cuidado do educador:** o que uma fonte conta de um município ou de uma comunidade é o que ela conta daquele lugar. Quando houver na turma estudantes de algum desses lugares, convide-os a corrigir e a completar, como quem tem voz própria; ninguém é obrigado a falar. Não se pergunta nada sobre pessoas da família.
 
-## Roteiro
-- 0 a 3 min: pergunte à turma: "Se a mesma bebida é feita em lugares diferentes, o que pode mudar de um lugar para outro?" Anote no quadro: o fruto, a técnica, o clima, a quantidade, o tempo.
-- 3 a 8 min: o mapa. Desenhe no quadro um mapa simples e peça a quatro grupos que ponham nele os lugares dos cinco primeiros cartões, repartidos entre os grupos. Cada grupo diz o que a fonte conta do seu lugar.
-- 8 a 13 min: os números. Leia as duas frases do mapeamento e escreva as contagens em uma tabela no quadro. Pergunte: o que esse número conta? E o que ele não conta?
-- 13 a 18 min: o tempo no lugar. Leia os três cartões em que o tempo aparece (a década de 1980, o ano de 2024, a moradora que ouviu falar). A turma diz o que cada um acrescenta ao que se sabe de um lugar.
-- 18 a 20 min: cada estudante escreve uma frase sobre o lugar onde vive, na forma "as fontes que temos não dizem...", e uma pergunta para levar para casa.
+## Momento: O que pode mudar de um lugar a outro
+
+**O que precisa ser dito**
+- Este bloco olha o que as fontes dizem de lugares diferentes onde se faz, se fez ou se conheceu a cajuína; o modo de fazer e a história têm outros blocos.
+- O que se diz de um lugar não deve ser tomado como se valesse para outro.
+
+**Como conduzir**
+- *A pergunta de entrada.* Pergunte à turma: "Se a mesma bebida é feita em lugares diferentes, o que pode mudar de um lugar para outro?"
+- *As respostas no quadro.* Anote no quadro: o fruto, a técnica, o clima, a quantidade, o tempo.
+
+## Momento: O mapa
+
+**O que precisa ser dito**
+- Cada fonte conta o que viu ou ouviu de um lugar.
+- Cada lugar do mapa tem o que a fonte conta dele, e só dele.
+
+**Como conduzir**
+- *O mapa no quadro.* Desenhe no quadro um mapa simples e peça a quatro grupos que ponham nele os lugares dos cinco primeiros cartões, repartidos entre os grupos.
+- *A fala de cada grupo.* Cada grupo diz o que a fonte conta do seu lugar.
+
+## Momento: Os números do mapeamento
+
+**O que precisa ser dito**
+- Um número conta uma coisa e deixa de contar outra.
+- Quem faz um mapeamento pode deixar alguém de fora.
+
+**Como conduzir**
+- *As duas frases.* Leia as duas frases do mapeamento e escreva as contagens em uma tabela no quadro.
+- *O que o número conta.* Pergunte: o que esse número conta? E o que ele não conta?
+
+## Momento: O tempo no lugar
+
+**O que precisa ser dito**
+- O tempo também faz parte de cada lugar: o que se conta de um lugar é de um momento.
+- Cada cartão acrescenta uma peça ao que se sabe de um lugar.
+
+**Como conduzir**
+- *Os três cartões.* Leia os três cartões em que o tempo aparece (a década de 1980, o ano de 2024, a moradora que ouviu falar).
+- *O que cada um acrescenta.* A turma diz o que cada um acrescenta ao que se sabe de um lugar.
+
+## Momento: O lugar onde vivo
+
+**O que precisa ser dito**
+- O que as fontes que temos não dizem também é informação.
+- Cada estudante leva uma pergunta para casa.
+
+**Como conduzir**
+- *A frase sobre o lugar.* Cada estudante escreve uma frase sobre o lugar onde vive, na forma "as fontes que temos não dizem...".
+- *A pergunta para casa.* Cada estudante escreve uma pergunta para levar para casa.
 
 ## O que as fontes dizem
 **O que muda de um lugar a outro**

@@ -4,18 +4,59 @@
 
 Previsão: cerca de 50 minutos.
 
-# Quem sabe e como o saber passa (25 min)
-
-**Para que serve:** olhar o que as fontes dizem de quem sabe fazer cajuína e de como esse saber passa de uma pessoa a outra, e aprender a notar quem é ouvido numa fonte e quem não é. Este bloco cuida só de quem sabe e do caminho do saber; o modo de fazer tem outros blocos.
+# Quem sabe e como o saber passa
 
 **Cuidado do educador:** neste bloco a turma pode querer falar de pessoas conhecidas. Ninguém é nomeado em aula: quem pratica o saber aparece por código (P-1, P-2). O código é uma proteção provisória enquanto não há consentimento; ele não apaga a autoria de quem sabe nem diminui o saber dessa pessoa. Nunca imagem, voz ou nome de criança ou adolescente, nem nas tarefas. Em escola de comunidade tradicional, a escuta da própria comunidade vem antes desta aula.
 
-## Roteiro
-- 0 a 3 min: pergunte à turma: "Quem, perto de vocês, sabe fazer uma comida ou uma bebida que mais ninguém da turma sabe? Como essa pessoa aprendeu?" Sem dizer nomes: a turma responde "uma pessoa de casa".
-- 3 a 10 min: os caminhos do saber. Leia os seis primeiros cartões (casa, mulheres, família, livrinho, curso, vídeo). Em grupos, a turma escreve cada caminho em uma coluna do quadro: dentro de casa; por um livro ou um curso; por uma imagem ou pela internet.
-- 10 a 15 min: os cartões sobre o trabalho e a autoria. Leia os dois cartões e pergunte: "Quem fazia? Quem aparece como quem fazia?" A turma discute o que isso mostra sobre quem é lembrado numa fonte.
-- 15 a 20 min: a frase em que as fontes divergem. Antes da aula, o educador abre a fonte citada e lê à turma um trecho curto, para que a turma veja o que cada lado diz; o material desta aula não resume os lados. Ponha os dois lados no quadro, sem dizer quem tem razão.
-- 20 a 25 min: a tarefa para casa, uma conversa com uma pessoa que sabe fazer algo (qualquer comida, bebida ou ofício). Leia com a turma o texto abaixo, que cada estudante diz a quem vai ouvir, e peça que a pessoa seja anotada por código (P-1).
+## Momento: Quem, perto de nós, sabe fazer
+
+**O que precisa ser dito**
+- Este bloco olha o que as fontes dizem de quem sabe fazer cajuína e de como esse saber passa de uma pessoa a outra; o modo de fazer tem outros blocos.
+- Numa fonte, vale notar quem é ouvido e quem não é.
+
+**Como conduzir**
+- *A pergunta de entrada.* Pergunte à turma: "Quem, perto de vocês, sabe fazer uma comida ou uma bebida que mais ninguém da turma sabe? Como essa pessoa aprendeu?"
+- *Sem nomes.* A turma responde "uma pessoa de casa"; ninguém diz nomes.
+
+## Momento: Os caminhos do saber
+
+**O que precisa ser dito**
+- As fontes mostram caminhos diferentes pelos quais o saber chega a uma pessoa: dentro de casa, por um livro ou um curso, por uma imagem ou pela internet.
+- Os caminhos aparecem em cartões, cada um com a sua voz e o seu grau.
+
+**Como conduzir**
+- *A leitura dos cartões.* Leia os cartões das duas primeiras partes, sobre onde o saber vive e como cada pessoa aprendeu (casa, mulheres, família, livrinho, curso, vídeo).
+- *As colunas do quadro.* Em grupos, a turma escreve cada caminho em uma coluna do quadro: dentro de casa; por um livro ou um curso; por uma imagem ou pela internet.
+
+## Momento: Quem fazia e quem aparece como quem fazia
+
+**O que precisa ser dito**
+- Quem fazia o trabalho e quem a fonte reconhece como produtor podem não ser a mesma pessoa.
+- O que a turma vê nisso mostra quem é lembrado numa fonte.
+
+**Como conduzir**
+- *A leitura dos dois cartões.* Leia os dois cartões do trabalho e da autoria e pergunte: "Quem fazia? Quem aparece como quem fazia?"
+- *A discussão.* A turma discute o que isso mostra sobre quem é lembrado numa fonte.
+
+## Momento: A frase em que as fontes divergem
+
+**O que precisa ser dito**
+- Quando as fontes divergem, mostram-se os dois lados, sem dizer quem tem razão.
+- Esta frase traz uma só fonte nomeada na citação; para ver o que cada lado diz, é preciso abrir a fonte.
+
+**Como conduzir**
+- *A fonte aberta antes da aula.* Antes da aula, o educador abre a fonte citada e lê à turma um trecho curto, para que a turma veja o que cada lado diz; esta aula não resume os lados.
+- *Os dois lados no quadro.* Ponha os dois lados no quadro, sem dizer quem tem razão.
+
+## Momento: A conversa com quem sabe, em casa
+
+**O que precisa ser dito**
+- A tarefa para casa é uma conversa com uma pessoa que sabe fazer algo (qualquer comida, bebida ou ofício).
+- Só depois de ouvir um sim a pessoa é anotada, por código (P-1).
+
+**Como conduzir**
+- *O texto para ler.* Leia com a turma o texto abaixo, que cada estudante diz a quem vai ouvir.
+- *O código.* Peça que a pessoa seja anotada por código (P-1).
 
 ## O que as fontes dizem
 **Onde o saber vive**
@@ -50,18 +91,57 @@ Só depois de ouvir um sim, o estudante anota. A pessoa aparece na ficha por có
 - O código de proteção (P-1) vale enquanto falta o consentimento: ele guarda a pessoa de ser reconhecida, e não tira dela a autoria do que sabe.
 - O que as fontes que temos não dizem: o que as pessoas que fazem hoje pensam do próprio saber, na voz delas. Não completamos.
 
-# A cajuína hoje (25 min)
-
-**Para que serve:** olhar o que as fontes dizem da cajuína em tempos recentes (estudos, mercado, registro, preocupações de quem produz) e aprender que o "hoje" de uma fonte é a data dela, e que cada voz fala de um lugar diferente. Este bloco cuida só do que as fontes dizem do tempo recente; a origem, o tempo longo e o modo de fazer vêm em outros blocos.
+# A cajuína hoje
 
 **Cuidado do educador:** as frases sobre regras e registros são o que cada fonte diz. Este material não explica norma nenhuma nem orienta ninguém sobre como cumpri-la, e não é parecer. Quem quiser saber o que vale hoje deve consultar o órgão responsável. Se alguém na turma ou na família tem uma pequena produção, não pergunte pela situação dela.
 
-## Roteiro
-- 0 a 3 min: pergunte à turma: "Onde vocês viram ou compraram cajuína, ou uma bebida parecida? Quem fez?" Anote só os lugares, sem nomes de pessoas.
-- 3 a 9 min: a universidade e a bebida. Leia os dois primeiros cartões. Pergunte: quando uma pesquisa de laboratório fala de uma bebida, de que ela é fonte? E do que ela não é fonte?
-- 9 a 17 min: o mercado e o registro. Em quatro grupos, cada grupo lê um dos cinco cartões desta parte e preenche um quadro de vozes: quem fala; sobre quem fala; o que diz. Ao fim, ponha os quadros lado a lado: as vozes concordam? Falam do mesmo "hoje"?
-- 17 a 23 min: as preocupações e as sugestões. A turma lê os quatro cartões e escreve em colunas: o que a fonte diz que preocupa; quem diz; o que a fonte sugere. Nenhuma coluna diz quem tem razão.
-- 23 a 25 min: cada estudante escreve uma frase, "o que as fontes dizem do hoje é de que ano?", e uma pergunta para quem vive o hoje da cajuína.
+## Momento: Onde vimos cajuína
+
+**O que precisa ser dito**
+- Este bloco olha o que as fontes dizem da cajuína em tempos recentes: estudos, mercado, registro, preocupações de quem produz; a origem, o tempo longo e o modo de fazer vêm em outros blocos.
+- O "hoje" de uma fonte é a data dela, e cada voz fala de um lugar diferente.
+
+**Como conduzir**
+- *A pergunta de entrada.* Pergunte à turma: "Onde vocês viram ou compraram cajuína, ou uma bebida parecida? Quem fez?"
+- *Só os lugares.* Anote só os lugares, sem nomes de pessoas.
+
+## Momento: A universidade e a bebida
+
+**O que precisa ser dito**
+- Uma pesquisa de laboratório que fala de uma bebida é fonte de uma coisa e não de outra.
+
+**Como conduzir**
+- *A leitura dos dois cartões.* Leia os dois primeiros cartões.
+- *A pergunta sobre a fonte.* Pergunte: quando uma pesquisa de laboratório fala de uma bebida, de que ela é fonte? E do que ela não é fonte?
+
+## Momento: O mercado e o registro
+
+**O que precisa ser dito**
+- Cada fonte desta parte fala de quem fala, sobre quem fala e o que diz; as vozes podem não concordar nem falar do mesmo "hoje".
+
+**Como conduzir**
+- *O quadro de vozes.* Em quatro grupos, cada grupo lê um dos cinco cartões desta parte e preenche um quadro de vozes: quem fala; sobre quem fala; o que diz.
+- *Os quadros lado a lado.* Ao fim, ponha os quadros lado a lado: as vozes concordam? Falam do mesmo "hoje"?
+
+## Momento: As preocupações e as sugestões
+
+**O que precisa ser dito**
+- As fontes registram o que preocupa quem fala e o que sugerem; quem diz importa tanto quanto o que se diz.
+- Nenhuma coluna diz quem tem razão.
+
+**Como conduzir**
+- *A leitura dos quatro cartões.* A turma lê os quatro cartões desta parte.
+- *As colunas.* A turma escreve em colunas: o que a fonte diz que preocupa; quem diz; o que a fonte sugere.
+
+## Momento: De que ano é o hoje
+
+**O que precisa ser dito**
+- O que as fontes dizem do hoje é de um ano; cada frase tem o seu.
+- Quem vive o hoje da cajuína pode responder o que as fontes não respondem.
+
+**Como conduzir**
+- *A frase do ano.* Cada estudante escreve uma frase: "o que as fontes dizem do hoje é de que ano?".
+- *A pergunta a quem vive o hoje.* Cada estudante escreve uma pergunta para quem vive o hoje da cajuína.
 
 ## O que as fontes dizem
 **A universidade e a bebida**

@@ -4,29 +4,68 @@
 
 Previsão: cerca de 50 minutos.
 
-# Abertura curta (5 min)
+# Abertura curta
 
-**Para que serve:** num programa de uma aula só, abrir depressa e despertar a curiosidade. O programa completo vem logo em seguida, no panorama.
+## Momento: O que a turma já sabe da cajuína
 
-## Roteiro
-- 0 a 2 min: pergunte: "Alguém aqui já viu fazer, já provou ou já ouviu falar de cajuína?" Anote duas ou três respostas, sem corrigir. Provar a bebida é escolha do educador.
-- 2 a 4 min: leia as duas cenas abaixo.
-- 4 a 5 min: diga à turma que hoje vamos olhar a bebida de quatro lados e aprender como se sabe o que se diz dela.
+**O que precisa ser dito**
+- Esta abertura é rápida e serve para despertar a curiosidade da turma sobre a cajuína.
+- Hoje vamos olhar a bebida de quatro lados e aprender como se sabe o que se diz dela.
+- O programa completo vem logo em seguida, no panorama.
+
+**Como conduzir**
+- *A pergunta à turma.* Pergunte: "Alguém aqui já viu fazer, já provou ou já ouviu falar de cajuína?" Anote duas ou três respostas, sem corrigir. Provar a bebida é escolha do educador.
+- *As duas cenas.* Leia as duas cenas abaixo.
+- *O que a aula vai fazer.* Feche dizendo à turma que hoje vamos olhar a bebida de quatro lados e aprender como se sabe o que se diz dela.
 
 ## Duas cenas, como as fontes contam
 1. A cajuína é a bebida refrescante do suco da maçã do caju, clarificado e esterilizado no interior do recipiente (fontes independentes concordam) (Universidade Federal do Ceará, Programa de Pós-Graduação em Biotecnologia, 2021; Universidade Federal do Ceará, Programa de Pós-Graduação em Biotecnologia, 2025; Embrapa Agroindústria Tropical, 2010). <!-- PR-0001 -->
 2. Em festas se servia muita cajuína, e ela era o champagne do Piauí (uma fonte só, ainda sem confirmação independente) (Iphan, contratado à MW Projetos Socioambientais pela Superintendência do Iphan no Piauí, 2009). <!-- PR-0254 -->
 
-# Panorama: a bebida em quatro olhares (35 min)
+# Panorama: a bebida em quatro olhares
 
-**Para que serve:** num programa de uma aula só, percorrer a cajuína de quatro lados (o que é, como se faz, quem sabe e desde quando, o que a ameaça hoje) e aprender a ler uma frase de fonte pelo que ela diz, por quem diz e por quantas fontes a sustentam. É um passeio: cada tema aparece com uma ou duas frases, não com o estudo todo.
+## Momento: As perguntas do passeio e como ler uma frase de fonte
 
-## Roteiro
-- 0 a 4 min: pergunte à turma: "O que a gente precisa saber para dizer que conhece uma bebida?" Anote no quadro: de onde vem, como se faz, quem faz, desde quando, para quê. Essas são as perguntas do passeio.
-- 4 a 9 min: leia em voz alta a primeira afirmação (a definição). No quadro, separe três pedaços: a frase, o grau (quantas fontes a sustentam) e a citação (quem escreveu, e quando). Explique que toda frase da aula vem assim, com o seu grau e a sua citação.
-- 9 a 24 min: quatro estações na sala, cada uma com os cartões de um olhar (A, B, C e D, abaixo). Grupos de três a cinco giram a cada 3 minutos; em cada estação, o grupo lê os cartões e escreve uma linha: o que a fonte diz, e o que ela não diz. Use os 3 minutos restantes para a troca de lugar e para ouvir uma linha de cada grupo.
-- 24 a 31 min: a afirmação sobre os indígenas, em que as fontes divergem. Leia a frase e os três nomes de fonte. Ponha os dois lados no quadro, lado a lado, sem dizer quem tem razão. Se puder, antes da aula, abra as fontes e leia um trecho curto de cada.
-- 31 a 35 min: peça a cada estudante uma pergunta que as fontes de hoje não respondem, na forma "as fontes que temos não dizem se...". Anuncie a ficha de fonte, que se faz em casa.
+**O que precisa ser dito**
+- Num programa de uma aula só, percorremos a cajuína de quatro lados: o que é, como se faz, quem sabe e desde quando, o que a ameaça hoje.
+- É um passeio: cada tema aparece com uma ou duas frases, não com o estudo todo.
+- Toda frase sobre a bebida tem três partes: o que diz, quem a escreveu (e quando) e quantas fontes a sustentam (o grau).
+
+**Como conduzir**
+- *As perguntas do passeio.* Pergunte à turma: "O que a gente precisa saber para dizer que conhece uma bebida?" Anote no quadro: de onde vem, como se faz, quem faz, desde quando, para quê. Essas são as perguntas do passeio.
+- *Como se lê uma frase de fonte.* Leia em voz alta a primeira afirmação (a definição). No quadro, separe três pedaços: a frase, o grau (quantas fontes a sustentam) e a citação (quem escreveu, e quando). Explique que toda frase da aula vem assim, com o seu grau e a sua citação.
+
+## Momento: As quatro estações
+
+**O que precisa ser dito**
+- Cada estação traz os cartões de um olhar: A (o que é a cajuína e o nome do caju), B (como se faz), C (quem sabe e desde quando) e D (o que a ameaça hoje).
+- Em cada estação, lemos o que a fonte diz e também o que ela não diz.
+
+**Como conduzir**
+- *A montagem das estações.* Monte quatro estações na sala, cada uma com os cartões de um olhar (A, B, C e D, abaixo).
+- *A passagem dos grupos.* Grupos de três a cinco passam por todas as estações; em cada uma, o grupo lê os cartões e escreve uma linha: o que a fonte diz, e o que ela não diz.
+- *A troca de lugar e a escuta.* Reserve o fim da atividade para a troca de lugar e para ouvir uma linha de cada grupo.
+
+## Momento: A frase em que as fontes divergem
+
+**O que precisa ser dito**
+- Quando as fontes divergem, mostram-se os dois lados, lado a lado, sem dizer quem tem razão.
+- Aqui, a afirmação sobre os indígenas é uma frase em que as fontes divergem.
+
+**Como conduzir**
+- *A leitura da frase.* Leia a frase e os três nomes de fonte.
+- *Os dois lados no quadro.* Ponha os dois lados no quadro, lado a lado, sem dizer quem tem razão.
+- *A abertura das fontes.* Se puder, antes da aula, abra as fontes e leia um trecho curto de cada.
+
+## Momento: O que as fontes de hoje não respondem
+
+**O que precisa ser dito**
+- O que as fontes não dizem também é informação: dizemos que não dizem, e não completamos.
+- A ficha de fonte, que se faz em casa, é a ferramenta para guardar de onde vem o que se acha.
+
+**Como conduzir**
+- *A pergunta em aberto.* Peça a cada estudante uma pergunta que as fontes de hoje não respondem, na forma "as fontes que temos não dizem se...".
+- *O anúncio da ficha.* Anuncie a ficha de fonte, que se faz em casa.
 
 ## O que as fontes dizem
 **Estação A: o que é a cajuína, e o nome do caju**
@@ -58,14 +97,28 @@ Previsão: cerca de 50 minutos.
 - Na estação C, o saber aparece ligado a mulheres. A turma procura: quem está falando, e o que faltaria para ouvir quem faz?
 - Em uma única aula não dá para ver tudo: modo de fazer, origem e quem sabe têm aulas próprias no programa mais longo. O que as fontes que temos não dizem aparece em cada pergunta que a turma escreveu no fim.
 
-# A ficha de fonte, para fazer em casa (10 min)
+# A ficha de fonte, para fazer em casa
 
-**Para que serve:** num programa de uma aula só, deixar a turma com uma ferramenta simples para guardar de onde vem o que acha. A ficha é feita em casa; na sala se explica e se começa.
+## Momento: A ficha, explicada com um objeto da sala
 
-## Roteiro
-- 0 a 4 min: explique a ficha abaixo, com um objeto da sala (uma embalagem, um rótulo, um papel qualquer) preenchendo as três primeiras linhas no quadro.
-- 4 a 9 min: cada estudante escolhe o objeto ou papel de casa, ou o site ou vídeo, que vai registrar e escreve na sala só a primeira linha. O resto da ficha é tarefa para casa: sete campos não cabem em cinco minutos.
-- 9 a 10 min: combine o prazo e onde entregar. Nada é enviado: a ficha fica no caderno ou com o educador.
+**O que precisa ser dito**
+- Quem pesquisa guarda de onde veio cada coisa que acha; a ficha abaixo serve para isso.
+- A ficha é feita em casa; na sala se explica e se começa.
+- Uma mesma fonte pode ser primária para uma pergunta e secundária para outra.
+
+**Como conduzir**
+- *A ficha com um objeto da sala.* Explique a ficha abaixo com um objeto da sala (uma embalagem, um rótulo, um papel qualquer), preenchendo as três primeiras linhas no quadro.
+
+## Momento: O que cada estudante vai registrar em casa
+
+**O que precisa ser dito**
+- Cada estudante escolhe o objeto ou papel de casa, ou o site ou vídeo, que vai registrar.
+- Na sala se escreve só a primeira linha; o resto da ficha é tarefa para casa, porque sete campos não cabem na sala.
+- Nada é enviado: a ficha fica no caderno ou com o educador.
+
+**Como conduzir**
+- *A escolha e a primeira linha.* Cada estudante escolhe o que vai registrar e escreve na sala só a primeira linha.
+- *O prazo e a entrega.* Combine o prazo e onde entregar. Nada é enviado: a ficha fica no caderno ou com o educador.
 
 ## A ficha (uma por fonte)
 1. **O que é a fonte:** livro, documento, site, vídeo ou áudio que já existe, embalagem, rótulo ou objeto de casa. Título ou descrição curta.

@@ -4,18 +4,57 @@
 
 Previsão: cerca de 45 minutos.
 
-# A cajuína hoje (25 min)
-
-**Para que serve:** olhar o que as fontes dizem da cajuína em tempos recentes (estudos, mercado, registro, preocupações de quem produz) e aprender que o "hoje" de uma fonte é a data dela, e que cada voz fala de um lugar diferente. Este bloco cuida só do que as fontes dizem do tempo recente; a origem, o tempo longo e o modo de fazer vêm em outros blocos.
+# A cajuína hoje
 
 **Cuidado do educador:** as frases sobre regras e registros são o que cada fonte diz. Este material não explica norma nenhuma nem orienta ninguém sobre como cumpri-la, e não é parecer. Quem quiser saber o que vale hoje deve consultar o órgão responsável. Se alguém na turma ou na família tem uma pequena produção, não pergunte pela situação dela.
 
-## Roteiro
-- 0 a 3 min: pergunte à turma: "Onde vocês viram ou compraram cajuína, ou uma bebida parecida? Quem fez?" Anote só os lugares, sem nomes de pessoas.
-- 3 a 9 min: a universidade e a bebida. Leia os dois primeiros cartões. Pergunte: quando uma pesquisa de laboratório fala de uma bebida, de que ela é fonte? E do que ela não é fonte?
-- 9 a 17 min: o mercado e o registro. Em quatro grupos, cada grupo lê um dos cinco cartões desta parte e preenche um quadro de vozes: quem fala; sobre quem fala; o que diz. Ao fim, ponha os quadros lado a lado: as vozes concordam? Falam do mesmo "hoje"?
-- 17 a 23 min: as preocupações e as sugestões. A turma lê os quatro cartões e escreve em colunas: o que a fonte diz que preocupa; quem diz; o que a fonte sugere. Nenhuma coluna diz quem tem razão.
-- 23 a 25 min: cada estudante escreve uma frase, "o que as fontes dizem do hoje é de que ano?", e uma pergunta para quem vive o hoje da cajuína.
+## Momento: Onde vimos cajuína
+
+**O que precisa ser dito**
+- Este bloco olha o que as fontes dizem da cajuína em tempos recentes: estudos, mercado, registro, preocupações de quem produz; a origem, o tempo longo e o modo de fazer vêm em outros blocos.
+- O "hoje" de uma fonte é a data dela, e cada voz fala de um lugar diferente.
+
+**Como conduzir**
+- *A pergunta de entrada.* Pergunte à turma: "Onde vocês viram ou compraram cajuína, ou uma bebida parecida? Quem fez?"
+- *Só os lugares.* Anote só os lugares, sem nomes de pessoas.
+
+## Momento: A universidade e a bebida
+
+**O que precisa ser dito**
+- Uma pesquisa de laboratório que fala de uma bebida é fonte de uma coisa e não de outra.
+
+**Como conduzir**
+- *A leitura dos dois cartões.* Leia os dois primeiros cartões.
+- *A pergunta sobre a fonte.* Pergunte: quando uma pesquisa de laboratório fala de uma bebida, de que ela é fonte? E do que ela não é fonte?
+
+## Momento: O mercado e o registro
+
+**O que precisa ser dito**
+- Cada fonte desta parte fala de quem fala, sobre quem fala e o que diz; as vozes podem não concordar nem falar do mesmo "hoje".
+
+**Como conduzir**
+- *O quadro de vozes.* Em quatro grupos, cada grupo lê um dos cinco cartões desta parte e preenche um quadro de vozes: quem fala; sobre quem fala; o que diz.
+- *Os quadros lado a lado.* Ao fim, ponha os quadros lado a lado: as vozes concordam? Falam do mesmo "hoje"?
+
+## Momento: As preocupações e as sugestões
+
+**O que precisa ser dito**
+- As fontes registram o que preocupa quem fala e o que sugerem; quem diz importa tanto quanto o que se diz.
+- Nenhuma coluna diz quem tem razão.
+
+**Como conduzir**
+- *A leitura dos quatro cartões.* A turma lê os quatro cartões desta parte.
+- *As colunas.* A turma escreve em colunas: o que a fonte diz que preocupa; quem diz; o que a fonte sugere.
+
+## Momento: De que ano é o hoje
+
+**O que precisa ser dito**
+- O que as fontes dizem do hoje é de um ano; cada frase tem o seu.
+- Quem vive o hoje da cajuína pode responder o que as fontes não respondem.
+
+**Como conduzir**
+- *A frase do ano.* Cada estudante escreve uma frase: "o que as fontes dizem do hoje é de que ano?".
+- *A pergunta a quem vive o hoje.* Cada estudante escreve uma pergunta para quem vive o hoje da cajuína.
 
 ## O que as fontes dizem
 **A universidade e a bebida**
@@ -42,17 +81,50 @@ Previsão: cerca de 45 minutos.
 - A fonte diz que há "confusão de sigla" e a própria fonte anota isso. Peça à turma que diga o que isso mostra sobre uma fonte que reconhece o próprio limite.
 - O que as fontes que temos não dizem: como está hoje a cena da cajuína nas cozinhas, nas feiras e na voz de quem produz. Não completamos.
 
-# Projeto: um líquido da nossa cultura (20 min)
-
-**Para que serve:** fechar o programa com um projeto da turma: cada grupo escolhe um líquido da sua própria cultura (uma bebida, ou um líquido de comer ou de beber) e planeja como vai investigá-lo com o que aprendeu sobre fontes. Nesta aula se planeja; o trabalho acontece depois, no prazo que o educador combinar. Este bloco cuida só do plano do projeto; os temas da cajuína ficaram nos outros blocos.
+# Projeto: um líquido da nossa cultura
 
 **Cuidado do educador:** o líquido escolhido é da cultura do grupo e quem o conhece é gente da comunidade da turma. A escuta vem antes de qualquer registro: pessoas de casa só por código (P-1, P-2) e só com consentimento, com o texto curto lido na aula sobre quem sabe. Nunca imagem, voz ou nome de criança ou adolescente, em nenhuma etapa do projeto. O que um povo ou uma comunidade guarda como rito ou preparo ritual não entra no projeto; o povo pode ser nomeado, o detalhe não. Provar ou preparar o líquido é escolha do educador.
 
-## Roteiro
-- 0 a 4 min: leia os três cartões abaixo como exemplo de como um documento organiza uma preocupação em um plano: eixos de trabalho, um problema que várias pessoas apontam, e um problema de organização entre quem produz. Pergunte: o que um plano precisa dizer para poder ser feito?
-- 4 a 8 min: em grupos de quatro ou cinco, cada grupo escolhe o líquido que vai investigar. Se houver dúvida, o grupo escolhe o que tem mais gente por perto para ouvir, por código.
-- 8 a 16 min: cada grupo preenche a folha do plano (abaixo). Circule: a pergunta central é boa se uma fonte primária e uma secundária puderem respondê-la, e se algo puder ficar "não dito".
-- 16 a 20 min: cada grupo lê em voz alta a sua pergunta central e o que acha que não vai encontrar. Combine prazo, formato da entrega e onde o produto fica guardado (nada é publicado).
+## Momento: Como um documento organiza um plano
+
+**O que precisa ser dito**
+- Este bloco fecha o programa com um projeto da turma: cada grupo escolhe um líquido da sua própria cultura (uma bebida, ou um líquido de comer ou de beber) e planeja como vai investigá-lo com o que aprendeu sobre fontes.
+- Nesta aula se planeja; o trabalho acontece depois, no prazo que o educador combinar.
+- Os temas da cajuína ficaram nos outros blocos; aqui os cartões servem só de exemplo de como um documento organiza uma preocupação em um plano.
+
+**Como conduzir**
+- *A leitura dos três cartões.* Leia os três cartões abaixo como exemplo de como um documento organiza uma preocupação em um plano: eixos de trabalho, um problema que várias pessoas apontam, e um problema de organização entre quem produz.
+- *A pergunta sobre o plano.* Pergunte: o que um plano precisa dizer para poder ser feito?
+
+## Momento: A escolha do líquido
+
+**O que precisa ser dito**
+- Cada grupo escolhe um líquido da cultura da turma.
+- Vale escolher o líquido que tem mais gente por perto para ouvir, por código.
+
+**Como conduzir**
+- *Os grupos.* Forme grupos de quatro ou cinco; cada grupo escolhe o líquido que vai investigar.
+- *A dúvida.* Se houver dúvida, o grupo escolhe o que tem mais gente por perto para ouvir, por código.
+
+## Momento: A folha do plano
+
+**O que precisa ser dito**
+- A pergunta central é boa se uma fonte primária e uma secundária puderem respondê-la, e se algo puder ficar "não dito".
+- O que o grupo espera não achar é parte do plano.
+
+**Como conduzir**
+- *O preenchimento.* Cada grupo preenche a folha do plano (abaixo).
+- *A ronda do educador.* Circule entre os grupos e confira se a pergunta central pode ser respondida por uma fonte primária e uma secundária, e se algo pode ficar "não dito".
+
+## Momento: A pergunta central e o combinado
+
+**O que precisa ser dito**
+- Dizer em voz alta a pergunta central e o que não se espera achar ajuda o grupo a ver o próprio plano.
+- Prazo, formato da entrega e lugar onde o produto fica guardado se combinam agora; nada é publicado.
+
+**Como conduzir**
+- *A leitura em voz alta.* Cada grupo lê em voz alta a sua pergunta central e o que acha que não vai encontrar.
+- *O combinado.* Combine prazo, formato da entrega e onde o produto fica guardado.
 
 ## O que as fontes dizem
 **Três cartões sobre como se organiza um plano**

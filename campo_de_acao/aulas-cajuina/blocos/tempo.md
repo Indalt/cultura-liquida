@@ -1,12 +1,35 @@
-# Desde quando: a bebida no tempo (20 min)
+# Desde quando: a bebida no tempo
 
-**Para que serve:** aprender a separar a data de um documento da época de que ele fala, e o que se comprova do que se imagina. Este bloco cuida só do tempo; o modo de fazer e as pessoas vêm em outros blocos.
+## Momento: O que se comprova e o que se imagina
 
-## Roteiro
-- 0 a 3 min: pergunte à turma: "Desde quando existe a cajuína?" Anote os palpites e peça, de cada um, "como você sabe?".
-- 3 a 8 min: leia as três primeiras afirmações (o que se comprova, o que se imagina). Peça à turma que diga a diferença entre "comprovada" e "sempre se fez", e de quem é a voz em cada uma.
-- 8 a 17 min: linha do tempo no quadro, em grupos. Cada grupo recebe três das outras seis afirmações e as põe na linha, com duas datas por cartão: a época de que a fonte fala e o ano da fonte (está entre parênteses). Os grupos explicam por que a data da fonte nem sempre é a da época.
-- 17 a 20 min: cada grupo diz qual cartão ficou sem lugar certo e por quê. Termine com a pergunta: o que nenhuma fonte que temos diz sobre o começo? Escreva a resposta como lacuna, sem completar.
+**O que precisa ser dito**
+- A data de um documento não é a da época de que ele fala; é preciso separar as duas.
+- O que se comprova não é o mesmo que o que se imagina, e em cada afirmação vale saber de quem é a voz.
+- Este bloco cuida só do tempo; o modo de fazer e as pessoas vêm em outros blocos.
+
+**Como conduzir**
+- *Os palpites.* Pergunte à turma: "Desde quando existe a cajuína?" Anote os palpites e peça, de cada um, "como você sabe?".
+- *A diferença entre comprovar e imaginar.* Leia as três primeiras afirmações (o que se comprova, o que se imagina). Peça à turma que diga a diferença entre "comprovada" e "sempre se fez", e de quem é a voz em cada uma.
+
+## Momento: A linha do tempo
+
+**O que precisa ser dito**
+- Cada afirmação tem duas datas: a época de que a fonte fala e o ano da fonte (está entre parênteses).
+- A data da fonte nem sempre é a da época de que ela fala.
+
+**Como conduzir**
+- *A linha no quadro.* Desenhe a linha do tempo no quadro. Em grupos, cada grupo recebe três das outras seis afirmações e as põe na linha, com duas datas por cartão: a época de que a fonte fala e o ano da fonte.
+- *A explicação dos grupos.* Os grupos explicam por que a data da fonte nem sempre é a da época.
+
+## Momento: O que nenhuma fonte diz sobre o começo
+
+**O que precisa ser dito**
+- Um cartão que fica sem lugar certo também ensina: mostra onde a fonte não basta.
+- O que nenhuma fonte que temos diz sobre o começo fica como lacuna, sem completar.
+
+**Como conduzir**
+- *O cartão sem lugar.* Cada grupo diz qual cartão ficou sem lugar certo e por quê.
+- *A lacuna.* Termine com a pergunta: o que nenhuma fonte que temos diz sobre o começo? Escreva a resposta como lacuna, sem completar.
 
 ## O que as fontes dizem
 **O que se comprova e o que se imagina**

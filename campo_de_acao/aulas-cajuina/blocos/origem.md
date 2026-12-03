@@ -1,15 +1,56 @@
-# Antes da cajuína: de onde vem (25 min)
-
-**Para que serve:** olhar o que as fontes dizem sobre as bebidas de caju de antes da cajuína e aprender o que fazer quando as fontes divergem ou não bastam. Este bloco cuida só da origem; o tempo e o modo de fazer vêm em outros blocos.
+# Antes da cajuína: de onde vem
 
 **Cuidado do educador:** o que se diz aqui de outras bebidas de caju fica no que as fontes contam. Não entre no preparo de nenhuma bebida fermentada, nem no detalhe de rito de povo nenhum: isso não está neste material e não será completado. Povos podem ser nomeados quando a fonte os nomeia; o detalhe do rito, não.
 
-## Roteiro
-- 0 a 3 min: pergunte à turma: "De onde vem a cajuína? Quem fez primeiro?" Anote os palpites e peça de cada um: "como você sabe?".
-- 3 a 9 min: leia as três afirmações sobre as bebidas de antes. Peça à turma que separe o que a fonte diz do que se imagina ao ouvir, e que note quantas fontes sustentam cada frase.
-- 9 a 17 min: cinco cartões, em grupos: cada grupo lê todos e responde no caderno, em duas linhas: o que os cartões dizem sobre uma ligação entre a bebida fermentada e a cajuína; e o que eles não dizem. Cada grupo diz se vê uma linha de continuidade só, duas, ou nenhuma, e o que o levou a isso.
-- 17 a 22 min: a afirmação sobre os indígenas, que aparece com fontes divergindo. Leia a frase. Se puder, antes da aula, abra as três fontes citadas e leia à turma um trecho curto de cada (o local de cada trecho está na nota do educador). Ponha os dois lados no quadro, lado a lado, sem dizer quem tem razão.
-- 22 a 25 min: escreva com a turma uma frase de fecho, na forma "as fontes que temos não dizem se...", e uma pergunta para quem souber.
+## Momento: Quem fez primeiro? Os palpites da turma
+
+**O que precisa ser dito**
+- Vamos olhar o que as fontes dizem sobre as bebidas de caju de antes da cajuína.
+- Vamos aprender o que fazer quando as fontes divergem ou não bastam.
+- Este bloco cuida só da origem; o tempo e o modo de fazer vêm em outros blocos.
+
+**Como conduzir**
+- *A pergunta sobre a origem.* Pergunte à turma: "De onde vem a cajuína? Quem fez primeiro?" Anote os palpites e peça de cada um: "como você sabe?".
+
+## Momento: As bebidas de antes da cajuína
+
+**O que precisa ser dito**
+- As três afirmações abaixo falam de bebidas de caju de antes, e cada uma tem o seu grau de apoio.
+- O que a fonte diz é diferente do que se imagina ao ouvir; vale notar quantas fontes sustentam cada frase.
+
+**Como conduzir**
+- *A leitura das três afirmações.* Leia as três afirmações sobre as bebidas de antes. Peça à turma que separe o que a fonte diz do que se imagina ao ouvir, e que note quantas fontes sustentam cada frase.
+
+## Momento: Cinco cartões sobre uma possível ligação
+
+**O que precisa ser dito**
+- Há cartões que falam de uma possível ligação entre a bebida fermentada e a cajuína.
+- Quando as fontes não bastam para afirmar nem negar, dizemos isso, e não completamos.
+
+**Como conduzir**
+- *A leitura dos cartões em grupos.* Em grupos, cada grupo lê os cinco cartões e responde no caderno, em duas linhas: o que os cartões dizem sobre uma ligação entre a bebida fermentada e a cajuína; e o que eles não dizem.
+- *A linha de continuidade.* Cada grupo diz se vê uma linha de continuidade só, duas, ou nenhuma, e o que o levou a isso.
+
+## Momento: A frase em que as fontes divergem
+
+**O que precisa ser dito**
+- A afirmação sobre os indígenas aparece com as fontes divergindo.
+- Quando as fontes divergem, mostram-se os dois lados, lado a lado, sem dizer quem tem razão.
+
+**Como conduzir**
+- *A leitura da frase.* Leia a frase.
+- *As fontes abertas.* Se puder, antes da aula, abra as três fontes citadas e leia à turma um trecho curto de cada (o local de cada trecho está na nota do educador).
+- *Os dois lados no quadro.* Ponha os dois lados no quadro, lado a lado, sem dizer quem tem razão.
+
+## Momento: O fecho: o que as fontes que temos não dizem
+
+**O que precisa ser dito**
+- O que as fontes não dizem também é informação, e dizemos que não dizem.
+- Fechamos com uma frase "as fontes que temos não dizem se..." e uma pergunta para quem souber.
+
+**Como conduzir**
+- *A frase de fecho.* Escreva com a turma uma frase de fecho, na forma "as fontes que temos não dizem se...".
+- *A pergunta para quem souber.* Escreva também uma pergunta para quem souber.
 
 ## O que as fontes dizem
 **As bebidas de antes**

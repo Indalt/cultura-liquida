@@ -1,12 +1,36 @@
-# O caju: o insumo e o território (20 min)
+# O caju: o insumo e o território
 
-**Para que serve:** conhecer o caju de onde a cajuína vem e aprender a ler uma frase de fonte perguntando quem fala e de que lugar. Este bloco cuida só do caju; a bebida vem nas outras aulas.
+## Momento: O caju, o nome e o território
 
-## Roteiro
-- 0 a 3 min: pergunte à turma: "O caju é uma fruta? Qual parte a gente come?" Anote as respostas; elas voltam no fim.
-- 3 a 8 min: leia em voz alta as três primeiras afirmações (o nome, o pedúnculo, o território). Pare em "possivelmente" e peça à turma que diga com as próprias palavras o que essa palavra muda na frase.
-- 8 a 16 min: em duplas, cada dupla recebe duas das outras seis afirmações e responde em três linhas no caderno, uma para cada pedaço: o que a fonte diz; quem diz isso, e de que lugar; o que eu me pergunto. Circule pela sala; quem terminar troca de afirmação com outra dupla.
-- 16 a 20 min: cada dupla lê uma das suas três linhas. No quadro, separe o que a fonte diz do que a turma só imagina. Volte à pergunta do começo e deixe uma pergunta para levar: "Que caju existe perto de você, e quem poderia contar de onde ele veio?"
+**O que precisa ser dito**
+- Vamos conhecer o caju de onde a cajuína vem, e aprender a ler uma frase de fonte perguntando quem fala e de que lugar.
+- Este bloco cuida só do caju; a bebida vem nas outras aulas.
+- A palavra "possivelmente", quando a fonte a usa, muda o que a frase afirma, e fica na frase.
+
+**Como conduzir**
+- *A pergunta sobre o caju.* Pergunte à turma: "O caju é uma fruta? Qual parte a gente come?" Anote as respostas; elas voltam no fim.
+- *A leitura das três primeiras afirmações.* Leia em voz alta as três primeiras afirmações (o nome, o pedúnculo, o território). Pare em "possivelmente" e peça à turma que diga com as próprias palavras o que essa palavra muda na frase.
+
+## Momento: Seis afirmações lidas em duplas
+
+**O que precisa ser dito**
+- Cada afirmação pode ser lida em três pedaços: o que a fonte diz; quem diz isso, e de que lugar; o que eu me pergunto.
+- Separar o que a fonte diz do que a gente imagina é o primeiro passo para ler uma fonte.
+
+**Como conduzir**
+- *As duas afirmações de cada dupla.* Em duplas, cada dupla recebe duas das outras seis afirmações e responde em três linhas no caderno, uma para cada pedaço: o que a fonte diz; quem diz isso, e de que lugar; o que eu me pergunto.
+- *A circulação pela sala.* Circule pela sala; quem terminar troca de afirmação com outra dupla.
+
+## Momento: O que a turma leva do caju
+
+**O que precisa ser dito**
+- O que a fonte diz é uma coisa; o que a turma só imagina é outra, e as duas se separam no quadro.
+- O que as fontes que temos não dizem sobre o caju perto da turma fica como pergunta, e não se completa.
+
+**Como conduzir**
+- *As linhas lidas.* Cada dupla lê uma das suas três linhas. No quadro, separe o que a fonte diz do que a turma só imagina.
+- *A volta à pergunta do começo.* Volte à pergunta do começo.
+- *A pergunta para levar.* Deixe uma pergunta para levar: "Que caju existe perto de você, e quem poderia contar de onde ele veio?"
 
 ## O que as fontes dizem
 **O nome, o pedúnculo e o território**
