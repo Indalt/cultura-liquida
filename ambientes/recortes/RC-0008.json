@@ -4,9 +4,9 @@
   "consulta": "CO-0001",
   "periodo": "todo",
   "modo": "termo",
-  "cursor": null,
+  "cursor": 7,
   "total_informado": 1312,
-  "total_visto": 1400,
+  "total_visto": 600,
   "saturacao": "exaurido: 1400 de 1312 visto(s), passada completa e não saturada",
   "erros": [
     "a página 11 repete a anterior: a fonte não entrega além de 1000 de 1306",
@@ -22,13 +22,12 @@
     "chamadas": 120,
     "divisoes_janela": 4
   },
-  "estado": "percorrido pela busca",
-  "data": "2026-12-03",
+  "estado": "em curso",
+  "data": "2026-12-04",
   "origem_registro": {
     "criado_por": "scripts/recorte.py",
     "data": "2026-10-24",
     "execucao": "EX-0029",
     "versao_regra": "recorte-0.2"
-  },
-  "explicacao_total_visto": "a fonte mudou o total entre as páginas: o visto soma o que cada página trouxe"
+  }
 }

@@ -3,8 +3,127 @@
   <title>Cultura Líquida — Entradas novas</title>
   <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/feed.xml</id>
   <link href="https://github.com/Indalt/cultura-liquida/tree/main/entrada"/>
-  <updated>2026-12-03T00:00:00Z</updated>
+  <updated>2026-12-04T00:00:00Z</updated>
   <generator>scripts/feed.py (feed-0.1)</generator>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51926.json</id>
+    <title>EN-51926 — Estudo das características químicas e físicas da cinza da casca da castanha de caju para uso em materiais cimentícios</title>
+    <link href="https://doi.org/10.4025/actascitechnol.v32i4.7434"/>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51925.json</id>
+    <title>EN-51925 — Yield of Pleurotus sajor-caju (Fr.) Sing. in relation of methods the isolation and spawn production</title>
+    <link href="https://oasisbr.ibict.br/vufind/Record/UFG-27_846e7041624ad5d64d4133b20b8e776f"/>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51924.json</id>
+    <title>EN-51924 — EFEITO DA CONCENTRAÇÃO DE SUBSTRATO SOBRE A CINÉTICA DE CRESCIMENTO E A PRODUÇÃO DE LACASES DE Pleurotus sajor-caju PS-2001 EM BIORREATOR DE TANQUE AGITADO</title>
+    <link href="http://hdl.handle.net/10183/44138"/>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51923.json</id>
+    <title>EN-51923 — Cinética de crescimento e produção de lacases de pleurotus sajor-caju ps-2001 em processo submerso sob diferentes condições de suprimento de oxigênio.</title>
+    <link href="http://hdl.handle.net/10183/51670"/>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51922.json</id>
+    <title>EN-51922 — Produção de cogumelos e atividade enzimática de pleurotus sajor-caju ps-2001 em cultivo sólido utilizando diferentes inóculos.</title>
+    <link href="http://hdl.handle.net/10183/50718"/>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51921.json</id>
+    <title>EN-51921 — Utilização de Protoplastos do Fungo Pleurotus sajor-caju PS-2001 para a Obtenção de Mutantes Secretores de Lacases</title>
+    <link href="http://hdl.handle.net/10183/44835"/>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51920.json</id>
+    <title>EN-51920 — Avaliação da produção de Pleurotus sajor-caju (Fr.) singer utilizando resíduo do beneficiamento têxtil do algodão como substrato</title>
+    <link href="http://hdl.handle.net/11449/33898"/>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51919.json</id>
+    <title>EN-51919 — Consumo, digestibilidade de nutrientes e balanço de nitrogênio da silagem de capim-elefante com adição de pedúnculo de caju desidratado</title>
+    <link href="http://hdl.handle.net/11449/225852"/>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51918.json</id>
+    <title>EN-51918 — Consumo, digestibilidade de nutrientes e balanço de nitrogênio da silagem de capim-elefante com adição de pedúnculo de caju desidratado</title>
+    <link href="http://hdl.handle.net/11449/211480"/>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51917.json</id>
+    <title>EN-51917 — ENTOMOFAUNA ASSOCIADA AO CULTIVO DE PLEUROTUS SAJOR-CAJU (FR.) SINGER (AGARICALES: AGARICACEAE) NO MUNICÍPIO DO CAPÃO DO LEÃO, RS, BRASIL</title>
+    <link href="https://oasisbr.ibict.br/vufind/Record/IBIO-1_da31d08a25d0fb2792ad5a48c985eb47"/>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51916.json</id>
+    <title>EN-51916 — Influência do tipo de alimento e da temperatura na evacuação gástrica da piranha caju (Pygocentrus nattereri) em condições experimentais</title>
+    <link href="https://oasisbr.ibict.br/vufind/Record/INPA-3_46f8814c4add406c23ba8d6a68a7843f"/>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51915.json</id>
+    <title>EN-51915 — Remoção de macronutrientes de efluente da indústria de castanha de caju por uso de reator aeróbio em batelada com inóculo fúngico</title>
+    <link href="https://oasisbr.ibict.br/vufind/Record/ABES-1_7b22c1856ee288153bcc6efb19141e54"/>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51914.json</id>
+    <title>EN-51914 — Influência do tempo de detenção hidráulica em um sistema UASB seguido de um reator biológico com fungos para tratar efluentes de indústria de castanha de caju</title>
+    <link href="https://oasisbr.ibict.br/vufind/Record/ABES-1_86215e75bb73f6e1780fa97cf3154876"/>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51913.json</id>
+    <title>EN-51913 — Cultivation of Pleurotus sajor-caju on banana stalk and Bahia grass based substrates</title>
+    <link href="https://oasisbr.ibict.br/vufind/Record/ABH-1_37a6b0d011ebb7fa7376768ba6f0b711"/>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51912.json</id>
+    <title>EN-51912 — Características físicas e mecânicas do endocarpo e da amêndoa da castanha de caju 'CCP 76' antes e após tratamento térmico</title>
+    <link href="https://oasisbr.ibict.br/vufind/Record/SBEA-1_14dcbfec71658175d74c8dfd2eccb2a2"/>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51911.json</id>
+    <title>EN-51911 — Efeito da umidificação, tratamento térmico e deformação sobre a decorticação da castanha de caju 'CCP-76' por meio de impacto único e direcionado</title>
+    <link href="https://oasisbr.ibict.br/vufind/Record/SBEA-1_793b48efcbd5fa6c8ff3288c90e0ea91"/>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51910.json</id>
+    <title>EN-51910 — Consumo, produção de leite e estresse térmico em vacas da raça Pardo-Suíça alimentadas com castanha de caju</title>
+    <link href="https://oasisbr.ibict.br/vufind/Record/UFMG-8_6892d52b6348590ee4fa9e089230cda8"/>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
+  </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51909.json</id>
     <title>EN-51909 — Avaliação dos parâmetros físico-químicos e viabilidade de cultura lática nativa com potencial probiótico em bebida vegetal fermentada adicionada de albúmen de coco verde como estabilizante</title>
@@ -583,125 +702,6 @@
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51827.json</id>
     <title>EN-51827 — Uso de monensina e óleos funcionais de mamona e caju em dietas com elevada proporção de concentrado fornecidas de forma abrupta para bovinos Nelore confinados</title>
     <link href="https://oasisbr.ibict.br/vufind/Record/USP_5f3325556bcbeb70bb830ec546d1d46f"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51826.json</id>
-    <title>EN-51826 — Efeito da monensina, da virginiamicina e dos óleos funcionais de mamona e caju em bovinos Nelore submetidos a mudança abrupta para dietas com elevado teor de concentrado</title>
-    <link href="https://oasisbr.ibict.br/vufind/Record/USP_05ab2067f5b158a46df11b166d578e37"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51825.json</id>
-    <title>EN-51825 — Métodos de redução da adstringência de pedúnculos de caju in natura e seus efeitos sobre a qualidade físico-química, nutricional e aromática</title>
-    <link href="https://oasisbr.ibict.br/vufind/Record/USP_aece952a877456ab1084c19a950dbb2b"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51824.json</id>
-    <title>EN-51824 — Utilização de cocultura de melanócitos e queratinócitos para avaliação da ação do líquido da castanha de caju (LCC) na pigmentação epidérmica</title>
-    <link href="https://oasisbr.ibict.br/vufind/Record/USP_aa26d7a1a9ef9a277b5564aa4f2bdfca"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51823.json</id>
-    <title>EN-51823 — Métodos de biologia molecular para a deteção de alergénios do caju (Anarcardium occidentable): avaliação do efeito da matriz e do processamento</title>
-    <link href="https://repositorio-aberto.up.pt/handle/10216/86943"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51822.json</id>
-    <title>EN-51822 — Avaliação técnica da substituição do filler calcário por cinza da casca da castanha de caju no concreto autoadensável</title>
-    <link href="https://doi.org/10.21814/ecum.4180"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51821.json</id>
-    <title>EN-51821 — Bioremediation of distillery effluent by Pleurotus sajor-caju : evaluation of the influence of pH in vinasse derived from molasses</title>
-    <link href="http://hdl.handle.net/1822/31921"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51820.json</id>
-    <title>EN-51820 — Estudo do comportamento térmico de resinas fenólicas à base de óleo da casca da castanha de caju (CNSL)</title>
-    <link href="http://hdl.handle.net/10362/117848"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51819.json</id>
-    <title>EN-51819 — Efeito do controle de pH sobre a descoloração de corantes em soluções aquosas utilizando lacases produzidas por Pleurotus sajor-caju PS-2001 em processo submerso</title>
-    <link href="http://hdl.handle.net/10183/92339"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51818.json</id>
-    <title>EN-51818 — CRESCIMENTO E PRODUÇÃO DE LACASES DE Pleurotus sajor-caju PS-2001 SOB DIFERENTES CONDIÇÕES DE pH EM BIORREATOR COM AGITAÇÃO MECÂNICA</title>
-    <link href="http://hdl.handle.net/10183/91920"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51817.json</id>
-    <title>EN-51817 — INFLUÊNCIA DO pH E DA TEMPERATURA SOBRE A DESCOLORAÇÃO DE CORANTES DE DIFERENTES GRUPOS CROMÓFOROS UTILIZANDO LACASES DE Pleurotus sajor-caju PS-2001</title>
-    <link href="http://hdl.handle.net/10183/63838"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51816.json</id>
-    <title>EN-51816 — INFLUÊNCIA DA CONCENTRAÇÃO DO MEDIADOR SIRINGALDAZINA SOBRE A DESCOLORAÇÃO DE CORANTES ANTRAQUINONA, AZO E TRIFENILMETANO POR LACASES DE Pleurotus sajor-caju PS-2001</title>
-    <link href="http://hdl.handle.net/10183/135992"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51815.json</id>
-    <title>EN-51815 — EFEITO DA TEMPERATURA SOBRE O CRESCIMENTO E A PRODUÇÃO DE LACASES EM CULTIVOS SUBMERSOS DE Pleurotus sajor-caju PS-2001 EM BIORREATOR AIRLIFT DE CIRCULAÇÃO INTERNA</title>
-    <link href="http://hdl.handle.net/10183/135990"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51814.json</id>
-    <title>EN-51814 — Comércio internacional : o impacto das exportações da castanha de caju para o desenvolvimento social e econômico da Guiné-Bissau : período 1990 – 2012</title>
-    <link href="http://hdl.handle.net/10183/116272"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51813.json</id>
-    <title>EN-51813 — Questões de Identidade e Distinção Social através do consumo de caranguejo, peixe e caju no litoral piauiense na primeira metade do século XX</title>
-    <link href="https://oasisbr.ibict.br/vufind/Record/UNESP-21_b673c33885b281805b0be443e508d0c5"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51812.json</id>
-    <title>EN-51812 — NO QUEBRA-QUEBRA DA CASTANHA: A PRECARIZAÇÃO DO TRABALHO NO PROCESSO DE BENEFICIAMENTO DA CASTANHA DE CAJU NO ESPAÇO AGRÁRIO NO AGRESTE SERGIPANO</title>
-    <link href="https://oasisbr.ibict.br/vufind/Record/UFS-13_00b6c3310c3450539b219b1de8ae5b3a"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51811.json</id>
-    <title>EN-51811 — Sistema educativa dos povos bantu de Angola: o caso do Dilongo no município de Samba-Caju, província do Cuanza-Norte</title>
-    <link href="https://repositorio.unilab.edu.br/jspui/handle/123456789/5726"/>
-    <updated>2026-11-30T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-51810.json</id>
-    <title>EN-51810 — Entre o mpam-pam e o cajueiro: as implicações da produção de caju para o cultivo de arroz mpam-pam como modo de vida dos Bijagó na Ilha de Sogá</title>
-    <link href="https://repositorio.unilab.edu.br/jspui/handle/123456789/4125"/>
     <updated>2026-11-30T00:00:00Z</updated>
     <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001, CO-0002</summary>
   </entry>

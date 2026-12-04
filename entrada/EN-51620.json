@@ -3,7 +3,8 @@
   "canal": "monitoramento e escavação",
   "ambiente": "AM-0022",
   "recortes": [
-    "RC-50013"
+    "RC-50013",
+    "RC-50025"
   ],
   "data_entrada": "2026-11-30",
   "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/SBMT-1_747009ac199c6ec553a46a76a77533fb",

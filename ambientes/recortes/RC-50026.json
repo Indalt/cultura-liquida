@@ -23,6 +23,7 @@
     "versao_regra": "recorte-0.3"
   },
   "faltas": [
-    "F-50014"
+    "F-50014",
+    "F-50025"
   ]
 }

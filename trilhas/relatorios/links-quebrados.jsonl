@@ -49,3 +49,15 @@
 {"data": "2026-12-03", "entrada": "EN-51483", "url": "http://repositorio.ipea.gov.br/handle/11058/5088", "detalhe": "RuntimeError: HTTP 502 no robots.txt de https://repositorio.ipea.gov.br: erro da fonte, nada pedido além dele", "versao": "links-0.1"}
 {"data": "2026-12-03", "entrada": "EN-51487", "url": "https://repositorio.inpa.gov.br/handle/1/22002", "detalhe": "HTTP 404", "versao": "links-0.1"}
 {"data": "2026-12-03", "entrada": "EN-51490", "url": "https://repositorio.inpa.gov.br/handle/1/13380", "detalhe": "HTTP 404", "versao": "links-0.1"}
+{"data": "2026-12-04", "entrada": "EN-0005", "url": "http://dspace.sti.ufcg.edu.br:8080/jspui/handle/riufcg/10986", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-04", "entrada": "EN-0006", "url": "http://www.repositorio.ufc.br/handle/riufc/14907", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-04", "entrada": "EN-0007", "url": "http://www.repositorio.ufc.br/handle/riufc/39545", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-04", "entrada": "EN-0010", "url": "http://www.repositorio.ufc.br/handle/riufc/39579", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-04", "entrada": "EN-0011", "url": "http://www.repositorio.ufc.br/handle/riufc/63725", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-04", "entrada": "EN-0013", "url": "http://repositorio.ufc.br/handle/riufc/82075", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-04", "entrada": "EN-0014", "url": "http://www.repositorio.ufc.br/handle/riufc/8481", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-04", "entrada": "EN-0015", "url": "http://www.repositorio.ufc.br/handle/riufc/52846", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-04", "entrada": "EN-0018", "url": "http://www.locus.ufv.br/handle/123456789/8350", "detalhe": "HTTP 404", "versao": "links-0.1"}
+{"data": "2026-12-04", "entrada": "EN-0019", "url": "http://www.repositorio.ufc.br/handle/riufc/22809", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-04", "entrada": "EN-0020", "url": "http://repositorio.ufc.br/handle/riufc/78714", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-04", "entrada": "EN-0023", "url": "http://www.repositorio.ufc.br/handle/riufc/45798", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
