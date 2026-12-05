@@ -4,10 +4,10 @@
   "consulta": "CO-0002",
   "periodo": "todo",
   "modo": "termo",
-  "cursor": 13,
+  "cursor": 14,
   "total_informado": 1450,
-  "total_visto": 1200,
-  "saturacao": "saturada: a página 2 repete a anterior: a fonte não entrega além de 1200 de 1450; janela dividida em 1900-1963 e 1964-2026",
+  "total_visto": 1300,
+  "saturacao": "saturada: a página 2 repete a anterior: a fonte não entrega além de 1300 de 1450; janela dividida em 1900-1963 e 1964-2026",
   "erros": [
     "a página 11 repete a anterior: a fonte não entrega além de 1000 de 1441",
     "a página 2 repete a anterior: a fonte não entrega além de 1100 de 1431",
@@ -16,7 +16,8 @@
     "a página 2 repete a anterior: a fonte não entrega além de 1400 de 1433",
     "a página 11 repete a anterior: a fonte não entrega além de 1000 de 1450",
     "a página 2 repete a anterior: a fonte não entrega além de 1100 de 1450",
-    "a página 2 repete a anterior: a fonte não entrega além de 1200 de 1450"
+    "a página 2 repete a anterior: a fonte não entrega além de 1200 de 1450",
+    "a página 2 repete a anterior: a fonte não entrega além de 1300 de 1450"
   ],
   "proxima_acao": "não conta como pegada: valem os Recortes da janela dividida",
   "teto": {
@@ -24,7 +25,7 @@
     "divisoes_janela": 4
   },
   "estado": "aberto",
-  "data": "2026-12-03",
+  "data": "2026-12-05",
   "origem_registro": {
     "criado_por": "scripts/recorte.py",
     "data": "2026-10-24",

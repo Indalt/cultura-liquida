@@ -61,3 +61,11 @@
 {"data": "2026-12-04", "entrada": "EN-0019", "url": "http://www.repositorio.ufc.br/handle/riufc/22809", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
 {"data": "2026-12-04", "entrada": "EN-0020", "url": "http://repositorio.ufc.br/handle/riufc/78714", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
 {"data": "2026-12-04", "entrada": "EN-0023", "url": "http://www.repositorio.ufc.br/handle/riufc/45798", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-05", "entrada": "EN-0027", "url": "http://www.repositorio.ufc.br/handle/riufc/9237", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-05", "entrada": "EN-0032", "url": "http://www.repositorio.ufc.br/handle/riufc/66550", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-05", "entrada": "EN-0033", "url": "http://www.repositorio.ufc.br/handle/riufc/65376", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-05", "entrada": "EN-0038", "url": "http://dspace.sti.ufcg.edu.br:8080/jspui/handle/riufcg/10975", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-05", "entrada": "EN-0039", "url": "http://dspace.sti.ufcg.edu.br:8080/jspui/handle/riufcg/2459", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-05", "entrada": "EN-0040", "url": "http://www.repositorio.ufc.br/handle/riufc/57569", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-05", "entrada": "EN-0043", "url": "http://www.repositorio.ufc.br/handle/riufc/16957", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-05", "entrada": "EN-0047", "url": "https://rima.ufrrj.br/jspui/handle/20.500.14407/20015", "detalhe": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>", "versao": "links-0.1"}
