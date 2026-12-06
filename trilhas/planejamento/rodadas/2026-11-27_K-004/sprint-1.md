@@ -187,6 +187,21 @@ Formato de cada ponto:
 - **Volta seguinte:** "acordo" ou novo apontamento.
 - **Estado:** em troca, acordo (corrigido no commit X) ou a Vicente.
 
+### Volta 1 (06/12/2026 — Antigravity, Gemini 4 Hydrogen, esforço médio; tokens não medidos pelo harness)
+
+**Resumo da conferência (sem apontamentos em O1 e O2):**
+- **O1:** commit `8559357` alterou apenas `scripts/trava_testes.py:65-67` (ordenação sem caixa + comentário de 1 linha); `trava_testes.py` passa em ordem (`281` casos: 275 originais + 6 de `montar_programa.py`); `trilhas/logs/2026-11-27_portao-rotina.jsonl` (commit `abe59dd`) registra `"portao-camada1-0.1: passa"`.
+- **O2:** `trilhas/decisoes/D-062.json` válido (`scripts/validar.py decisao`: PASSA), traz a essência confirmada por Vicente (`falas 3 a 8`), linha de essência em `AGENTS.md`, e sem exceção nova às regras (D-061, item 5).
+- **O3 (conferência geral):** todas as 89 `PR-nnnn` citadas em `campo_de_acao/aulas-cajuina/programa.json` conferidas contra `acervo/proposicoes/PR-nnnn.json` (fiéis ao valor, grau em palavras simples condizente com `mu`/`lambda`, sem nomes de praticantes nem detalhe ritual de povo nomeado, sem códigos/termos do sistema no texto visível das aulas e do kit, `nota-do-educador.md` com `Cuidados`, Faltas e `Carimbo` em `1-aula/`, `3-aulas/` e `5-aulas/`). `montar_programa.py conferir` (`montar-programa-0.2: PASSA`) e `procurar_dado_pessoal.py --git` (`0` ocorrências em `6433` arquivos). O ajuste em `campo_de_acao/aulas-cajuina/blocos/saber.md:22` (`"os cartões das duas primeiras partes"`, onde há 8 cartões) procede.
+
+**Apontamentos:**
+- **A1:** `campo_de_acao/aulas-cajuina/blocos/abertura-curta.md:8` (refletido em `campo_de_acao/aulas-cajuina/1-aula/aula-1.md:14`). O texto diz `"O programa completo vem logo em seguida, no panorama."`, mas `panorama` (`1-aula/aula-1.md:31`) afirma `"É um passeio: cada tema aparece com uma ou duas frases, não com o estudo todo."` e `kit.md:15` diz `"É um passeio; só estes três blocos entram. Ficam fora todos os outros temas."` (o programa completo só aparece na montagem de 5 aulas). **Proposta:** ajustar `abertura-curta.md:8` para dizer que o panorama traz um passeio pelos quatro olhares da bebida (e não o programa completo) e remontar `1-aula/`.
+  - **Estado:** em troca
+- **A2:** `campo_de_acao/aulas-cajuina/programa.json:8-9` (refletido no carimbo de `nota-do-educador.md` em `1-aula/`, `3-aulas/` e `5-aulas/`). O carimbo ainda traz `"data": "2026-11-28"` e `"como_citar"` com `"rascunho de 28/11/2026"`, apesar da reescrita dos 14 blocos pela D-064 em `03/12/2026` (commit `995b39a3`). **Proposta:** avaliar atualizar a data do carimbo para `2026-12-03` e remontar as saídas.
+  - **Estado:** em troca
+- **A3:** `trilhas/planejamento/rodadas/2026-11-27_K-004/sprint-1.md:141`. A linha da Seção 5 diz `"Os 30 insumos, em 9 módulos"`, mas lista 32 IDs (`91` e `131` do K-126 encerrado foram somados aos 30 em M4). Nada do que falta entrou no sprint sem interagir. **Proposta:** explicitar `"30 + 2 (91 e 131)"` na linha 141, se julgarem útil para evitar dúvida de contagem.
+  - **Estado:** em troca
+
 ## 9. Alcance (D-030)
 - **Olhado em 27/11:**
   - `RETOMAR.md`, `reuniao.md`, `saida-K-004.md`;
