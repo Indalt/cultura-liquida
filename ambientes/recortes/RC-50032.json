@@ -1,0 +1,28 @@
+{
+  "id": "RC-50032",
+  "ambiente": "AM-0022",
+  "consulta": "CO-0002",
+  "periodo": "2020-2026",
+  "modo": "termo",
+  "cursor": 2,
+  "total_informado": 4158,
+  "total_visto": 100,
+  "saturacao": "não exaurido: 100 de 4158 visto(s)",
+  "erros": [],
+  "proxima_acao": "retomar do cursor 2 com teto novo",
+  "teto": {
+    "chamadas": 120,
+    "divisoes_janela": 0
+  },
+  "estado": "interrompido por teto",
+  "data": "2026-12-07",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-07",
+    "execucao": "EX-50063",
+    "versao_regra": "recorte-0.3"
+  },
+  "faltas": [
+    "F-50031"
+  ]
+}

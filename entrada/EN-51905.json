@@ -3,7 +3,8 @@
   "canal": "monitoramento e escavação",
   "ambiente": "AM-0022",
   "recortes": [
-    "RC-50027"
+    "RC-50027",
+    "RC-50031"
   ],
   "data_entrada": "2026-12-03",
   "url_ou_arquivo": "http://repositorio.ufc.br/handle/riufc/85631",

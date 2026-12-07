@@ -1,0 +1,37 @@
+{
+  "id": "EN-51957",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-07",
+  "url_ou_arquivo": "https://repositorio.ufersa.edu.br/handle/prefix/9355",
+  "identificador": "AM-0022:repositorio.ufersa.edu.br/handle/prefix/9355",
+  "titulo": "Aplicação do controle estatístico de qualidade na umidade da castanha em uma indústria do RN: um estudo de caso",
+  "ano": "2021",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…observar e compreender algumas análises de controle da qualidade de uma indústria de beneficiamento de castanhas de caju localizada na região agreste do Rio Grande do Norte. Tendo isto em vista, foi realizado a aplicação do gráfico de…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-07",
+    "execucao": "EX-50063",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

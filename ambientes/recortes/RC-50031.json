@@ -1,0 +1,28 @@
+{
+  "id": "RC-50031",
+  "ambiente": "AM-0022",
+  "consulta": "CO-0002",
+  "periodo": "2012-2019",
+  "modo": "termo",
+  "cursor": 3,
+  "total_informado": 1695,
+  "total_visto": 200,
+  "saturacao": "não exaurido: 200 de 1695 visto(s)",
+  "erros": [],
+  "proxima_acao": "retomar do cursor 3 com teto novo",
+  "teto": {
+    "chamadas": 120,
+    "divisoes_janela": 0
+  },
+  "estado": "interrompido por teto",
+  "data": "2026-12-07",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-07",
+    "execucao": "EX-50063",
+    "versao_regra": "recorte-0.3"
+  },
+  "faltas": [
+    "F-50030"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "EN-51958",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-07",
+  "url_ou_arquivo": "https://doi.org/10.1016/j.lwt.2020.109291",
+  "identificador": "doi:10.1016/j.lwt.2020.109291",
+  "titulo": "Cashew wine and volatile compounds produced during fermentation by non-Saccharomyces and Saccharomyces yeast",
+  "ano": "2020",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…como um novo produto no mercado de bebidas. Neste estudo foi avaliada a capacidade de fermentação do suco de caju de cepas não-Saccharomyces previamente isoladas de frutas tropicais e Saccharomyces, bem como a produção de…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-07",
+    "execucao": "EX-50063",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

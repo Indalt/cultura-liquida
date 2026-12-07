@@ -1,0 +1,37 @@
+{
+  "id": "EN-51946",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-07",
+  "url_ou_arquivo": "https://repositorio.ufpb.br/jspui/handle/123456789/22164",
+  "identificador": "AM-0022:repositorio.ufpb.br/handle/123456789/22164",
+  "titulo": "Dinâmica interanual(2001-2020) da cajucultura no município de Jacaraú-Paraíba",
+  "ano": "2021",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…pelo seu potencial de geração de emprego e renda. No estado da Paraíba, sétimo maior produtor de castanha de caju do Brasil, um município de destaque na cajucultura é Jacaraú, conhecido regionalmente por suaprodução de castanha de…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-07",
+    "execucao": "EX-50063",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}
