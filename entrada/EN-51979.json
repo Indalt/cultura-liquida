@@ -1,0 +1,36 @@
+{
+  "id": "EN-51979",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-08",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/USP-2_2e01c28e6b0505da1debd73b2f07d37b",
+  "identificador": "AM-0022:USP-2_2e01c28e6b0505da1debd73b2f07d37b",
+  "titulo": "Avaliação do índice de peróxidos de amêndoas de castanhas de caju com revestimento ativo à base de amido de semente de jaca",
+  "ano": "2017",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no título (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-08",
+    "execucao": "EX-50065",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

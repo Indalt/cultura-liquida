@@ -1,0 +1,36 @@
+{
+  "id": "EN-52007",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-08",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UFG-34_38fa1fa738619fae2019540fc3c1ed8e",
+  "identificador": "AM-0022:UFG-34_38fa1fa738619fae2019540fc3c1ed8e",
+  "titulo": "PRODUÇÃO DE MUDAS DE CAJU (Anacardium occidentale L.) SOB APLICAÇÃO DE BIOFERTILIZANTE EM DOIS VOLUMES DE SUBSTRATOS. DOI: 10.5216/teri.v5i2.38735",
+  "ano": "2015",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no título (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-08",
+    "execucao": "EX-50065",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

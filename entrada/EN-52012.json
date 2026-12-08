@@ -1,0 +1,37 @@
+{
+  "id": "EN-52012",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-08",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/USP_baf16437ebeaded970670b4378fa77a3",
+  "identificador": "AM-0022:USP_baf16437ebeaded970670b4378fa77a3",
+  "titulo": "Desenvolvimento e avaliação de eficácia de formulações fotoprotetoras para a pele oleosa contendo extrato de Anacardium occidentale",
+  "ano": "2012",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…cosméticos adequados e que proporcionem benefícios específicos a esse tipo de pele. Nesse contexto, o extrato de caju (Anacardium occidentale), devido a sua rica composição, apresenta propriedades que podem promover benefícios para os…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-08",
+    "execucao": "EX-50065",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

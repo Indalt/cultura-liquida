@@ -1,0 +1,37 @@
+{
+  "id": "EN-52040",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-08",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UECE-0_da27e2b64012ba0a21930979a8ceda6b",
+  "identificador": "AM-0022:UECE-0_da27e2b64012ba0a21930979a8ceda6b",
+  "titulo": "A cajucultura como fonte de renda para a maioria dos agricultores associados: estudo de caso na Associação Nossa Senhora de Fátima, Lagoa da Telha, Palhano  CE",
+  "ano": "2023",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…da Telha, zona rural do município de Palhano  CE. Como objetivo geral, identificar as contribuições do cultivo do caju e produção de seus derivados para a complementação da renda familiar dos sócios da Associação Nossa Senhora de…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-08",
+    "execucao": "EX-50065",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

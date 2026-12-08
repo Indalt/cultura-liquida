@@ -81,3 +81,5 @@
 {"data": "2026-12-06", "entrada": "EN-0074", "url": "https://rima.ufrrj.br/jspui/handle/20.500.14407/11152", "detalhe": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>", "versao": "links-0.1"}
 {"data": "2026-12-06", "entrada": "EN-0084", "url": "https://bdtd.ibict.br/vufind/Record/UECE-0_90035923b21c6bf132a85b7a1b16119b", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
 {"data": "2026-12-06", "entrada": "EN-0085", "url": "https://bdtd.ibict.br/vufind/Record/UECE-0_eeecd39a399fc666ffbf5a531d62fd74", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-08", "entrada": "EN-0656", "url": "http://hdl.handle.net/11612/6789", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-08", "entrada": "EN-0666", "url": "http://repositorio.ital.sp.gov.br/jspui/handle/123456789/519", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}

@@ -1,0 +1,36 @@
+{
+  "id": "EN-51980",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-08",
+  "url_ou_arquivo": "https://doi.org/10.11606/T.11.2017.tde-29092017-153306",
+  "identificador": "doi:10.11606/t.11.2017.tde-29092017-153306",
+  "titulo": "Métodos de redução da adstringência de pedúnculos de caju in natura e seus efeitos sobre a qualidade físico-química, nutricional e aromática",
+  "ano": "2017",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no título (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-08",
+    "execucao": "EX-50065",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}
