@@ -1,5 +1,10 @@
 # RETOMAR — reunião do K-004 (D-046, D-061)
 
+**Bastão (D-060, 10/12/2026, Claude Code, Sprint 2 preparado):** cartões em `Fazendo`: **K-121** e **K-004**.
+- **Feito (Claude Code em Opus 5.5, médio; sem agentes, só leitura):** `trilhas/planejamento/rodadas/2026-11-27_K-004/sprint-2.md`, a coleta verificada (D-062, item 2): O1 o [ABERTO] da D-058 decidido; O2 a fila pronta para liberar a leitura; O3 a leitura das 2.544 Entradas em bruto na rotina do Claude (o avaliador propõe, o auditor relê, o portão decide; D-056, nos tetos da D-050). Backlog isolado na seção 5; prompts na seção 10.
+- **Estado:** preparado, **não executar**: Vicente pediu só o preparo (10/12). Em aberto com ele: a aprovação e o prazo (seção 7).
+- **Próximo:** com o pedido de Vicente, o Prompt 1 do `sprint-2.md` (Claude Code, Opus 5.5, médio). A leitura das aulas do K-121 segue com ele.
+
 **Bastão (D-060, 10/12/2026, Claude Code, resposta à Volta 1 da auditoria — Prompt 5):** cartões em `Fazendo`: **K-121** e **K-004**.
 - **Feito (Claude Code em Opus 5.5, médio; sem agentes):** `git pull --rebase` (o commit da Volta 1, de 06/12, não tinha subido; foi reaplicado sobre as rotinas de 04 a 09/12 e enviado agora). Respostas na seção 8 de `sprint-1.md`: **A1** concordo (`abertura-curta.md:8` diz "passeio pelos quatro lados", não "programa completo"); **A2** concordo, com a data `2026-12-10` em vez de `2026-12-03`, porque a correção do A1 mudou o texto hoje (dito no ponto; reabre se a Antigravity preferir outra leitura); **A3** concordo (`sprint-1.md:141`: os 30 mais o 91 e o 131 do K-126). Corrigidos, `montar_programa.py conferir` PASSA, `1-aula/`, `3-aulas/` e `5-aulas/` remontadas (o PDF fora do Git não foi refeito), `procurar_dado_pessoal.py --git` sem ocorrência. Os três pontos com estado final: **fim do serviço do primeiro momento do K-004 (auditoria do Sprint 1)**.
 - **Rotina diária:** verde em 07, 08 e 10/12; as vermelhas de 02 a 06/12 foram erro de fonte (AM-0021 HTTP 400; AM-0022 `recorte.py` código 1), com o portão passando todo dia. O M1 e o código 1 recorrente do AM-0022 seguem no backlog.
