@@ -1,0 +1,483 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Início — 5 Polos | Saberes Vivos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#3E411D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#555832',
+        'light-on-primary-container': '#CBCE9E',
+        'light-secondary': '#88503A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEB59A',
+        'light-on-secondary-container': '#7A442F',
+        'light-tertiary': '#695E2B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B9AB70',
+        'light-on-tertiary-container': '#493F0F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FCF9F3',
+        'light-surface-dim': '#DDDAD4',
+        'light-surface-bright': '#FCF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3ED',
+        'light-surface-container': '#F1EDE8',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E5E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#E5E3D5',
+        'light-on-surface-variant': '#47473D',
+        'light-outline': '#78786C',
+        'light-outline-variant': '#C9C7B9',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F4F0EA',
+        'light-inverse-primary': '#C7CA9A',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#C7CA9A',
+        'dark-on-primary': '#303310',
+        'dark-primary-container': '#555832',
+        'dark-on-primary-container': '#CBCE9E',
+        'dark-secondary': '#FEB59A',
+        'dark-on-secondary': '#502411',
+        'dark-secondary-container': '#6C3925',
+        'dark-on-secondary-container': '#EBA48A',
+        'dark-tertiary': '#D5C789',
+        'dark-on-tertiary': '#393002',
+        'dark-tertiary-container': '#B9AB70',
+        'dark-on-tertiary-container': '#493F0F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E5E2DC',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#141310',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0E0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2A2A26',
+        'dark-surface-container-highest': '#353531',
+        'dark-on-surface': '#E5E2DC',
+        'dark-surface-variant': '#47473D',
+        'dark-on-surface-variant': '#C9C7B9',
+        'dark-outline': '#929185',
+        'dark-outline-variant': '#47473D',
+        'dark-inverse-surface': '#E5E2DC',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#5E613A',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"DynaPuff"', 'sans-serif'],
+        'headline': ['"DynaPuff"', 'sans-serif'],
+        'title': ['"Varela Round"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;600&amp;family=Source+Code+Pro:wght@500&amp;family=Varela+Round&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col gap-gutter-lg p-page-margin pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Cabeçalho do aplicativo -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">ATLAS VIVO • 27 SISTEMAS</span>
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">Saberes Vivos</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Escolha um polo ou uma base para explorar.</p>
+      </div>
+      <div class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0" aria-hidden="true">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">public</span>
+      </div>
+    </header>
+
+    <!-- Seletor dos 5 Polos -->
+    <section aria-label="Polos geográficos e temáticos" class="flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-1" role="tablist" aria-label="Filtrar por polo">
+        <button type="button" data-pole="polo-1" class="pole-chip shrink-0 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-body text-label-lg transition-colors duration-state-change ease-state-change" aria-pressed="true">
+          <span data-design-text-token="label-lg">Polo I</span>
+        </button>
+        <button type="button" data-pole="polo-2" class="pole-chip shrink-0 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" aria-pressed="false">
+          <span data-design-text-token="label-lg">Polo II</span>
+        </button>
+        <button type="button" data-pole="polo-3" class="pole-chip shrink-0 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" aria-pressed="false">
+          <span data-design-text-token="label-lg">Polo III</span>
+        </button>
+        <button type="button" data-pole="polo-4" class="pole-chip shrink-0 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" aria-pressed="false">
+          <span data-design-text-token="label-lg">Polo IV</span>
+        </button>
+        <button type="button" data-pole="polo-5" class="pole-chip shrink-0 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" aria-pressed="false">
+          <span data-design-text-token="label-lg">Polo V</span>
+        </button>
+      </div>
+
+      <!-- Resumo do Polo ativo -->
+      <article class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+        <span id="pole-eyebrow" class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">POLO I • AMÉRICA LATINA &amp; ÁFRICA</span>
+        <h2 id="pole-title" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Matriarcados, Alimento Líquido &amp; Resistência</h2>
+        <p id="pole-desc" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Sistemas #01 a #13 guiados por mulheres produtoras, rodas comunitárias e saberes da terra.</p>
+      </article>
+    </section>
+
+    <!-- Lista de sistemas do Polo ativo -->
+    <section aria-label="Sistemas do polo selecionado" class="flex flex-col gap-gutter-md">
+      <div id="systems-list" class="flex flex-col gap-gutter-sm">
+        <!-- #01 Cauim (Pronto) -->
+        <a href="../cauim-01/Cauim01.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB60BICMqN_pCpt3h8GT-SWv9eucAsvK2hUo1gTHABbi2695q-bh9iLCV9S50SjAOgR4o1cnNUlnLVCgKAFs5um8bLAsjcMrLTom3dL--Mi9e9aS98B8WdSqqughiGF1wtEfoCylPPKE3Ju_bQ1GrjEbVNqIsqUvUtypPmsu1CV3MmmZWD7eZ_Mhd9eK4WZ8tcb71dvDTCFMNOLl41QqI9DJPDAO5PM1llTPWLF4K___1P2ZMyJGobOeJs" alt="Pote de cauim" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-light-surface-container">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">#01 • AMAZÔNIA</span>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Cauim</h3>
+            </div>
+          </div>
+          <span class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg shrink-0" data-design-text-token="label-lg">Abrir</span>
+        </a>
+
+        <!-- #02 Cachaça (Pronto) -->
+        <a href="../cachaca-02/Cachaca02.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkrW87FHpg36J3KSx9Nb7wse9VVP9eEe64c5qsheHldlNsinCNy8EgPuYq-CO8_oqH0p-SFpZCaiFtT0WAUEI2oc_Dz9bjy4Z0BEdHAECDk2mDLRYyMl_9vPyJcXjGfr3Z55S-_7HLsuP7P6NtTm7cYaAbt32E5nUm1rtJD7bb3AkNn9ZQeQHBXp9t7M-sILzHniUfj9tyzCS0S5dENPYSL4SM2G-wJt1mtaFYheK1OtiwRiHiTk-y07PxHR471Ifv_g" alt="Alambique de cachaça" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-light-surface-container">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">#02 • BRASIL</span>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Cachaça de Alambique</h3>
+            </div>
+          </div>
+          <span class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg shrink-0" data-design-text-token="label-lg">Abrir</span>
+        </a>
+
+        <!-- #03 Cajuína (Pronto) -->
+        <a href="../cajuina-03/Cajuina03.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLpZWa_ayNVVZ5Z1Ub8mSb9jAOaP_q67I9N9XWg4eE-GYgV4vSsyEk2lmPiV80vmsJufokFRtZSWerDb7d6qVeHtT7gZdpM_TxLj9lHAgG8z06B-bSv0ukiNjqh5fZZoQtDJh-gPoN_NwbDW-A-gc_kZqFnLoBCgELQWPZeWnUw48Rs9gYBrN1FFii3gKqnbgqfFuthO2f_dq-mD9Q3inspGlE7BxosdgCgcxqxW0mUkk0h96kS7KuzLm50W80k_-O" alt="Garrafas de cajuína" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-light-surface-container">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">#03 • PIAUÍ E CEARÁ</span>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Cajuína</h3>
+            </div>
+          </div>
+          <span class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg shrink-0" data-design-text-token="label-lg">Abrir</span>
+        </a>
+
+        <!-- #04 Chimarrão e Tereré (Pronto) -->
+        <a href="../chimarrao-04/Chimarrao04.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDS--AP0BXBgtfna0vVBOjh-ziE5ecApRyoN5A90641SGeqrgUIhxOlE4kT6g3wbsKCOUYLi0y1A4oEY9apu9NZLDbyybOgZCNT3hqHgkPpO8HV2zGRIYWZXpNfw4lUk4VVGcUVdIRvt3V_uQKInxABUJ_73AR7Mx0jSc6PuxsPdm9sbqXADvujSx8QMURCI5lbsdLsWkPDJ7QcKFB-NkFm014FiOolFXlHMoo4Co0zN3LJXRBohLI-hBBw-V2zIQ" alt="Cuia de chimarrão e guampa" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-light-surface-container">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">#04 • CONE SUL</span>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Chimarrão e Tereré</h3>
+            </div>
+          </div>
+          <span class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg shrink-0" data-design-text-token="label-lg">Abrir</span>
+        </a>
+
+        <!-- #05 Aluá (Pronto) -->
+        <a href="../alua-05/Alua05.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAau5YEKEeFXjJ8EqFTK7XfR6XKBGZkgBiPI74ofYxpHJSAoJeQ469XNYI-V5XwjJJ3eYbSTEo9haywpqTsCchVCjgYB3-rNIS-3-6MGO2YgENSmmNinLhRO1CJeLTtBcDymv17l8TCgHKNg04fAJEiwM0ysFr6Ypg4KQSug45HqRmekqsC-AukKbiwbzMuTNq64cgYZp-AljlY6yzTmammpMjdaBYuDHGT0spTHxSxg7mb6KjYbbdzhsu5iTU" alt="Pote de aluá" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-light-surface-container">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">#05 • NORDESTE</span>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Aluá Afro-Indígena</h3>
+            </div>
+          </div>
+          <span class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg shrink-0" data-design-text-token="label-lg">Abrir</span>
+        </a>
+
+        <!-- #07 Pulque, Pozol e Tejate -->
+        <a href="../pulque-07/Pulque07.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4hu4ArL5rCQ3x1K0cbOL15hzXC-3cFmp-fgaI6hOF3bhyhhr5D2Kv93hnzN8TB-K2ghC30NoSMqJlU_a7BkHM4n1FJNgCJ3DgpLgLHilf-Q_Mma-gcz-TMGmCB5Cfz4UgnE8-pfdipsJBguxpdIGMV7OP3uV5Py5kRnuwOmg3pL1ragJrdXQiWEnnWrLcLAlabmDHXZcv_cwN9kuEix2iJfa0U0rPfvJY2VJps0Xz_blV6Af_1hDUt6Wnkxcdsg" alt="Pulque e Tejate" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-light-surface-container">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">#07 • MÉXICO</span>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Pulque, Pozol e Tejate</h3>
+            </div>
+          </div>
+          <span class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg shrink-0" data-design-text-token="label-lg">Abrir</span>
+        </a>
+
+        <!-- #08 Mezcal -->
+        <a href="../mezcal-08/Mezcal08.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSCUKpeHWLaBpBE2XQHHFTZ4vNr3CM_XTW25XhX7Qv8K3el_Do0J0ZHVozKFhjfIfR9JqHv-qPW47p7g7DRAsf6mpD-RJvSVxyxbxTc7MdqeaSjUqYijtSTKymS6v3zOVHPkGaN9eROT_FnbWmo1OLlP-DP3QjPSOSGfdEOFW7PTMDMqiBRHwX6uYghrhRjPasQmM1Qprfp2hEplPjhnJiR4ZIvRFCsuKuPOOgQ1EyBjDIqRNHyZEeO4jub5qEuEg" alt="Mezcal Artesanal" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-light-surface-container">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">#08 • OAXACA</span>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Mezcal Artesanal</h3>
+            </div>
+          </div>
+          <span class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg shrink-0" data-design-text-token="label-lg">Abrir</span>
+        </a>
+
+        <!-- #09 Chicha -->
+        <a href="../chicha-09/Chicha09.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrANQbTQdhUF_FkfxImYwIUHFVqlRYc7_kDTrc813oPnqtyCngeTPgF8oKL4WTcx6dlIB7pkyMimtgEJ4ip-jZHgmBnS3QMQpybzTVyGYwrmfv5xfQS5NubVE5RyBZmi7G1Ydlb_RN19Iks2nmxbVF_nzQR2o96-lnG_9YSzRKYXYoo3CuXXWqAh6xvA6qb0fjnNN3rjzqPDaHqcaBDTDWAD0-cq5Q1BOBooJNa9mldEWHtoTY_kggKTO-0S-zZEuXfo" alt="Chicha e Picanterías" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-light-surface-container">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">#09 • ANDES</span>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Chicha e Picanterías</h3>
+            </div>
+          </div>
+          <span class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg shrink-0" data-design-text-token="label-lg">Abrir</span>
+        </a>
+
+        <!-- #10 Viche -->
+        <a href="../viche-10/Viche10.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYx1IelAhJStH2xi_iH68QodXNBerLKAfq9o8q5NnK-8Ew8V_2p2aN30DiiU5XjDFacMpyOWCrmxl6U-Z_Z9Mal5Qd9cZTzNxX2IMf8nDeZFgynQATJt7lLZuraTl3efHv65-lZ8-hP11QTtDllzfAfn2maTW_CZ6wkPuyhf3xUnBPkh62HirGTtxBiesSTteaR2_J10OW2B4GLe5IUb6X5lVm_RT4slhVF9n1DmkB_RkJsXs541e8_TU" alt="Viche do Pacífico" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-light-surface-container">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">#10 • PACÍFICO</span>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Viche / Biche</h3>
+            </div>
+          </div>
+          <span class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg shrink-0" data-design-text-token="label-lg">Abrir</span>
+        </a>
+
+        <!-- #11 Dolo e Pito -->
+        <a href="../dolo-11/Dolo11.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDICbFyUblwNVDKAML_WwieM9cMkCnIJ1DF_YuPL-M9_p-H_3SIOuB-BoF1ERlUN2Gu1qLHmmNCjKTiUt-_Jt8-yU2NNwhOm_f3WzOKhV1rMwpmB4FV1k_sC2hgmqOpxXzK6VAr7Zw_eEtsLIb0fpkSMTeCVcTAPyHhsvIAVWdXoNS8ddBglHbdmeDBFIo9_ZMxTbW4-EPBlag2FoSyf_n5Sz-F-wqBjHupCO40ZfwSooNrCDnRveQ36nPA4LE" alt="Dolo e Pito" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-light-surface-container">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">#11 • ÁFRICA OCIDENTAL</span>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Dolo e Pito</h3>
+            </div>
+          </div>
+          <span class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg shrink-0" data-design-text-token="label-lg">Abrir</span>
+        </a>
+
+        <!-- #12 Buna e Tella -->
+        <a href="../buna-12/Buna12.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAIVv7EQzFqgm5ElricX26K3YDf6UvAsyCOHPSrx-yqUvZv3N0gzfsGKDpxFMv71T79QE_-AN_XgH_aBWUpMmIqZF0KWXrI3V7kkufN3rFVcIDy5fx0LntKTtRWQcLgX24IZrGG3UkY6L32js2m9KZ75h2fPD3WwRr9wI98O923r0y2kB6tXbgZbUTvb9AM_0Bk-Stl1WpMMYyR3ikNMHR5WYON-To2R1PCNAq6Xwi6690RLdrn4NP0nAMwEUSAAA" alt="Buna e Tella" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-light-surface-container">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">#12 • ETIÓPIA</span>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Buna e Tella</h3>
+            </div>
+          </div>
+          <span class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg shrink-0" data-design-text-token="label-lg">Abrir</span>
+        </a>
+
+        <!-- #13 Mursik -->
+        <a href="../mursik-13/Mursik13.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbmg1tN1erRI6poT2dzPit4FFMH7GaiNFww7uHsD4s5z-U-Np03CJm73oWXpYIrhqvR-I82vH8kLmHjNzY5_tkCVpg7l1DVfZaV0XV5ByLwiHec7pWzPfg3jpLbGcB0-VXDZb09kdpB8qPXC9E_PAn5J63xZ3tyr12jdD8g4Yb2meLN745Fu3yxBPmHiiFW9tsavZ5c-o8sfDWPCFcETWfPN4PUPQ8LSilALgxvNTIf77bHfjNwDYJSaP43UiD" alt="Mursik" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-light-surface-container">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">#13 • QUÊNIA</span>
+              <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Mursik</h3>
+            </div>
+          </div>
+          <span class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg shrink-0" data-design-text-token="label-lg">Abrir</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Navegação inferior compartilhada -->
+  <nav aria-label="Navegação principal" class="fixed bottom-0 inset-x-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant">
+    <div class="max-w-md mx-auto grid grid-cols-4 gap-gutter-xs p-gutter-sm">
+      <a href="../atlas-home/AtlasHome.html" aria-current="page" class="rounded-DEFAULT bg-light-primary text-light-on-primary py-gutter-sm px-gutter-xs flex flex-col items-center justify-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Polos</span>
+      </a>
+      <a href="../pictogramas-mudos/PictogramasMudos.html" class="rounded-DEFAULT text-light-on-surface-variant py-gutter-sm px-gutter-xs flex flex-col items-center justify-center gap-gutter-xs hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">gesture</span>
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Sinais</span>
+      </a>
+      <a href="../forcas-externas/ForcasExternas.html" class="rounded-DEFAULT text-light-on-surface-variant py-gutter-sm px-gutter-xs flex flex-col items-center justify-center gap-gutter-xs hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">gavel</span>
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Forças</span>
+      </a>
+      <a href="../arquitetura-camadas/ArquiteturaCamadas.html" class="rounded-DEFAULT text-light-on-surface-variant py-gutter-sm px-gutter-xs flex flex-col items-center justify-center gap-gutter-xs hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Camadas</span>
+      </a>
+    </div>
+  </nav>
+
+  <script data-stitch-original-script="4d88a1eaa7c79d80===../../images/cauim_pote_vivo.jpg|||43ff8350df31e168===../../images/cachaca_alambique_cobre.jpg|||a70a9abea25fe9dc===../../images/cajuina_garrafas_ambar.jpg|||44453d094bb702b2===../../images/chimarrao_cuia_guampa.jpg|||452bcf4e9b8925e5===../../images/alua_pote_frisante.jpg|||3d63c2c76e9c5c7b===../../images/pulque_scene_tinacal.jpg|||94f76b028215660a===../../images/mezcal_scene_palenque.jpg|||9456542fa8061b35===../../images/chicha_scene_picanteria.jpg|||6af07c0003194ed4===../../images/viche_scene_rio.jpg|||8874462f5100a440===../../images/dolo_scene_cabaret.jpg|||a82bda0d4ba16059===../../images/buna_scene_cerimonia.jpg|||3ab0296938ff9569===../../images/mursik_scene_cabaca.jpg">
+    (function () {
+      const poles = {
+        'polo-1': {
+          eyebrow: 'POLO I • AMÉRICA LATINA & ÁFRICA',
+          title: 'Matriarcados, Alimento Líquido & Resistência',
+          desc: 'Sistemas #01 a #13 guiados por mulheres produtoras, rodas comunitárias e saberes da terra.',
+          items: [
+            { code: '#01 • AMAZÔNIA', name: 'Cauim', href: '../cauim-01/Cauim01.html', img: 'https://lh3.googleusercontent.com/aida/ALJJyrB60BICMqN_pCpt3h8GT-SWv9eucAsvK2hUo1gTHABbi2695q-bh9iLCV9S50SjAOgR4o1cnNUlnLVCgKAFs5um8bLAsjcMrLTom3dL--Mi9e9aS98B8WdSqqughiGF1wtEfoCylPPKE3Ju_bQ1GrjEbVNqIsqUvUtypPmsu1CV3MmmZWD7eZ_Mhd9eK4WZ8tcb71dvDTCFMNOLl41QqI9DJPDAO5PM1llTPWLF4K___1P2ZMyJGobOeJs', ready: true },
+            { code: '#02 • BRASIL', name: 'Cachaça de Alambique', href: '../cachaca-02/Cachaca02.html', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAkrW87FHpg36J3KSx9Nb7wse9VVP9eEe64c5qsheHldlNsinCNy8EgPuYq-CO8_oqH0p-SFpZCaiFtT0WAUEI2oc_Dz9bjy4Z0BEdHAECDk2mDLRYyMl_9vPyJcXjGfr3Z55S-_7HLsuP7P6NtTm7cYaAbt32E5nUm1rtJD7bb3AkNn9ZQeQHBXp9t7M-sILzHniUfj9tyzCS0S5dENPYSL4SM2G-wJt1mtaFYheK1OtiwRiHiTk-y07PxHR471Ifv_g', ready: true },
+            { code: '#03 • PIAUÍ E CEARÁ', name: 'Cajuína', href: '../cajuina-03/Cajuina03.html', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDLpZWa_ayNVVZ5Z1Ub8mSb9jAOaP_q67I9N9XWg4eE-GYgV4vSsyEk2lmPiV80vmsJufokFRtZSWerDb7d6qVeHtT7gZdpM_TxLj9lHAgG8z06B-bSv0ukiNjqh5fZZoQtDJh-gPoN_NwbDW-A-gc_kZqFnLoBCgELQWPZeWnUw48Rs9gYBrN1FFii3gKqnbgqfFuthO2f_dq-mD9Q3inspGlE7BxosdgCgcxqxW0mUkk0h96kS7KuzLm50W80k_-O', ready: true },
+            { code: '#04 • CONE SUL', name: 'Chimarrão e Tereré', href: '../chimarrao-04/Chimarrao04.html', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDS--AP0BXBgtfna0vVBOjh-ziE5ecApRyoN5A90641SGeqrgUIhxOlE4kT6g3wbsKCOUYLi0y1A4oEY9apu9NZLDbyybOgZCNT3hqHgkPpO8HV2zGRIYWZXpNfw4lUk4VVGcUVdIRvt3V_uQKInxABUJ_73AR7Mx0jSc6PuxsPdm9sbqXADvujSx8QMURCI5lbsdLsWkPDJ7QcKFB-NkFm014FiOolFXlHMoo4Co0zN3LJXRBohLI-hBBw-V2zIQ', ready: true },
+            { code: '#05 • NORDESTE', name: 'Aluá Afro-Indígena', href: '../alua-05/Alua05.html', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAau5YEKEeFXjJ8EqFTK7XfR6XKBGZkgBiPI74ofYxpHJSAoJeQ469XNYI-V5XwjJJ3eYbSTEo9haywpqTsCchVCjgYB3-rNIS-3-6MGO2YgENSmmNinLhRO1CJeLTtBcDymv17l8TCgHKNg04fAJEiwM0ysFr6Ypg4KQSug45HqRmekqsC-AukKbiwbzMuTNq64cgYZp-AljlY6yzTmammpMjdaBYuDHGT0spTHxSxg7mb6KjYbbdzhsu5iTU', ready: true },
+            { code: '#07 • MÉXICO', name: 'Pulque, Pozol e Tejate', href: '../pulque-07/Pulque07.html', img: 'https://lh3.googleusercontent.com/aida/ALJJyrB4hu4ArL5rCQ3x1K0cbOL15hzXC-3cFmp-fgaI6hOF3bhyhhr5D2Kv93hnzN8TB-K2ghC30NoSMqJlU_a7BkHM4n1FJNgCJ3DgpLgLHilf-Q_Mma-gcz-TMGmCB5Cfz4UgnE8-pfdipsJBguxpdIGMV7OP3uV5Py5kRnuwOmg3pL1ragJrdXQiWEnnWrLcLAlabmDHXZcv_cwN9kuEix2iJfa0U0rPfvJY2VJps0Xz_blV6Af_1hDUt6Wnkxcdsg', ready: true },
+            { code: '#08 • OAXACA', name: 'Mezcal Artesanal', href: '../mezcal-08/Mezcal08.html', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDSCUKpeHWLaBpBE2XQHHFTZ4vNr3CM_XTW25XhX7Qv8K3el_Do0J0ZHVozKFhjfIfR9JqHv-qPW47p7g7DRAsf6mpD-RJvSVxyxbxTc7MdqeaSjUqYijtSTKymS6v3zOVHPkGaN9eROT_FnbWmo1OLlP-DP3QjPSOSGfdEOFW7PTMDMqiBRHwX6uYghrhRjPasQmM1Qprfp2hEplPjhnJiR4ZIvRFCsuKuPOOgQ1EyBjDIqRNHyZEeO4jub5qEuEg', ready: true },
+            { code: '#09 • ANDES', name: 'Chicha e Picanterías', href: '../chicha-09/Chicha09.html', img: 'https://lh3.googleusercontent.com/aida/ALJJyrANQbTQdhUF_FkfxImYwIUHFVqlRYc7_kDTrc813oPnqtyCngeTPgF8oKL4WTcx6dlIB7pkyMimtgEJ4ip-jZHgmBnS3QMQpybzTVyGYwrmfv5xfQS5NubVE5RyBZmi7G1Ydlb_RN19Iks2nmxbVF_nzQR2o96-lnG_9YSzRKYXYoo3CuXXWqAh6xvA6qb0fjnNN3rjzqPDaHqcaBDTDWAD0-cq5Q1BOBooJNa9mldEWHtoTY_kggKTO-0S-zZEuXfo', ready: true },
+            { code: '#10 • PACÍFICO', name: 'Viche / Biche', href: '../viche-10/Viche10.html', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDYx1IelAhJStH2xi_iH68QodXNBerLKAfq9o8q5NnK-8Ew8V_2p2aN30DiiU5XjDFacMpyOWCrmxl6U-Z_Z9Mal5Qd9cZTzNxX2IMf8nDeZFgynQATJt7lLZuraTl3efHv65-lZ8-hP11QTtDllzfAfn2maTW_CZ6wkPuyhf3xUnBPkh62HirGTtxBiesSTteaR2_J10OW2B4GLe5IUb6X5lVm_RT4slhVF9n1DmkB_RkJsXs541e8_TU', ready: true },
+            { code: '#11 • ÁFRICA OCIDENTAL', name: 'Dolo e Pito', href: '../dolo-11/Dolo11.html', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDICbFyUblwNVDKAML_WwieM9cMkCnIJ1DF_YuPL-M9_p-H_3SIOuB-BoF1ERlUN2Gu1qLHmmNCjKTiUt-_Jt8-yU2NNwhOm_f3WzOKhV1rMwpmB4FV1k_sC2hgmqOpxXzK6VAr7Zw_eEtsLIb0fpkSMTeCVcTAPyHhsvIAVWdXoNS8ddBglHbdmeDBFIo9_ZMxTbW4-EPBlag2FoSyf_n5Sz-F-wqBjHupCO40ZfwSooNrCDnRveQ36nPA4LE', ready: true },
+            { code: '#12 • ETIÓPIA', name: 'Buna e Tella', href: '../buna-12/Buna12.html', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAIVv7EQzFqgm5ElricX26K3YDf6UvAsyCOHPSrx-yqUvZv3N0gzfsGKDpxFMv71T79QE_-AN_XgH_aBWUpMmIqZF0KWXrI3V7kkufN3rFVcIDy5fx0LntKTtRWQcLgX24IZrGG3UkY6L32js2m9KZ75h2fPD3WwRr9wI98O923r0y2kB6tXbgZbUTvb9AM_0Bk-Stl1WpMMYyR3ikNMHR5WYON-To2R1PCNAq6Xwi6690RLdrn4NP0nAMwEUSAAA', ready: true },
+            { code: '#13 • QUÊNIA', name: 'Mursik', href: '../mursik-13/Mursik13.html', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBbmg1tN1erRI6poT2dzPit4FFMH7GaiNFww7uHsD4s5z-U-Np03CJm73oWXpYIrhqvR-I82vH8kLmHjNzY5_tkCVpg7l1DVfZaV0XV5ByLwiHec7pWzPfg3jpLbGcB0-VXDZb09kdpB8qPXC9E_PAn5J63xZ3tyr12jdD8g4Yb2meLN745Fu3yxBPmHiiFW9tsavZ5c-o8sfDWPCFcETWfPN4PUPQ8LSilALgxvNTIf77bHfjNwDYJSaP43UiD', ready: true }
+          ]
+        },
+        'polo-2': {
+          eyebrow: 'POLO II • SUL DA ÁSIA, TURQUIA & MUNDO ÁRABE',
+          title: 'Hospitalidade & Colonialismo Fiscal',
+          desc: 'Sistemas #14 a #17: Hulu-Mur (Sudão), Al-Qahwa e Atay, Café Turco e Boza, Mahua e Chai no Kulhad.',
+          items: [
+            { code: '#14 • SUDÃO', name: 'Hulu-Mur / Abreh', icon: 'local_fire_department' },
+            { code: '#15 • MUNDO ÁRABE E MAGREB', name: 'Al-Qahwa, Majlis e Atay', icon: 'local_cafe' },
+            { code: '#16 • ANATÓLIA', name: 'Café Turco, Çay e Boza', icon: 'emoji_food_beverage' },
+            { code: '#17 • ÍNDIA', name: 'Mahua, Feni, Judima e Chai', icon: 'park' }
+          ]
+        },
+        'polo-3': {
+          eyebrow: 'POLO III • ÁSIA LESTE & SUDESTE',
+          title: 'Linhagem, Bem Comum & Armadilha Patrimonial',
+          desc: 'Sistemas #18 a #21: Saquê com Koji, 6 Classes de Chá e Baijiu, Makgeolli / Nuruk e Hawker Centres.',
+          items: [
+            { code: '#18 • JAPÃO', name: 'Saquê com Koji e Chadō', icon: 'spa' },
+            { code: '#19 • CHINA', name: '6 Classes de Chá e Baijiu', icon: 'local_fire_department' },
+            { code: '#20 • COREIA DO SUL', name: 'Makgeolli / Nuruk', icon: 'grain' },
+            { code: '#21 • SINGAPURA', name: 'Kopi, Teh Tarik e Hawkers', icon: 'storefront' }
+          ]
+        },
+        'polo-4': {
+          eyebrow: 'POLO IV • EUROPA & NÓRDICOS',
+          title: 'Território Coletivo, Consórcios & Gentrificação',
+          desc: 'Sistemas #22 a #26: Kommunbrauhaus, Vinhos DOCG e Caffè Sospeso, Bistrots, Vossaøl / Kveik e Bodegas.',
+          items: [
+            { code: '#22 • ALEMANHA', name: 'Kommunbrauhaus e Apfelwein', icon: 'forest' },
+            { code: '#23 • ITÁLIA', name: 'Vinhos DOCG e Caffè Sospeso', icon: 'local_cafe' },
+            { code: '#24 • FRANÇA', name: 'Vinhos AOP e Bistrots', icon: 'wine_bar' },
+            { code: '#25 • NORUEGA', name: 'Vossaøl / Kveik', icon: 'ac_unit' },
+            { code: '#26 • DINAMARCA', name: 'Lager 1883, Mjød e Bodegas', icon: 'science' }
+          ]
+        },
+        'polo-5': {
+          eyebrow: 'POLO V • ECOSSISTEMAS DIGITAIS & MERCADO',
+          title: 'Redes de Dádiva vs. Mercado Funcional',
+          desc: 'Sistemas #06 e #27: Kefir, Kombucha e Levain em partilha gratuita versus bebidas 0,0% e adaptógenos.',
+          items: [
+            { code: '#06 • GLOBAL / BRASIL', name: 'Kefir, Kombucha e Levain', icon: 'volunteer_activism' },
+            { code: '#27 • EUA / ANGLO-AMERICANO', name: '0,0%, Seltzers e Adaptógenos', icon: 'inventory_2' }
+          ]
+        }
+      };
+
+      const chips = document.querySelectorAll('.pole-chip');
+      const eyebrow = document.getElementById('pole-eyebrow');
+      const title = document.getElementById('pole-title');
+      const desc = document.getElementById('pole-desc');
+      const list = document.getElementById('systems-list');
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const key = chip.getAttribute('data-pole');
+          const data = poles[key];
+          if (!data) return;
+
+          eyebrow.textContent = data.eyebrow;
+          title.textContent = data.title;
+          desc.textContent = data.desc;
+
+          list.innerHTML = data.items.map(function (item) {
+            if (item.ready) {
+              return '<a href="' + item.href + '" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">' +
+                '<div class="flex items-center gap-gutter-md">' +
+                '<img src="' + item.img + '" alt="' + item.name + '" class="w-12 h-12 rounded-lg object-cover shrink-0 bg-light-surface-container" />' +
+                '<div class="flex flex-col gap-gutter-xs">' +
+                '<span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">' + item.code + '</span>' +
+                '<h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">' + item.name + '</h3>' +
+                '</div></div>' +
+                '<span class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg shrink-0" data-design-text-token="label-lg">Abrir</span>' +
+                '</a>';
+            }
+            return '<div class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">' +
+              '<div class="flex items-center gap-gutter-md">' +
+              '<div class="w-12 h-12 rounded-lg bg-light-surface-container flex items-center justify-center text-light-on-surface-variant shrink-0">' +
+              '<span class="material-symbols-outlined text-title-lg" aria-hidden="true">' + item.icon + '</span></div>' +
+              '<div class="flex flex-col gap-gutter-xs">' +
+              '<span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">' + item.code + '</span>' +
+              '<h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">' + item.name + '</h3>' +
+              '</div></div>' +
+              '<span class="font-label text-label-sm text-light-on-surface-variant shrink-0" data-design-text-token="label-sm">EM FILA</span>' +
+              '</div>';
+          }).join('');
+
+          chips.forEach(function (c) {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'pole-chip shrink-0 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-body text-label-lg transition-colors duration-state-change ease-state-change'
+              : 'pole-chip shrink-0 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high';
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

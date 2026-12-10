@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="640" height="480">
+  <g id="buna-sombra">
+    <ellipse cx="100" cy="136" rx="76" ry="9" fill="#1C1C18" fill-opacity="0.22"/>
+  </g>
+  <g id="capim-fresco">
+    <path d="M24,132 Q40,124 56,134 M130,134 Q152,124 176,132" fill="none" stroke="#555832" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="jebena-barro">
+    <circle cx="72" cy="108" r="24" fill="#31302D"/>
+    <rect x="65" y="54" width="14" height="34" rx="4" fill="#31302D"/>
+    <ellipse cx="72" cy="54" rx="9" ry="3.5" fill="#47473D"/>
+    <path d="M54,96 C40,92 42,74 65,70" fill="none" stroke="#31302D" stroke-width="5" stroke-linecap="round"/>
+    <path d="M82,78 L104,64" stroke="#31302D" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g id="bandeja-cini">
+    <rect x="116" y="122" width="54" height="8" rx="4" fill="#88503A"/>
+    <path d="M124,110 L136,110 L134,122 L126,122 Z" fill="#FCF9F3"/>
+    <path d="M140,110 L152,110 L150,122 L142,122 Z" fill="#FCF9F3"/>
+    <path d="M156,110 L168,110 L166,122 L158,122 Z" fill="#FCF9F3"/>
+  </g>
+</svg>

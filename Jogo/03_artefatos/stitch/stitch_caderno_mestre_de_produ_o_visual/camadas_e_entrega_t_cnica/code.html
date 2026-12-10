@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camadas e Entrega Técnica | Saberes Vivos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#3E411D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#555832',
+        'light-on-primary-container': '#CBCE9E',
+        'light-secondary': '#88503A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEB59A',
+        'light-on-secondary-container': '#7A442F',
+        'light-tertiary': '#695E2B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B9AB70',
+        'light-on-tertiary-container': '#493F0F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FCF9F3',
+        'light-surface-dim': '#DDDAD4',
+        'light-surface-bright': '#FCF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3ED',
+        'light-surface-container': '#F1EDE8',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E5E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#E5E3D5',
+        'light-on-surface-variant': '#47473D',
+        'light-outline': '#78786C',
+        'light-outline-variant': '#C9C7B9',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F4F0EA',
+        'light-inverse-primary': '#C7CA9A',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#C7CA9A',
+        'dark-on-primary': '#303310',
+        'dark-primary-container': '#555832',
+        'dark-on-primary-container': '#CBCE9E',
+        'dark-secondary': '#FEB59A',
+        'dark-on-secondary': '#502411',
+        'dark-secondary-container': '#6C3925',
+        'dark-on-secondary-container': '#EBA48A',
+        'dark-tertiary': '#D5C789',
+        'dark-on-tertiary': '#393002',
+        'dark-tertiary-container': '#B9AB70',
+        'dark-on-tertiary-container': '#493F0F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E5E2DC',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#141310',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0E0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2A2A26',
+        'dark-surface-container-highest': '#353531',
+        'dark-on-surface': '#E5E2DC',
+        'dark-surface-variant': '#47473D',
+        'dark-on-surface-variant': '#C9C7B9',
+        'dark-outline': '#929185',
+        'dark-outline-variant': '#47473D',
+        'dark-inverse-surface': '#E5E2DC',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#5E613A',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"DynaPuff"', 'sans-serif'],
+        'headline': ['"DynaPuff"', 'sans-serif'],
+        'title': ['"Varela Round"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;600&amp;family=Source+Code+Pro:wght@500&amp;family=Varela+Round&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col gap-gutter-lg p-page-margin pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Cabeçalho -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">ARQUITETURA • SEÇÕES 1, 2A E 5</span>
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">Camadas &amp; Base</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Peças desmembradas para qualquer dinâmica.</p>
+      </div>
+      <div class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0" aria-hidden="true">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">layers</span>
+      </div>
+    </header>
+
+    <!-- 1. Pilha de Camadas Obrigatórias -->
+    <section aria-label="Separação obrigatória de planos" class="flex flex-col gap-gutter-sm">
+      <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">5 planos separados</h2>
+      <div class="flex flex-col gap-gutter-xs">
+        <button type="button" data-layer-desc="Fundo e piso 100% limpos, sem pessoas ou utensílios fixos no desenho." class="layer-row rounded-xl bg-light-primary text-light-on-primary p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">1. Fundo + piso limpos</span>
+          <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">AMBIENTE BASE</span>
+        </button>
+        <button type="button" data-layer-desc="Sombras projetadas no chão em camada separada ou transparência suave." class="layer-row rounded-xl bg-light-surface-container-low text-light-on-surface border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-surface-container">
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">2. Sombras avulsas</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">RECORTE LIMPO</span>
+        </button>
+        <button type="button" data-layer-desc="Personagens em fundo transparente, separados dos objetos que seguram nas mãos." class="layer-row rounded-xl bg-light-surface-container-low text-light-on-surface border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-surface-container">
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">3. Personagens avulsos</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">MÃOS LIVRES</span>
+        </button>
+        <button type="button" data-layer-desc="Utensílios e insumos em estados de transformação (cru → cozido → vivo)." class="layer-row rounded-xl bg-light-surface-container-low text-light-on-surface border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-surface-container">
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">4. Utensílios em estados</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">TROCA LIVRE</span>
+        </button>
+        <button type="button" data-layer-desc="Copas, batentes, balcões, telhados e fumaça para passagem por trás." class="layer-row rounded-xl bg-light-surface-container-low text-light-on-surface border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-surface-container">
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">5. Sobreposição frontal</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">PLANO FRONTAL</span>
+        </button>
+      </div>
+      <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+        <p id="layer-caption" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+          Fundo e piso 100% limpos, sem pessoas ou utensílios fixos no desenho.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. Regra de Ouro + 4 Ciclos Base -->
+    <section aria-label="Regras de personagens e arte" class="grid grid-cols-2 gap-gutter-md items-stretch">
+      <article class="h-full rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="material-symbols-outlined text-title-lg text-light-error" aria-hidden="true">translate</span>
+        <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Zero texto</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Placas e rótulos limpos para texto dinâmico.</p>
+      </article>
+      <article class="h-full rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">animation</span>
+        <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">4 ciclos</h3>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Repouso, passo, ofício e servir.</p>
+      </article>
+    </section>
+
+    <!-- 3. Estrutura de Pastas e Formatos -->
+    <section aria-label="Organização de pastas e formatos" class="flex flex-col gap-gutter-sm">
+      <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Pastas e formatos</h2>
+      <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">SVG EM GRUPOS ou PNG 32-BIT</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">2048PX / 512PX</span>
+        </div>
+        <div class="rounded-lg bg-light-surface-container p-gutter-md font-label text-label-sm text-light-on-surface flex flex-col gap-gutter-xs" data-design-text-token="label-sm">
+          <span>/01_cauim/ ... /27_mercado/</span>
+          <span class="text-light-on-surface-variant">  ├─ ambiente_base</span>
+          <span class="text-light-on-surface-variant">  ├─ ambiente_variacoes/</span>
+          <span class="text-light-on-surface-variant">  ├─ personagens/</span>
+          <span class="text-light-on-surface-variant">  └─ utensilios_estados/</span>
+          <span>/visitantes_externos/</span>
+          <span>/pictogramas_mudos/</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Atalho para o palco animável -->
+    <a href="../palco-animado/PalcoAnimado.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-DEFAULT bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_circle</span>
+      <span data-design-text-token="label-lg">Testar palco animável</span>
+    </a>
+
+  </div>
+
+  <!-- Navegação inferior compartilhada -->
+  <nav aria-label="Navegação principal" class="fixed bottom-0 inset-x-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant">
+    <div class="max-w-md mx-auto grid grid-cols-4 gap-gutter-xs p-gutter-sm">
+      <a href="../atlas-home/AtlasHome.html" class="rounded-DEFAULT text-light-on-surface-variant py-gutter-sm px-gutter-xs flex flex-col items-center justify-center gap-gutter-xs hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Polos</span>
+      </a>
+      <a href="../pictogramas-mudos/PictogramasMudos.html" class="rounded-DEFAULT text-light-on-surface-variant py-gutter-sm px-gutter-xs flex flex-col items-center justify-center gap-gutter-xs hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">gesture</span>
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Sinais</span>
+      </a>
+      <a href="../forcas-externas/ForcasExternas.html" class="rounded-DEFAULT text-light-on-surface-variant py-gutter-sm px-gutter-xs flex flex-col items-center justify-center gap-gutter-xs hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">gavel</span>
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Forças</span>
+      </a>
+      <a href="../arquitetura-camadas/ArquiteturaCamadas.html" aria-current="page" class="rounded-DEFAULT bg-light-primary text-light-on-primary py-gutter-sm px-gutter-xs flex flex-col items-center justify-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">layers</span>
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Camadas</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const rows = document.querySelectorAll('.layer-row');
+      const caption = document.getElementById('layer-caption');
+
+      rows.forEach(function (row) {
+        row.addEventListener('click', function () {
+          caption.textContent = row.getAttribute('data-layer-desc');
+          rows.forEach(function (r) {
+            const active = r === row;
+            r.className = active
+              ? 'layer-row rounded-xl bg-light-primary text-light-on-primary p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change'
+              : 'layer-row rounded-xl bg-light-surface-container-low text-light-on-surface border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-surface-container';
+            const tag = r.querySelector('span:last-child');
+            if (tag) {
+              tag.className = active
+                ? 'font-label text-label-sm tabular-nums'
+                : 'font-label text-label-sm text-light-on-surface-variant tabular-nums';
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

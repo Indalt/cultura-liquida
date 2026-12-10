@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Eles Vivem — #01 Cauim (mockup jogável)</title>
+<style>
+/* Paleta "Saberes Vivos" (do design system do Stitch). Fontes: sem internet, usa as do sistema. */
+:root{--pri:#3E411D;--onpri:#fff;--pricont:#555832;--sec:#88503A;--seccont:#FEB59A;--ter:#695E2B;--tercont:#B9AB70;
+--bg:#FCF9F3;--s1:#F7F3ED;--s2:#F1EDE8;--s3:#E5E2DC;--ink:#1C1C18;--ink2:#47473D;--line:#C9C7B9;--err:#BA1A1A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#141310;color:var(--ink);font-family:"Varela Round",ui-rounded,"Segoe UI",system-ui,sans-serif;overflow:hidden}
+body{display:flex;justify-content:center;align-items:center}
+.app{width:100%;max-width:430px;height:100%;max-height:900px;background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden}
+@media(min-width:500px){.app{height:min(900px,96vh);border-radius:24px;border:1px solid #000}}
+header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--pri);color:#fff;flex-shrink:0}
+header b{font-size:13px;letter-spacing:.04em}header .sp{flex:1}
+.chip{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;cursor:pointer}
+.chip.on{background:var(--seccont);color:var(--ink);border-color:var(--seccont)}
+#stageWrap{flex:1;min-height:0;position:relative;background:#222;overflow:hidden}
+#stage{width:100%;height:100%;display:block;touch-action:none}
+#bars .bar{position:absolute;left:0;right:0;height:9%;background:#000;transition:transform .8s ease;z-index:5;pointer-events:none}
+#bars .top{top:0}#bars .bot{bottom:0}
+#bars.fim .top{transform:translateY(-100%)}#bars.fim .bot{transform:translateY(100%)}
+#legenda{position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#fff;font-size:15px;letter-spacing:.05em;text-shadow:0 1px 6px #000;z-index:6;pointer-events:none;transition:opacity .6s}
+#pular{position:absolute;right:10px;bottom:10px;z-index:7}
+#hud{position:absolute;left:8px;right:8px;top:8px;z-index:4;background:rgba(252,249,243,.94);border:1px solid var(--line);border-radius:16px;padding:8px 12px;font-size:13px;line-height:1.3;display:flex;gap:8px;align-items:center;pointer-events:none}
+#hud .ic{font-size:18px}
+#hud.pulse{animation:pul 1.2s 3}
+#hud.xr{background:rgba(20,22,24,.95);color:#fff;border-color:#fff}
+#dialogo.hide{display:none!important}
+@keyframes pul{50%{box-shadow:0 0 0 7px rgba(136,80,58,.25)}}
+.hide{display:none!important}
+footer{flex-shrink:0;background:var(--s2);border-top:1px solid var(--line);padding:8px 10px 10px;display:flex;flex-direction:column;gap:7px}
+.row{display:flex;gap:6px;align-items:center}
+.tempo{flex:1;display:flex;gap:5px}
+.tbtn{flex:1;border:1px solid var(--line);background:var(--s1);border-radius:999px;padding:8px 4px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.tbtn.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+#medidor{flex:1;font-size:12px;color:var(--ink2);line-height:1.25}
+#medidor b{color:var(--ink)}
+.mock{display:inline-block;background:var(--tercont);color:#493F0F;border-radius:999px;padding:1px 7px;font-size:10px;margin-left:4px}
+.btn{border:0;border-radius:14px;padding:11px 12px;font:inherit;font-size:14px;cursor:pointer}
+.oculos{flex:1;background:var(--ink);color:#fff;font-weight:700}
+.oculos.on{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.servir{background:var(--sec);color:#fff}
+.reveal{border-left:3px solid #f59e0b;background:rgba(255,255,255,.1);padding:6px 8px;border-radius:6px;color:#fde68a;font-size:12.5px}
+.dec{display:flex;gap:8px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:var(--s1);border-radius:14px;padding:8px 10px;font:inherit;font-size:12.5px;cursor:pointer;color:inherit}
+.dec.est{border-color:var(--pri)}
+.win{background:#E6F0EC;border-radius:10px;padding:7px 9px}.trap{background:#FEE7E2;border-radius:10px;padding:7px 9px}
+.ep{font-size:10.5px;background:var(--tercont);color:#493F0F;border-radius:999px;padding:2px 8px;align-self:flex-start}
+#stage.xray{filter:grayscale(1) contrast(1.15)}
+.sel{cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+<header><b>ELES VIVEM</b><span style="font-size:12px;opacity:.85">#01 Cauim · margem do rio</span><span class="sp"></span>
+<button class="chip" id="rede" title="casos já abertos">🌍 0/3</button><button class="chip" id="som" title="som">🔇</button></header>
+
+<div id="stageWrap">
+<svg id="stage" viewBox="0 0 390 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Margem do rio com roça, terreiro e pote de cauim">
+<defs>
+<linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7E7D0"/><stop offset="1" stop-color="#FCF9F3"/></linearGradient>
+<linearGradient id="rio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DB4A6"/><stop offset="1" stop-color="#7C9A8C"/></linearGradient>
+</defs>
+<g id="camera">
+
+<!-- PLANO 1: fundo e piso limpos (sem pessoas nem utensílios). Substituível por cenas/01_cauim/ambiente_base.png -->
+<g id="plano-1">
+ <rect x="0" y="0" width="390" height="140" fill="url(#ceu)"/>
+ <circle cx="310" cy="64" r="26" fill="#FEB59A" opacity=".5"/>
+ <path d="M0,118 C40,92 70,112 110,100 C150,88 190,112 230,98 C270,86 320,110 390,96 L390,150 L0,150 Z" fill="#555832"/>
+ <path d="M0,132 C60,118 120,134 200,124 C270,116 330,132 390,122 L390,150 L0,150 Z" fill="#3E411D"/>
+ <rect x="0" y="140" width="390" height="125" fill="url(#rio)"/>
+ <g stroke="#C7CA9A" stroke-width="1.6" fill="none" opacity=".7" stroke-linecap="round">
+  <path d="M20,170 q12,-4 24,0 t24,0"/><path d="M150,160 q12,-4 24,0 t24,0"/><path d="M270,188 q12,-4 24,0 t24,0"/><path d="M60,222 q12,-4 24,0 t24,0"/><path d="M210,236 q12,-4 24,0 t24,0"/>
+ </g>
+ <path d="M0,262 C80,250 160,266 240,256 C310,248 350,258 390,254 L390,560 L0,560 Z" fill="#D8C39B"/>
+ <path d="M0,262 C80,250 160,266 240,256 C310,248 350,258 390,254 L390,274 C320,268 240,276 160,274 C90,272 40,276 0,274 Z" fill="#B9AB70"/>
+ <ellipse cx="195" cy="440" rx="176" ry="86" fill="#E5D3AE"/>
+ <ellipse cx="60" cy="318" rx="62" ry="34" fill="#88503A" opacity=".55"/>
+ <g id="roca" fill="#3E411D">
+  <g transform="translate(26,300)"><path d="M0,14 L0,0 M-6,6 L0,0 L6,6 M-5,12 L0,6 L5,12" stroke="#3E411D" stroke-width="2.4" fill="none"/></g>
+  <g transform="translate(52,296)"><path d="M0,14 L0,0 M-6,6 L0,0 L6,6 M-5,12 L0,6 L5,12" stroke="#3E411D" stroke-width="2.4" fill="none"/></g>
+  <g transform="translate(78,302)"><path d="M0,14 L0,0 M-6,6 L0,0 L6,6 M-5,12 L0,6 L5,12" stroke="#3E411D" stroke-width="2.4" fill="none"/></g>
+  <g transform="translate(38,322)"><path d="M0,14 L0,0 M-6,6 L0,0 L6,6 M-5,12 L0,6 L5,12" stroke="#3E411D" stroke-width="2.4" fill="none"/></g>
+  <g transform="translate(66,326)"><path d="M0,14 L0,0 M-6,6 L0,0 L6,6 M-5,12 L0,6 L5,12" stroke="#3E411D" stroke-width="2.4" fill="none"/></g>
+  <g transform="translate(94,322)"><path d="M0,14 L0,0 M-6,6 L0,0 L6,6 M-5,12 L0,6 L5,12" stroke="#3E411D" stroke-width="2.4" fill="none"/></g>
+ </g>
+ <image id="ambiente" href="cenas/01_cauim/ambiente_base.png" x="0" y="0" width="390" height="560" preserveAspectRatio="xMidYMid slice" onerror="this.remove()"/>
+</g>
+
+<!-- elementos vivos: bote, pássaros, vento -->
+<g id="vivos">
+ <g id="bote" transform="translate(230,196)"><svg x="0" y="0" width="120" height="60" viewBox="0 0 180 90" overflow="visible">{{inner:bote_marola_e_remo}}</svg></g>
+ <g id="passaros" transform="translate(-80,40)"><svg x="0" y="0" width="90" height="45" viewBox="0 0 200 100" overflow="visible">{{inner:passaros_e_vento}}</svg></g>
+</g>
+
+<!-- PLANOS 2 a 4: sombras, pessoas e pote, ordenados pela profundidade (y) -->
+<g id="plano-3-4"></g>
+
+<!-- PLANO 5: sobreposição frontal -->
+<g id="plano-5" pointer-events="none">
+ <path d="M0,0 C30,10 60,40 70,90 C40,70 20,50 0,48 Z" fill="#3E411D" opacity=".92"/>
+ <path d="M0,0 C20,0 48,16 78,44 C50,34 24,26 0,26 Z" fill="#555832" opacity=".92"/>
+ <path d="M390,0 C360,12 330,40 322,92 C350,72 372,52 390,50 Z" fill="#3E411D" opacity=".92"/>
+ <path d="M0,560 L0,538 C40,530 70,546 110,538 C150,530 190,546 230,538 C280,530 330,544 390,536 L390,560 Z" fill="#555832"/>
+</g>
+<g id="carimbos" pointer-events="none"></g>
+</g><!-- /camera -->
+</svg>
+
+<div id="bars"><div class="bar top"></div><div class="bar bot"></div></div>
+<div id="legenda">Margem do rio</div>
+<button class="chip" id="pular" style="background:rgba(0,0,0,.5)">pular ▶▶</button>
+<div id="hud" class="hide"><span class="ic" id="hudIc">👆</span><span id="hudTx"></span></div>
+</div>
+
+<footer id="rodape" class="hide">
+ <div id="jogoLinhas" style="display:flex;flex-direction:column;gap:7px">
+ <div class="row">
+  <div class="tempo" id="tempo">
+   <button class="tbtn on" data-d="1">🕐 dia 1</button><button class="tbtn" data-d="3">🕑 dia 3</button><button class="tbtn" data-d="5">🕔 dia 5</button>
+  </div>
+  <button class="btn servir" id="servir">🥣 servir</button>
+ </div>
+ <div class="row"><div id="medidor"></div></div>
+ </div>
+ <div id="dialogo" class="hide" style="display:flex;flex-direction:column;gap:7px"></div>
+ <div class="row"><button class="btn oculos" id="oculos">🕶️ ligar o Óculos</button></div>
+</footer>
+</div>
+
+<!-- peças reutilizáveis (SVG de partes do design) -->
+<template id="t-pote"><svg x="-50" y="-92" width="100" height="100" viewBox="0 0 120 120" overflow="visible">{{inner:pote_e_bolhas_em_camadas}}</svg></template>
+<template id="t-pessoa"><svg x="-30" y="-76" width="60" height="80" viewBox="0 0 120 160" overflow="visible">{{inner:personagem_articulavel_maos_livres}}</svg></template>
+<template id="t-criancas"><svg x="0" y="0" width="150" height="100" viewBox="0 0 180 120" overflow="visible">{{inner:criancas_articulaveis}}</svg></template>
+<template id="t-objetos"><svg x="0" y="0" width="240" height="80" viewBox="0 0 240 80">{{inner:objetos_de_mao_avulsos}}</svg></template>
+
+<script>
+"use strict";
+/* ============ dados do mockup (NÃO verificados) ============ */
+const PODE = {d1:{kcal:"~75 kcal/100 mL", abv:"~0% ABV", rot:"fresco · crianças e viajantes", cor:"#EBD3A2", bol:2},
+              d3:{kcal:"em transição", abv:"em transição", rot:"o tempo está agindo", cor:"#DCBE86", bol:4},
+              d5:{kcal:"~35 kcal/100 mL", abv:"4–7% ABV", rot:"maturado · mutirão e reciprocidade", cor:"#C99A55", bol:6}};
+const FISCAL = {
+  nome:"Fiscal regulatório", camisa:"#1e3a5f", rotulo:"FISCALIZAÇÃO",
+  pitch:"“Vim apenas regularizar sua produção! Assine um destes dois formulários: é refresco sem álcool (<0,5% ABV) ou bebida alcoólica tributada?”",
+  raiox:"A régua binária de 0,5% ABV trata como infração um fermentado vivo que muda com o tempo, e libera na estrada a cachaça industrial de 40% ABV porque pagou selo.",
+  carimbos:{roca:"INSUMO AGRÍCOLA", d1:"0,2% ABV → SE FERMENTAR AMANHÃ: MULTA", d5:"5,5% ABV → TRIBUTAR COMO ÁLCOOL COMUM", roda:"CONSUMO NÃO PADRONIZADO"},
+  escolhas:[
+   {ic:"📄", t:"Assinar como “refresco sem álcool (<0,5% ABV)”", trap:true, r:"Armadilha: no 2º dia o fermento vivo passou de 0,5% ABV e a produção foi autuada. Ligue o Óculos e veja onde está o erro da régua."},
+   {ic:"🍾", t:"Assinar como “bebida alcoólica comum”", trap:true, r:"Enquadramento distorcido: o alimento do dia a dia (<24 h) passou a ser tratado como bebida industrial."},
+   {ic:"⚖️", t:"Mostrar os dois tempos do pote (dia 1 e dia 5) e pedir a categoria de alimento fermentado tradicional", est:true, r:"A régua binária não dá conta de um pote vivo: nutrição e celebração são um contínuo."}],
+  caso:{n:"#01 e #02", t:"Cauim (<24 h e 5 dias) e cachaça “sem parente”", nota:"Cauim fresco ~75 kcal/100 mL e ~0% ABV; aos 4–5 dias 4–7% ABV. A cachaça industrial entra sem reciprocidade."}
+};
+
+/* ============ cena ============ */
+const NS="http://www.w3.org/2000/svg", $=s=>document.querySelector(s);
+const stage=$("#stage"), camera=$("#camera"), plano=$("#plano-3-4"), carimbos=$("#carimbos");
+const ZONA={xmin:34,xmax:356,ymin:352,ymax:520};
+const POTE={x:195,y:430}, BANCO={x:300,y:300};
+const S={fase:"intro",t0:performance.now(),agora:performance.now(),dia:1,servidos:{d1:0,d5:0},oculos:false,visitante:null,decidiu:null,som:false,rede:0,acao:null,fila:null};
+
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function fromTpl(id){const d=document.createElementNS(NS,"g");d.innerHTML=$("#"+id).innerHTML;return d}
+// ids dos SVG do design viram data-p (evita ids duplicados quando uma peça é usada mais de uma vez)
+function P(root,nome){return root.querySelector('[data-p="'+nome+'"]')}
+
+/* pote */
+const poteG=el("g",{transform:"translate("+POTE.x+","+POTE.y+")",class:"sel"},plano); poteG.appendChild(fromTpl("t-pote"));
+const poteBase=el("g",{},poteG); // (a ordem de desenho muda por profundidade)
+const bolhas=[1,2,3].map(i=>P(poteG,"bolha-"+i)), liquido=P(poteG,"liquido-fermentado");
+// cuia e objetos avulsos (mão livre separada)
+const objs=fromTpl("t-objetos"); const cuiaSrc=P(objs,"obj-cuia");
+
+/* pessoas */
+function criaPessoa(x,y,camisa,escala){
+  const g=el("g",{},plano); g.appendChild(fromTpl("t-pessoa"));
+  const o={g,x,y,sx:1,escala:escala||1,andando:false,camisa};
+  o.perE=P(g,"perna-esq");o.perD=P(g,"perna-dir");o.braT=P(g,"braco-tras");o.braF=P(g,"braco-frente");o.mao=P(g,"mao-livre-ancora");o.tronco=P(g,"tronco");
+  if(camisa)P(g,"tronco").setAttribute("fill",camisa);
+  o.seg=el("g",{},o.braF.parentNode); // objeto na mão, segue o braço da frente
+  return o;
+}
+const prod=criaPessoa(150,470,null,1);
+function seguraCuia(p,sim){p.seg.innerHTML="";if(sim){const c=cuiaSrc.cloneNode(true);c.removeAttribute("data-p");c.setAttribute("transform","translate(80,78) scale(.9)");p.seg.appendChild(c)}}
+function posePessoa(p,t){
+  const ang=(e,a,cx,cy)=>e.setAttribute("transform","rotate("+a+" "+cx+" "+cy+")");
+  let le=0,ld=0,bt=0,bf=0,bob=0;
+  if(p.andando){const s=Math.sin(t*11);le=s*28;ld=-s*28;bt=-s*22;bf=s*22;bob=Math.abs(s)*-2.2}
+  else {bob=Math.sin(t*2)*.6;bt=Math.sin(t*2)*2;bf=-Math.sin(t*2)*2}
+  if(p.acao==="oficio"){const s=Math.sin(t*9);bf=-50+s*26;bt=-30-s*20}
+  if(p.acao==="servir"){bf=-62;bt=6}
+  ang(p.perE,le,51,108);ang(p.perD,ld,69,108);ang(p.braT,bt,44,68);ang(p.braF,bf,74,68);ang(p.mao,bf,74,68);ang(p.seg,bf,74,68);
+  const sc=p.escala*(0.82+(p.y-ZONA.ymin)/(ZONA.ymax-ZONA.ymin)*.38);
+  p.g.setAttribute("transform","translate("+p.x+","+(p.y+bob)+") scale("+(p.sx*sc)+","+sc+")");
+}
+// crianças (esqueleto articulável, brincam à direita do terreiro)
+const kidsG=el("g",{class:"sel"},plano); kidsG.appendChild(fromTpl("t-criancas")); kidsG.setAttribute("transform","translate(268,408) scale(.75)");
+const k1=P(kidsG,"crianca-1"),k2=P(kidsG,"crianca-2"); const kidsY=470;
+
+/* visitante (mesmo esqueleto, outra roupa; chega pela estrada) */
+let vis=null, carro=null;
+
+/* bote */
+const bote=$("#bote"), passaros=$("#passaros");
+const folhas=["folha-1","folha-2"].map(n=>P($("#passaros"),n));
+
+/* ============ HUD, medidor, rodapé ============ */
+function hud(ic,tx,pulso){const h=$("#hud");h.classList.remove("hide");$("#hudIc").textContent=ic;$("#hudTx").textContent=tx;h.classList.remove("pulse");void h.offsetWidth;if(pulso)h.classList.add("pulse")}
+function medidor(){const d=PODE["d"+S.dia];$("#medidor").innerHTML="<b>"+d.rot+"</b><br>"+d.kcal+" · "+d.abv+'<span class="mock">mockup · a conferir</span>'}
+function aplicaPote(){
+  const d=PODE["d"+S.dia]; liquido.setAttribute("fill",d.cor);
+  document.querySelectorAll(".tbtn").forEach(b=>b.classList.toggle("on",+b.dataset.d===S.dia)); medidor();
+  desenhaCarimbos();
+}
+document.querySelectorAll(".tbtn").forEach(b=>b.addEventListener("click",()=>{if(S.fase==="intro")return;S.dia=+b.dataset.d;aplicaPote();som("bolha");
+  hud("⏳",S.dia===1?"Pote fresco: alimento do dia a dia.":S.dia===5?"Pote maturado: festa e reciprocidade.":"O tempo faz o pote mudar.")}));
+
+/* ============ movimento e ações ============ */
+function toStage(ev){const pt=stage.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const m=camera.getScreenCTM().inverse();const q=pt.matrixTransform(m);return q}
+let alvo=null;
+function andarPara(x,y,depois){x=Math.max(ZONA.xmin,Math.min(ZONA.xmax,x));y=Math.max(ZONA.ymin,Math.min(ZONA.ymax,y));alvo={x,y};S.fila=depois||null;prod.acao=null}
+stage.addEventListener("pointerdown",ev=>{
+  if(S.fase==="intro"||S.fase==="barco")return; som("on");
+  const q=toStage(ev), alvoEl=ev.target.closest(".sel"), nearPote=Math.hypot(q.x-POTE.x,q.y-(POTE.y-30))<46;
+  if(alvoEl&&alvoEl.closest("#bote-g")){embarcar();return}
+  if(ev.target.closest("#bote")||(q.y>170&&q.y<262&&q.x>225&&q.x<360)){embarcar();return}
+  if(nearPote){andarPara(POTE.x-46,POTE.y+14,()=>acaoOficio());return}
+  if(kidsG.contains(ev.target)||(q.x>260&&q.x<380&&q.y>395&&q.y<500)){andarPara(236,kidsY,()=>servirA("criancas"));return}
+  andarPara(q.x,q.y);
+});
+function acaoOficio(){prod.acao="oficio";prod.sx=1;S.acaoAte=S.agora+1700;som("bolha");hud("🥣",PODE["d"+S.dia].rot)}
+function servirA(quem){
+  if(S.dia===3){hud("⏳","Espere o pote definir o ponto: escolha o dia 1 ou o dia 5.");return}
+  prod.acao="servir";seguraCuia(prod,true);S.acaoAte=S.agora+1500;
+  const k=S.dia===1?"d1":"d5";S.servidos[k]++;
+  hud(S.dia===1?"🧒":"👥",S.dia===1?"Cauim fresco servido às crianças.":"Cauim maturado servido na roda de reciprocidade.",true);
+  checaVisitante();
+}
+$("#servir").addEventListener("click",()=>{if(S.fase==="intro")return;const perto=Math.hypot(prod.x-POTE.x,prod.y-POTE.y)<150;
+  if(perto&&S.dia!==3)servirA("roda");else andarPara(POTE.x-50,POTE.y+14,()=>servirA("roda"))});
+function embarcar(){
+  if(S.fase==="barco"||S.visitante)return;
+  andarPara(BANCO.x,BANCO.y+30,()=>{S.fase="barco";S.barco0=S.agora;hud("🛶","O rio liga as comunidades: travessia.")});
+}
+function checaVisitante(){if(S.servidos.d1>0&&S.servidos.d5>0&&!S.visitante&&!S.decidiu)setTimeout(chegaVisitante,1800)}
+
+/* ============ visitante e Óculos ============ */
+function chegaVisitante(){
+  if(S.visitante)return;
+  carro=el("g",{},plano);
+  const c=el("g",{},carro);
+  el("rect",{x:-46,y:-30,width:92,height:34,rx:8,fill:"#E2E8F0",stroke:"#1C1C18","stroke-width":2},c);
+  el("rect",{x:-34,y:-44,width:56,height:18,rx:6,fill:"#E2E8F0",stroke:"#1C1C18","stroke-width":2},c);
+  el("circle",{cx:-26,cy:6,r:8,fill:"#31302D"},c);el("circle",{cx:26,cy:6,r:8,fill:"#31302D"},c);
+  const tx=el("text",{x:0,y:-8,"text-anchor":"middle","font-size":9,"font-weight":700,fill:"#1e3a5f"},c);tx.textContent=FISCAL.rotulo;
+  carro.x=470;carro.y=392;
+  vis=criaPessoa(470,430,FISCAL.camisa,1);vis.sx=-1;vis.alvoX=250;
+  S.visitante="chegando";hud("🚗","Alguém chega pela estrada.",true);som("on");
+}
+function pitch(){
+  S.visitante="falando";
+  const xr=S.oculos, d=$("#dialogo");
+  $("#jogoLinhas").classList.add("hide"); d.classList.remove("hide"); $("#hud").classList.toggle("xr",xr);
+  let tx=FISCAL.nome+": "+FISCAL.pitch+(xr?"  🕶️ Raio-X: "+FISCAL.raiox:""), h="";
+  if(!S.decidiu){h=FISCAL.escolhas.map((e,i)=>'<button class="dec'+(e.est?' est':'')+'" data-i="'+i+'"><span>'+e.ic+'</span><span>'+e.t+'</span></button>').join("")}
+  else{const e=FISCAL.escolhas[S.decidiu.i];tx=(e.est?"✅ ":"⚠️ ")+e.r+(xr?"  🕶️ Raio-X: "+FISCAL.raiox:"");
+    if(e.est){tx+="  Caso aberto "+FISCAL.caso.n+": "+FISCAL.caso.t+". "+FISCAL.caso.nota;h='<button class="dec est" id="fecha">✔️ continuar no território</button>'}
+    else h='<button class="dec" id="refaz">↩️ Reconsiderar (ligue o Óculos para ver a engrenagem)</button>'}
+  hud(S.decidiu?(FISCAL.escolhas[S.decidiu.i].est?"✅":"⚠️"):"🧑‍💼",tx);
+  d.innerHTML=h+'<span class="ep">mockup · a conferir</span>';
+  d.querySelectorAll(".dec[data-i]").forEach(b=>b.addEventListener("click",()=>decide(+b.dataset.i)));
+  const f=$("#fecha");if(f)f.onclick=()=>{d.classList.add("hide");$("#jogoLinhas").classList.remove("hide");$("#hud").classList.remove("xr");S.visitante="foi";vis.alvoX=520;hud("🌍","Caso aberto. O mundo segue: o pote continua vivo.")};
+  const r=$("#refaz");if(r)r.onclick=()=>{S.decidiu=null;desenhaCarimbos();pitch()};
+}
+function decide(i){const e=FISCAL.escolhas[i];S.decidiu={i};if(e.est){S.rede=1;$("#rede").textContent="🌍 1/3"}desenhaCarimbos();pitch();som(e.est?"ok":"erro")}
+$("#oculos").addEventListener("click",()=>{S.oculos=!S.oculos;const b=$("#oculos");b.classList.toggle("on",S.oculos);b.textContent=S.oculos?"🕶️ tirar o Óculos":"🕶️ ligar o Óculos";
+  stage.classList.toggle("xray",S.oculos);desenhaCarimbos();if(S.visitante==="falando")pitch();som("on")});
+function desenhaCarimbos(){
+  carimbos.innerHTML="";
+  const lacre=S.decidiu&&FISCAL.escolhas[S.decidiu.i].trap;
+  if(lacre){ // consequência no território: pote lacrado (reversível)
+    const g=el("g",{},carimbos);
+    el("path",{d:"M"+(POTE.x-52)+","+(POTE.y-6)+" L"+(POTE.x+52)+","+(POTE.y-46),stroke:"#BA1A1A","stroke-width":8},g);
+    el("path",{d:"M"+(POTE.x-52)+","+(POTE.y-6)+" L"+(POTE.x+52)+","+(POTE.y-46),stroke:"#fff","stroke-width":8,"stroke-dasharray":"10 10"},g);
+    const t=el("text",{x:POTE.x,y:POTE.y+30,"text-anchor":"middle","font-size":11,"font-weight":800,fill:"#BA1A1A",stroke:"#fff","stroke-width":3,"paint-order":"stroke"},g);t.textContent="PRODUÇÃO LACRADA"}
+  if(S.oculos&&S.visitante&&S.visitante!=="foi"){
+    const c=FISCAL.carimbos, cx=[[78,288,c.roca],[POTE.x,POTE.y-104,S.dia===5?c.d5:c.d1],[290,392,c.roda]];
+    cx.forEach(([x,y,tx])=>{const g=el("g",{},carimbos);const w=Math.min(178,tx.length*6.3+12);
+      el("rect",{x:x-w/2,y:y-10,width:w,height:17,fill:"#000",stroke:"#fff","stroke-width":1},g);
+      const t=el("text",{x:x,y:y+2.5,"text-anchor":"middle","font-size":8.6,"font-weight":700,fill:"#fff"},g);t.textContent=tx})}
+}
+
+/* ============ som (opcional; começa mudo) ============ */
+let ac=null,agua=null;
+function som(tipo){
+  if(!S.som)return;
+  try{
+    const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);
+    const f={on:[520,780],bolha:[300,520],ok:[520,880],erro:[220,150],ave:[1800,2600]}[tipo]||[400,400];
+    o.frequency.setValueAtTime(f[0],t);o.frequency.exponentialRampToValueAtTime(f[1],t+.12);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.start(t);o.stop(t+.18)
+  }catch(e){}
+}
+$("#som").addEventListener("click",()=>{S.som=!S.som;$("#som").textContent=S.som?"🔊":"🔇";
+  if(S.som&&!ac){ac=new (window.AudioContext||window.webkitAudioContext)();
+    const n=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    const s=ac.createBufferSource();s.buffer=n;s.loop=true;const f=ac.createBiquadFilter();f.type="lowpass";f.frequency.value=420;const g=ac.createGain();g.gain.value=.025;s.connect(f);f.connect(g);g.connect(ac.destination);s.start();agua=g}
+  if(agua)agua.gain.value=S.som?.025:0});
+setInterval(()=>{if(S.som&&Math.random()<.4)som("ave")},2600);
+
+/* ============ filme de 5 s e laço do jogo ============ */
+const ease=x=>1-Math.pow(1-x,3);
+function intro(t){ // t em segundos, 0..5
+  const k=ease(Math.min(1,t/4.2));
+  const z=1.9-.9*k, cx=POTE.x+(195-POTE.x)*k, cy=(POTE.y-40)+(280-(POTE.y-40))*k;
+  camera.setAttribute("transform","translate("+(195-cx*z)+","+(280-cy*z)+") scale("+z+")");
+  $("#legenda").style.opacity=t<.4?0:t<3.6?1:0;
+}
+function terminaIntro(){
+  if(S.fase!=="intro")return;S.fase="jogo";camera.setAttribute("transform","");
+  $("#bars").classList.add("fim");$("#legenda").style.opacity=0;$("#pular").classList.add("hide");$("#rodape").classList.remove("hide");
+  hud("👆","Sua vez: toque no chão para andar, no pote para mexer, ou escolha o dia do pote.",true);aplicaPote();
+}
+$("#pular").addEventListener("click",terminaIntro);
+
+let ultimo=performance.now();
+function tick(agora){const dt=Math.min(.1,(agora-ultimo)/1000);ultimo=agora;atualiza(dt,agora);requestAnimationFrame(tick)}
+function atualiza(dt,agora){
+  S.agora=agora;const t=agora/1000;
+  const ti=(agora-S.t0)/1000;
+  if(S.fase==="intro"){intro(ti);if(ti>=5)terminaIntro()}
+  // elementos vivos (rodam sempre: o mundo não para)
+  passaros.setAttribute("transform","translate("+(((t*38)%560)-100)+","+(36+Math.sin(t*1.3)*6)+")");
+  folhas.forEach((f,i)=>f&&f.setAttribute("transform","translate("+(Math.sin(t*1.7+i)*4)+","+(Math.cos(t*2.1+i)*3)+")"));
+  const bx=S.fase==="barco"?Math.min(1,(agora-S.barco0)/2800):0;
+  bote.setAttribute("transform","translate("+(230+Math.sin(bx*Math.PI)*-170)+","+(196+Math.sin(t*1.6)*2)+") rotate("+(Math.sin(t*1.4)*2)+" 60 40)");
+  if(S.fase==="barco"){prod.x=230+Math.sin(bx*Math.PI)*-170+60;prod.y=Math.max(prod.y,300);if(bx>=1){S.fase="jogo";prod.x=BANCO.x;hud("🛶","De volta à margem.")}}
+  // bolhas do pote
+  const nb=PODE["d"+S.dia].bol;
+  bolhas.forEach((b,i)=>{const v=(t*(.4+nb*.08)+i*.37)%1;b.setAttribute("transform","translate(0,"+(-v*16)+")");b.setAttribute("opacity",i<Math.ceil(nb/2)?(1-v):0)});
+  // crianças brincam
+  const kb=Math.abs(Math.sin(t*3))*-6,kc=Math.abs(Math.sin(t*3+1.4))*-6;
+  k1.setAttribute("transform","translate(0,"+kb+")");k2.setAttribute("transform","translate(0,"+kc+")");
+  // jogador
+  if(S.fase!=="intro"){
+    if(prod.acao&&agora>S.acaoAte){prod.acao=null;if(!S.acaoCuia){seguraCuia(prod,false)}}
+    if(alvo&&S.fase==="jogo"){const dx=alvo.x-prod.x,dy=alvo.y-prod.y,d=Math.hypot(dx,dy);
+      if(d<3){alvo=null;prod.andando=false;const f=S.fila;S.fila=null;if(f)f()}
+      else{prod.andando=true;const v=96*dt;prod.x+=dx/d*Math.min(v,d);prod.y+=dy/d*Math.min(v,d);if(Math.abs(dx)>2)prod.sx=dx>0?1:-1}}
+    else prod.andando=false;
+  }
+  prod.acao=prod.acao||null; posePessoa(prod,t);
+  // visitante
+  if(vis){
+    const ax=vis.alvoX; const dx=ax-vis.x;
+    if(Math.abs(dx)>2){vis.andando=true;vis.x+=Math.sign(dx)*70*dt;vis.sx=dx>0?1:-1;if(carro&&S.visitante==="chegando")carro.x=Math.max(vis.x+62,318);if(S.visitante==="foi"&&carro)carro.x+=70*dt}
+    else{vis.andando=false;if(S.visitante==="chegando"){vis.sx=-1;pitch()}}
+    if(S.visitante==="foi"&&vis.x>480){vis.g.remove();carro&&carro.remove();vis=null;carro=null;S.visitante=null}
+    if(vis)posePessoa(vis,t);
+  }
+  if(carro)carro.setAttribute("transform","translate("+carro.x+","+carro.y+") scale(.8)");
+  // ordem de desenho por profundidade (y): sombras e pessoas atrás/na frente do pote
+  const itens=[[poteG,POTE.y],[kidsG,kidsY],[prod.g,prod.y]];if(vis)itens.push([vis.g,vis.y]);if(carro)itens.push([carro,carro.y]);
+  itens.sort((a,b)=>a[1]-b[1]);
+  if(itens.some((it,i)=>plano.children[i]!==it[0]))itens.forEach(([n])=>plano.appendChild(n));
+}
+requestAnimationFrame(tick);
+window.__jogo={S,prod,andarPara,chegaVisitante,terminaIntro,decide,avanca(seg){for(let i=0;i<seg*30;i++)atualiza(1/30,S.agora+1000/30)}}; // ganchos para teste
+</script>
+</body>
+</html>

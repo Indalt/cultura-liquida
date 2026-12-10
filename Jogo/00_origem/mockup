@@ -1,0 +1,1980 @@
+Skip to main content Branch of Branch of Proposta De Jogo Pedagógico 263.302 tokens Model 13:22 Thought Você tem toda razão nessa crítica — e ela corrige um erro ético grave do protótipo anterior. Colocar uma aldeia "fora do tempo" sendo surpreendida por um barco branco reproduz exatamente o estereótipo colonial do indígena isolado no passado,
+como se povos indígenas hoje não vivessem no mundo contemporâneo,
+não usassem celular,
+não circulassem por estradas e cidades ou não soubessem o que é dinheiro,
+lei e Estado. E mesmo para públicos de tradição oral,
+baixa escolaridade formal ou contato recente com certas burocracias,
+menor domínio da escrita ocidental jamais significa ingenuidade política ou menor capacidade analítica. Os 4 Pilares da Reforma do Jogo "Eles Vivem"
+
+Contemporaneidade e Protagonismo Lúcido (Zero Essencialização): O território agora é contemporâneo (comunidade conectada, estrada vicinal, energia solar, circulação real). A protagonista e sua comunidade já conhecem o mundo branco. Ninguém se espanta com um relógio ou uma prancheta. O Que o Único Óculos Realmente Revela (A Engrenagem Oculta, Não o Óbvio): O que o Estado,
+o mercado e as agências patrimoniais escondem não é sua existência — são as letras miúdas e as contradições internas de suas regras: A olho nu,
+um visitante oferecendo "regularização sanitária",
+"registro de marca moderna" ou "selo internacional de patrimônio" pode parecer neutro ou até vantajoso. Quando o jogador liga o Único Óculos,
+ele faz um raio-X institucional: enxerga a trava fiscal arbitrária de 0,
+5% ABV (que persegue o fermentado vivo enquanto libera o destilado industrial de 40% que pagou imposto),
+a captura privada do nome coletivo (modelo 1883 / marcas) e a armadilha da patrimonialização (custos +36, 7% vs. preço congelado +8, 2% → 87, 3% de evasão jovem). Manejo Real do Contínuo Bioquímico no Espaço: Antes e durante as visitas,
+o jogador opera na prática os dois estados reais do Cauim (#01): o estado fresco (<24h, ~0% ABV, ~75 kcal/100 mL — alimento diário/infantil/viagem) e o estado maturado (4–5 dias, 4–7% ABV, ~35 kcal/100 mL — mutirão e reciprocidade),
+sentindo na mecânica por que uma categoria binária não dá conta de um alimento vivo. Consequências Reais no Território (Erro Produtivo e Reversão Estratégica): Se o jogador aceitar uma proposta sedutora sem auditar com o Óculos,
+o ambiente muda fisicamente (aparecem cercas de marca privada, esvaziamento de jovens pela estrada ou bloqueio fiscal) — permitindo entender o impacto real e usar o Óculos para desmontar a armadilha,
+conectando cada caso aos 27 sistemas do seu levantamento. Protótipo Jogável Reformado (eles_vivem_reformado.html) Salve como eles_vivem_reformado.html e teste no navegador ou celular (quando o seu parceiro de design entregar os arquivos dele depois, basta trazer para cá que eu assumo a gestão técnica do que entrou e encaixo na estrutura): Html < !DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" /><title>Eles Vivem — Jogo Reformado (Perspectivismo Contemporâneo)</title><style> :root {
+    --bg-outer: #161413;
+    --bg-warm: #FAF8F5;
+    --sand: #F2EDE4;
+    --card: #FFFFFF;
+    --ink: #231F20;
+    --muted: #57504A;
+    --terra: #9A4E28;
+    --terra-soft: #F7EAE2;
+    --sage: #3B6654;
+    --sage-soft: #E6F0EC;
+    --amber: #B45309;
+    --amber-soft: #FEF3C7;
+    --border: #E6E0D6;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-outer);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.phone {
+    width: 100%;
+    max-width: 440px;
+    height: 100%;
+    max-height: 870px;
+    background: var(--bg-warm);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+}
+
+@media (min-width: 500px) {
+    .phone {
+        height: min(870px, 96vh);
+        border-radius: 28px;
+        border: 7px solid #0b0a09;
+    }
+}
+
+/* Topo */
+.topbar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 11px;
+    background: var(--ink);
+    color: #fff;
+    gap: 6px;
+    z-index: 20;
+}
+
+.brand {
+    font-weight: 900;
+    font-size: 11.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    background: #fff;
+    color: var(--ink);
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.top-status {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #e5ddd3;
+    flex: 1;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.top-actions {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.top-btn {
+    border: 1.5px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 99px;
+    cursor: pointer;
+}
+
+.top-btn.highlight {
+    background: var(--terra);
+    border-color: #e08e67;
+}
+
+/* Mundo Canvas */
+.world-area {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    background: #476c47;
+    overflow: hidden;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: pointer;
+}
+
+/* Faixa de voz / orientação contextual */
+.hud-banner {
+    position: absolute;
+    top: 8px;
+    left: 9px;
+    right: 9px;
+    background: rgba(250, 248, 245, 0.94);
+    border: 2px solid var(--border);
+    border-radius: 13px;
+    padding: 7px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    z-index: 10;
+}
+
+.hud-banner.glasses-hud {
+    background: rgba(18, 19, 21, 0.94);
+    border-color: #fff;
+    color: #fff;
+}
+
+.hud-ico {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--terra-soft);
+    color: var(--terra);
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.hud-banner.glasses-hud .hud-ico {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+
+.hud-txt {
+    font-size: 12.5px;
+    line-height: 1.28;
+    font-weight: 800;
+    flex: 1;
+}
+
+/* Medidor vivo do Pote (Contínuo Bioquímico) */
+.pot-meter {
+    position: absolute;
+    bottom: 8px;
+    left: 9px;
+    right: 9px;
+    background: rgba(35, 31, 32, 0.86);
+    color: #fff;
+    border-radius: 12px;
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    z-index: 10;
+    backdrop-filter: blur(4px);
+}
+
+.pot-state-pill {
+    font-weight: 900;
+    padding: 3px 8px;
+    border-radius: 7px;
+    background: var(--sage);
+    color: #fff;
+    white-space: nowrap;
+}
+
+.pot-state-pill.ritual {
+    background: var(--terra);
+}
+
+.pot-state-pill.empty {
+    background: #57504A;
+}
+
+.time-shift-btn {
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.time-shift-btn:active {
+    transform: scale(0.96);
+}
+
+/* Painel inferior: O ÚNICO ÓCULOS + Decisões Estratégicas */
+.control-deck {
+    flex-shrink: 0;
+    background: var(--sand);
+    border-top: 2px solid var(--border);
+    padding: 9px 11px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 15;
+}
+
+.glasses-bar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.single-glasses-btn {
+    flex: 1;
+    min-height: 46px;
+    border: 2.5px solid var(--ink);
+    border-radius: 13px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.1s, background 0.2s, color 0.2s;
+}
+
+.single-glasses-btn:active {
+    transform: scale(0.98);
+}
+
+.single-glasses-btn.on {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.single-glasses-btn.pulse-alert {
+    animation: alertPulse 1.4s infinite;
+}
+
+@keyframes alertPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(154, 78, 40, 0.7);
+    }
+
+    50% {
+        box-shadow: 0 0 0 6px rgba(154, 78, 40, 0);
+    }
+}
+
+/* Gaveta de Encontro com o Visitante */
+.visitor-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-height: 255px;
+    overflow-y: auto;
+}
+
+.visitor-card.xray {
+    background: #141618;
+    border-color: #fff;
+    color: #fff;
+}
+
+.v-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.v-badge {
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--terra);
+    color: #fff;
+}
+
+.visitor-card.xray .v-badge {
+    background: #fff;
+    color: #111;
+}
+
+.epistemic-pill {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 99px;
+}
+
+.ep-fato {
+    background: var(--sage-soft);
+    color: #204234;
+}
+
+.ep-interp {
+    background: var(--terra-soft);
+    color: #7c3818;
+}
+
+.ep-folc {
+    background: var(--amber-soft);
+    color: #78350F;
+}
+
+.v-speech {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.35;
+    font-weight: 700;
+}
+
+.xray-reveal {
+    background: rgba(255, 255, 255, 0.1);
+    border-left: 3px solid #f59e0b;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.32;
+    font-weight: 800;
+    color: #fde68a;
+}
+
+.decision-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dec-btn {
+    width: 100%;
+    text-align: left;
+    border: 2px solid var(--border);
+    background: var(--bg-warm);
+    color: var(--ink);
+    border-radius: 11px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    line-height: 1.26;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.visitor-card.xray .dec-btn {
+    background: #22262a;
+    border-color: #4b5563;
+    color: #fff;
+}
+
+.dec-btn:active {
+    transform: scale(0.985);
+}
+
+.dec-btn.strategic {
+    border-color: var(--sage);
+    background: var(--sage-soft);
+    color: #173628;
+}
+
+.visitor-card.xray .dec-btn.strategic {
+    border-color: #6ee7b7;
+    background: #143829;
+    color: #ecfdf5;
+}
+
+.outcome-box {
+    border-radius: 11px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    line-height: 1.33;
+    font-weight: 700;
+}
+
+.outcome-trap {
+    background: #FEF3C7;
+    border: 2px solid #D97706;
+    color: #451A03;
+}
+
+.outcome-win {
+    background: var(--sage-soft);
+    border: 2px solid var(--sage);
+    color: #153527;
+}
+
+.next-btn {
+    width: 100%;
+    border: none;
+    border-radius: 11px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    font-weight: 900;
+    cursor: pointer;
+    background: var(--terra);
+    color: #fff;
+}
+
+.next-btn.sage {
+    background: var(--sage);
+}
+
+/* Modal de Conexões com os 27 Sistemas */
+.overlay-modal {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 18, 16, 0.72);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 40;
+}
+
+.modal-sheet {
+    background: var(--bg-warm);
+    border: 2.5px solid var(--ink);
+    border-radius: 20px;
+    padding: 16px;
+    width: 100%;
+    max-width: 370px;
+    max-height: 86%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+}
+
+.case-chip {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.case-chip:active {
+    transform: scale(0.99);
+}
+
+.hidden {
+    display: none !important;
+}
+
+</style></head><body><div class="phone"><header class="topbar"><div class="brand">Eles Vivem</div><div class="top-status" id="topStatus">Território Contemporâneo</div><div class="top-actions"><button class="top-btn highlight" id="networkBtn" title="Pontes com os 27 Sistemas">🌍 Rede (0/3)</button><button class="top-btn" id="audioToggle">🔊</button></div></header><section class="world-area"><canvas id="world"></canvas><div class="hud-banner" id="hudBanner"><div class="hud-ico" id="hudIco">🌾</div><div class="hud-txt" id="hudTxt">Toque na roça ou na cozinha comunitária para iniciar o Cauim.</div></div><div class="pot-meter" id="potMeter"><div><span style="opacity:0.75;">Pote:</span><span class="pot-state-pill empty" id="potPill">Em preparo</span></div><button class="time-shift-btn hidden" id="timeShiftBtn">⏳ Mudar Tempo (&lt; 24h ↔ 5 dias)</button></div>< !-- Abertura ética e contemporânea --><div class="overlay-modal" id="startModal"><div class="modal-sheet" style="text-align:center;"><div style="font-size:11.5px; font-weight:900; color:var(--sage); text-transform:uppercase; letter-spacing:0.06em;">Perspectivismo Contemporâneo • 27 Sistemas </div><h1 style="margin:0 auto; background:var(--ink); color:#fff; padding:6px 16px; border-radius:9px; font-size:24px; letter-spacing:0.08em;">ELES VIVEM </h1><p style="margin:0; font-size:13.5px; line-height:1.42; color:var(--muted); font-weight:600;">Aqui ninguém vive "fora do tempo" . Você conduz o contínuo vivo do <strong>Cauim</strong>— do alimento diário (<code>&lt; 24h, 75 kcal</code>) à roda de reciprocidade (<code>4–5 dias</code>) — enquanto diferentes agentes externos chegam pela estrada. </p><div style="background:var(--sand); border:1.5px solid var(--border); border-radius:12px; padding:9px 10px; font-size:12px; font-weight:700; text-align:left; line-height:1.38;">🕶️ <strong>Um Único Óculos:</strong>propostas de regularização,
+marca comercial ou selo turístico parecem ótimas a olho nu. Ligue o Óculos para enxergar a engrenagem oculta antes de decidir. </div><button class="next-btn" id="startGameBtn">▶ ENTRAR NO TERRITÓRIO</button></div></div>< !-- Modal da Rede Global (conectada à Tabela Mestra #01–#27) --><div class="overlay-modal hidden" id="networkModal"><div class="modal-sheet"><div style="display:flex; justify-content:space-between; align-items:center;"><strong style="font-size:15px;">🌍 Sistemas Irmãos Desbloqueados</strong><button class="top-btn" style="background:var(--ink);" id="closeNetBtn">✕</button></div><div id="networkList" style="display:flex; flex-direction:column; gap:8px;"></div></div></div></section><section class="control-deck"><div class="glasses-bar"><button class="single-glasses-btn" id="glassesBtn"><span>🕶️</span><span id="glassesLabel">LIGAR O ÓCULOS (RAIO-X DO SISTEMA)</span></button></div><div class="visitor-card hidden" id="visitorCard"></div></section></div><script>
+
+/* ================================================================
+       DADOS REAIS CONECTADOS À SUA TABELA MESTRA (#01 A #27)
+       1 Único Óculos — 3 Visitantes Sucessivos com Armadilhas Reais
+       ================================================================ */
+const VISITORS=[ {
+
+    id: "fiscal",
+    name: "1. Fiscal Regulatório (TTB / MAPA)",
+    shirtColor: "#1e3a5f",
+    vehicleColor: "#e2e8f0",
+    vehicleLabel: "FISCALIZAÇÃO",
+    epistemic: "Fato Verificável (#01, #06, #27)",
+    epClass: "ep-fato",
+    surfacePitch: "“Vim apenas regularizar sua produção! Basta assinar um destes dois formulários: é refresco sem álcool (<0,5% ABV) ou é bebida alcoólica tributada?”",
+    xrayTruth: "🕶️ RAIO-X DO ÓCULOS: A régua binária de 0,5% ABV criminaliza qualquer fermentado vivo que evolui no tempo — enquanto libera na estrada a cachaça industrial de 40% ABV ('sem parente') porque pagou selo fiscal.",
+    worldStamps: {
+        roca: "INSUMO AGRÍCOLA",
+            poteFresh: "0,2% ABV → SE FERMENTAR AMANHÃ: MULTA!",
+            poteRitual: "5,5% ABV → TRIBUTAR COMO ÁLCOOL COMUM",
+            quiosque: "40% ABV INDUSTRIAL → LIBERADO (IMPOSTO PAGO)",
+            roda: "CONSUMO NÃO PADRONIZADO"
+    }
+
+    ,
+    choices: [ {
+        id: "trap_zero",
+            icon: "📄",
+            label: "Assinar como 'Refresco Não Alcoólico (<0,5% ABV)'",
+            isStrategic: false,
+            trapEffect: "fiscal_lock",
+            outcome: "⚠️ Armadilha Fiscal! No 2º dia o fermento vivo passou de 0,5% ABV na garrafa (como ocorre na Kombucha #06 com ~1,2%) e sua produção foi autuada! Ligue o Óculos para ver onde está o erro da régua."
+    }
+
+    ,
+    {
+    id: "trap_alc",
+        icon: "🍾",
+        label: "Assinar como 'Bebida Alcoólica Comum'",
+        isStrategic: false,
+        trapEffect: "fiscal_lock",
+        outcome: "⚠️ Enquadramento Distorcido! Ao aceitar a gaveta de 'álcool comum', o alimento cotidiano de <24h (~75 kcal/100 mL) foi proibido para nutrição diária e equiparado à bebida industrial sem parente."
+}
+
+,
+{
+id: "win_continuum",
+    icon: "⚖️",
+    label: "Demonstrar os 2 tempos bioquímicos (<24h: 75 kcal | 4–5d: reciprocidade) e exigir categoria de Alimento Fermentado Tradicional",
+    isStrategic: true,
+    outcome: "✅ Régua Binária Desmontada! Você provou com o próprio pote vivo que nutrição probiótica e celebração formam um contínuo único que a fronteira de 0,5% ABV não consegue medir."
+}
+
+],
+unlockedCases: [ {
+    num: "#01 & #02", title: "Cauim (<24h vs 5d) e Cachaça 'Sem Parente' (Brasil)", ep: "Fato + Etnografia", note: "Cauim fresco (<24h) entrega ~75 kcal/100 mL (~0% ABV); aos 4–5 dias tem 4–7% ABV. Já a cachaça industrial entra sem reciprocidade ('não tem parente' para os Mbyá-Guarani)."
+}
+
+,
+{
+num: "#06 & #27", title: "Kombucha (~1,2% ABV) e Paradoxo 0,0% TTB (EUA/Brasil)", ep: "Fato Verificável", note: "A refermentação cruza 0,5% ABV e aciona tributo; nos EUA a cerveja 0,0% de malte exige COLA e é proibida de usar o termo 'beer'."
+}
+
+,
+{
+num: "#11 & #16", title: "Dolo/Pito (África Ocidental) e Boza (Turquia)", ep: "Fato + Relato", note: "Dolo (~3,5% ABV) é classificado pela FAO como 'mais alimento que bebida'; Boza (~1% ABV) é validada pela jurisprudência Hanafi como nebiz halal."
+}
+
+]
+}
+
+,
+{
+
+id: "marca",
+name: "2. Consultor de Cepa Pura & Marca Privada",
+shirtColor: "#374151",
+vehicleColor: "#1f2937",
+vehicleLabel: "BIOTEC & MARCAS",
+epistemic: "Fato Verificável (#10, #20, #25, #26)",
+epClass: "ep-fato",
+surfacePitch: "“Proposta excelente para vocês: substituímos esse fermento caseiro instável por levedura pura de laboratório e registramos uma Marca Exclusiva para vender na capital!”",
+xrayTruth: "🕶️ RAIO-X DO ÓCULOS: Modelo Carlsberg 1883 + Captura de Marca! A cepa única apaga o consórcio microbiano das mulheres, e o registro privado proíbe a própria comunidade de usar o nome tradicional da bebida.",
+worldStamps: {
+    roca: "FORNECEDOR BARATO DE MATÉRIA-PRIMA",
+        poteFresh: "CONSÓRCIO SELVAGEM → SUBSTITUIR POR CEPA ÚNICA (1883)",
+        poteRitual: "MARCA REGISTRADA PRIVADA™",
+        quiosque: "FRANQUIA COMERCIAL EXCLUSIVA",
+        roda: "MESTRAS PRODUTORAS → MÃO DE OBRA TERCEIRIZADA"
+}
+
+,
+choices: [ {
+    id: "trap_brand",
+        icon: "™️",
+        label: "Aceitar a levedura industrial pura e assinar o registro de Marca Exclusiva",
+        isStrategic: false,
+        trapEffect: "private_fence",
+        outcome: "⚠️ Captura Privada! Veja o território: cercaram o preparo! Assim como tentaram registrar 'Viche' como marca privada na Colômbia (#10), agora a comunidade está proibida de comercializar com o próprio nome."
+}
+
+,
+{
+id: "win_commons",
+    icon: "🛡️",
+    label: "Manter o consórcio microbiano vivo e exigir salvaguarda coletiva inalienável (proibida de pertencer a marca privada)",
+    isStrategic: true,
+    outcome: "✅ Bem Comum Protegido! Você barrou o monopólio de cepa única e protegeu a autoria coletiva das produtoras — mesmo princípio jurídico do Viche (#10), do Makgeolli (#20) e do Terroir INAO (#24)."
+}
+
+],
+unlockedCases: [ {
+    num: "#10", title: "Viche / Biche — Sacadoras do Pacífico (Colômbia)", ep: "Fato Verificável", note: "Mulheres afro-colombianas derrubaram em 2018 o registro privado da marca 'Viche' e conquistaram a Lei 2158/2021, apesar da persistência de confiscos policiais e exotização urbana."
+}
+
+,
+{
+num: "#25 & #26", title: "Kveik Multi-Cepa (Noruega) vs. Lager Pura 1883 (Dinamarca)", ep: "Fato + Folclore", note: "Em 1883 Hansen isolou cepa única na Carlsberg padronizando a indústria, enquanto fazendeiros noruegueses preservaram consórcios multi-cepa em anéis de madeira (kveikring)."
+}
+
+,
+{
+num: "#20 & #24", title: "Makgeolli Sem Dono Exclusivo (Coreia) e Terroir INAO (França)", ep: "Fato Verificável", note: "Inscrito por iniciativa cidadã sem detentor exclusivo após décadas de proibição colonial japonesa; na França, o terroir é propriedade coletiva inalienável."
+}
+
+]
+}
+
+,
+{
+
+id: "patrimonio",
+name: "3. Curador de Vitrine Patrimonial & Turismo",
+shirtColor: "#7c2d12",
+vehicleColor: "#fef3c7",
+vehicleLabel: "TURISMO & SELO",
+epistemic: "Fato + Interpretação (#09, #17, #18, #21)",
+epClass: "ep-interp",
+surfacePitch: "“Grande notícia! Vamos instalar uma Placa Oficial de Patrimônio Cultural! Os turistas virão tirar fotos — só precisamos congelar a receita antiga e manter o preço bem popular!”",
+xrayTruth: "🕶️ RAIO-X DO ÓCULOS: Armadilha da Patrimonialização! Insumos sobem (+36,7%), o preço popular fica congelado (+8,2%), o espaço vira vitrine turística e 87,3% dos jovens abandonam o ofício sem renda digna!",
+worldStamps: {
+    roca: "MONOCULTURA P/ SUPRIR TURISMO BARATO",
+        poteFresh: "RECEITA CONGELADA (PROIBIDO ADAPTAR)",
+        poteRitual: "PREÇO TRAVADO (+8,2%) vs CUSTO (+36,7%)",
+        quiosque: "SOUVENIR GOURMET DE ALTO LUCRO EXTERNO",
+        roda: "CRISE DE SUCESSÃO: JOVENS EVADINDO (87,3%)"
+}
+
+,
+choices: [ {
+    id: "trap_museum",
+        icon: "🏛️",
+        label: "Aceitar a vitrine turística com preço popular congelado",
+        isStrategic: false,
+        trapEffect: "youth_exodus",
+        outcome: "⚠️ Armadilha da Vitrine! Veja o mapa: colocaram cordão turístico e os jovens foram embora pela estrada! É o fenômeno real dos Hawker Centres de Singapura (#21): muito prestígio simbólico e margem sufocada."
+}
+
+,
+{
+id: "win_living",
+    icon: "🌱",
+    label: "Recusar o congelamento de vitrine: vincular o patrimônio à renda justa das mulheres, proteção agroecológica e formação de jovens",
+    isStrategic: true,
+    outcome: "✅ Patrimônio Vivo e Autônomo! O território manteve os jovens, a floresta sombreada e a liderança feminina sem virar peça morta de museu."
+}
+
+],
+unlockedCases: [ {
+    num: "#21 & #18", title: "Hawker Centres (Singapura) e Sucessão no Chadō (Japão)", ep: "Fato + Interpretação", note: "Em Singapura, insumos subiram +36,7% contra +8,2% no prato sob pressão de preços baixos, gerando 87,3% de rejeição juvenil; no Japão, 70% dos praticantes de Chadō têm ≥50 anos."
+}
+
+,
+{
+num: "#03, #04 & #09", title: "Cajuína (PI/CE), Erva-Mate Sombreada e Picanterías (Andes)", ep: "Fato + Interpretação", note: "Tensão entre salvaguarda viva das mulheres produtoras e pressões de padronização estatal, monocultura agroindustrial e gentrificação turística."
+}
+
+,
+{
+num: "#14 & #17", title: "Hulu-Mur em Abrigos (Sudão) e Mahua Adivasi (Índia)", ep: "Fato + Memória Oral", note: "Biotecnologias femininas de sobrevivência que resistem à guerra e a batidas policiais herdadas de leis fiscais coloniais britânicas (limite de 5 L)."
+}
+
+]
+}
+
+];
+
+/* ================================================================
+       ESTADO DO MUNDO CONTEMPORÂNEO (440 x 500)
+       ================================================================ */
+const W=440;
+const H=500;
+const canvas=document.getElementById("world");
+const ctx=canvas.getContext("2d");
+
+const PLACES= {
+    roca: {
+        x: 86, y: 204, r: 42
+    }
+
+    ,
+    cozinha: {
+        x: 344, y: 208, r: 42
+    }
+
+    ,
+    pote: {
+        x: 220, y: 274, r: 42
+    }
+
+    ,
+    roda: {
+        x: 186, y: 360, r: 40
+    }
+
+    ,
+    quiosque: {
+        x: 368, y: 98, r: 34
+    }
+}
+
+;
+
+const state= {
+    started: false,
+        audioOn: true,
+        glassesOn: false, // O ÚNICO ÓCULOS!
+
+        // Preparo inicial contemporâneo
+        harvested: false,
+        cooked: false,
+        potFilled: false,
+        potAge: "fresh", // "fresh" (<24h: ~0% ABV, 75 kcal) | "ritual" (4-5d: 4-7% ABV, 35 kcal)
+
+        // Progressão dos 3 Visitantes
+        visitorIdx: -1, // -1 = ainda preparando o Cauim; 0, 1, 2 = visitantes; 3 = concluído livre
+        visitorPhase: "none", // "driving" | "walking" | "talking"
+        trapVisual: "none", // "none" | "fiscal_lock" | "private_fence" | "youth_exodus"
+        currentOutcome: null, // { win: bool, text: string }
+        unlockedGroups: [],
+
+        // Protagonista contemporânea (mulher produtora)
+        player: {
+        x: 220, y: 332,
+            tx: 220, ty: 332,
+            speed: 148,
+            walkPhase: 0,
+            carrying: null, // null | "roots" | "cooked"
+            targetPlace: null
+    }
+
+    ,
+
+    // Comunidade contemporânea (jovem com celular/mochila, mais velha, parceiro de mutirão)
+    community: [ {
+        x: 146, y: 290, baseX: 146, baseY: 290, shirt: "#3B6654", role: "jovem", hasPhone: true
+    }
+
+    ,
+    {
+    x: 288, y: 292, baseX: 288, baseY: 292, shirt: "#9A4E28", role: "mestra"
+}
+
+,
+{
+x: 164, y: 374, baseX: 164, baseY: 374, shirt: "#B45309", role: "parente"
+}
+
+],
+
+// Veículo na estrada vicinal e Visitante atual
+vehicle: {
+    x: -70, y: 54, visible: false
+}
+
+,
+visitor: {
+    x: 220, y: 84, tx: 220, ty: 214, visible: false, walkPhase: 0
+}
+
+,
+
+tapRing: null,
+particles: [],
+keys: {}
+}
+
+;
+
+/* ================================================================
+       ÁUDIO & VOZ CLARA
+       ================================================================ */
+let audioCtx=null;
+
+function tone(freq, dur=0.12, type="triangle", vol=0.055) {
+    if ( !state.audioOn) return;
+
+    try {
+        const Ctx=window.AudioContext || window.webkitAudioContext;
+        if ( !Ctx) return;
+        if ( !audioCtx) audioCtx=new Ctx();
+        if (audioCtx.state==="suspended") audioCtx.resume();
+        const o=audioCtx.createOscillator();
+        const g=audioCtx.createGain();
+        o.type=type;
+        o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        g.gain.setValueAtTime(vol, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime + dur);
+    }
+
+    catch (_) {}
+}
+
+function sfxGlasses(on) {
+    if (on) {
+        tone(250, 0.07, "square", 0.035);
+        setTimeout(()=> tone(620, 0.1, "square", 0.035), 60);
+    }
+
+    else {
+        tone(440, 0.1, "sine", 0.05);
+    }
+}
+
+function sfxGood() {
+    tone(440, 0.12);
+    setTimeout(()=> tone(587, 0.18), 85);
+}
+
+function sfxTrap() {
+    tone(220, 0.18, "sawtooth", 0.04);
+    setTimeout(()=> tone(175, 0.22, "sawtooth", 0.04), 110);
+}
+
+function speak(text) {
+    if ( !state.audioOn || !text) return;
+
+    try {
+        if ( !("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const clean=text.replace(/[🕶️⚠️✅🌍📄🍾⚖️™️🛡️🏛️🌱]/g, "");
+        const u=new SpeechSynthesisUtterance(clean);
+        u.lang="pt-BR";
+        u.rate=state.glassesOn ? 1.03: 0.97;
+        const voices=window.speechSynthesis.getVoices() || [];
+        const pt=voices.find(v=> v.lang && v.lang.toLowerCase().startsWith ("pt"));
+        if (pt) u.voice=pt;
+        window.speechSynthesis.speak(u);
+    }
+
+    catch (_) {}
+}
+
+/* ================================================================
+       INPUT & MOVIMENTAÇÃO NO TERRITÓRIO
+       ================================================================ */
+function resize() {
+    const r=canvas.getBoundingClientRect();
+    const dpr=Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width=Math.max(1, Math.round(r.width * dpr));
+    canvas.height=Math.max(1, Math.round(r.height * dpr));
+}
+
+window.addEventListener("resize", resize);
+
+function toWorld(cx, cy) {
+    const r=canvas.getBoundingClientRect();
+
+    return {
+        x: ((cx - r.left) / r.width) * W, y: ((cy - r.top) / r.height) * H
+    }
+
+    ;
+}
+
+canvas.addEventListener("pointerdown", (e)=> {
+        if ( !state.started) return;
+        const pt=toWorld(e.clientX, e.clientY);
+        const tx=Math.max(28, Math.min(W - 28, pt.x));
+        const ty=Math.max(92, Math.min(430, pt.y));
+
+        state.tapRing= {
+            x: tx, y: ty, life: 0.4
+        }
+
+        ;
+        state.player.targetPlace=null;
+
+        for (const [key, pl] of Object.entries(PLACES)) {
+            if (Math.hypot(pt.x - pl.x, pt.y - pl.y) <=pl.r + 12) {
+                state.player.tx=pl.x + (key==="roca" ? 26 : key==="cozinha" ? -26 : 0);
+                state.player.ty=Math.min(425, pl.y + 24);
+                state.player.targetPlace=key;
+                return;
+            }
+        }
+
+        state.player.tx=tx;
+        state.player.ty=ty;
+    });
+
+window.addEventListener("keydown", e=> state.keys[e.key.toLowerCase()]=true);
+window.addEventListener("keyup", e=> state.keys[e.key.toLowerCase()]=false);
+
+function burst(x, y, color) {
+    for (let i=0; i < 12; i++) {
+        const a=(Math.PI * 2 * i) / 12;
+
+        state.particles.push({
+            x, y,
+            vx: Math.cos(a) * (25 + Math.random() * 35),
+            vy: Math.sin(a) * (25 + Math.random() * 35) - 10,
+            life: 0.75,
+            color
+        });
+}
+}
+
+function onReachPlace(key) {
+    if (key==="roca" && !state.harvested) {
+        state.harvested=true;
+        state.player.carrying="roots";
+        sfxGood();
+        burst(PLACES.roca.x, PLACES.roca.y, "#4d8b55");
+        syncUI();
+        speak("Mandioca colhida. Agora leve até a cozinha comunitária à direita para cozinhar a base.");
+    }
+
+    else if (key==="cozinha" && state.harvested && !state.cooked) {
+        state.cooked=true;
+        state.player.carrying="cooked";
+        sfxGood();
+        burst(PLACES.cozinha.x, PLACES.cozinha.y, "#e07a38");
+        syncUI();
+        speak("Massa cozida! Leve ao pote central para iniciar o contínuo vivo do Cauim.");
+    }
+
+    else if (key==="pote" && state.cooked && !state.potFilled) {
+        state.potFilled=true;
+        state.player.carrying=null;
+        state.potAge="fresh";
+        sfxGood();
+        burst(PLACES.pote.x, PLACES.pote.y, "#eab308");
+        syncUI();
+        speak("Cauim fresco pronto! Com menos de 24 horas ele tem quase zero álcool e 75 quilocalorias, alimentando o dia a dia. Você pode alternar o tempo do pote abaixo — e olhe a estrada: o primeiro visitante está chegando!");
+        setTimeout(()=> launchVisitor(0), 1100);
+    }
+
+    else if (key==="pote" && state.potFilled) {
+        togglePotTime();
+    }
+
+    else if (key==="quiosque") {
+        const msg=state.glassesOn ? "No raio-X: destilado industrial de 40% ABV. Circula livremente porque recolhe imposto padronizado, mesmo entrando sem vínculo de reciprocidade."
+        : "Ponto na beira da estrada com bebida industrial engarrafada — conhecida pelos Mbyá-Guarani como bebida 'que não tem parente'.";
+        speak(msg);
+    }
+}
+
+function togglePotTime() {
+    if ( !state.potFilled) return;
+    state.potAge=state.potAge==="fresh" ? "ritual": "fresh";
+    tone(state.potAge==="fresh" ? 520 : 390, 0.14);
+    burst(PLACES.pote.x, PLACES.pote.y - 8, state.potAge==="fresh" ? "#3B6654" : "#9A4E28");
+    syncUI();
+    speak(state.potAge==="fresh"
+        ? "Pote em menos de 24 horas: alimento líquido probiótico com cerca de 75 quilocalorias e quase zero álcool."
+        : "Pote maturado por 4 a 5 dias: 4 a 7 por cento de graduação para mutirão e reciprocidade comunitária."
+    );
+}
+
+function launchVisitor(idx) {
+    state.visitorIdx=idx;
+    state.visitorPhase="driving";
+    state.trapVisual="none";
+    state.currentOutcome=null;
+
+    state.vehicle= {
+        x: -75, y: 54, visible: true
+    }
+
+    ;
+    state.visitor.visible=false;
+    syncUI();
+}
+
+/* ================================================================
+       UPDATE LOOP 60 FPS
+       ================================================================ */
+function update(dt) {
+    const p=state.player;
+    let kx=0,
+    ky=0;
+
+    if (state.started) {
+        if (state.keys["arrowleft"] || state.keys["a"]) kx -=1;
+        if (state.keys["arrowright"] || state.keys["d"]) kx+=1;
+        if (state.keys["arrowup"] || state.keys["w"]) ky -=1;
+        if (state.keys["arrowdown"] || state.keys["s"]) ky+=1;
+    }
+
+    if (kx || ky) {
+        const l=Math.hypot(kx, ky);
+        p.x=Math.max(28, Math.min(W - 28, p.x + (kx / l) * p.speed * dt));
+        p.y=Math.max(92, Math.min(430, p.y + (ky / l) * p.speed * dt));
+        p.tx=p.x;
+        p.ty=p.y;
+        p.walkPhase+=dt * 11;
+
+        for (const [k, pl] of Object.entries(PLACES)) {
+            if (Math.hypot(p.x - pl.x, p.y - pl.y) < 46) onReachPlace(k);
+        }
+    }
+
+    else {
+        const dx=p.tx - p.x,
+        dy=p.ty - p.y;
+        const d=Math.hypot(dx, dy);
+
+        if (d > 4) {
+            const s=Math.min(d, p.speed * dt);
+            p.x+=(dx / d) * s;
+            p.y+=(dy / d) * s;
+            p.walkPhase+=dt * 11;
+        }
+
+        else {
+            p.walkPhase=0;
+
+            if (p.targetPlace) {
+                const tp=p.targetPlace;
+                p.targetPlace=null;
+                onReachPlace(tp);
+            }
+        }
+    }
+
+    // Chegada do veículo na estrada vicinal e caminhada do Visitante
+    if (state.visitorPhase==="driving") {
+        if (state.vehicle.x < 208) {
+            state.vehicle.x+=125 * dt;
+        }
+
+        else {
+            state.visitorPhase="walking";
+            state.visitor.visible=true;
+            state.visitor.x=220;
+            state.visitor.y=82;
+            state.visitor.tx=220;
+            state.visitor.ty=216;
+        }
+    }
+
+    else if (state.visitorPhase==="walking") {
+        const dy=state.visitor.ty - state.visitor.y;
+
+        if (Math.abs(dy) > 3) {
+            state.visitor.y+=Math.sign(dy) * 78 * dt;
+            state.visitor.walkPhase+=dt * 9;
+        }
+
+        else {
+            state.visitor.walkPhase=0;
+            state.visitorPhase="talking";
+            syncUI();
+            const v=VISITORS[state.visitorIdx];
+
+            speak(`$ {
+                    v.name
+                }
+
+                chegou pela estrada. $ {
+                    v.surfacePitch
+                }
+
+                `);
+        }
+    }
+
+    // Movimento da comunidade (ex.: se cair na armadilha patrimonial, jovem vai embora pela estrada!)
+    state.community.forEach((c, i)=> {
+            let tx=c.baseX, ty=c.baseY;
+
+            if (state.trapVisual==="youth_exodus" && i===0) {
+                tx=425; ty=64; // Jovem saindo pela estrada
+            }
+
+            else if (state.potFilled && state.potAge==="ritual" && state.trapVisual==="none") {
+                const ring=[ {
+                    x: 172, y: 276
+                }
+
+                , {
+                x: 268, y: 276
+            }
+
+            , {
+            x: 220, y: 326
+        }
+
+        ][i];
+        tx=ring.x; ty=ring.y;
+    }
+
+    c.x +=(tx - c.x) * Math.min(1, dt * 2.2);
+    c.y +=(ty - c.y) * Math.min(1, dt * 2.2);
+});
+
+for (let i=state.particles.length - 1; i >=0; i--) {
+    const pt=state.particles[i];
+    pt.x+=pt.vx * dt;
+    pt.y+=pt.vy * dt;
+    pt.life -=dt;
+    if (pt.life <=0) state.particles.splice(i, 1);
+}
+
+if (state.tapRing) {
+    state.tapRing.life -=dt;
+    if (state.tapRing.life <=0) state.tapRing=null;
+}
+}
+
+/* ================================================================
+       RENDERIZAÇÃO: TERRITÓRIO CONTEMPORÂNEO vs. O ÚNICO ÓCULOS
+       ================================================================ */
+function draw(time) {
+    ctx.save();
+    ctx.scale(canvas.width / W, canvas.height / H);
+    const xray=state.glassesOn;
+
+    // 1. Terreno base
+    if ( !xray) {
+        ctx.fillStyle="#5c8752";
+        ctx.fillRect(0, 0, W, H);
+        // Pátio comunitário contemporâneo
+        ctx.fillStyle="#DFC59E";
+        ctx.beginPath();
+        ctx.ellipse(220, 286, 178, 146, 0, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    else {
+        // LENTE ÚNICA "ELES VIVEM" (#231F20 + grade analítica)
+        ctx.fillStyle="#EAECEF";
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle="rgba(35,31,32,0.12)";
+        ctx.lineWidth=1;
+
+        for (let x=0; x < W; x +=22) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, H);
+            ctx.stroke();
+        }
+
+        for (let y=0; y < H; y +=22) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(W, y);
+            ctx.stroke();
+        }
+    }
+
+    // 2. Estrada vicinal contemporânea no topo (conexão real com cidade/estado/mercado)
+    ctx.fillStyle=xray ? "#cfd5db" : "#b58b5e";
+    ctx.fillRect(0, 32, W, 46);
+    ctx.strokeStyle=xray ? "#231F20" : "rgba(255,255,255,0.45)";
+    ctx.setLineDash([12, 10]);
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.moveTo(0, 55);
+    ctx.lineTo(W, 55);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 3. Rio vivo na borda inferior
+    ctx.fillStyle=xray ? "#9aa3ad" : "#2f7ca0";
+    ctx.fillRect(0, 446, W, 54);
+
+    // 4. Casa/centro comunitário contemporâneo (com telhado e placa solar discreta!)
+    drawCommunityHouse(110, 114, xray);
+
+    // 5. Ponto comercial na beira da estrada (bebida industrial engarrafada)
+    drawRoadsideKiosk(PLACES.quiosque.x, PLACES.quiosque.y, xray);
+
+    // 6. Roça agroecológica de mandioca
+    drawAgroRoça(PLACES.roca.x, PLACES.roca.y, time, xray);
+
+    // 7. Cozinha comunitária aberta
+    drawKitchen(PLACES.cozinha.x, PLACES.cozinha.y, time, xray);
+
+    // 8. Pote central de Cauim (muda entre fresco <24h e ritual 4–5 dias)
+    drawCauimVessel(PLACES.pote.x, PLACES.pote.y, time, xray);
+
+    // 9. Efeitos físicos das armadilhas no território (erro produtivo visível!)
+    drawTrapConsequences(xray);
+
+    // 10. Indicador de próximo passo durante preparo inicial
+    if ( !state.potFilled) {
+        const target= !state.harvested ? PLACES.roca: !state.cooked ? PLACES.cozinha: PLACES.pote;
+        const r=24+Math.sin(time * 5) * 5;
+        ctx.strokeStyle=xray ? "#111": "#F59E0B";
+        ctx.lineWidth=3;
+        ctx.beginPath();
+        ctx.arc(target.x, target.y, r, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+
+    // 11. Veículo do visitante na estrada
+    if (state.vehicle.visible) drawVehicle(xray);
+
+    // 12. Pessoas ordenadas por profundidade Y
+    const actors=[];
+
+    state.community.forEach(c=> actors.push({
+            y: c.y, fn: ()=> drawPerson(c.x, c.y, c.shirt, 0, xray, false, null, c.hasPhone)
+        }));
+
+actors.push({
+    y: state.player.y, fn: ()=> drawPerson(state.player.x, state.player.y, "#9A4E28", state.player.walkPhase, xray, true, state.player.carrying, false)
+});
+
+if (state.visitor.visible) {
+    const vData=VISITORS[Math.min(state.visitorIdx, VISITORS.length - 1)];
+
+    actors.push({
+        y: state.visitor.y, fn: ()=> drawVisitorPerson(state.visitor.x, state.visitor.y, vData.shirtColor, state.visitor.walkPhase, xray)
+    });
+}
+
+actors.sort((a, b)=> a.y - b.y).forEach(a=> a.fn());
+
+// 13. Partículas e toque
+state.particles.forEach(pt=> {
+        ctx.fillStyle=xray ? "#111" : pt.color;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 3.5, 0, Math.PI * 2); ctx.fill();
+    });
+
+if (state.tapRing) {
+    ctx.strokeStyle=xray ? "#111": "#fff";
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.arc(state.tapRing.x, state.tapRing.y, (0.4 - state.tapRing.life) * 55 + 6, 0, Math.PI * 2);
+    ctx.stroke();
+}
+
+// 14. CAMADA DO ÚNICO ÓCULOS ("ELES VIVEM" — desmascara o sistema do visitante ativo)
+if (xray) drawSingleGlassesOverlay();
+
+ctx.restore();
+}
+
+function drawCommunityHouse(x, y, xray) {
+    ctx.save();
+    ctx.fillStyle=xray ? "#b8c0c8": "#f4ece1";
+    ctx.strokeStyle="#231F20";
+    ctx.lineWidth=2;
+    ctx.fillRect(x - 42, y - 16, 84, 38);
+    ctx.strokeRect(x - 42, y - 16, 84, 38);
+    // Telhado
+    ctx.fillStyle=xray ? "#555": "#9A4E28";
+    ctx.beginPath();
+    ctx.moveTo(x - 48, y - 16);
+    ctx.lineTo(x, y - 40);
+    ctx.lineTo(x + 48, y - 16);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    // Placa solar contemporânea no telhado!
+    ctx.fillStyle=xray ? "#222": "#1e3a8a";
+    ctx.fillRect(x + 6, y - 31, 22, 11);
+    ctx.strokeStyle="#93c5fd";
+    ctx.lineWidth=1;
+    ctx.strokeRect(x + 6, y - 31, 22, 11);
+    ctx.restore();
+}
+
+function drawRoadsideKiosk(x, y, xray) {
+    ctx.save();
+    ctx.fillStyle=xray ? "#9ca3af": "#78716c";
+    ctx.fillRect(x - 24, y - 16, 48, 30);
+    ctx.strokeStyle="#231F20";
+    ctx.lineWidth=2;
+    ctx.strokeRect(x - 24, y - 16, 48, 30);
+
+    // Garrafas industriais padronizadas
+    for (let i=-12; i <=12; i +=8) {
+        ctx.fillStyle=xray ? "#111": "#d97706";
+        ctx.fillRect(x + i - 2, y - 8, 4, 12);
+    }
+
+    ctx.restore();
+}
+
+function drawAgroRoça(x, y, time, xray) {
+    ctx.save();
+    ctx.fillStyle=xray ? "#c4cbd2": "#8c5c38";
+    ctx.beginPath();
+    ctx.ellipse(x, y + 6, 42, 25, 0, 0, Math.PI * 2);
+    ctx.fill();
+    const plants=[[-18,
+    -4],
+    [0,
+    -10],
+    [18,
+    -2],
+    [-8,
+    11],
+    [14,
+    12]];
+
+    plants.forEach(([ox, oy], i)=> {
+            const sw=Math.sin(time * 2 + i) * 2;
+            ctx.strokeStyle=xray ? "#333" : "#245738";
+            ctx.lineWidth=3;
+            ctx.beginPath(); ctx.moveTo(x + ox, y + oy + 8); ctx.lineTo(x + ox + sw, y + oy - 11); ctx.stroke();
+            ctx.fillStyle=xray ? "#666" : "#3B6654";
+            ctx.beginPath(); ctx.arc(x + ox + sw, y + oy - 13, 8, 0, Math.PI * 2); ctx.fill();
+        });
+    ctx.restore();
+}
+
+function drawKitchen(x, y, time, xray) {
+    ctx.save();
+    // Cobertura aberta de madeira
+    ctx.fillStyle=xray ? "#b0b7bf": "#c79d6b";
+    ctx.fillRect(x - 32, y - 24, 64, 44);
+    ctx.strokeStyle="#231F20";
+    ctx.lineWidth=2;
+    ctx.strokeRect(x - 32, y - 24, 64, 44);
+    // Fogo e tacho
+    ctx.fillStyle=xray ? "#333": "#dc2626";
+    ctx.beginPath();
+    ctx.arc(x, y + 2, 10 + Math.sin(time * 10) * 1.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle=xray ? "#111": "#44403c";
+    ctx.beginPath();
+    ctx.ellipse(x, y - 2, 14, 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+}
+
+function drawCauimVessel(x, y, time, xray) {
+    ctx.save();
+    ctx.fillStyle="rgba(0,0,0,0.2)";
+    ctx.beginPath();
+    ctx.ellipse(x, y + 22, 28, 10, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle=xray ? "#555": "#9A4E28";
+    ctx.strokeStyle="#231F20";
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.ellipse(x, y + 3, 25, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Conteúdo interno muda visualmente conforme o tempo bioquímico!
+    ctx.fillStyle= !state.potFilled ? "#3b2316"
+    : state.potAge==="fresh"
+        ? (xray ? "#ccc" : "#f6e3ba") // Mingau denso <24h (75 kcal)
+        : (xray ? "#fff" : "#f59e0b"); // Fermentado borbulhante 4-5d
+    ctx.beginPath();
+    ctx.ellipse(x, y - 13, 16, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (state.potFilled && state.potAge==="ritual") {
+        const b=Math.sin(time * 8) * 2;
+        ctx.fillStyle="#fffbeb";
+        ctx.beginPath();
+        ctx.arc(x - 5, y - 14 + b * 0.3, 3, 0, Math.PI * 2);
+        ctx.arc(x + 6, y - 13 - b * 0.3, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    ctx.restore();
+}
+
+function drawTrapConsequences(xray) {
+    if (state.trapVisual==="fiscal_lock") {
+        // Faixa de interdição fiscal sobre o pote
+        ctx.save();
+        ctx.strokeStyle="#dc2626";
+        ctx.lineWidth=4;
+        ctx.strokeRect(PLACES.pote.x - 32, PLACES.pote.y - 26, 64, 54);
+        drawStamp(PLACES.pote.x, PLACES.pote.y + 34, "AUTUADO (>0,5% ABV)", "#dc2626", "#fff");
+        ctx.restore();
+    }
+
+    else if (state.trapVisual==="private_fence") {
+        // Cerca corporativa fechando o pote e excluindo a roda
+        ctx.save();
+        ctx.strokeStyle="#111";
+        ctx.lineWidth=3;
+        ctx.setLineDash([6, 4]);
+        ctx.strokeRect(PLACES.pote.x - 40, PLACES.pote.y - 32, 80, 64);
+        ctx.setLineDash([]);
+        drawStamp(PLACES.pote.x, PLACES.pote.y + 36, "MARCA PRIVADA EXCLUSIVA™", "#111", "#fff");
+        ctx.restore();
+    }
+
+    else if (state.trapVisual==="youth_exodus") {
+        // Cordão de vitrine turística congelada
+        ctx.save();
+        ctx.strokeStyle="#d97706";
+        ctx.lineWidth=3;
+        ctx.beginPath();
+        ctx.arc(PLACES.pote.x, PLACES.pote.y, 42, 0, Math.PI * 2);
+        ctx.stroke();
+        drawStamp(PLACES.pote.x, PLACES.pote.y + 38, "VITRINE TURÍSTICA · PREÇO CONGELADO", "#78350F", "#FEF3C7");
+        ctx.restore();
+    }
+}
+
+function drawVehicle(xray) {
+    const v=VISITORS[Math.max(0, Math.min(state.visitorIdx, VISITORS.length - 1))];
+    const x=state.vehicle.x,
+    y=state.vehicle.y;
+    ctx.save();
+    ctx.fillStyle=xray ? "#fff": v.vehicleColor;
+    ctx.strokeStyle="#111";
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.roundRect(x - 32, y - 14, 64, 26, 6);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle="#111";
+    ctx.beginPath();
+    ctx.arc(x - 18, y + 13, 6, 0, Math.PI * 2);
+    ctx.arc(x + 18, y + 13, 6, 0, Math.PI * 2);
+    ctx.fill();
+    drawStamp(x, y - 1, v.vehicleLabel, "#111", "#fff");
+    ctx.restore();
+}
+
+function drawPerson(x, y, shirt, walkPhase, xray, isPlayer, carrying, hasPhone) {
+    const bob=Math.abs(Math.sin(walkPhase)) * 3;
+    ctx.save();
+    ctx.translate(x, y);
+
+    if (isPlayer) {
+        ctx.strokeStyle=xray ? "#111": "#fff";
+        ctx.lineWidth=2;
+        ctx.beginPath();
+        ctx.ellipse(0, 14, 15, 6, 0, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+
+    // Pernas (calça/roupa contemporânea cotidiana)
+    ctx.strokeStyle=xray ? "#333" : "#334155";
+    ctx.lineWidth=4.5;
+    ctx.beginPath();
+    ctx.moveTo(-4, 2);
+    ctx.lineTo(-4, 13);
+    ctx.moveTo(4, 2);
+    ctx.lineTo(4, 13);
+    ctx.stroke();
+
+    // Camisa
+    ctx.fillStyle=xray ? "#777" : shirt;
+    ctx.strokeStyle="#111";
+    ctx.lineWidth=1.4;
+    ctx.beginPath();
+    ctx.roundRect(-10, -14 - bob, 20, 18, 6);
+    ctx.fill();
+    ctx.stroke();
+
+    // Cabeça
+    ctx.fillStyle=xray ? "#bbb" : "#8d5232";
+    ctx.beginPath();
+    ctx.arc(0, -22 - bob, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle="#1c1613";
+    ctx.beginPath();
+    ctx.arc(0, -24 - bob, 9, Math.PI, Math.PI * 2);
+    ctx.fill();
+
+    // Celular contemporâneo na mão do jovem da comunidade
+    if (hasPhone) {
+        ctx.fillStyle="#111";
+        ctx.fillRect(10, -9 - bob, 5, 8);
+        ctx.fillStyle="#38bdf8";
+        ctx.fillRect(11, -8 - bob, 3, 6);
+    }
+
+    if (carrying==="roots") {
+        ctx.fillStyle="#8c5c38";
+        ctx.beginPath();
+        ctx.ellipse(12, -4 - bob, 7, 4.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    else if (carrying==="cooked") {
+        ctx.fillStyle="#eab308";
+        ctx.beginPath();
+        ctx.arc(12, -4 - bob, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    ctx.restore();
+}
+
+function drawVisitorPerson(x, y, suitColor, walkPhase, xray) {
+    const bob=Math.abs(Math.sin(walkPhase)) * 3;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle="#1f2937";
+    ctx.lineWidth=4.5;
+    ctx.beginPath();
+    ctx.moveTo(-4, 2);
+    ctx.lineTo(-4, 13);
+    ctx.moveTo(4, 2);
+    ctx.lineTo(4, 13);
+    ctx.stroke();
+
+    ctx.fillStyle=xray ? "#111": suitColor;
+    ctx.strokeStyle="#fff";
+    ctx.lineWidth=1.4;
+    ctx.beginPath();
+    ctx.roundRect(-10, -14 - bob, 20, 18, 5);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle=xray ? "#ddd": "#eabFA3";
+    ctx.beginPath();
+    ctx.arc(0, -22 - bob, 9, 0, Math.PI * 2);
+    ctx.fill();
+    // Pasta/prancheta institucional
+    ctx.fillStyle="#fff";
+    ctx.strokeStyle="#111";
+    ctx.fillRect(10, -11 - bob, 9, 12);
+    ctx.strokeRect(10, -11 - bob, 9, 12);
+    ctx.restore();
+}
+
+function drawStamp(x, y, text, bg="#111", fg="#fff") {
+    ctx.save();
+    ctx.font="900 9.5px -apple-system, BlinkMacSystemFont, sans-serif";
+    const w=ctx.measureText(text).width+10;
+    ctx.fillStyle=bg;
+    ctx.fillRect(x - w / 2, y - 8, w, 16);
+    ctx.strokeStyle=fg;
+    ctx.lineWidth=1.2;
+    ctx.strokeRect(x - w / 2, y - 8, w, 16);
+    ctx.fillStyle=fg;
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    ctx.fillText(text, x, y);
+    ctx.restore();
+}
+
+function drawSingleGlassesOverlay() {
+    // A MESMA LENTE ÚNICA revela a estrutura do visitante que estiver no território
+    const vIdx=state.visitorIdx>=0 && state.visitorIdx < VISITORS.length ? state.visitorIdx: 0;
+    const stamps=VISITORS[vIdx].worldStamps;
+
+    drawStamp(PLACES.roca.x, PLACES.roca.y - 26, stamps.roca);
+    drawStamp(PLACES.quiosque.x - 16, PLACES.quiosque.y + 24, stamps.quiosque);
+    drawStamp(PLACES.pote.x,
+        PLACES.pote.y - 32,
+        state.potAge==="fresh" ? stamps.poteFresh : stamps.poteRitual);
+    drawStamp(PLACES.roda.x, PLACES.roda.y + 28, stamps.roda, "#fff", "#111");
+}
+
+/* ================================================================
+       UI: ÓCULOS ÚNICO, VISITANTES E REDE DOS 27 SISTEMAS
+       ================================================================ */
+const hudBanner=document.getElementById("hudBanner");
+const hudIco=document.getElementById("hudIco");
+const hudTxt=document.getElementById("hudTxt");
+const potPill=document.getElementById("potPill");
+const timeShiftBtn=document.getElementById("timeShiftBtn");
+const glassesBtn=document.getElementById("glassesBtn");
+const glassesLabel=document.getElementById("glassesLabel");
+const visitorCard=document.getElementById("visitorCard");
+const topStatus=document.getElementById("topStatus");
+const networkBtn=document.getElementById("networkBtn");
+
+glassesBtn.addEventListener("click", ()=> {
+        state.glassesOn= !state.glassesOn;
+        sfxGlasses(state.glassesOn);
+        syncUI();
+
+        if (state.glassesOn && state.visitorPhase==="talking" && state.visitorIdx < VISITORS.length) {
+            speak(VISITORS[state.visitorIdx].xrayTruth);
+        }
+    });
+
+timeShiftBtn.addEventListener("click", togglePotTime);
+
+document.getElementById("audioToggle").addEventListener("click", (e)=> {
+        state.audioOn= !state.audioOn;
+        e.target.textContent=state.audioOn ? "🔊" : "🔇";
+
+        if ( !state.audioOn) {
+            try {
+                window.speechSynthesis.cancel();
+            }
+
+            catch (_) {}
+        }
+    });
+
+document.getElementById("startGameBtn").addEventListener("click", ()=> {
+        state.started=true;
+        document.getElementById("startModal").classList.add("hidden");
+        sfxGood();
+        syncUI();
+        speak("Toque na roça de mandioca à esquerda para colher e iniciar o preparo na cozinha comunitária.");
+    });
+
+hudBanner.addEventListener("click", ()=> speak(hudTxt.textContent));
+
+networkBtn.addEventListener("click", ()=> {
+        renderNetworkModal();
+        document.getElementById("networkModal").classList.remove("hidden");
+    });
+
+document.getElementById("closeNetBtn").addEventListener("click", ()=> {
+        document.getElementById("networkModal").classList.add("hidden");
+    });
+
+function syncUI() {
+    // Estado do Óculos Único
+    hudBanner.classList.toggle("glasses-hud", state.glassesOn);
+    glassesBtn.classList.toggle("on", state.glassesOn);
+    glassesLabel.textContent=state.glassesOn ? "👀 TIRAR O ÓCULOS (VOLTAR AO OLHAR VIVO)"
+    : "🕶️ LIGAR O ÓCULOS (AUDITAR O SISTEMA)";
+
+    const shouldPulseGlasses=state.visitorPhase==="talking" && !state.glassesOn && ( !state.currentOutcome || !state.currentOutcome.win);
+    glassesBtn.classList.toggle("pulse-alert", shouldPulseGlasses);
+
+    // Medidor do contínuo bioquímico do Pote
+    if ( !state.potFilled) {
+        potPill.className="pot-state-pill empty";
+        potPill.textContent= !state.harvested ? "1/3 Colher mandioca": !state.cooked ? "2/3 Cozinhar massa": "3/3 Levar ao pote";
+        timeShiftBtn.classList.add("hidden");
+    }
+
+    else {
+        timeShiftBtn.classList.remove("hidden");
+
+        if (state.potAge==="fresh") {
+            potPill.className="pot-state-pill";
+            potPill.textContent="<24h · ~0% ABV · 75 kcal (Alimento)";
+        }
+
+        else {
+            potPill.className="pot-state-pill ritual";
+            potPill.textContent="4–5 dias · 4–7% ABV · 35 kcal (Roda)";
+        }
+    }
+
+    networkBtn.textContent=`🌍 Rede ($ {
+            state.unlockedGroups.length
+        }
+
+        /3)`;
+
+    // Texto superior e HUD
+    if ( !state.potFilled) {
+        topStatus.textContent="Ciclo Produtivo do Cauim (#01)";
+        hudIco.textContent= !state.harvested ? "🌱": !state.cooked ? "🔥": "🏺";
+        hudTxt.textContent= !state.harvested ? "Caminhe até a Roça (esquerda) para colher mandioca."
+        : !state.cooked ? "Leve a mandioca até a Cozinha Comunitária (direita)."
+            : "Deposite a massa cozida no Pote Central.";
+        visitorCard.classList.add("hidden");
+    }
+
+    else if (state.visitorPhase==="driving" || state.visitorPhase==="walking") {
+        const v=VISITORS[state.visitorIdx];
+
+        topStatus.textContent=`Chegando pela estrada: $ {
+            v.name
+        }
+
+        `;
+        hudIco.textContent="🚙";
+
+        hudTxt.textContent=`$ {
+            v.name
+        }
+
+        está descendo pela estrada. Prepare-se para auditar a proposta com o Óculos.`;
+        visitorCard.classList.add("hidden");
+    }
+
+    else if (state.visitorPhase==="talking" && state.visitorIdx < VISITORS.length) {
+        const v=VISITORS[state.visitorIdx];
+
+        topStatus.textContent=`Encontro $ {
+            state.visitorIdx+1
+        }
+
+        /3 · $ {
+            v.name
+        }
+
+        `;
+        hudIco.textContent=state.glassesOn ? "🕶️" : "📋";
+        hudTxt.textContent=state.glassesOn ? "Óculos ligado: veja no mapa e abaixo a estrutura real por trás da proposta!"
+        : "A proposta parece técnica/amigável. Ligue o Óculos abaixo antes de assinar!";
+        renderVisitorCard(v);
+    }
+
+    else if (state.visitorIdx >=VISITORS.length) {
+        topStatus.textContent="Autonomia Territorial & 27 Sistemas";
+        hudIco.textContent="🌍";
+        hudTxt.textContent="Os 3 mecanismos externos foram desmontados. Explore a Rede (3/3) no topo ou alterne o Óculos livremente.";
+        renderCompleteCard();
+    }
+}
+
+function renderVisitorCard(v) {
+    visitorCard.classList.remove("hidden");
+    visitorCard.classList.toggle("xray", state.glassesOn);
+
+    visitorCard.innerHTML=` <div class="v-head"><span class="v-badge">$ {
+        v.name
+    }
+
+    </span><span class="epistemic-pill ${v.epClass}">$ {
+        v.epistemic
+    }
+
+    </span></div><p class="v-speech">$ {
+        v.surfacePitch
+    }
+
+    </p>$ {
+        state.glassesOn ? `<div class="xray-reveal">$ {
+            v.xrayTruth
+        }
+
+        </div>` : ""
+    }
+
+    <div class="decision-grid">$ {
+        v.choices.map(c=> {
+                // A resposta estrutural completa brilha quando o jogador audita com o Óculos (ou após sentir uma armadilha)
+                const showStrategic=c.isStrategic && (state.glassesOn || state.trapVisual !=="none");
+                if (c.isStrategic && !showStrategic) return "";
+
+                return ` <button class="dec-btn ${c.isStrategic ? " strategic" : " "}" data-cid="${c.id}" > <span style="font-size:17px;" >$ {
+                    c.icon
+                }
+
+                </span> <span>$ {
+                    c.label
+                }
+
+                </span> </button> `;
+            }).join("")
+    }
+
+    </div>$ {
+        state.currentOutcome ? ` <div class="outcome-box ${state.currentOutcome.win ? " outcome-win" : " outcome-trap"}">$ {
+            state.currentOutcome.text
+        }
+
+        </div>` : ""
+    }
+
+    $ {
+        state.currentOutcome && state.currentOutcome.win ? ` <button class="next-btn sage" id="nextVisitorBtn">$ {
+            state.visitorIdx < VISITORS.length - 1 ? "Próximo Visitante na Estrada ➜": "Concluir & Abrir Rede Global ✨"
+        }
+
+        </button>` : ""
+    }
+
+    `;
+
+    visitorCard.querySelectorAll(".dec-btn").forEach(btn=> {
+            btn.addEventListener("click", ()=> {
+                    const ch=v.choices.find(x=> x.id===btn.dataset.cid);
+                    if ( !ch) return;
+
+                    if (ch.isStrategic) {
+                        state.trapVisual="none";
+
+                        state.currentOutcome= {
+                            win: true, text: ch.outcome
+                        }
+
+                        ;
+                        if ( !state.unlockedGroups.includes(v.id)) state.unlockedGroups.push(v.id);
+                        sfxGood();
+                        burst(PLACES.pote.x, PLACES.pote.y, "#3B6654");
+                        syncUI();
+                        speak(ch.outcome);
+                    }
+
+                    else {
+                        state.trapVisual=ch.trapEffect;
+
+                        state.currentOutcome= {
+                            win: false, text: ch.outcome
+                        }
+
+                        ;
+                        sfxTrap();
+                        syncUI();
+                        speak(ch.outcome);
+                    }
+                });
+        });
+
+    const nxt=document.getElementById("nextVisitorBtn");
+
+    if (nxt) {
+        nxt.addEventListener("click", ()=> {
+                if (state.visitorIdx < VISITORS.length - 1) {
+                    state.glassesOn=false;
+                    launchVisitor(state.visitorIdx + 1);
+                }
+
+                else {
+                    state.visitorIdx=VISITORS.length;
+                    state.visitor.visible=false;
+                    state.vehicle.visible=false;
+                    state.glassesOn=false;
+                    sfxGood();
+                    syncUI();
+                    renderNetworkModal();
+                    document.getElementById("networkModal").classList.remove("hidden");
+                }
+            });
+    }
+}
+
+function renderCompleteCard() {
+    visitorCard.classList.remove("hidden");
+    visitorCard.classList.remove("xray");
+    visitorCard.innerHTML=` <div class="v-head"><span class="v-badge" style="background:var(--sage);">✓ Auditoria Institucional Completa</span></div><p class="v-speech">Você utilizou um único Óculos para expor três engrenagens distintas: o corte binário de <code>0, 5% ABV</code>, a captura por cepa única/marca privada (1883) e a armadilha econômica da patrimonialização. </p> <div style="display:flex; gap:6px;" > <button class="next-btn sage" id="openNetEnd" >🌍 Ver Pontes nos 27 Sistemas</button> <button class="next-btn" id="replayBtn" >🔄 Reiniciar</button> </div> `;
+
+    document.getElementById("openNetEnd").addEventListener("click", ()=> {
+            renderNetworkModal();
+            document.getElementById("networkModal").classList.remove("hidden");
+        });
+
+    document.getElementById("replayBtn").addEventListener("click", ()=> {
+            state.harvested=false; state.cooked=false; state.potFilled=false;
+            state.visitorIdx=-1; state.visitorPhase="none"; state.trapVisual="none";
+            state.currentOutcome=null; state.unlockedGroups=[]; state.glassesOn=false;
+            state.vehicle.visible=false; state.visitor.visible=false;
+            syncUI();
+        });
+}
+
+function renderNetworkModal() {
+    const list=document.getElementById("networkList");
+
+    if (state.unlockedGroups.length===0) {
+        list.innerHTML=`<p style="font-size:13px; color:var(--muted); margin:0;">Enfrente o primeiro visitante usando o Óculos para desbloquear as pontes com os 27 sistemas da Tabela Mestra.</p>`;
+        return;
+    }
+
+    const cards=[];
+
+    VISITORS.forEach(v=> {
+            if ( !state.unlockedGroups.includes(v.id)) return;
+
+            v.unlockedCases.forEach(c=> {
+                    cards.push(` <div class="case-chip" data-say="${c.title}. ${c.note}" > <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;" > <strong style="font-size:13px; color:var(--terra);" >$ {
+                            c.num
+                        }
+
+                        · $ {
+                            c.title
+                        }
+
+                        </strong> <span class="epistemic-pill ep-fato" >$ {
+                            c.ep
+                        }
+
+                        </span> </div> <span style="font-size:12px; color:var(--muted); line-height:1.34;" >$ {
+                            c.note
+                        }
+
+                        </span> <span style="font-size:10.5px; font-weight:800; color:var(--sage);" >🔊 Toque para ouvir</span> </div> `);
+                });
+        });
+    list.innerHTML=cards.join("");
+
+    list.querySelectorAll(".case-chip").forEach(el=> {
+            el.addEventListener("click", ()=> speak(el.dataset.say));
+        });
+}
+
+/* ================================================================
+       BOOTSTRAP
+       ================================================================ */
+let prev=performance.now();
+
+function tick(now) {
+    const dt=Math.min(0.05, (now - prev) / 1000);
+    prev=now;
+    update(dt);
+    draw(now / 1000);
+    requestAnimationFrame(tick);
+}
+
+resize();
+syncUI();
+requestAnimationFrame(tick);
+</script></body></html>Como fica o nosso fluxo daqui para frente Agora o centro do jogo está no lugar certo: sem folclorizar nem subestimar quem joga,
+com 1 único Óculos que funciona como ferramenta real de investigação contra propostas institucionais enganosas,
+e amarrado aos dados empíricos do seu HTML (75 kcal vs 35 kcal, 0, 5% ABV, cachaça "sem parente", modelo 1883, captura do Viche, inflação vs. preço travado nos Hawkers). Quando você trouxer o trabalho do parceiro de design: eu avalio tecnicamente cada arquivo entregue,
+integro direto na estrutura do jogo e te digo exatamente o que já está resolvido e o que (se faltar algum estado ou recorte) pedir a ele em seguida. Se quiser que eu refine mais algum aspecto da mecânica do jogo enquanto o design externo não vem (por exemplo, aprofundar os gestos físicos de preparo, eliminar ainda mais texto da tela ou criar o fluxo jogável de outra bebida-âncora da lista das 27),
+me diga onde quer bater agora. User 21:02 sim,
+vamos trabalhar a mecanica e os cenarios. foram produzidos muitos artefatos e eu fiz deles um zip de quase dois milhoes de tokens. o link dos artefatos completos esta aqui. processe como é possivel sem quebrar o projeto https: //stitch.google.com/projects/13461838156918522594
+
+Model 21:02 Thought JSON {
+    "response": "Transparencia tecnica antes de tudo: nao consigo abrir o link do Google Stitch (https://stitch.google.com/projects/13461838156918522594) diretamente porque nao possuo ferramenta de navegacao web neste ambiente e projetos do Stitch costumam exigir autenticacao na sua conta, alem de o arquivo .zip nao estar anexado aqui. Portanto, ainda nao li os artefatos nem os quase 2 milhoes de tokens gerados. === COMO PROCESSAR ESSE ZIP DE ~2M TOKENS SEM QUEBRAR O PROJETO === Mesmo que fosse possivel colar tudo aqui, enviar 2 milhoes de tokens de uma vez estouraria o contexto, misturaria CSS duplicado e quebraria o motor do jogo. Em entregas exportadas do Stitch, quase todo esse volume costuma vir de tres fontes: HTML/Tailwind repetido em dezenas de telas, blocos SVG muito extensos e imagens em base64 embutidas nos arquivos. Para processar sem quebrar nada, o caminho seguro e dividir em triagem leve e lotes desacoplados: [1] Passo 1 - Inventario leve (sem codigo pesado): descompacte o zip no seu computador e envie aqui primeiro apenas a lista de pastas e arquivos com seus tamanhos (por exemplo, rodando 'ls -lhR' no Mac/Linux ou 'Get-ChildItem -Recurse | Select-Object FullName, Length' no PowerShell). Com esse inventario de poucos kilobytes, eu mapeio tudo o que existe, separo o que e repeticao e identifico o que e tela de interface vs. asset de cenario. [2] Passo 2 - Limpeza do peso morto antes do envio: antes de colar qualquer HTML do Stitch, extraia ou remova strings gigantes 'data:image/...' (base64) para arquivos externos, isole apenas 1 arquivo de estilos/tokens globais (cores, fontes, raios) e descarte clones de telas quase identicas. So essa higienizacao costuma cortar mais de 80% dos tokens sem perder nenhuma decisao visual. [3] Passo 3 - Arquitetura modular para nunca quebrar o que ja funciona: em vez de manter um unico HTML gigante reescrito a cada mudanca, vamos dividir o projeto em 3 camadas fixas: (a) 'core/engine.js' (movimentacao, maquina de estados dos visitantes, filtro unico do Oculos e sistema de voz); (b) 'data/sistemas_27.json' (seus 27 registros e 5 tensoes estruturais); e (c) 'packs/<cenario>/' (cada bebida/territorio com suas camadas de ambiente, utensilios e visitante especifico). Assim, integrar um cenario novo do Stitch nunca afeta os outros. [4] Passo 4 - Ingestao em lotes pequenos: apos analisarmos o inventario do Passo 1, voce envia primeiro o arquivo de tokens/estilo e apenas 1 cenario ou conjunto pequeno de telas por vez (ex.: so as telas de album/UI ou so os arquivos do Cenario 1). Eu audito o lote, adapto os SVGs/componentes necessarios e devolvo ja integrado ao modulo correspondente. === REFINAMENTO DA MECANICA E DOS CENARIOS ENQUANTO PREPARAMOS O INVENTARIO === [A] Como vamos aproveitar o material do Stitch: interfaces geradas no Stitch funcionam muito bem para menus pictograficos, cartoes da Rede dos 27 Sistemas, selos de status epistemo-logico (Fato / Interpretacao / Relato Oral) e paineis do Oculos; ja para os cenarios jogaveis, no inventario do Passo 1 vamos verificar se os desenhos vieram em camadas separadas (fundo limpo, objetos frontais, personagens e utensilios por estado) ou se precisamos extrair/fatiar elementos antes de ligar a movimentacao. [B] Tres melhorias centrais de mecanica para eliminar dependencia de leitura: (1) Manejo fisico-temporal continuo - em vez de cliques instantaneos, gestos continuos de preparo (dosar tempo de fermentacao, controlar calor/torra, partilhar na roda) que alteram visualmente o recipiente e seus parametros bioquimicos reais (ex.: Cauim <24h com ~75 kcal/100 mL e ~0% ABV vs. 4-5 dias com 4-7% ABV); (2) Lente do Oculos por foco ativo no cenario - ao ligar o unico Oculos, tocar ou arrastar a lente sobre objetos ou documentos do visitante revela a contradicao especifica (corte binario 0,5% ABV, cepa unica de 1883, preco travado +8,2% vs. insumos +36,7%, teto colonial de 5 L) com explicacao em voz curta e pictograma; (3) Consequencia espacial reversivel - cair numa proposta enganosa gera efeito concreto no mapa (interdicao fiscal do pote, cerca de marca privada, jovem deixando o territorio pela estrada, gentrificacao de mesas), permitindo que o jogador investigue com o Oculos e reverta a armadilha. [C] Mapa dos 5 cenarios-ancora ligando todos os 27 sistemas: Cenario 1 - Cauim (#01) e Cachaca 'sem parente' (#02) frente ao Fiscal de 0,5% ABV (conectando #05 Alua, #06 Kombucha/Kefir, #07 Pulque/Pozol, #11 Dolo, #16 Boza); Cenario 2 - Viche/Biche (#10) frente ao Consultor de Cepa Pura 1883 e Marca Privada (conectando #08 Mezcal, #18 Saque/Koji, #19 Baijiu, #20 Makgeolli, #24 Terroir INAO, #25 Kveik, #26 Lager 1883); Cenario 3 - Cajuina (#03) e Hawker Centres (#21) frente a Armadilha da Patrimonializacao e Gentrificacao (conectando #09 Picanterias, #13 Mursik, #18 Chado, #22 Kommunbrauhaus/Apfelwein, #26 Bodegas); Cenario 4 - Mahua/Judima (#17) e Hulu-Mur (#14) frente ao Imposto Colonial e Deslocamento (conectando proibicao do Makgeolli #20 e estigmatizacao do Pulque #07); Cenario 5 - Roda de Chimarrão/Terere (#04), Buna (#12) e Al-Maqha (#15) frente ao Consultor de Terceira Onda e Latas 0,0%/THC/CBD (#27, conectando #16 Cafe Turco, #19 Cha Chines, #23 Caffe Sospeso). Proximo passo imediato: gere e cole aqui a lista de arquivos e tamanhos do zip (ou os nomes das telas criadas no Stitch) para eu montar o plano exato de extracao e integracao."
+}
+
+Model 21:03 Thought JSON {
+    "response": "Tentei acessar o link https://stitch.google.com/projects/13461838156918522594 diretamente agora com a ferramenta de leitura web: o servidor retornou apenas a casca da pagina sem sessao autenticada ('Stitch - Design with AI'), redirecionamento para login em accounts.google.com/ServiceLogin e dados de projeto vazios[[1](https://www.google.com/url?sa=E&q=https%3A%2F%2Fstitch.google.com%2Fprojects%2F13461838156918522594)]. Isso acontece porque o leitor web nao carrega os cookies da sua conta Google, entao projetos do Stitch que exigem autenticacao ficam inacessiveis para leitura automatica, alem de um .zip de projeto nao ficar exposto diretamente nessa URL[[1](https://www.google.com/url?sa=E&q=https%3A%2F%2Fstitch.google.com%2Fprojects%2F13461838156918522594)]. === COMO TRAZER OS ARTEFATOS DO ZIP PARA CA SEM QUEBRAR O PROJETO === Como o .zip ja esta com voce, o caminho mais rapido e seguro para processarmos esses quase 2 milhoes de tokens sem estourar o contexto nem baguncar o motor do jogo e este: [1] Passo 1 - Envie primeiro apenas o indice de arquivos: descompacte o .zip e rode na pasta do projeto 'Get-ChildItem -Recurse | Select-Object FullName, Length' (Windows PowerShell) ou 'ls -lhR' (Mac/Linux) e cole aqui o resultado (ou descreva as pastas e quantos arquivos .html, .svg, .png e .json existem la dentro). [2] Passo 2 - Evite colar strings base64 gigantes: se os HTMLs exportados do Stitch tiverem blocos enormes comecando com 'data:image/...' (base64), e quase certo que isso explica os 2 milhoes de tokens; quando formos ler os arquivos, voce pode substituir essas strings por '[IMAGEM_EXTRAIDA]' ou enviar o codigo limpo sem o base64 inline. [3] Passo 3 - Integracao por lotes na arquitetura modular: assim que eu vir a lista de arquivos, eu organizo o plano de corte e te peco apenas 1 pequeno lote por vez (primeiro o CSS/design tokens compartilhados, depois os artefatos de 1 tela ou 1 cenario por vez). A cada lote recebido, eu audito o que esta pronto para movimentacao e para o raio-X do Unico Oculos, aponto se faltar alguma camada separada e integro direto no modulo correspondente de 'Eles Vivem'. Para comecarmos agora: quais pastas e formatos de arquivo vieram dentro desse .zip?"
+}
+
+Stitch - Design with AI Model 21:06 Thought JSON {
+    "response": "Testei o link https://stitch.google.com/projects/13461838156918522594 novamente agora apos voce liberar o acesso: o servidor ainda retorna apenas a casca vazia da aplicacao web ('Stitch - Design with AI', interface boq_pitchfork-nemo-ui), sem sessao autenticada e com fila de dados inicial vazia, alem do redirecionamento de login em accounts.google.com/ServiceLogin[[1](https://www.google.com/url?sa=E&q=https%3A%2F%2Fstitch.google.com%2Fprojects%2F13461838156918522594)]. Isso acontece porque o Google Stitch renderiza telas, artefatos e downloads dinamicamente dentro do navegador via JavaScript, e nao em HTML estatico acessivel por leitores automaticos de pagina[[1](https://www.google.com/url?sa=E&q=https%3A%2F%2Fstitch.google.com%2Fprojects%2F13461838156918522594)]. === COMO VAMOS GERENCIAR E PROCESSAR O POLO I DO SEU ZIP SEM QUEBRAR NADA === A noticia excelente e que o pacote ja veio com telas, esqueletos 2D e objetos do Polo I (America Latina e Africa) — exatamente a estrutura modular que precisamos para transformar 'Eles Vivem' em um jogo real, mantendo seu parceiro livre e deixando toda a integracao comigo. Como o leitor web nao consegue abrir o Stitch por dentro, vamos puxar direto do seu .zip em lotes leves: [Passo 1 - So o mapa de arquivos, nada de codigo pesado ainda] Descompacte o .zip do Polo I no seu computador e cole aqui apenas a listagem de pastas, nomes de arquivos e tamanhos (no Windows PowerShell: 'Get-ChildItem -Recurse | Select-Object FullName, Length'; no Mac/Linux: 'ls -lhR'). Isso gasta pouquissimos tokens e ja me mostra: (a) quais bebidas do Polo I entraram nesse primeiro bloco; (b) em que formato estao os esqueletos 2D (ex.: grupos nomeados em .svg, partes .png + .json de ossos estilo Spine/DragonBones/Godot, ou animacoes CSS/HTML); (c) onde estao imagens pesadas ou base64 inflando o pacote para quase 2M tokens. [Passo 2 - Plano de corte e auditoria tecnica] Assim que eu vir essa arvore de arquivos, eu defino exatamente a ordem de envio e assumo o papel de gerente de integracao: peco primeiro 1 arquivo de tokens/estilo global, 1 esqueleto 2D de exemplo e os objetos/telas de apenas 1 bebida desse bloco. [Passo 3 - Adaptacao da engine ao design real] Em vez de forcar os desenhos antigos do nosso prototipo sobre o trabalho do designer, eu adapto o motor de 'Eles Vivem' (movimentacao no territorio contemporaneo, manejo bioquimico, chegada dos visitantes e o Unico Oculos em raio-X) diretamente ao padrao dos esqueletos 2D, telas e objetos que ele criou — e te digo exatamente o que ja encaixa e o que eventualmente precisar pedir de complemento ao parceiro (por exemplo, estado faltante de utensilio, pose de acao ou camada separada de ambiente). Pode rodar o comando da lista de arquivos na pasta descompactada (ou colar os nomes das subpastas e extensoes que vieram no zip) para iniciarmos a auditoria do Polo I?"
+}
+
+Stitch - Design with AI Model 21:08 Thought JSON {
+    "response": "Voce tem razao: tentar colar 2,5 milhoes de tokens de uma vez nao cabe em uma janela de 1 milhao — e, mesmo que coubesse, nunca se deve processar um pacote de design inteiro num unico prompt, porque isso mistura estilos e quebra a engenharia do jogo. A boa noticia e que voce NAO precisa enviar esses 2,5 milhoes de tokens para ca. === POR QUE O ZIP TEM ~2,5M TOKENS E COMO RESOLVER === Em exportacoes do Stitch com telas, esqueletos 2D e objetos, normalmente 75% a 90% desse volume nao e logica util para a conversa: costuma ser imagem embutida em base64 ('data:image/...'), codigo HTML/Tailwind repetido em dezenas de arquivos e coordenadas SVG gigantes. Para processar e integrar tudo sem quebrar o projeto e gastando poucos tokens por turno, o caminho tecnico e este: [1] Passo 1 - Enviar SO o mapa de arquivos (gasta ~2 mil tokens, nao 2,5 milhoes): descompacte o .zip no seu computador e rode na pasta apenas um comando de listagem de nomes e tamanhos — no Windows PowerShell: 'Get-ChildItem -Recurse -File | Select-Object FullName, Length | Format-Table -AutoSize' — ou no Mac/Linux: 'find . -type f -exec ls -lh {} +'. Cole aqui so essa lista (ou me informe as pastas e quantos arquivos de cada extensao existem). [2] Passo 2 - Limpeza e fatiamento automatico no seu computador: ao ver a lista de arquivos, eu monto um script curto (Python ou Node.js) para voce rodar localmente em 2 segundos na pasta do zip. Esse script: (a) extrai automaticamente todas as imagens base64 pesadas para arquivos reais em uma pasta 'assets/' no seu disco, trocando os blocos gigantes por caminhos curtos como 'assets/cauim_pote.png'; (b) elimina cabecalhos repetidos; e (c) gera um resumo estrutural leve de cada tela e esqueleto 2D. Isso costuma derrubar 2,5 milhoes de tokens para pequenos lotes leves. [3] Passo 3 - Integracao por contrato (os arquivos pesados ficam no seu PC): voce nao precisa colar todos os graficos e telas aqui ao mesmo tempo. Integramos um lote pequeno por vez (Lote 1: estilos globais + 1 esqueleto 2D de referencia; Lote 2: 1 bebida/cenario completo do Polo I; Lote 3: telas de interface e catalogo). Cada lote vira um modulo isolado dentro de 'packs/polo1/' ligado por um manifesto ('manifest.json'). Eu gero o codigo da engine apontando para os arquivos reais da sua pasta local — entao o jogo roda completo com toda a arte original, mesmo eu processando apenas lotes leves em cada etapa. Pode colar aqui apenas a lista de arquivos e tamanhos da pasta descompactada para fazermos a triagem?"
+}
+
+Model 21:10 Thought JSON {
+    "response": "Resposta direta e honesta: nao, aqui nesta janela de chat eu nao consigo acessar nenhuma pasta ou arquivo do seu computador. Nao tenho permissao nem ferramenta ligada ao seu disco local para ler ou gravar diretorios diretamente. === COMO RESOLVER ISSO NA PRATICA (2 CAMINHOS) === [Caminho 1 - Trabalhar direto na pasta com um agente local (ideal para o seu zip de 2,5M tokens)] Se voce quer que a IA leia o zip descompactado diretamente no seu PC, crie as subpastas e manipule telas, esqueletos 2D e objetos sem precisar copiar e colar lotes no chat, o caminho certo e abrir a pasta do projeto em uma ferramenta com acesso ao seu sistema de arquivos e terminal (como Gemini CLI, Antigravity ou VS Code / Cursor com agente local). Se escolher essa via, eu preparo para voce um 'Prompt-Mestre de Arquitetura e Regras de Eles Vivem' para colar la logo na abertura: assim o agente local organiza todas as pastas direto no disco sem perder as definicoes eticas, pedagogicas e tecnicas que fechamos aqui (Unico Oculos, contemporaneidade sem essencializacao, continuo bioquimico, zero leitura obrigatoria e conexao com os 27 sistemas). [Caminho 2 - Continuar construindo comigo aqui e salvar nas pastas do seu PC] Se preferir continuar o desenvolvimento comigo nesta conversa, fazemos em formato modular: (a) voce cria a pasta raiz no seu computador (ex.: 'eles-vivem/') com subpastas fixas como 'core/', 'data/', 'packs/polo1/' e 'assets/'; (b) roda um comando local para listar os arquivos do zip e separar imagens pesadas; e (c) a cada etapa eu entrego apenas o codigo do modulo da vez para voce salvar na subpasta certa, sem jamais misturar tudo num arquivo unico gigante. Qual dos dois caminhos voce prefere agora: gerar a especificacao completa + arvore de pastas para um agente local trabalhar direto no seu disco, ou me enviar a lista de arquivos do zip para irmos organizando os modulos por aqui?"
+}
+
+Model 21:12 Thought JSON {
+    "response": "Resposta direta e honesta: nao consigo gerar nem enviar um arquivo .zip para voce baixar aqui, porque este chat nao cria arquivos compactados nem links de download. Mas a boa noticia e que voce NAO precisa baixar toda a conversa de forma pesada — metade do que fizemos no inicio foram rascunhos que nos mesmos descartamos ao corrigir a mecanica e a etica do jogo. === O QUE REALMENTE VALE SALVAR NO SEU COMPUTADOR === [1] Voce ja tem no seu disco os dois maiores blocos do projeto: o arquivo 'explorador_interativo_bebidas_culturas_e_categorias.html' (base completa dos 27 sistemas, 5 tensoes e status epistemico) e o .zip do Polo I com as telas, esqueletos 2D e objetos do parceiro de design. [2] Daqui da conversa, se quiser guardar o historico completo como registro, basta pressionar 'Ctrl+P' (ou 'Cmd+P' no Mac) no navegador e escolher 'Salvar como PDF' (ou selecionar e copiar para um .txt). [3] Para trabalho tecnico imediato na pasta do projeto, voce so precisa copiar daqui duas coisas: (a) o codigo do 'eles_vivem_reformado.html' da nossa resposta anterior (como referencia funcional da logica), e (b) o resumo consolidado das decisoes abaixo, que voce pode salvar num arquivo chamado 'CONTEXTO_ELES_VIVEM.txt' dentro da pasta raiz. === RESUMO CONSOLIDADO DE TUDO QUE DEFINIMOS PARA LEVAR PARA A PASTA === • Titulo e destino: 'Eles Vivem', aplicativo educativo-perspectivista leve e 100% offline para Google Play (Android) e Apple App Store (iOS), estruturado em modulos para crescer em capitulos. • Publico e acessibilidade: pensado inclusive para pessoas de baixa escolaridade e tradicoes orais (zero leitura obrigatoria — tudo operado por gestos no cenario, icones visuais sem texto queimado na arte e voz humana clara em portugues coloquial + linguas locais/indigenas gravadas com cessao de voz e coautoria). • Principio etico central: zero essencializacao. As comunidades sao contemporaneas (usam celular, tem estrada, energia solar, conhecem dinheiro e Estado); o papel do jogo nao e fingir isolamento, mas revelar as engrenagens ocultas e contradicoes internas das regras externas. • Mecanica do Unico Oculos: existe apenas 1 Oculos (lente de raio-X institucional que expoe cortes como 0,5% ABV, modelo industrial de cepa unica 1883, captura de marca privada, armadilha da patrimonializacao com custo +36,7% vs. preco +8,2% e teto fiscal colonial de 5 L). O que muda sao os Visitantes que chegam ao territorio. • Mecanica de preparo e erro produtivo: manejo continuo do tempo/bioquimica da bebida (ex.: Cauim <24h com ~0% ABV e ~75 kcal/100 mL como alimento diario vs. 4-5 dias com 4-7% ABV para reciprocidade) e consequencias espaciais reversiveis no mapa ao cair em propostas enganosas. • Auditoria de fontes e lojas: manter separacao clara dos 3 niveis de Status Epistemico (Fato Verificavel / Fato + Interpretacao / Fato + Relato Oral) e enquadrar metadados nas lojas como Antropologia da Alimentacao e Patrimonio Cultural para evitar classificacao indevida +18 por mencao a fermentados/destilados. • Estrutura de pastas alvo no seu PC: pasta raiz 'eles-vivem/' contendo 'core/' (engine de movimentacao, esqueleto 2D, Oculos e voz), 'data/' (JSON dos 27 sistemas), 'packs/polo1/' (telas, esqueletos 2D e objetos extraidos do zip do parceiro), 'audio/' e 'docs/'. === PROXIMO PASSO === Se quiser, posso te entregar na proxima resposta: (1) um comando unico para voce colar no terminal que ja cria todas essas subpastas e grava o arquivo 'CONTEXTO_ELES_VIVEM.txt' e o 'PROMPT_AGENTE_LOCAL.txt' automaticamente no seu computador, e (2) o comando para fazer a triagem limpa do zip de 2,5M tokens do Polo I."
+}
+
+Model 21:14 Thought JSON {
+    "response": "Aqui esta o roteiro organizado em ordem exata — primeiro o que salvar nas pastas do seu computador (um por um) e depois a fila exata do que copiar e colar aqui nesta conversa (um por um) para processarmos o ZIP do Polo I sem estourar o limite de contexto. === PARTE A: O QUE ORGANIZAR E SALVAR NO SEU COMPUTADOR (UM POR UM) === [Passo A1 - Criar a arvore de pastas do jogo] Abra o terminal na pasta onde o projeto vai ficar e cole UM destes dois comandos conforme seu sistema: No Windows (PowerShell): 'New-Item -ItemType Directory -Force -Path eles-vivem/core, eles-vivem/data, eles-vivem/packs/polo1, eles-vivem/audio, eles-vivem/docs, eles-vivem/assets_brutos_zip' | No Mac ou Linux (Terminal): 'mkdir -p eles-vivem/core eles-vivem/data eles-vivem/packs/polo1 eles-vivem/audio eles-vivem/docs eles-vivem/assets_brutos_zip'. [Passo A2 - Mover os 2 pacotes que voce ja tem no PC] (1) Copie o seu arquivo 'explorador_interativo_bebidas_culturas_e_categorias.html' para dentro de 'eles-vivem/data/' (pode manter o nome original); (2) Descompacte o seu .zip do Polo I inteiro dentro de 'eles-vivem/assets_brutos_zip/'. [Passo A3 - Resgatar da conversa anterior apenas o codigo valido] Ignore os primeiros prototipos antigos que descartamos. Suba ate a resposta em que corrigimos a essencializacao ('voce ta tratando indigena...') e copie o bloco HTML do 'eles_vivem_reformado.html', salvando como 'eles-vivem/docs/referencia_prototipo_reformado.html'. Se quiser guardar a conversa inteira como arquivo historico, aperte Ctrl+P no navegador e salve como PDF dentro de 'eles-vivem/docs/'. [Passo A4 - Criar o arquivo de regras do projeto] Crie o arquivo 'eles-vivem/docs/CONTEXTO_ELES_VIVEM.txt' e cole nele exatamente este texto consolidado: --- INICIO DO TEXTO PARA SALVAR --- PROJETO: Eles Vivem (Jogo Educativo-Perspectivista Mobile - Play Store Android e App Store iOS, 100% offline). PUBLICO E ACESSIBILIDADE: Construido para todos os niveis de escolaridade, incluindo pessoas de baixa escolaridade e tradicoes orais. Regra de zero leitura obrigatoria: acoes guiadas por cenario, gestos, icones sem texto queimado e narracao em audio humano (portugues coloquial + linguas locais/indigenas gravadas com termo de cessao de voz e credito de coautoria). PRINCIPIO ETICO: Zero essencializacao. Comunidades sao contemporaneas (usam celular, estrada, energia, conhecem Estado e dinheiro); o foco nao e simular isolamento, mas desvendar as engrenagens ocultas das regras externas. MECANICA CENTRAL: Existe apenas UM Oculos (lente analitica em raio-X P&B/corte institucional). O que muda sao os Visitantes que chegam ao territorio (Fiscal 0,5% ABV, Quimico/Advogado de Cepa Unica 1883 e Marca Privada, Curador da Armadilha Patrimonial, Inspetor Fiscal Colonial, Consultor 3a Onda e Latas 0,0%). O jogador maneja o continuo bioquimico-temporal da bebida (ex.: Cauim <24h ~0% ABV e ~75 kcal/100 mL como alimento diario vs. 4-5 dias 4-7% ABV e ~35 kcal para reciprocidade), sofre consequencias espaciais reversiveis no mapa ao cair em armadilhas e conecta cada encontro aos 27 sistemas e aos 3 niveis de Status Epistemico (Fato Verificavel, Fato + Interpretacao, Fato + Relato/Folclore). METADADOS DE LOJA: Enquadrar como Antropologia da Alimentacao e Patrimonio Cultural sem estimulo ao consumo recreativo de alcool para evitar bloqueio +18. ARQUITETURA MODULAR: core/ (engine de movimentacao, esqueletos 2D, Oculos unico e audio), data/ (JSON dos 27 sistemas), packs/ (modulos por polo e bebida), audio/ e docs/. --- FIM DO TEXTO PARA SALVAR --- === PARTE B: O QUE COPIAR E COLAR AQUI NESTA CONVERSA (UM POR UM) === Agora, para eu gerenciar os artefatos do Polo I e construir os arquivos reais dentro de 'core/', 'data/' e 'packs/polo1/' sem estourar 1M tokens, envie nesta ordem exata (aguardando minha resposta entre um envio e outro): [Envio 1 - FACA ESTE AGORA: Apenas a lista de arquivos do ZIP] Entre no terminal dentro da pasta 'eles-vivem/assets_brutos_zip/' e cole: No Windows (PowerShell): 'Get-ChildItem -Recurse -File | Select-Object FullName, Length | Format-Table -AutoSize' | No Mac/Linux: 'find . -type f -exec ls -lh {} +'. Copie o resultado gerado no terminal e cole aqui. Nao cole nenhum HTML ou codigo grande ainda! [Envio 2 - Farei o pedido depois do Envio 1] Apos ler a lista, se houver imagens base64 pesadas nos HTMLs, eu te entrego um comando curto para separa-las no seu PC; em seguida voce cola apenas 1 arquivo de estilos/tokens globais e 1 esqueleto 2D de referencia para eu montar o carregador de animacao em 'core/'. [Envio 3 - Um por vez por bebida do Polo I] Voce cola os arquivos leves (ou estrutura limpa sem base64) de apenas UMA bebida por vez. Eu devolvo o modulo pronto para voce salvar em 'packs/polo1/<bebida>/' junto com a auditoria do que esta completo e do que eventualmente falte pedir ao designer. [Envio 4 - Data e Integracao Final] Eu extraio o JSON limpo dos 27 sistemas do seu 'explorador_interativo_bebidas_culturas_e_categorias.html' para 'data/sistemas_27.json' e ligo tudo aos modulos do Polo I. Pode fazer o Envio 1 agora (a lista de arquivos e tamanhos da pasta descompactada)?"
+}
+
+Model 21:16 Thought JSON {
+    "response": "Nao consigo usar daqui, infelizmente: esta janela de chat roda isolada e nao tem ligacao com o seu computador nem permissao para rodar comandos no CLI que esta instalado ai. === MAS ISSO RESOLVE SEU PROBLEMA DE OUTRA FORMA MUITO MELHOR === Se voce ja tem um CLI de IA instalado no seu PC (como o Gemini CLI ou similar), voce pode rodar ELE diretamente dentro da pasta 'eles-vivem/' no seu terminal. Diferente deste chat, o CLI rodando na sua maquina consegue ler pastas locais, listar arquivos, rodar scripts Python/Node para extrair imagens base64 e gravar os arquivos nas subpastas sem voce precisar ficar copiando e colando nada manualmente. === COMO CONTINUAR DE ONDE PARAMOS USANDO O SEU CLI SEM QUEBRAR NADA === [1] Primeiro, garanta os 3 itens de base dentro da pasta 'eles-vivem/': (a) o 'explorador_interativo_bebidas_culturas_e_categorias.html' dentro de 'data/'; (b) o 'docs/CONTEXTO_ELES_VIVEM.txt' (com aquele texto consolidado da resposta anterior) e o 'docs/referencia_prototipo_reformado.html'; (c) o zip descompactado dentro de 'assets_brutos_zip/'. [2] Abra o terminal, entre na pasta raiz ('cd eles-vivem') e inicie o seu CLI la dentro. [3] Cole exatamente este comando de abertura para o CLI (ele e importante para o CLI nao tentar ler os 2,5 milhoes de tokens de uma vez e travar tambem): --- INICIO DO PROMPT PARA O CLI --- Leia primeiro apenas os arquivos 'docs/CONTEXTO_ELES_VIVEM.txt', 'docs/referencia_prototipo_reformado.html' e 'data/explorador_interativo_bebidas_culturas_e_categorias.html'. NAO leia os arquivos de 'assets_brutos_zip/' ainda. Antes de abrir qualquer HTML grande do zip, execute um comando de terminal para listar a arvore de arquivos e tamanhos de 'assets_brutos_zip/' e verifique se existem strings base64 ('data:image/') inflando os arquivos. Se houver base64 ou HTML repetido, crie primeiro um script local para extrair essas imagens para 'assets/' e gerar um inventario leve. Depois disso, audite o Polo I (telas, esqueletos 2D e objetos), organize a arquitetura modular em 'core/', 'data/', 'packs/polo1/' seguindo estritamente as regras eticas, de acessibilidade sem leitura obrigatoria e de Unico Oculos definidas em 'docs/CONTEXTO_ELES_VIVEM.txt', e trabalhe uma bebida por vez sem quebrar o projeto. --- FIM DO PROMPT PARA O CLI --- [4] E voce sempre pode voltar aqui quando quiser: se o CLI gerar um inventario limpo do que o designer entregou ou surgir qualquer duvida de mecanica, pedagogia ou integracao, basta trazer o resumo leve para ca."
+}
+
+Google AI models may make mistakes,
+so double-check outputs. Use Arrow Up and Arrow Down to select a turn,
+Enter to jump to it,
+and Escape to return to the chat. Start typing a prompt to see what our models can do 65536 Response ready.

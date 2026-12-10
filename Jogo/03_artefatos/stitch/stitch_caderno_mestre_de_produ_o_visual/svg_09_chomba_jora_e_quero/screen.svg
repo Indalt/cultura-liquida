@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="640" height="480">
+  <g id="chicha-sombra">
+    <ellipse cx="100" cy="136" rx="74" ry="9" fill="#1C1C18" fill-opacity="0.22"/>
+  </g>
+  <g id="chomba-barro">
+    <path d="M74,56 C52,78 52,118 76,134 L112,134 C136,118 136,78 114,56 Z" fill="#88503A"/>
+    <rect x="78" y="42" width="32" height="16" rx="4" fill="#7A442F"/>
+    <ellipse cx="94" cy="42" rx="18" ry="5" fill="#31302D"/>
+    <path d="M62,76 C52,76 52,92 62,92" fill="none" stroke="#7A442F" stroke-width="5" stroke-linecap="round"/>
+    <path d="M126,76 C136,76 136,92 126,92" fill="none" stroke="#7A442F" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g id="milho-jora">
+    <ellipse cx="42" cy="118" rx="9" ry="18" transform="rotate(-18 42 118)" fill="#B9AB70"/>
+    <path d="M36,134 Q30,118 36,104" fill="none" stroke="#555832" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="quero-vaso">
+    <path d="M140,104 L164,104 L160,134 L144,134 Z" fill="#695E2B"/>
+    <ellipse cx="152" cy="104" rx="12" ry="4" fill="#FEB59A"/>
+  </g>
+</svg>

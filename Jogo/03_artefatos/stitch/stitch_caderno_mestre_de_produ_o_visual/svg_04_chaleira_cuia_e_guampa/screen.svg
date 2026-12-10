@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 130" width="640" height="416">
+  <g id="chimarrao-sombra">
+    <ellipse cx="100" cy="116" rx="74" ry="8" fill="#1C1C18" fill-opacity="0.20"/>
+  </g>
+  <g id="chaleira-ferro">
+    <path d="M26,74 C22,102 34,112 56,112 C78,112 90,102 86,74 L76,60 L36,60 Z" fill="#31302D"/>
+    <path d="M38,60 C38,40 74,40 74,60" fill="none" stroke="#31302D" stroke-width="5" stroke-linecap="round"/>
+    <path d="M84,82 L102,68" stroke="#31302D" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g id="vapor-chaleira">
+    <path d="M104,60 Q108,52 102,46" fill="none" stroke="#E5E2DC" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g id="cuia-porongo">
+    <path d="M106,82 C104,104 114,114 126,114 C138,114 148,104 146,82 L140,72 L112,72 Z" fill="#88503A"/>
+    <ellipse cx="126" cy="72" rx="14" ry="4" fill="#555832"/>
+  </g>
+  <g id="erva-mate-verde">
+    <path d="M114,72 Q126,64 138,72 Z" fill="#B2B73E"/>
+  </g>
+  <g id="bomba-metal">
+    <path d="M130,72 L144,44" stroke="#ADABA6" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <g id="guampa-terere">
+    <path d="M162,74 L178,74 L174,112 L166,112 Z" fill="#695E2B"/>
+    <path d="M172,74 L182,48" stroke="#ADABA6" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

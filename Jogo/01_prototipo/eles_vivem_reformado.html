@@ -1,0 +1,1920 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" /><title>Eles Vivem — Jogo Reformado (Perspectivismo Contemporâneo)</title><style> :root {
+    --bg-outer: #161413;
+    --bg-warm: #FAF8F5;
+    --sand: #F2EDE4;
+    --card: #FFFFFF;
+    --ink: #231F20;
+    --muted: #57504A;
+    --terra: #9A4E28;
+    --terra-soft: #F7EAE2;
+    --sage: #3B6654;
+    --sage-soft: #E6F0EC;
+    --amber: #B45309;
+    --amber-soft: #FEF3C7;
+    --border: #E6E0D6;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-outer);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.phone {
+    width: 100%;
+    max-width: 440px;
+    height: 100%;
+    max-height: 870px;
+    background: var(--bg-warm);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+}
+
+@media (min-width: 500px) {
+    .phone {
+        height: min(870px, 96vh);
+        border-radius: 28px;
+        border: 7px solid #0b0a09;
+    }
+}
+
+/* Topo */
+.topbar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 11px;
+    background: var(--ink);
+    color: #fff;
+    gap: 6px;
+    z-index: 20;
+}
+
+.brand {
+    font-weight: 900;
+    font-size: 11.5px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    background: #fff;
+    color: var(--ink);
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.top-status {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #e5ddd3;
+    flex: 1;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.top-actions {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.top-btn {
+    border: 1.5px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 99px;
+    cursor: pointer;
+}
+
+.top-btn.highlight {
+    background: var(--terra);
+    border-color: #e08e67;
+}
+
+/* Mundo Canvas */
+.world-area {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    background: #476c47;
+    overflow: hidden;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: pointer;
+}
+
+/* Faixa de voz / orientação contextual */
+.hud-banner {
+    position: absolute;
+    top: 8px;
+    left: 9px;
+    right: 9px;
+    background: rgba(250, 248, 245, 0.94);
+    border: 2px solid var(--border);
+    border-radius: 13px;
+    padding: 7px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    z-index: 10;
+}
+
+.hud-banner.glasses-hud {
+    background: rgba(18, 19, 21, 0.94);
+    border-color: #fff;
+    color: #fff;
+}
+
+.hud-ico {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--terra-soft);
+    color: var(--terra);
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.hud-banner.glasses-hud .hud-ico {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+}
+
+.hud-txt {
+    font-size: 12.5px;
+    line-height: 1.28;
+    font-weight: 800;
+    flex: 1;
+}
+
+/* Medidor vivo do Pote (Contínuo Bioquímico) */
+.pot-meter {
+    position: absolute;
+    bottom: 8px;
+    left: 9px;
+    right: 9px;
+    background: rgba(35, 31, 32, 0.86);
+    color: #fff;
+    border-radius: 12px;
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    z-index: 10;
+    backdrop-filter: blur(4px);
+}
+
+.pot-state-pill {
+    font-weight: 900;
+    padding: 3px 8px;
+    border-radius: 7px;
+    background: var(--sage);
+    color: #fff;
+    white-space: nowrap;
+}
+
+.pot-state-pill.ritual {
+    background: var(--terra);
+}
+
+.pot-state-pill.empty {
+    background: #57504A;
+}
+
+.time-shift-btn {
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.time-shift-btn:active {
+    transform: scale(0.96);
+}
+
+/* Painel inferior: O ÚNICO ÓCULOS + Decisões Estratégicas */
+.control-deck {
+    flex-shrink: 0;
+    background: var(--sand);
+    border-top: 2px solid var(--border);
+    padding: 9px 11px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 15;
+}
+
+.glasses-bar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.single-glasses-btn {
+    flex: 1;
+    min-height: 46px;
+    border: 2.5px solid var(--ink);
+    border-radius: 13px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.1s, background 0.2s, color 0.2s;
+}
+
+.single-glasses-btn:active {
+    transform: scale(0.98);
+}
+
+.single-glasses-btn.on {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.single-glasses-btn.pulse-alert {
+    animation: alertPulse 1.4s infinite;
+}
+
+@keyframes alertPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(154, 78, 40, 0.7);
+    }
+
+    50% {
+        box-shadow: 0 0 0 6px rgba(154, 78, 40, 0);
+    }
+}
+
+/* Gaveta de Encontro com o Visitante */
+.visitor-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-height: 255px;
+    overflow-y: auto;
+}
+
+.visitor-card.xray {
+    background: #141618;
+    border-color: #fff;
+    color: #fff;
+}
+
+.v-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.v-badge {
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--terra);
+    color: #fff;
+}
+
+.visitor-card.xray .v-badge {
+    background: #fff;
+    color: #111;
+}
+
+.epistemic-pill {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 99px;
+}
+
+.ep-fato {
+    background: var(--sage-soft);
+    color: #204234;
+}
+
+.ep-interp {
+    background: var(--terra-soft);
+    color: #7c3818;
+}
+
+.ep-folc {
+    background: var(--amber-soft);
+    color: #78350F;
+}
+
+.v-speech {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.35;
+    font-weight: 700;
+}
+
+.xray-reveal {
+    background: rgba(255, 255, 255, 0.1);
+    border-left: 3px solid #f59e0b;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.32;
+    font-weight: 800;
+    color: #fde68a;
+}
+
+.decision-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dec-btn {
+    width: 100%;
+    text-align: left;
+    border: 2px solid var(--border);
+    background: var(--bg-warm);
+    color: var(--ink);
+    border-radius: 11px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    line-height: 1.26;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.visitor-card.xray .dec-btn {
+    background: #22262a;
+    border-color: #4b5563;
+    color: #fff;
+}
+
+.dec-btn:active {
+    transform: scale(0.985);
+}
+
+.dec-btn.strategic {
+    border-color: var(--sage);
+    background: var(--sage-soft);
+    color: #173628;
+}
+
+.visitor-card.xray .dec-btn.strategic {
+    border-color: #6ee7b7;
+    background: #143829;
+    color: #ecfdf5;
+}
+
+.outcome-box {
+    border-radius: 11px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    line-height: 1.33;
+    font-weight: 700;
+}
+
+.outcome-trap {
+    background: #FEF3C7;
+    border: 2px solid #D97706;
+    color: #451A03;
+}
+
+.outcome-win {
+    background: var(--sage-soft);
+    border: 2px solid var(--sage);
+    color: #153527;
+}
+
+.next-btn {
+    width: 100%;
+    border: none;
+    border-radius: 11px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    font-weight: 900;
+    cursor: pointer;
+    background: var(--terra);
+    color: #fff;
+}
+
+.next-btn.sage {
+    background: var(--sage);
+}
+
+/* Modal de Conexões com os 27 Sistemas */
+.overlay-modal {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 18, 16, 0.72);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 40;
+}
+
+.modal-sheet {
+    background: var(--bg-warm);
+    border: 2.5px solid var(--ink);
+    border-radius: 20px;
+    padding: 16px;
+    width: 100%;
+    max-width: 370px;
+    max-height: 86%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+}
+
+.case-chip {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.case-chip:active {
+    transform: scale(0.99);
+}
+
+.hidden {
+    display: none !important;
+}
+
+</style></head><body><div class="phone"><header class="topbar"><div class="brand">Eles Vivem</div><div class="top-status" id="topStatus">Território Contemporâneo</div><div class="top-actions"><button class="top-btn highlight" id="networkBtn" title="Pontes com os 27 Sistemas">🌍 Rede (0/3)</button><button class="top-btn" id="audioToggle">🔊</button></div></header><section class="world-area"><canvas id="world"></canvas><div class="hud-banner" id="hudBanner"><div class="hud-ico" id="hudIco">🌾</div><div class="hud-txt" id="hudTxt">Toque na roça ou na cozinha comunitária para iniciar o Cauim.</div></div><div class="pot-meter" id="potMeter"><div><span style="opacity:0.75;">Pote:</span><span class="pot-state-pill empty" id="potPill">Em preparo</span></div><button class="time-shift-btn hidden" id="timeShiftBtn">⏳ Mudar Tempo (&lt; 24h ↔ 5 dias)</button></div>< !-- Abertura ética e contemporânea --><div class="overlay-modal" id="startModal"><div class="modal-sheet" style="text-align:center;"><div style="font-size:11.5px; font-weight:900; color:var(--sage); text-transform:uppercase; letter-spacing:0.06em;">Perspectivismo Contemporâneo • 27 Sistemas </div><h1 style="margin:0 auto; background:var(--ink); color:#fff; padding:6px 16px; border-radius:9px; font-size:24px; letter-spacing:0.08em;">ELES VIVEM </h1><p style="margin:0; font-size:13.5px; line-height:1.42; color:var(--muted); font-weight:600;">Aqui ninguém vive "fora do tempo" . Você conduz o contínuo vivo do <strong>Cauim</strong>— do alimento diário (<code>&lt; 24h, 75 kcal</code>) à roda de reciprocidade (<code>4–5 dias</code>) — enquanto diferentes agentes externos chegam pela estrada. </p><div style="background:var(--sand); border:1.5px solid var(--border); border-radius:12px; padding:9px 10px; font-size:12px; font-weight:700; text-align:left; line-height:1.38;">🕶️ <strong>Um Único Óculos:</strong>propostas de regularização,
+marca comercial ou selo turístico parecem ótimas a olho nu. Ligue o Óculos para enxergar a engrenagem oculta antes de decidir. </div><button class="next-btn" id="startGameBtn">▶ ENTRAR NO TERRITÓRIO</button></div></div>< !-- Modal da Rede Global (conectada à Tabela Mestra #01–#27) --><div class="overlay-modal hidden" id="networkModal"><div class="modal-sheet"><div style="display:flex; justify-content:space-between; align-items:center;"><strong style="font-size:15px;">🌍 Sistemas Irmãos Desbloqueados</strong><button class="top-btn" style="background:var(--ink);" id="closeNetBtn">✕</button></div><div id="networkList" style="display:flex; flex-direction:column; gap:8px;"></div></div></div></section><section class="control-deck"><div class="glasses-bar"><button class="single-glasses-btn" id="glassesBtn"><span>🕶️</span><span id="glassesLabel">LIGAR O ÓCULOS (RAIO-X DO SISTEMA)</span></button></div><div class="visitor-card hidden" id="visitorCard"></div></section></div><script>
+
+/* ================================================================
+       DADOS REAIS CONECTADOS À SUA TABELA MESTRA (#01 A #27)
+       1 Único Óculos — 3 Visitantes Sucessivos com Armadilhas Reais
+       ================================================================ */
+const VISITORS=[ {
+
+    id: "fiscal",
+    name: "1. Fiscal Regulatório (TTB / MAPA)",
+    shirtColor: "#1e3a5f",
+    vehicleColor: "#e2e8f0",
+    vehicleLabel: "FISCALIZAÇÃO",
+    epistemic: "Fato Verificável (#01, #06, #27)",
+    epClass: "ep-fato",
+    surfacePitch: "“Vim apenas regularizar sua produção! Basta assinar um destes dois formulários: é refresco sem álcool (<0,5% ABV) ou é bebida alcoólica tributada?”",
+    xrayTruth: "🕶️ RAIO-X DO ÓCULOS: A régua binária de 0,5% ABV criminaliza qualquer fermentado vivo que evolui no tempo — enquanto libera na estrada a cachaça industrial de 40% ABV ('sem parente') porque pagou selo fiscal.",
+    worldStamps: {
+        roca: "INSUMO AGRÍCOLA",
+            poteFresh: "0,2% ABV → SE FERMENTAR AMANHÃ: MULTA!",
+            poteRitual: "5,5% ABV → TRIBUTAR COMO ÁLCOOL COMUM",
+            quiosque: "40% ABV INDUSTRIAL → LIBERADO (IMPOSTO PAGO)",
+            roda: "CONSUMO NÃO PADRONIZADO"
+    }
+
+    ,
+    choices: [ {
+        id: "trap_zero",
+            icon: "📄",
+            label: "Assinar como 'Refresco Não Alcoólico (<0,5% ABV)'",
+            isStrategic: false,
+            trapEffect: "fiscal_lock",
+            outcome: "⚠️ Armadilha Fiscal! No 2º dia o fermento vivo passou de 0,5% ABV na garrafa (como ocorre na Kombucha #06 com ~1,2%) e sua produção foi autuada! Ligue o Óculos para ver onde está o erro da régua."
+    }
+
+    ,
+    {
+    id: "trap_alc",
+        icon: "🍾",
+        label: "Assinar como 'Bebida Alcoólica Comum'",
+        isStrategic: false,
+        trapEffect: "fiscal_lock",
+        outcome: "⚠️ Enquadramento Distorcido! Ao aceitar a gaveta de 'álcool comum', o alimento cotidiano de <24h (~75 kcal/100 mL) foi proibido para nutrição diária e equiparado à bebida industrial sem parente."
+}
+
+,
+{
+id: "win_continuum",
+    icon: "⚖️",
+    label: "Demonstrar os 2 tempos bioquímicos (<24h: 75 kcal | 4–5d: reciprocidade) e exigir categoria de Alimento Fermentado Tradicional",
+    isStrategic: true,
+    outcome: "✅ Régua Binária Desmontada! Você provou com o próprio pote vivo que nutrição probiótica e celebração formam um contínuo único que a fronteira de 0,5% ABV não consegue medir."
+}
+
+],
+unlockedCases: [ {
+    num: "#01 & #02", title: "Cauim (<24h vs 5d) e Cachaça 'Sem Parente' (Brasil)", ep: "Fato + Etnografia", note: "Cauim fresco (<24h) entrega ~75 kcal/100 mL (~0% ABV); aos 4–5 dias tem 4–7% ABV. Já a cachaça industrial entra sem reciprocidade ('não tem parente' para os Mbyá-Guarani)."
+}
+
+,
+{
+num: "#06 & #27", title: "Kombucha (~1,2% ABV) e Paradoxo 0,0% TTB (EUA/Brasil)", ep: "Fato Verificável", note: "A refermentação cruza 0,5% ABV e aciona tributo; nos EUA a cerveja 0,0% de malte exige COLA e é proibida de usar o termo 'beer'."
+}
+
+,
+{
+num: "#11 & #16", title: "Dolo/Pito (África Ocidental) e Boza (Turquia)", ep: "Fato + Relato", note: "Dolo (~3,5% ABV) é classificado pela FAO como 'mais alimento que bebida'; Boza (~1% ABV) é validada pela jurisprudência Hanafi como nebiz halal."
+}
+
+]
+}
+
+,
+{
+
+id: "marca",
+name: "2. Consultor de Cepa Pura & Marca Privada",
+shirtColor: "#374151",
+vehicleColor: "#1f2937",
+vehicleLabel: "BIOTEC & MARCAS",
+epistemic: "Fato Verificável (#10, #20, #25, #26)",
+epClass: "ep-fato",
+surfacePitch: "“Proposta excelente para vocês: substituímos esse fermento caseiro instável por levedura pura de laboratório e registramos uma Marca Exclusiva para vender na capital!”",
+xrayTruth: "🕶️ RAIO-X DO ÓCULOS: Modelo Carlsberg 1883 + Captura de Marca! A cepa única apaga o consórcio microbiano das mulheres, e o registro privado proíbe a própria comunidade de usar o nome tradicional da bebida.",
+worldStamps: {
+    roca: "FORNECEDOR BARATO DE MATÉRIA-PRIMA",
+        poteFresh: "CONSÓRCIO SELVAGEM → SUBSTITUIR POR CEPA ÚNICA (1883)",
+        poteRitual: "MARCA REGISTRADA PRIVADA™",
+        quiosque: "FRANQUIA COMERCIAL EXCLUSIVA",
+        roda: "MESTRAS PRODUTORAS → MÃO DE OBRA TERCEIRIZADA"
+}
+
+,
+choices: [ {
+    id: "trap_brand",
+        icon: "™️",
+        label: "Aceitar a levedura industrial pura e assinar o registro de Marca Exclusiva",
+        isStrategic: false,
+        trapEffect: "private_fence",
+        outcome: "⚠️ Captura Privada! Veja o território: cercaram o preparo! Assim como tentaram registrar 'Viche' como marca privada na Colômbia (#10), agora a comunidade está proibida de comercializar com o próprio nome."
+}
+
+,
+{
+id: "win_commons",
+    icon: "🛡️",
+    label: "Manter o consórcio microbiano vivo e exigir salvaguarda coletiva inalienável (proibida de pertencer a marca privada)",
+    isStrategic: true,
+    outcome: "✅ Bem Comum Protegido! Você barrou o monopólio de cepa única e protegeu a autoria coletiva das produtoras — mesmo princípio jurídico do Viche (#10), do Makgeolli (#20) e do Terroir INAO (#24)."
+}
+
+],
+unlockedCases: [ {
+    num: "#10", title: "Viche / Biche — Sacadoras do Pacífico (Colômbia)", ep: "Fato Verificável", note: "Mulheres afro-colombianas derrubaram em 2018 o registro privado da marca 'Viche' e conquistaram a Lei 2158/2021, apesar da persistência de confiscos policiais e exotização urbana."
+}
+
+,
+{
+num: "#25 & #26", title: "Kveik Multi-Cepa (Noruega) vs. Lager Pura 1883 (Dinamarca)", ep: "Fato + Folclore", note: "Em 1883 Hansen isolou cepa única na Carlsberg padronizando a indústria, enquanto fazendeiros noruegueses preservaram consórcios multi-cepa em anéis de madeira (kveikring)."
+}
+
+,
+{
+num: "#20 & #24", title: "Makgeolli Sem Dono Exclusivo (Coreia) e Terroir INAO (França)", ep: "Fato Verificável", note: "Inscrito por iniciativa cidadã sem detentor exclusivo após décadas de proibição colonial japonesa; na França, o terroir é propriedade coletiva inalienável."
+}
+
+]
+}
+
+,
+{
+
+id: "patrimonio",
+name: "3. Curador de Vitrine Patrimonial & Turismo",
+shirtColor: "#7c2d12",
+vehicleColor: "#fef3c7",
+vehicleLabel: "TURISMO & SELO",
+epistemic: "Fato + Interpretação (#09, #17, #18, #21)",
+epClass: "ep-interp",
+surfacePitch: "“Grande notícia! Vamos instalar uma Placa Oficial de Patrimônio Cultural! Os turistas virão tirar fotos — só precisamos congelar a receita antiga e manter o preço bem popular!”",
+xrayTruth: "🕶️ RAIO-X DO ÓCULOS: Armadilha da Patrimonialização! Insumos sobem (+36,7%), o preço popular fica congelado (+8,2%), o espaço vira vitrine turística e 87,3% dos jovens abandonam o ofício sem renda digna!",
+worldStamps: {
+    roca: "MONOCULTURA P/ SUPRIR TURISMO BARATO",
+        poteFresh: "RECEITA CONGELADA (PROIBIDO ADAPTAR)",
+        poteRitual: "PREÇO TRAVADO (+8,2%) vs CUSTO (+36,7%)",
+        quiosque: "SOUVENIR GOURMET DE ALTO LUCRO EXTERNO",
+        roda: "CRISE DE SUCESSÃO: JOVENS EVADINDO (87,3%)"
+}
+
+,
+choices: [ {
+    id: "trap_museum",
+        icon: "🏛️",
+        label: "Aceitar a vitrine turística com preço popular congelado",
+        isStrategic: false,
+        trapEffect: "youth_exodus",
+        outcome: "⚠️ Armadilha da Vitrine! Veja o mapa: colocaram cordão turístico e os jovens foram embora pela estrada! É o fenômeno real dos Hawker Centres de Singapura (#21): muito prestígio simbólico e margem sufocada."
+}
+
+,
+{
+id: "win_living",
+    icon: "🌱",
+    label: "Recusar o congelamento de vitrine: vincular o patrimônio à renda justa das mulheres, proteção agroecológica e formação de jovens",
+    isStrategic: true,
+    outcome: "✅ Patrimônio Vivo e Autônomo! O território manteve os jovens, a floresta sombreada e a liderança feminina sem virar peça morta de museu."
+}
+
+],
+unlockedCases: [ {
+    num: "#21 & #18", title: "Hawker Centres (Singapura) e Sucessão no Chadō (Japão)", ep: "Fato + Interpretação", note: "Em Singapura, insumos subiram +36,7% contra +8,2% no prato sob pressão de preços baixos, gerando 87,3% de rejeição juvenil; no Japão, 70% dos praticantes de Chadō têm ≥50 anos."
+}
+
+,
+{
+num: "#03, #04 & #09", title: "Cajuína (PI/CE), Erva-Mate Sombreada e Picanterías (Andes)", ep: "Fato + Interpretação", note: "Tensão entre salvaguarda viva das mulheres produtoras e pressões de padronização estatal, monocultura agroindustrial e gentrificação turística."
+}
+
+,
+{
+num: "#14 & #17", title: "Hulu-Mur em Abrigos (Sudão) e Mahua Adivasi (Índia)", ep: "Fato + Memória Oral", note: "Biotecnologias femininas de sobrevivência que resistem à guerra e a batidas policiais herdadas de leis fiscais coloniais britânicas (limite de 5 L)."
+}
+
+]
+}
+
+];
+
+/* ================================================================
+       ESTADO DO MUNDO CONTEMPORÂNEO (440 x 500)
+       ================================================================ */
+const W=440;
+const H=500;
+const canvas=document.getElementById("world");
+const ctx=canvas.getContext("2d");
+
+const PLACES= {
+    roca: {
+        x: 86, y: 204, r: 42
+    }
+
+    ,
+    cozinha: {
+        x: 344, y: 208, r: 42
+    }
+
+    ,
+    pote: {
+        x: 220, y: 274, r: 42
+    }
+
+    ,
+    roda: {
+        x: 186, y: 360, r: 40
+    }
+
+    ,
+    quiosque: {
+        x: 368, y: 98, r: 34
+    }
+}
+
+;
+
+const state= {
+    started: false,
+        audioOn: true,
+        glassesOn: false, // O ÚNICO ÓCULOS!
+
+        // Preparo inicial contemporâneo
+        harvested: false,
+        cooked: false,
+        potFilled: false,
+        potAge: "fresh", // "fresh" (<24h: ~0% ABV, 75 kcal) | "ritual" (4-5d: 4-7% ABV, 35 kcal)
+
+        // Progressão dos 3 Visitantes
+        visitorIdx: -1, // -1 = ainda preparando o Cauim; 0, 1, 2 = visitantes; 3 = concluído livre
+        visitorPhase: "none", // "driving" | "walking" | "talking"
+        trapVisual: "none", // "none" | "fiscal_lock" | "private_fence" | "youth_exodus"
+        currentOutcome: null, // { win: bool, text: string }
+        unlockedGroups: [],
+
+        // Protagonista contemporânea (mulher produtora)
+        player: {
+        x: 220, y: 332,
+            tx: 220, ty: 332,
+            speed: 148,
+            walkPhase: 0,
+            carrying: null, // null | "roots" | "cooked"
+            targetPlace: null
+    }
+
+    ,
+
+    // Comunidade contemporânea (jovem com celular/mochila, mais velha, parceiro de mutirão)
+    community: [ {
+        x: 146, y: 290, baseX: 146, baseY: 290, shirt: "#3B6654", role: "jovem", hasPhone: true
+    }
+
+    ,
+    {
+    x: 288, y: 292, baseX: 288, baseY: 292, shirt: "#9A4E28", role: "mestra"
+}
+
+,
+{
+x: 164, y: 374, baseX: 164, baseY: 374, shirt: "#B45309", role: "parente"
+}
+
+],
+
+// Veículo na estrada vicinal e Visitante atual
+vehicle: {
+    x: -70, y: 54, visible: false
+}
+
+,
+visitor: {
+    x: 220, y: 84, tx: 220, ty: 214, visible: false, walkPhase: 0
+}
+
+,
+
+tapRing: null,
+particles: [],
+keys: {}
+}
+
+;
+
+/* ================================================================
+       ÁUDIO & VOZ CLARA
+       ================================================================ */
+let audioCtx=null;
+
+function tone(freq, dur=0.12, type="triangle", vol=0.055) {
+    if ( !state.audioOn) return;
+
+    try {
+        const Ctx=window.AudioContext || window.webkitAudioContext;
+        if ( !Ctx) return;
+        if ( !audioCtx) audioCtx=new Ctx();
+        if (audioCtx.state==="suspended") audioCtx.resume();
+        const o=audioCtx.createOscillator();
+        const g=audioCtx.createGain();
+        o.type=type;
+        o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        g.gain.setValueAtTime(vol, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime + dur);
+    }
+
+    catch (_) {}
+}
+
+function sfxGlasses(on) {
+    if (on) {
+        tone(250, 0.07, "square", 0.035);
+        setTimeout(()=> tone(620, 0.1, "square", 0.035), 60);
+    }
+
+    else {
+        tone(440, 0.1, "sine", 0.05);
+    }
+}
+
+function sfxGood() {
+    tone(440, 0.12);
+    setTimeout(()=> tone(587, 0.18), 85);
+}
+
+function sfxTrap() {
+    tone(220, 0.18, "sawtooth", 0.04);
+    setTimeout(()=> tone(175, 0.22, "sawtooth", 0.04), 110);
+}
+
+function speak(text) {
+    if ( !state.audioOn || !text) return;
+
+    try {
+        if ( !("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const clean=text.replace(/[🕶️⚠️✅🌍📄🍾⚖️™️🛡️🏛️🌱]/g, "");
+        const u=new SpeechSynthesisUtterance(clean);
+        u.lang="pt-BR";
+        u.rate=state.glassesOn ? 1.03: 0.97;
+        const voices=window.speechSynthesis.getVoices() || [];
+        const pt=voices.find(v=> v.lang && v.lang.toLowerCase().startsWith ("pt"));
+        if (pt) u.voice=pt;
+        window.speechSynthesis.speak(u);
+    }
+
+    catch (_) {}
+}
+
+/* ================================================================
+       INPUT & MOVIMENTAÇÃO NO TERRITÓRIO
+       ================================================================ */
+function resize() {
+    const r=canvas.getBoundingClientRect();
+    const dpr=Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width=Math.max(1, Math.round(r.width * dpr));
+    canvas.height=Math.max(1, Math.round(r.height * dpr));
+}
+
+window.addEventListener("resize", resize);
+
+function toWorld(cx, cy) {
+    const r=canvas.getBoundingClientRect();
+
+    return {
+        x: ((cx - r.left) / r.width) * W, y: ((cy - r.top) / r.height) * H
+    }
+
+    ;
+}
+
+canvas.addEventListener("pointerdown", (e)=> {
+        if ( !state.started) return;
+        const pt=toWorld(e.clientX, e.clientY);
+        const tx=Math.max(28, Math.min(W - 28, pt.x));
+        const ty=Math.max(92, Math.min(430, pt.y));
+
+        state.tapRing= {
+            x: tx, y: ty, life: 0.4
+        }
+
+        ;
+        state.player.targetPlace=null;
+
+        for (const [key, pl] of Object.entries(PLACES)) {
+            if (Math.hypot(pt.x - pl.x, pt.y - pl.y) <=pl.r + 12) {
+                state.player.tx=pl.x + (key==="roca" ? 26 : key==="cozinha" ? -26 : 0);
+                state.player.ty=Math.min(425, pl.y + 24);
+                state.player.targetPlace=key;
+                return;
+            }
+        }
+
+        state.player.tx=tx;
+        state.player.ty=ty;
+    });
+
+window.addEventListener("keydown", e=> state.keys[e.key.toLowerCase()]=true);
+window.addEventListener("keyup", e=> state.keys[e.key.toLowerCase()]=false);
+
+function burst(x, y, color) {
+    for (let i=0; i < 12; i++) {
+        const a=(Math.PI * 2 * i) / 12;
+
+        state.particles.push({
+            x, y,
+            vx: Math.cos(a) * (25 + Math.random() * 35),
+            vy: Math.sin(a) * (25 + Math.random() * 35) - 10,
+            life: 0.75,
+            color
+        });
+}
+}
+
+function onReachPlace(key) {
+    if (key==="roca" && !state.harvested) {
+        state.harvested=true;
+        state.player.carrying="roots";
+        sfxGood();
+        burst(PLACES.roca.x, PLACES.roca.y, "#4d8b55");
+        syncUI();
+        speak("Mandioca colhida. Agora leve até a cozinha comunitária à direita para cozinhar a base.");
+    }
+
+    else if (key==="cozinha" && state.harvested && !state.cooked) {
+        state.cooked=true;
+        state.player.carrying="cooked";
+        sfxGood();
+        burst(PLACES.cozinha.x, PLACES.cozinha.y, "#e07a38");
+        syncUI();
+        speak("Massa cozida! Leve ao pote central para iniciar o contínuo vivo do Cauim.");
+    }
+
+    else if (key==="pote" && state.cooked && !state.potFilled) {
+        state.potFilled=true;
+        state.player.carrying=null;
+        state.potAge="fresh";
+        sfxGood();
+        burst(PLACES.pote.x, PLACES.pote.y, "#eab308");
+        syncUI();
+        speak("Cauim fresco pronto! Com menos de 24 horas ele tem quase zero álcool e 75 quilocalorias, alimentando o dia a dia. Você pode alternar o tempo do pote abaixo — e olhe a estrada: o primeiro visitante está chegando!");
+        setTimeout(()=> launchVisitor(0), 1100);
+    }
+
+    else if (key==="pote" && state.potFilled) {
+        togglePotTime();
+    }
+
+    else if (key==="quiosque") {
+        const msg=state.glassesOn ? "No raio-X: destilado industrial de 40% ABV. Circula livremente porque recolhe imposto padronizado, mesmo entrando sem vínculo de reciprocidade."
+        : "Ponto na beira da estrada com bebida industrial engarrafada — conhecida pelos Mbyá-Guarani como bebida 'que não tem parente'.";
+        speak(msg);
+    }
+}
+
+function togglePotTime() {
+    if ( !state.potFilled) return;
+    state.potAge=state.potAge==="fresh" ? "ritual": "fresh";
+    tone(state.potAge==="fresh" ? 520 : 390, 0.14);
+    burst(PLACES.pote.x, PLACES.pote.y - 8, state.potAge==="fresh" ? "#3B6654" : "#9A4E28");
+    syncUI();
+    speak(state.potAge==="fresh"
+        ? "Pote em menos de 24 horas: alimento líquido probiótico com cerca de 75 quilocalorias e quase zero álcool."
+        : "Pote maturado por 4 a 5 dias: 4 a 7 por cento de graduação para mutirão e reciprocidade comunitária."
+    );
+}
+
+function launchVisitor(idx) {
+    state.visitorIdx=idx;
+    state.visitorPhase="driving";
+    state.trapVisual="none";
+    state.currentOutcome=null;
+
+    state.vehicle= {
+        x: -75, y: 54, visible: true
+    }
+
+    ;
+    state.visitor.visible=false;
+    syncUI();
+}
+
+/* ================================================================
+       UPDATE LOOP 60 FPS
+       ================================================================ */
+function update(dt) {
+    const p=state.player;
+    let kx=0,
+    ky=0;
+
+    if (state.started) {
+        if (state.keys["arrowleft"] || state.keys["a"]) kx -=1;
+        if (state.keys["arrowright"] || state.keys["d"]) kx+=1;
+        if (state.keys["arrowup"] || state.keys["w"]) ky -=1;
+        if (state.keys["arrowdown"] || state.keys["s"]) ky+=1;
+    }
+
+    if (kx || ky) {
+        const l=Math.hypot(kx, ky);
+        p.x=Math.max(28, Math.min(W - 28, p.x + (kx / l) * p.speed * dt));
+        p.y=Math.max(92, Math.min(430, p.y + (ky / l) * p.speed * dt));
+        p.tx=p.x;
+        p.ty=p.y;
+        p.walkPhase+=dt * 11;
+
+        for (const [k, pl] of Object.entries(PLACES)) {
+            if (Math.hypot(p.x - pl.x, p.y - pl.y) < 46) onReachPlace(k);
+        }
+    }
+
+    else {
+        const dx=p.tx - p.x,
+        dy=p.ty - p.y;
+        const d=Math.hypot(dx, dy);
+
+        if (d > 4) {
+            const s=Math.min(d, p.speed * dt);
+            p.x+=(dx / d) * s;
+            p.y+=(dy / d) * s;
+            p.walkPhase+=dt * 11;
+        }
+
+        else {
+            p.walkPhase=0;
+
+            if (p.targetPlace) {
+                const tp=p.targetPlace;
+                p.targetPlace=null;
+                onReachPlace(tp);
+            }
+        }
+    }
+
+    // Chegada do veículo na estrada vicinal e caminhada do Visitante
+    if (state.visitorPhase==="driving") {
+        if (state.vehicle.x < 208) {
+            state.vehicle.x+=125 * dt;
+        }
+
+        else {
+            state.visitorPhase="walking";
+            state.visitor.visible=true;
+            state.visitor.x=220;
+            state.visitor.y=82;
+            state.visitor.tx=220;
+            state.visitor.ty=216;
+        }
+    }
+
+    else if (state.visitorPhase==="walking") {
+        const dy=state.visitor.ty - state.visitor.y;
+
+        if (Math.abs(dy) > 3) {
+            state.visitor.y+=Math.sign(dy) * 78 * dt;
+            state.visitor.walkPhase+=dt * 9;
+        }
+
+        else {
+            state.visitor.walkPhase=0;
+            state.visitorPhase="talking";
+            syncUI();
+            const v=VISITORS[state.visitorIdx];
+
+            speak(`${
+                    v.name
+                }
+
+                chegou pela estrada. ${
+                    v.surfacePitch
+                }
+
+                `);
+        }
+    }
+
+    // Movimento da comunidade (ex.: se cair na armadilha patrimonial, jovem vai embora pela estrada!)
+    state.community.forEach((c, i)=> {
+            let tx=c.baseX, ty=c.baseY;
+
+            if (state.trapVisual==="youth_exodus" && i===0) {
+                tx=425; ty=64; // Jovem saindo pela estrada
+            }
+
+            else if (state.potFilled && state.potAge==="ritual" && state.trapVisual==="none") {
+                const ring=[ {
+                    x: 172, y: 276
+                }
+
+                , {
+                x: 268, y: 276
+            }
+
+            , {
+            x: 220, y: 326
+        }
+
+        ][i];
+        tx=ring.x; ty=ring.y;
+    }
+
+    c.x +=(tx - c.x) * Math.min(1, dt * 2.2);
+    c.y +=(ty - c.y) * Math.min(1, dt * 2.2);
+});
+
+for (let i=state.particles.length - 1; i >=0; i--) {
+    const pt=state.particles[i];
+    pt.x+=pt.vx * dt;
+    pt.y+=pt.vy * dt;
+    pt.life -=dt;
+    if (pt.life <=0) state.particles.splice(i, 1);
+}
+
+if (state.tapRing) {
+    state.tapRing.life -=dt;
+    if (state.tapRing.life <=0) state.tapRing=null;
+}
+}
+
+/* ================================================================
+       RENDERIZAÇÃO: TERRITÓRIO CONTEMPORÂNEO vs. O ÚNICO ÓCULOS
+       ================================================================ */
+function draw(time) {
+    ctx.save();
+    ctx.scale(canvas.width / W, canvas.height / H);
+    const xray=state.glassesOn;
+
+    // 1. Terreno base
+    if ( !xray) {
+        ctx.fillStyle="#5c8752";
+        ctx.fillRect(0, 0, W, H);
+        // Pátio comunitário contemporâneo
+        ctx.fillStyle="#DFC59E";
+        ctx.beginPath();
+        ctx.ellipse(220, 286, 178, 146, 0, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    else {
+        // LENTE ÚNICA "ELES VIVEM" (#231F20 + grade analítica)
+        ctx.fillStyle="#EAECEF";
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle="rgba(35,31,32,0.12)";
+        ctx.lineWidth=1;
+
+        for (let x=0; x < W; x +=22) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, H);
+            ctx.stroke();
+        }
+
+        for (let y=0; y < H; y +=22) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(W, y);
+            ctx.stroke();
+        }
+    }
+
+    // 2. Estrada vicinal contemporânea no topo (conexão real com cidade/estado/mercado)
+    ctx.fillStyle=xray ? "#cfd5db" : "#b58b5e";
+    ctx.fillRect(0, 32, W, 46);
+    ctx.strokeStyle=xray ? "#231F20" : "rgba(255,255,255,0.45)";
+    ctx.setLineDash([12, 10]);
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.moveTo(0, 55);
+    ctx.lineTo(W, 55);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 3. Rio vivo na borda inferior
+    ctx.fillStyle=xray ? "#9aa3ad" : "#2f7ca0";
+    ctx.fillRect(0, 446, W, 54);
+
+    // 4. Casa/centro comunitário contemporâneo (com telhado e placa solar discreta!)
+    drawCommunityHouse(110, 114, xray);
+
+    // 5. Ponto comercial na beira da estrada (bebida industrial engarrafada)
+    drawRoadsideKiosk(PLACES.quiosque.x, PLACES.quiosque.y, xray);
+
+    // 6. Roça agroecológica de mandioca
+    drawAgroRoça(PLACES.roca.x, PLACES.roca.y, time, xray);
+
+    // 7. Cozinha comunitária aberta
+    drawKitchen(PLACES.cozinha.x, PLACES.cozinha.y, time, xray);
+
+    // 8. Pote central de Cauim (muda entre fresco <24h e ritual 4–5 dias)
+    drawCauimVessel(PLACES.pote.x, PLACES.pote.y, time, xray);
+
+    // 9. Efeitos físicos das armadilhas no território (erro produtivo visível!)
+    drawTrapConsequences(xray);
+
+    // 10. Indicador de próximo passo durante preparo inicial
+    if ( !state.potFilled) {
+        const target= !state.harvested ? PLACES.roca: !state.cooked ? PLACES.cozinha: PLACES.pote;
+        const r=24+Math.sin(time * 5) * 5;
+        ctx.strokeStyle=xray ? "#111": "#F59E0B";
+        ctx.lineWidth=3;
+        ctx.beginPath();
+        ctx.arc(target.x, target.y, r, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+
+    // 11. Veículo do visitante na estrada
+    if (state.vehicle.visible) drawVehicle(xray);
+
+    // 12. Pessoas ordenadas por profundidade Y
+    const actors=[];
+
+    state.community.forEach(c=> actors.push({
+            y: c.y, fn: ()=> drawPerson(c.x, c.y, c.shirt, 0, xray, false, null, c.hasPhone)
+        }));
+
+actors.push({
+    y: state.player.y, fn: ()=> drawPerson(state.player.x, state.player.y, "#9A4E28", state.player.walkPhase, xray, true, state.player.carrying, false)
+});
+
+if (state.visitor.visible) {
+    const vData=VISITORS[Math.min(state.visitorIdx, VISITORS.length - 1)];
+
+    actors.push({
+        y: state.visitor.y, fn: ()=> drawVisitorPerson(state.visitor.x, state.visitor.y, vData.shirtColor, state.visitor.walkPhase, xray)
+    });
+}
+
+actors.sort((a, b)=> a.y - b.y).forEach(a=> a.fn());
+
+// 13. Partículas e toque
+state.particles.forEach(pt=> {
+        ctx.fillStyle=xray ? "#111" : pt.color;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 3.5, 0, Math.PI * 2); ctx.fill();
+    });
+
+if (state.tapRing) {
+    ctx.strokeStyle=xray ? "#111": "#fff";
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.arc(state.tapRing.x, state.tapRing.y, (0.4 - state.tapRing.life) * 55 + 6, 0, Math.PI * 2);
+    ctx.stroke();
+}
+
+// 14. CAMADA DO ÚNICO ÓCULOS ("ELES VIVEM" — desmascara o sistema do visitante ativo)
+if (xray) drawSingleGlassesOverlay();
+
+ctx.restore();
+}
+
+function drawCommunityHouse(x, y, xray) {
+    ctx.save();
+    ctx.fillStyle=xray ? "#b8c0c8": "#f4ece1";
+    ctx.strokeStyle="#231F20";
+    ctx.lineWidth=2;
+    ctx.fillRect(x - 42, y - 16, 84, 38);
+    ctx.strokeRect(x - 42, y - 16, 84, 38);
+    // Telhado
+    ctx.fillStyle=xray ? "#555": "#9A4E28";
+    ctx.beginPath();
+    ctx.moveTo(x - 48, y - 16);
+    ctx.lineTo(x, y - 40);
+    ctx.lineTo(x + 48, y - 16);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    // Placa solar contemporânea no telhado!
+    ctx.fillStyle=xray ? "#222": "#1e3a8a";
+    ctx.fillRect(x + 6, y - 31, 22, 11);
+    ctx.strokeStyle="#93c5fd";
+    ctx.lineWidth=1;
+    ctx.strokeRect(x + 6, y - 31, 22, 11);
+    ctx.restore();
+}
+
+function drawRoadsideKiosk(x, y, xray) {
+    ctx.save();
+    ctx.fillStyle=xray ? "#9ca3af": "#78716c";
+    ctx.fillRect(x - 24, y - 16, 48, 30);
+    ctx.strokeStyle="#231F20";
+    ctx.lineWidth=2;
+    ctx.strokeRect(x - 24, y - 16, 48, 30);
+
+    // Garrafas industriais padronizadas
+    for (let i=-12; i <=12; i +=8) {
+        ctx.fillStyle=xray ? "#111": "#d97706";
+        ctx.fillRect(x + i - 2, y - 8, 4, 12);
+    }
+
+    ctx.restore();
+}
+
+function drawAgroRoça(x, y, time, xray) {
+    ctx.save();
+    ctx.fillStyle=xray ? "#c4cbd2": "#8c5c38";
+    ctx.beginPath();
+    ctx.ellipse(x, y + 6, 42, 25, 0, 0, Math.PI * 2);
+    ctx.fill();
+    const plants=[[-18,
+    -4],
+    [0,
+    -10],
+    [18,
+    -2],
+    [-8,
+    11],
+    [14,
+    12]];
+
+    plants.forEach(([ox, oy], i)=> {
+            const sw=Math.sin(time * 2 + i) * 2;
+            ctx.strokeStyle=xray ? "#333" : "#245738";
+            ctx.lineWidth=3;
+            ctx.beginPath(); ctx.moveTo(x + ox, y + oy + 8); ctx.lineTo(x + ox + sw, y + oy - 11); ctx.stroke();
+            ctx.fillStyle=xray ? "#666" : "#3B6654";
+            ctx.beginPath(); ctx.arc(x + ox + sw, y + oy - 13, 8, 0, Math.PI * 2); ctx.fill();
+        });
+    ctx.restore();
+}
+
+function drawKitchen(x, y, time, xray) {
+    ctx.save();
+    // Cobertura aberta de madeira
+    ctx.fillStyle=xray ? "#b0b7bf": "#c79d6b";
+    ctx.fillRect(x - 32, y - 24, 64, 44);
+    ctx.strokeStyle="#231F20";
+    ctx.lineWidth=2;
+    ctx.strokeRect(x - 32, y - 24, 64, 44);
+    // Fogo e tacho
+    ctx.fillStyle=xray ? "#333": "#dc2626";
+    ctx.beginPath();
+    ctx.arc(x, y + 2, 10 + Math.sin(time * 10) * 1.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle=xray ? "#111": "#44403c";
+    ctx.beginPath();
+    ctx.ellipse(x, y - 2, 14, 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+}
+
+function drawCauimVessel(x, y, time, xray) {
+    ctx.save();
+    ctx.fillStyle="rgba(0,0,0,0.2)";
+    ctx.beginPath();
+    ctx.ellipse(x, y + 22, 28, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle=xray ? "#555": "#9A4E28";
+    ctx.strokeStyle="#231F20";
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.ellipse(x, y + 3, 25, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Conteúdo interno muda visualmente conforme o tempo bioquímico!
+    ctx.fillStyle= !state.potFilled ? "#3b2316"
+    : state.potAge==="fresh"
+        ? (xray ? "#ccc" : "#f6e3ba") // Mingau denso <24h (75 kcal)
+        : (xray ? "#fff" : "#f59e0b"); // Fermentado borbulhante 4-5d
+    ctx.beginPath();
+    ctx.ellipse(x, y - 13, 16, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (state.potFilled && state.potAge==="ritual") {
+        const b=Math.sin(time * 8) * 2;
+        ctx.fillStyle="#fffbeb";
+        ctx.beginPath();
+        ctx.arc(x - 5, y - 14 + b * 0.3, 3, 0, Math.PI * 2);
+        ctx.arc(x + 6, y - 13 - b * 0.3, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    ctx.restore();
+}
+
+function drawTrapConsequences(xray) {
+    if (state.trapVisual==="fiscal_lock") {
+        // Faixa de interdição fiscal sobre o pote
+        ctx.save();
+        ctx.strokeStyle="#dc2626";
+        ctx.lineWidth=4;
+        ctx.strokeRect(PLACES.pote.x - 32, PLACES.pote.y - 26, 64, 54);
+        drawStamp(PLACES.pote.x, PLACES.pote.y + 34, "AUTUADO (>0,5% ABV)", "#dc2626", "#fff");
+        ctx.restore();
+    }
+
+    else if (state.trapVisual==="private_fence") {
+        // Cerca corporativa fechando o pote e excluindo a roda
+        ctx.save();
+        ctx.strokeStyle="#111";
+        ctx.lineWidth=3;
+        ctx.setLineDash([6, 4]);
+        ctx.strokeRect(PLACES.pote.x - 40, PLACES.pote.y - 32, 80, 64);
+        ctx.setLineDash([]);
+        drawStamp(PLACES.pote.x, PLACES.pote.y + 36, "MARCA PRIVADA EXCLUSIVA™", "#111", "#fff");
+        ctx.restore();
+    }
+
+    else if (state.trapVisual==="youth_exodus") {
+        // Cordão de vitrine turística congelada
+        ctx.save();
+        ctx.strokeStyle="#d97706";
+        ctx.lineWidth=3;
+        ctx.beginPath();
+        ctx.arc(PLACES.pote.x, PLACES.pote.y, 42, 0, Math.PI * 2);
+        ctx.stroke();
+        drawStamp(PLACES.pote.x, PLACES.pote.y + 38, "VITRINE TURÍSTICA · PREÇO CONGELADO", "#78350F", "#FEF3C7");
+        ctx.restore();
+    }
+}
+
+function drawVehicle(xray) {
+    const v=VISITORS[Math.max(0, Math.min(state.visitorIdx, VISITORS.length - 1))];
+    const x=state.vehicle.x,
+    y=state.vehicle.y;
+    ctx.save();
+    ctx.fillStyle=xray ? "#fff": v.vehicleColor;
+    ctx.strokeStyle="#111";
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.roundRect(x - 32, y - 14, 64, 26, 6);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle="#111";
+    ctx.beginPath();
+    ctx.arc(x - 18, y + 13, 6, 0, Math.PI * 2);
+    ctx.arc(x + 18, y + 13, 6, 0, Math.PI * 2);
+    ctx.fill();
+    drawStamp(x, y - 1, v.vehicleLabel, "#111", "#fff");
+    ctx.restore();
+}
+
+function drawPerson(x, y, shirt, walkPhase, xray, isPlayer, carrying, hasPhone) {
+    const bob=Math.abs(Math.sin(walkPhase)) * 3;
+    ctx.save();
+    ctx.translate(x, y);
+
+    if (isPlayer) {
+        ctx.strokeStyle=xray ? "#111": "#fff";
+        ctx.lineWidth=2;
+        ctx.beginPath();
+        ctx.ellipse(0, 14, 15, 6, 0, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+
+    // Pernas (calça/roupa contemporânea cotidiana)
+    ctx.strokeStyle=xray ? "#333" : "#334155";
+    ctx.lineWidth=4.5;
+    ctx.beginPath();
+    ctx.moveTo(-4, 2);
+    ctx.lineTo(-4, 13);
+    ctx.moveTo(4, 2);
+    ctx.lineTo(4, 13);
+    ctx.stroke();
+
+    // Camisa
+    ctx.fillStyle=xray ? "#777" : shirt;
+    ctx.strokeStyle="#111";
+    ctx.lineWidth=1.4;
+    ctx.beginPath();
+    ctx.roundRect(-10, -14 - bob, 20, 18, 6);
+    ctx.fill();
+    ctx.stroke();
+
+    // Cabeça
+    ctx.fillStyle=xray ? "#bbb" : "#8d5232";
+    ctx.beginPath();
+    ctx.arc(0, -22 - bob, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle="#1c1613";
+    ctx.beginPath();
+    ctx.arc(0, -24 - bob, 9, Math.PI, Math.PI * 2);
+    ctx.fill();
+
+    // Celular contemporâneo na mão do jovem da comunidade
+    if (hasPhone) {
+        ctx.fillStyle="#111";
+        ctx.fillRect(10, -9 - bob, 5, 8);
+        ctx.fillStyle="#38bdf8";
+        ctx.fillRect(11, -8 - bob, 3, 6);
+    }
+
+    if (carrying==="roots") {
+        ctx.fillStyle="#8c5c38";
+        ctx.beginPath();
+        ctx.ellipse(12, -4 - bob, 7, 4.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    else if (carrying==="cooked") {
+        ctx.fillStyle="#eab308";
+        ctx.beginPath();
+        ctx.arc(12, -4 - bob, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    ctx.restore();
+}
+
+function drawVisitorPerson(x, y, suitColor, walkPhase, xray) {
+    const bob=Math.abs(Math.sin(walkPhase)) * 3;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle="#1f2937";
+    ctx.lineWidth=4.5;
+    ctx.beginPath();
+    ctx.moveTo(-4, 2);
+    ctx.lineTo(-4, 13);
+    ctx.moveTo(4, 2);
+    ctx.lineTo(4, 13);
+    ctx.stroke();
+
+    ctx.fillStyle=xray ? "#111": suitColor;
+    ctx.strokeStyle="#fff";
+    ctx.lineWidth=1.4;
+    ctx.beginPath();
+    ctx.roundRect(-10, -14 - bob, 20, 18, 5);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle=xray ? "#ddd": "#eabFA3";
+    ctx.beginPath();
+    ctx.arc(0, -22 - bob, 9, 0, Math.PI * 2);
+    ctx.fill();
+    // Pasta/prancheta institucional
+    ctx.fillStyle="#fff";
+    ctx.strokeStyle="#111";
+    ctx.fillRect(10, -11 - bob, 9, 12);
+    ctx.strokeRect(10, -11 - bob, 9, 12);
+    ctx.restore();
+}
+
+function drawStamp(x, y, text, bg="#111", fg="#fff") {
+    ctx.save();
+    ctx.font="900 9.5px -apple-system, BlinkMacSystemFont, sans-serif";
+    const w=ctx.measureText(text).width+10;
+    ctx.fillStyle=bg;
+    ctx.fillRect(x - w / 2, y - 8, w, 16);
+    ctx.strokeStyle=fg;
+    ctx.lineWidth=1.2;
+    ctx.strokeRect(x - w / 2, y - 8, w, 16);
+    ctx.fillStyle=fg;
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    ctx.fillText(text, x, y);
+    ctx.restore();
+}
+
+function drawSingleGlassesOverlay() {
+    // A MESMA LENTE ÚNICA revela a estrutura do visitante que estiver no território
+    const vIdx=state.visitorIdx>=0 && state.visitorIdx < VISITORS.length ? state.visitorIdx: 0;
+    const stamps=VISITORS[vIdx].worldStamps;
+
+    drawStamp(PLACES.roca.x, PLACES.roca.y - 26, stamps.roca);
+    drawStamp(PLACES.quiosque.x - 16, PLACES.quiosque.y + 24, stamps.quiosque);
+    drawStamp(PLACES.pote.x,
+        PLACES.pote.y - 32,
+        state.potAge==="fresh" ? stamps.poteFresh : stamps.poteRitual);
+    drawStamp(PLACES.roda.x, PLACES.roda.y + 28, stamps.roda, "#fff", "#111");
+}
+
+/* ================================================================
+       UI: ÓCULOS ÚNICO, VISITANTES E REDE DOS 27 SISTEMAS
+       ================================================================ */
+const hudBanner=document.getElementById("hudBanner");
+const hudIco=document.getElementById("hudIco");
+const hudTxt=document.getElementById("hudTxt");
+const potPill=document.getElementById("potPill");
+const timeShiftBtn=document.getElementById("timeShiftBtn");
+const glassesBtn=document.getElementById("glassesBtn");
+const glassesLabel=document.getElementById("glassesLabel");
+const visitorCard=document.getElementById("visitorCard");
+const topStatus=document.getElementById("topStatus");
+const networkBtn=document.getElementById("networkBtn");
+
+glassesBtn.addEventListener("click", ()=> {
+        state.glassesOn= !state.glassesOn;
+        sfxGlasses(state.glassesOn);
+        syncUI();
+
+        if (state.glassesOn && state.visitorPhase==="talking" && state.visitorIdx < VISITORS.length) {
+            speak(VISITORS[state.visitorIdx].xrayTruth);
+        }
+    });
+
+timeShiftBtn.addEventListener("click", togglePotTime);
+
+document.getElementById("audioToggle").addEventListener("click", (e)=> {
+        state.audioOn= !state.audioOn;
+        e.target.textContent=state.audioOn ? "🔊" : "🔇";
+
+        if ( !state.audioOn) {
+            try {
+                window.speechSynthesis.cancel();
+            }
+
+            catch (_) {}
+        }
+    });
+
+document.getElementById("startGameBtn").addEventListener("click", ()=> {
+        state.started=true;
+        document.getElementById("startModal").classList.add("hidden");
+        sfxGood();
+        syncUI();
+        speak("Toque na roça de mandioca à esquerda para colher e iniciar o preparo na cozinha comunitária.");
+    });
+
+hudBanner.addEventListener("click", ()=> speak(hudTxt.textContent));
+
+networkBtn.addEventListener("click", ()=> {
+        renderNetworkModal();
+        document.getElementById("networkModal").classList.remove("hidden");
+    });
+
+document.getElementById("closeNetBtn").addEventListener("click", ()=> {
+        document.getElementById("networkModal").classList.add("hidden");
+    });
+
+function syncUI() {
+    // Estado do Óculos Único
+    hudBanner.classList.toggle("glasses-hud", state.glassesOn);
+    glassesBtn.classList.toggle("on", state.glassesOn);
+    glassesLabel.textContent=state.glassesOn ? "👀 TIRAR O ÓCULOS (VOLTAR AO OLHAR VIVO)"
+    : "🕶️ LIGAR O ÓCULOS (AUDITAR O SISTEMA)";
+
+    const shouldPulseGlasses=state.visitorPhase==="talking" && !state.glassesOn && ( !state.currentOutcome || !state.currentOutcome.win);
+    glassesBtn.classList.toggle("pulse-alert", shouldPulseGlasses);
+
+    // Medidor do contínuo bioquímico do Pote
+    if ( !state.potFilled) {
+        potPill.className="pot-state-pill empty";
+        potPill.textContent= !state.harvested ? "1/3 Colher mandioca": !state.cooked ? "2/3 Cozinhar massa": "3/3 Levar ao pote";
+        timeShiftBtn.classList.add("hidden");
+    }
+
+    else {
+        timeShiftBtn.classList.remove("hidden");
+
+        if (state.potAge==="fresh") {
+            potPill.className="pot-state-pill";
+            potPill.textContent="<24h · ~0% ABV · 75 kcal (Alimento)";
+        }
+
+        else {
+            potPill.className="pot-state-pill ritual";
+            potPill.textContent="4–5 dias · 4–7% ABV · 35 kcal (Roda)";
+        }
+    }
+
+    networkBtn.textContent=`🌍 Rede (${
+            state.unlockedGroups.length
+        }
+
+        /3)`;
+
+    // Texto superior e HUD
+    if ( !state.potFilled) {
+        topStatus.textContent="Ciclo Produtivo do Cauim (#01)";
+        hudIco.textContent= !state.harvested ? "🌱": !state.cooked ? "🔥": "🏺";
+        hudTxt.textContent= !state.harvested ? "Caminhe até a Roça (esquerda) para colher mandioca."
+        : !state.cooked ? "Leve a mandioca até a Cozinha Comunitária (direita)."
+            : "Deposite a massa cozida no Pote Central.";
+        visitorCard.classList.add("hidden");
+    }
+
+    else if (state.visitorPhase==="driving" || state.visitorPhase==="walking") {
+        const v=VISITORS[state.visitorIdx];
+
+        topStatus.textContent=`Chegando pela estrada: ${
+            v.name
+        }
+
+        `;
+        hudIco.textContent="🚙";
+
+        hudTxt.textContent=`${
+            v.name
+        }
+
+        está descendo pela estrada. Prepare-se para auditar a proposta com o Óculos.`;
+        visitorCard.classList.add("hidden");
+    }
+
+    else if (state.visitorPhase==="talking" && state.visitorIdx < VISITORS.length) {
+        const v=VISITORS[state.visitorIdx];
+
+        topStatus.textContent=`Encontro ${
+            state.visitorIdx+1
+        }
+
+        /3 · ${
+            v.name
+        }
+
+        `;
+        hudIco.textContent=state.glassesOn ? "🕶️" : "📋";
+        hudTxt.textContent=state.glassesOn ? "Óculos ligado: veja no mapa e abaixo a estrutura real por trás da proposta!"
+        : "A proposta parece técnica/amigável. Ligue o Óculos abaixo antes de assinar!";
+        renderVisitorCard(v);
+    }
+
+    else if (state.visitorIdx >=VISITORS.length) {
+        topStatus.textContent="Autonomia Territorial & 27 Sistemas";
+        hudIco.textContent="🌍";
+        hudTxt.textContent="Os 3 mecanismos externos foram desmontados. Explore a Rede (3/3) no topo ou alterne o Óculos livremente.";
+        renderCompleteCard();
+    }
+}
+
+function renderVisitorCard(v) {
+    visitorCard.classList.remove("hidden");
+    visitorCard.classList.toggle("xray", state.glassesOn);
+
+    visitorCard.innerHTML=` <div class="v-head"><span class="v-badge">${
+        v.name
+    }
+
+    </span><span class="epistemic-pill ${v.epClass}">${
+        v.epistemic
+    }
+
+    </span></div><p class="v-speech">${
+        v.surfacePitch
+    }
+
+    </p>${
+        state.glassesOn ? `<div class="xray-reveal">${
+            v.xrayTruth
+        }
+
+        </div>` : ""
+    }
+
+    <div class="decision-grid">${
+        v.choices.map(c=> {
+                // A resposta estrutural completa brilha quando o jogador audita com o Óculos (ou após sentir uma armadilha)
+                const showStrategic=c.isStrategic && (state.glassesOn || state.trapVisual !=="none");
+                if (c.isStrategic && !showStrategic) return "";
+
+                return ` <button class="dec-btn ${c.isStrategic ? " strategic" : " "}" data-cid="${c.id}" > <span style="font-size:17px;" >${
+                    c.icon
+                }
+
+                </span> <span>${
+                    c.label
+                }
+
+                </span> </button> `;
+            }).join("")
+    }
+
+    </div>${
+        state.currentOutcome ? ` <div class="outcome-box ${state.currentOutcome.win ? " outcome-win" : " outcome-trap"}">${
+            state.currentOutcome.text
+        }
+
+        </div>` : ""
+    }
+
+    ${
+        state.currentOutcome && state.currentOutcome.win ? ` <button class="next-btn sage" id="nextVisitorBtn">${
+            state.visitorIdx < VISITORS.length - 1 ? "Próximo Visitante na Estrada ➜": "Concluir & Abrir Rede Global ✨"
+        }
+
+        </button>` : ""
+    }
+
+    `;
+
+    visitorCard.querySelectorAll(".dec-btn").forEach(btn=> {
+            btn.addEventListener("click", ()=> {
+                    const ch=v.choices.find(x=> x.id===btn.dataset.cid);
+                    if ( !ch) return;
+
+                    if (ch.isStrategic) {
+                        state.trapVisual="none";
+
+                        state.currentOutcome= {
+                            win: true, text: ch.outcome
+                        }
+
+                        ;
+                        if ( !state.unlockedGroups.includes(v.id)) state.unlockedGroups.push(v.id);
+                        sfxGood();
+                        burst(PLACES.pote.x, PLACES.pote.y, "#3B6654");
+                        syncUI();
+                        speak(ch.outcome);
+                    }
+
+                    else {
+                        state.trapVisual=ch.trapEffect;
+
+                        state.currentOutcome= {
+                            win: false, text: ch.outcome
+                        }
+
+                        ;
+                        sfxTrap();
+                        syncUI();
+                        speak(ch.outcome);
+                    }
+                });
+        });
+
+    const nxt=document.getElementById("nextVisitorBtn");
+
+    if (nxt) {
+        nxt.addEventListener("click", ()=> {
+                if (state.visitorIdx < VISITORS.length - 1) {
+                    state.glassesOn=false;
+                    launchVisitor(state.visitorIdx + 1);
+                }
+
+                else {
+                    state.visitorIdx=VISITORS.length;
+                    state.visitor.visible=false;
+                    state.vehicle.visible=false;
+                    state.glassesOn=false;
+                    sfxGood();
+                    syncUI();
+                    renderNetworkModal();
+                    document.getElementById("networkModal").classList.remove("hidden");
+                }
+            });
+    }
+}
+
+function renderCompleteCard() {
+    visitorCard.classList.remove("hidden");
+    visitorCard.classList.remove("xray");
+    visitorCard.innerHTML=` <div class="v-head"><span class="v-badge" style="background:var(--sage);">✓ Auditoria Institucional Completa</span></div><p class="v-speech">Você utilizou um único Óculos para expor três engrenagens distintas: o corte binário de <code>0, 5% ABV</code>, a captura por cepa única/marca privada (1883) e a armadilha econômica da patrimonialização. </p> <div style="display:flex; gap:6px;" > <button class="next-btn sage" id="openNetEnd" >🌍 Ver Pontes nos 27 Sistemas</button> <button class="next-btn" id="replayBtn" >🔄 Reiniciar</button> </div> `;
+
+    document.getElementById("openNetEnd").addEventListener("click", ()=> {
+            renderNetworkModal();
+            document.getElementById("networkModal").classList.remove("hidden");
+        });
+
+    document.getElementById("replayBtn").addEventListener("click", ()=> {
+            state.harvested=false; state.cooked=false; state.potFilled=false;
+            state.visitorIdx=-1; state.visitorPhase="none"; state.trapVisual="none";
+            state.currentOutcome=null; state.unlockedGroups=[]; state.glassesOn=false;
+            state.vehicle.visible=false; state.visitor.visible=false;
+            syncUI();
+        });
+}
+
+function renderNetworkModal() {
+    const list=document.getElementById("networkList");
+
+    if (state.unlockedGroups.length===0) {
+        list.innerHTML=`<p style="font-size:13px; color:var(--muted); margin:0;">Enfrente o primeiro visitante usando o Óculos para desbloquear as pontes com os 27 sistemas da Tabela Mestra.</p>`;
+        return;
+    }
+
+    const cards=[];
+
+    VISITORS.forEach(v=> {
+            if ( !state.unlockedGroups.includes(v.id)) return;
+
+            v.unlockedCases.forEach(c=> {
+                    cards.push(` <div class="case-chip" data-say="${c.title}. ${c.note}" > <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;" > <strong style="font-size:13px; color:var(--terra);" >${
+                            c.num
+                        }
+
+                        · ${
+                            c.title
+                        }
+
+                        </strong> <span class="epistemic-pill ep-fato" >${
+                            c.ep
+                        }
+
+                        </span> </div> <span style="font-size:12px; color:var(--muted); line-height:1.34;" >${
+                            c.note
+                        }
+
+                        </span> <span style="font-size:10.5px; font-weight:800; color:var(--sage);" >🔊 Toque para ouvir</span> </div> `);
+                });
+        });
+    list.innerHTML=cards.join("");
+
+    list.querySelectorAll(".case-chip").forEach(el=> {
+            el.addEventListener("click", ()=> speak(el.dataset.say));
+        });
+}
+
+/* ================================================================
+       BOOTSTRAP
+       ================================================================ */
+let prev=performance.now();
+
+function tick(now) {
+    const dt=Math.min(0.05, (now - prev) / 1000);
+    prev=now;
+    update(dt);
+    draw(now / 1000);
+    requestAnimationFrame(tick);
+}
+
+resize();
+syncUI();
+requestAnimationFrame(tick);
+</script></body></html>

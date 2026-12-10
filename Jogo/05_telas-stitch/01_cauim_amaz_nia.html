@@ -1,0 +1,473 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>#01 Cauim — Amazônia | Saberes Vivos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#3E411D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#555832',
+        'light-on-primary-container': '#CBCE9E',
+        'light-secondary': '#88503A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEB59A',
+        'light-on-secondary-container': '#7A442F',
+        'light-tertiary': '#695E2B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B9AB70',
+        'light-on-tertiary-container': '#493F0F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FCF9F3',
+        'light-surface-dim': '#DDDAD4',
+        'light-surface-bright': '#FCF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3ED',
+        'light-surface-container': '#F1EDE8',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E5E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#E5E3D5',
+        'light-on-surface-variant': '#47473D',
+        'light-outline': '#78786C',
+        'light-outline-variant': '#C9C7B9',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F4F0EA',
+        'light-inverse-primary': '#C7CA9A',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#C7CA9A',
+        'dark-on-primary': '#303310',
+        'dark-primary-container': '#555832',
+        'dark-on-primary-container': '#CBCE9E',
+        'dark-secondary': '#FEB59A',
+        'dark-on-secondary': '#502411',
+        'dark-secondary-container': '#6C3925',
+        'dark-on-secondary-container': '#EBA48A',
+        'dark-tertiary': '#D5C789',
+        'dark-on-tertiary': '#393002',
+        'dark-tertiary-container': '#B9AB70',
+        'dark-on-tertiary-container': '#493F0F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E5E2DC',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#141310',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0E0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2A2A26',
+        'dark-surface-container-highest': '#353531',
+        'dark-on-surface': '#E5E2DC',
+        'dark-surface-variant': '#47473D',
+        'dark-on-surface-variant': '#C9C7B9',
+        'dark-outline': '#929185',
+        'dark-outline-variant': '#47473D',
+        'dark-inverse-surface': '#E5E2DC',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#5E613A',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"DynaPuff"', 'sans-serif'],
+        'headline': ['"DynaPuff"', 'sans-serif'],
+        'title': ['"Varela Round"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;600&amp;family=Source+Code+Pro:wght@500&amp;family=Varela+Round&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col gap-gutter-lg p-page-margin" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Cabeçalho compacto -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../atlas-home/AtlasHome.html" aria-label="Voltar para Polos" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant shrink-0 hover:bg-light-surface-container-high">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">#01 • POLO I • AMAZÔNIA</span>
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">Cauim</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Povos Tupi • Mandioca e milho</p>
+        </div>
+      </div>
+      <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-gutter-md py-gutter-sm" title="Selo 3: Tradição Oral e Memória Popular">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Oral</span>
+      </div>
+    </header>
+
+    <!-- Palco visual em camadas -->
+    <section aria-label="Cena interativa do ambiente" class="flex flex-col gap-gutter-md">
+      <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-light-surface-container border border-light-outline-variant">
+        <img id="scene-image" src="https://lh3.googleusercontent.com/aida/ALJJyrBMNP1_vqxnaIGuj81-g8Sdj0XCPhp2RGdkvb3aRaoLd030Hoo0vbtbLmcqw2x9CRUHyZTEXRu0XQJ_BHUoOKkF4shAz1lf9O8CX-bZwoo6rVgyyd5YIpUC1ONJlxOD9UTXgDs1LsGooARb4wG8bGz2yZYoRzZwv6zUr9hnP66GV0qYXmZWgkeVqcolOJbwkgIlAep0MFBmTE3Yizt5WgAeSxWo5Kg0QfbSeHgYqXedSKFg8bMaHiUjtMvKU4RLph8" alt="Roça de mandioca e terreiro comunitário à margem do rio em dia cotidiano" class="w-full h-full object-cover transition-opacity duration-surface-enter ease-surface-enter">
+
+        <!-- Camada de sobreposição frontal alternável -->
+        <div id="foreground-layer" class="pointer-events-none absolute inset-0 transition-opacity duration-state-change ease-state-change opacity-100">
+          <svg viewBox="0 0 360 202" class="w-full h-full" aria-hidden="true">
+            <path d="M0,0 C45,18 90,8 130,0 L0,0 Z" fill="#3E411D" fill-opacity="0.32"></path>
+            <path d="M250,0 C295,22 330,14 360,0 L250,0 Z" fill="#3E411D" fill-opacity="0.28"></path>
+          </svg>
+        </div>
+
+        <!-- Botão de camada frontal -->
+        <button id="toggle-layer-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-pressed="true" class="absolute bottom-3 right-3 inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">layers</span>
+          <span id="toggle-layer-label" data-design-text-token="label-lg">Camada frontal</span>
+        </button>
+      </div>
+
+      <!-- Seletor dos 3 estados do ambiente -->
+      <div class="grid grid-cols-3 gap-gutter-sm" role="group" aria-label="Estados do ambiente">
+        <button type="button" data-state="cotidiano" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="state-pill inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-sm py-gutter-sm font-body text-label-lg transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Cotidiano</span>
+        </button>
+        <button type="button" data-state="festa" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="state-pill inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-sm py-gutter-sm font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+          <span data-design-text-token="label-lg">Festa ritual</span>
+        </button>
+        <button type="button" data-state="pressao" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="state-pill inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-sm py-gutter-sm font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+          <span data-design-text-token="label-lg">Pressão</span>
+        </button>
+      </div>
+
+      <!-- Faixa de pictogramas mudos ativos para o estado -->
+      <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm" id="active-pictograms" aria-label="Sinais visuais do momento">
+          <!-- Pictograma 1: Nutrição -->
+          <span class="w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant inline-flex items-center justify-center text-light-primary" title="Nutrição cotidiana">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">nutrition</span>
+          </span>
+          <!-- Pictograma 2: Tempo curto -->
+          <span class="w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant inline-flex items-center justify-center text-light-tertiary" title="Preparo fresco (&lt;24h)">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+          </span>
+          <!-- Pictograma 3: Trabalho feminino -->
+          <span class="w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant inline-flex items-center justify-center text-light-secondary" title="Trabalho coletivo das mulheres">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">diversity_3</span>
+          </span>
+        </div>
+        <p id="state-summary" class="font-body text-body-md text-light-on-surface text-right" data-design-text-token="body-md">
+          Mingau fresco (&lt;24h) para crianças e viajantes.
+        </p>
+      </div>
+    </section>
+
+    <!-- Inspetor em abas -->
+    <section data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-md flex-1">
+      <div role="tablist" aria-label="Camadas de produção do Cauim" class="grid grid-cols-4 gap-gutter-xs rounded-lg bg-light-surface-container p-gutter-xs border border-light-outline-variant">
+        <button role="tab" id="tab-ambiente" aria-selected="true" aria-controls="panel-ambiente" tabindex="0" class="inspector-tab rounded-md bg-light-primary text-light-on-primary py-gutter-sm px-gutter-xs font-body text-label-lg transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Ambiente</span>
+        </button>
+        <button role="tab" id="tab-pessoas" aria-selected="false" aria-controls="panel-pessoas" tabindex="-1" class="inspector-tab rounded-md text-light-on-surface-variant py-gutter-sm px-gutter-xs font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+          <span data-design-text-token="label-lg">Pessoas</span>
+        </button>
+        <button role="tab" id="tab-utensilios" aria-selected="false" aria-controls="panel-utensilios" tabindex="-1" class="inspector-tab rounded-md text-light-on-surface-variant py-gutter-sm px-gutter-xs font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+          <span data-design-text-token="label-lg">Utensílios</span>
+        </button>
+        <button role="tab" id="tab-sinais" aria-selected="false" aria-controls="panel-sinais" tabindex="-1" class="inspector-tab rounded-md text-light-on-surface-variant py-gutter-sm px-gutter-xs font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+          <span data-design-text-token="label-lg">Sinais</span>
+        </button>
+      </div>
+
+      <!-- Painel 1: Ambiente -->
+      <div role="tabpanel" id="panel-ambiente" aria-labelledby="tab-ambiente" tabindex="0" class="inspector-panel flex flex-col gap-gutter-md">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Camada base limpa</h2>
+            <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">FUNDO + PISO</span>
+          </header>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Roça de mandioca e milho integrada ao terreiro comunitário e à margem do rio, sem pessoas ou objetos fixos no cenário.
+          </p>
+        </article>
+
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">forest</span>
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Sobrepostos</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Copas, esteios e fumaça em arquivo separado.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">change_circle</span>
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Transição</h3>
+            <p id="panel-env-transition" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Dia cotidiano de preparo e alimentação.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Painel 2: Pessoas -->
+      <div role="tabpanel" id="panel-pessoas" aria-labelledby="tab-pessoas" tabindex="0" hidden class="inspector-panel flex flex-col gap-gutter-md">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center gap-gutter-md">
+          <img src="../04_assets/img/01_cauim_amaz_nia_1.png" alt="Mulher produtora indígena amazônica segurando cesto de mandioca" class="w-20 h-20 rounded-lg object-cover shrink-0 bg-light-surface-container">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Mulheres produtoras</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Colheita, preparo da mandioca e condução da fermentação.</p>
+          </div>
+        </article>
+
+        <div class="flex flex-wrap gap-gutter-sm" aria-label="Ciclo de animação do personagem">
+          <span class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-body text-label-lg" data-design-text-token="label-lg">1. Repouso</span>
+          <span class="rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg" data-design-text-token="label-lg">2. Deslocamento</span>
+          <span class="rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg" data-design-text-token="label-lg">3. Ofício</span>
+          <span class="rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg" data-design-text-token="label-lg">4. Partilha</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <article class="h-full rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Crianças e viajantes</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Consumo nutritivo diário do mingau fresco.</p>
+          </article>
+          <article class="h-full rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Anciãos e parentes</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Roda de reciprocidade e partilha na cuia.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Painel 3: Utensílios -->
+      <div role="tabpanel" id="panel-utensilios" aria-labelledby="tab-utensilios" tabindex="0" hidden class="inspector-panel flex flex-col gap-gutter-md">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrABtEczIyFdUiBhHUBqAcYygoWJkNRhL5rmqYv_5RcSJco3SXXf0gjYqCq4rOax83QGmjC-ENxTmGJ_CB5AHtho9rkWtTxkRoz6jEqjpS3k6vda3RQpc7TbPpug85SGnhcuGrApxZohOGy3R14hXCPZkyJ_0gmIvtYNTlzJTeZLjDnxPL62Et7mdFnZxOsj0JzMTrrFlfy9ZBJ49MDAQX4mv6wqrVAbexVJLTj47LhhVpUKLT1M6DU1ypw" alt="Pote cerâmico com fermentado ativo e cuia ao lado" class="w-20 h-20 rounded-lg object-cover shrink-0 bg-light-surface-container">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Potes cerâmicos e cuias</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Objetos separados das mãos para troca livre na cena.</p>
+          </div>
+        </article>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">1. Mandioca e milho crus → cozidos</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">BASE</span>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">2. Mingau denso nutritivo</span>
+            <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">&lt;24H</span>
+          </div>
+          <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">3. Fermentado ativo borbulhante</span>
+            <span class="font-label text-label-sm text-light-secondary tabular-nums" data-design-text-token="label-sm">4–5 DIAS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Painel 4: Sinais (Pictogramas mudos) -->
+      <div role="tabpanel" id="panel-sinais" aria-labelledby="tab-sinais" tabindex="0" hidden class="inspector-panel flex flex-col gap-gutter-md">
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+          Toque em um pictograma mudo para ver o significado:
+        </p>
+        <div class="grid grid-cols-4 gap-gutter-sm">
+          <button type="button" data-signal="Nutrição e energia cotidiana para crianças e viajantes." class="signal-btn h-14 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center transition-colors duration-state-change ease-state-change" aria-label="Nutrição">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">nutrition</span>
+          </button>
+          <button type="button" data-signal="Fermentação viva com múltiplos micróbios em bolhas." class="signal-btn h-14 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" aria-label="Fermentação viva">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bubble_chart</span>
+          </button>
+          <button type="button" data-signal="Roda horizontal de reciprocidade e partilha comunitária." class="signal-btn h-14 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" aria-label="Roda horizontal">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">diversity_3</span>
+          </button>
+          <button type="button" data-signal="Pressão externa: entrada de engradados industriais." class="signal-btn h-14 rounded-lg bg-light-surface-container text-light-error border border-light-outline-variant flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high" aria-label="Pressão externa">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">inventory_2</span>
+          </button>
+        </div>
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+          <p id="signal-caption" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+            Nutrição e energia cotidiana para crianças e viajantes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script data-stitch-original-script="67dc684637688c2c===../../images/cauim_scene_cotidiano.jpg|||f357c0ffae2f661a===../../images/cauim_scene_festa.jpg|||2356f29b849084dc===../../images/cauim_scene_pressao.jpg">
+    (function () {
+      const states = {
+        cotidiano: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBMNP1_vqxnaIGuj81-g8Sdj0XCPhp2RGdkvb3aRaoLd030Hoo0vbtbLmcqw2x9CRUHyZTEXRu0XQJ_BHUoOKkF4shAz1lf9O8CX-bZwoo6rVgyyd5YIpUC1ONJlxOD9UTXgDs1LsGooARb4wG8bGz2yZYoRzZwv6zUr9hnP66GV0qYXmZWgkeVqcolOJbwkgIlAep0MFBmTE3Yizt5WgAeSxWo5Kg0QfbSeHgYqXedSKFg8bMaHiUjtMvKU4RLph8',
+          alt: 'Roça de mandioca e terreiro comunitário à margem do rio em dia cotidiano',
+          summary: 'Mingau fresco (<24h) para crianças e viajantes.',
+          transition: 'Dia cotidiano de preparo e alimentação.',
+          icons: [
+            { icon: 'nutrition', color: 'text-light-primary', title: 'Nutrição cotidiana' },
+            { icon: 'schedule', color: 'text-light-tertiary', title: 'Preparo fresco (<24h)' },
+            { icon: 'diversity_3', color: 'text-light-secondary', title: 'Trabalho coletivo das mulheres' }
+          ]
+        },
+        festa: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAmy9bxh20i-Ptx24w4DxJMArZpgVrCPCIxHhpxcKg9rsqfR3STKT1bFNOLRPBvtcey8xXVRMo10DYtJ6dCm83LSlkcZ5jflf2Zi7rNKblGrcgKn1ga6c_bNjCKrMz4j8t1vSog5DI1gfbHNCBLBTg0oSx2qOO-AAmtpA6BImpr0Bvkfdtd1j_cD-N4ZxorC86CdejCUcpscWfag9VCtiX5cv6HA8iNkWlFqPVEnIeI4kz2_1X_53x4CxBfNA',
+          alt: 'Terreiro comunitário ao entardecer com potes em roda de festa ritual',
+          summary: 'Fermentado vivo (4–5 dias) na roda ritual.',
+          transition: 'Noite de festa comunitária e reciprocidade.',
+          icons: [
+            { icon: 'bubble_chart', color: 'text-light-primary', title: 'Fermentação viva' },
+            { icon: 'local_fire_department', color: 'text-light-secondary', title: 'Rito e memória oral' },
+            { icon: 'diversity_3', color: 'text-light-tertiary', title: 'Roda horizontal' }
+          ]
+        },
+        pressao: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAlOfpXMtA20Lhk0yTMfzH2uvGtt-jPtcuPNB0-p8GmO--7i4y5s-pOTxXmp0T6Eu1jXZ53_b13pI9JyDhdDU6dUjXl8PAuT2ds3iwrYSuE31H3AfGq_OA9a9yolha7x-CSUAmvNVY0XKcpAuSqaF2ss_4mAtmTWOohjXNznUNY6RTIdzT20C3i5uha4ZsfOncUTle12jpOdncGcdRTdiJSzUQdxSmAJRkwzkgcENDZcWLf8HW7u5LoZUFcBVr8',
+          alt: 'Terreiro com engradados industriais quebrando a disposição circular',
+          summary: 'Engradados industriais quebram a roda comunitária.',
+          transition: 'Pressão externa de mercado e fiscalização.',
+          icons: [
+            { icon: 'inventory_2', color: 'text-light-error', title: 'Engradados industriais' },
+            { icon: 'gavel', color: 'text-light-secondary', title: 'Pressão regulatória' },
+            { icon: 'warning', color: 'text-light-tertiary', title: 'Ruptura da roda' }
+          ]
+        }
+      };
+
+      const sceneImg = document.getElementById('scene-image');
+      const stateSummary = document.getElementById('state-summary');
+      const panelEnvTransition = document.getElementById('panel-env-transition');
+      const activePictograms = document.getElementById('active-pictograms');
+      const statePills = document.querySelectorAll('.state-pill');
+
+      statePills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          const key = pill.getAttribute('data-state');
+          const data = states[key];
+          if (!data) return;
+
+          sceneImg.src = data.img;
+          sceneImg.alt = data.alt;
+          stateSummary.textContent = data.summary;
+          panelEnvTransition.textContent = data.transition;
+
+          activePictograms.innerHTML = data.icons.map(function (item) {
+            return '<span class="w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant inline-flex items-center justify-center ' + item.color + '" title="' + item.title + '"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">' + item.icon + '</span></span>';
+          }).join('');
+
+          statePills.forEach(function (p) {
+            const isSelected = p === pill;
+            p.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            p.className = isSelected
+              ? 'state-pill inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-sm py-gutter-sm font-body text-label-lg transition-colors duration-state-change ease-state-change'
+              : 'state-pill inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-sm py-gutter-sm font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high';
+          });
+        });
+      });
+
+      const toggleLayerBtn = document.getElementById('toggle-layer-btn');
+      const foregroundLayer = document.getElementById('foreground-layer');
+      const toggleLayerLabel = document.getElementById('toggle-layer-label');
+
+      toggleLayerBtn.addEventListener('click', function () {
+        const visible = toggleLayerBtn.getAttribute('aria-pressed') === 'true';
+        toggleLayerBtn.setAttribute('aria-pressed', visible ? 'false' : 'true');
+        foregroundLayer.style.opacity = visible ? '0' : '1';
+        toggleLayerLabel.textContent = visible ? 'Só fundo limpo' : 'Camada frontal';
+      });
+
+      const tabs = document.querySelectorAll('.inspector-tab');
+      const panels = document.querySelectorAll('.inspector-panel');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const targetId = tab.getAttribute('aria-controls');
+          tabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.setAttribute('tabindex', active ? '0' : '-1');
+            t.className = active
+              ? 'inspector-tab rounded-md bg-light-primary text-light-on-primary py-gutter-sm px-gutter-xs font-body text-label-lg transition-colors duration-state-change ease-state-change'
+              : 'inspector-tab rounded-md text-light-on-surface-variant py-gutter-sm px-gutter-xs font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high';
+          });
+          panels.forEach(function (panel) {
+            if (panel.id === targetId) {
+              panel.removeAttribute('hidden');
+            } else {
+              panel.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      const signalBtns = document.querySelectorAll('.signal-btn');
+      const signalCaption = document.getElementById('signal-caption');
+
+      signalBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          signalCaption.textContent = btn.getAttribute('data-signal');
+          signalBtns.forEach(function (b) {
+            const active = b === btn;
+            b.className = active
+              ? 'signal-btn h-14 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center transition-colors duration-state-change ease-state-change'
+              : 'signal-btn h-14 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high';
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

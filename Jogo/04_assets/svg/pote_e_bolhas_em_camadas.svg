@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512">
+  <g id="pote-sombra">
+    <ellipse cx="60" cy="104" rx="34" ry="9" fill="#1C1C18" fill-opacity="0.22"/>
+  </g>
+  <g id="pote-corpo">
+    <path d="M28,46 C22,86 36,102 60,102 C84,102 98,86 92,46 L82,32 L38,32 Z" fill="#88503A"/>
+    <ellipse cx="60" cy="32" rx="22" ry="6" fill="#502411"/>
+  </g>
+  <g id="liquido-fermentado">
+    <ellipse cx="60" cy="33" rx="18" ry="4" fill="#EBD3A2"/>
+  </g>
+  <g id="bolha-1"><circle cx="52" cy="24" r="4" fill="#FFF1BA"/></g>
+  <g id="bolha-2"><circle cx="64" cy="18" r="3" fill="#FFF1BA"/></g>
+  <g id="bolha-3"><circle cx="58" cy="12" r="2.5" fill="#FFF1BA"/></g>
+</svg>

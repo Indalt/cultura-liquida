@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" width="640" height="320">
+  <g id="passaro-asa-cima" transform="translate(20, 16)">
+    <path d="M0,20 Q14,0 28,18 Q42,0 56,20" fill="none" stroke="#1C1C18" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <g id="passaro-asa-baixo" transform="translate(105, 22)">
+    <path d="M0,10 Q14,26 28,12 Q42,26 56,10" fill="none" stroke="#1C1C18" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <g id="rajada-vento" transform="translate(20, 62)">
+    <path d="M0,12 Q35,2 70,12 T140,10" fill="none" stroke="#919468" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g id="folha-1" transform="translate(150, 56)">
+    <ellipse cx="10" cy="6" rx="10" ry="4.5" fill="#B2B73E"/>
+  </g>
+  <g id="folha-2" transform="translate(174, 72)">
+    <ellipse cx="8" cy="4" rx="8" ry="3.5" fill="#555832"/>
+  </g>
+</svg>

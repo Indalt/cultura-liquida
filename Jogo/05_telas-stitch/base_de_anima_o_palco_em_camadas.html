@@ -1,0 +1,369 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Base de Animação — Palco em Camadas | Saberes Vivos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#3E411D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#555832',
+        'light-on-primary-container': '#CBCE9E',
+        'light-secondary': '#88503A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEB59A',
+        'light-on-secondary-container': '#7A442F',
+        'light-tertiary': '#695E2B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B9AB70',
+        'light-on-tertiary-container': '#493F0F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FCF9F3',
+        'light-surface-dim': '#DDDAD4',
+        'light-surface-bright': '#FCF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3ED',
+        'light-surface-container': '#F1EDE8',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E5E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#E5E3D5',
+        'light-on-surface-variant': '#47473D',
+        'light-outline': '#78786C',
+        'light-outline-variant': '#C9C7B9',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F4F0EA',
+        'light-inverse-primary': '#C7CA9A',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#C7CA9A',
+        'dark-on-primary': '#303310',
+        'dark-primary-container': '#555832',
+        'dark-on-primary-container': '#CBCE9E',
+        'dark-secondary': '#FEB59A',
+        'dark-on-secondary': '#502411',
+        'dark-secondary-container': '#6C3925',
+        'dark-on-secondary-container': '#EBA48A',
+        'dark-tertiary': '#D5C789',
+        'dark-on-tertiary': '#393002',
+        'dark-tertiary-container': '#B9AB70',
+        'dark-on-tertiary-container': '#493F0F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E5E2DC',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#141310',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0E0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2A2A26',
+        'dark-surface-container-highest': '#353531',
+        'dark-on-surface': '#E5E2DC',
+        'dark-surface-variant': '#47473D',
+        'dark-on-surface-variant': '#C9C7B9',
+        'dark-outline': '#929185',
+        'dark-outline-variant': '#47473D',
+        'dark-inverse-surface': '#E5E2DC',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#5E613A',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"DynaPuff"', 'sans-serif'],
+        'headline': ['"DynaPuff"', 'sans-serif'],
+        'title': ['"Varela Round"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;600&amp;family=Source+Code+Pro:wght@500&amp;family=Varela+Round&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes idleBreath { 0%, 100% { transform: translateY(0px) scaleY(1); } 50% { transform: translateY(-2px) scaleY(1.02); } }
+    @keyframes walkCycle { 0%, 100% { transform: translateX(-28px) translateY(0px); } 25% { transform: translateX(0px) translateY(-4px); } 50% { transform: translateX(28px) translateY(0px); } 75% { transform: translateX(0px) translateY(-4px); } }
+    @keyframes craftWork { 0%, 100% { transform: rotate(0deg) translateY(0px); } 50% { transform: rotate(-6deg) translateY(2px); } }
+    @keyframes serveShare { 0%, 100% { transform: translateX(0px) rotate(0deg); } 50% { transform: translateX(12px) rotate(5deg); } }
+    @keyframes bubbleRise { 0% { transform: translateY(4px) scale(0.7); opacity: 0; } 40% { opacity: 0.9; } 100% { transform: translateY(-16px) scale(1.1); opacity: 0; } }
+    .anim-idle { animation: idleBreath 2.4s ease-in-out infinite; }
+    .anim-walk { animation: walkCycle 3.2s ease-in-out infinite; }
+    .anim-craft { animation: craftWork 1.4s ease-in-out infinite; }
+    .anim-serve { animation: serveShare 1.8s ease-in-out infinite; }
+    .anim-bubble-1 { animation: bubbleRise 1.6s ease-out infinite; }
+    .anim-bubble-2 { animation: bubbleRise 2.1s ease-out 0.6s infinite; }
+    .is-paused * { animation-play-state: paused !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col gap-gutter-lg p-page-margin" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Cabeçalho contextual -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../arquitetura-camadas/ArquiteturaCamadas.html" aria-label="Voltar para Camadas" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant shrink-0 hover:bg-light-surface-container-high">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">MOTOR BASE • 5 PLANOS</span>
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">Palco Animável</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Teste ciclos, mãos livres e plano frontal.</p>
+        </div>
+      </div>
+      <button id="play-pause-btn" type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-body text-label-lg">
+        <span id="play-pause-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">pause</span>
+        <span id="play-pause-label" data-design-text-token="label-lg">Pausar</span>
+      </button>
+    </header>
+
+    <!-- Palco em 5 planos reais -->
+    <section aria-label="Palco de animação em camadas" class="flex flex-col gap-gutter-md">
+      <div id="anim-stage" class="relative w-full aspect-video rounded-xl overflow-hidden bg-light-surface-container border border-light-outline-variant">
+
+        <!-- Plano 1: Fundo + Piso limpos -->
+        <img id="plane-bg" src="https://lh3.googleusercontent.com/aida/ALJJyrBMNP1_vqxnaIGuj81-g8Sdj0XCPhp2RGdkvb3aRaoLd030Hoo0vbtbLmcqw2x9CRUHyZTEXRu0XQJ_BHUoOKkF4shAz1lf9O8CX-bZwoo6rVgyyd5YIpUC1ONJlxOD9UTXgDs1LsGooARb4wG8bGz2yZYoRzZwv6zUr9hnP66GV0qYXmZWgkeVqcolOJbwkgIlAep0MFBmTE3Yizt5WgAeSxWo5Kg0QfbSeHgYqXedSKFg8bMaHiUjtMvKU4RLph8" alt="Plano 1: Fundo e piso limpos" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-state-change ease-state-change">
+
+        <!-- Plano 2 + 3 + 4: Sombra, Personagem (mãos livres) e Pote vivo -->
+        <svg viewBox="0 0 360 202" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+          <!-- Plano 4: Pote cerâmico com bolhas vivas -->
+          <g id="plane-pot" style="transform-box: fill-box; transform-origin: center;">
+            <ellipse cx="262" cy="168" rx="22" ry="7" fill="#1C1C18" fill-opacity="0.22"></ellipse>
+            <path d="M242,142 C240,162 248,168 262,168 C276,168 284,162 282,142 L276,132 L248,132 Z" fill="#88503A"></path>
+            <ellipse cx="262" cy="132" rx="14" ry="4" fill="#502411"></ellipse>
+            <circle cx="258" cy="126" r="3" fill="#FFF1BA" class="anim-bubble-1" style="transform-box: fill-box; transform-origin: center;"></circle>
+            <circle cx="266" cy="124" r="2.5" fill="#FFF1BA" class="anim-bubble-2" style="transform-box: fill-box; transform-origin: center;"></circle>
+          </g>
+
+          <!-- Plano 2 + 3: Personagem avulso + Sombra separada + Objeto na mão -->
+          <g id="plane-char-group" class="anim-idle" style="transform-box: fill-box; transform-origin: center;">
+            <ellipse id="plane-shadow" cx="155" cy="170" rx="22" ry="6" fill="#1C1C18" fill-opacity="0.25"></ellipse>
+            <!-- Corpo estilizado contemporâneo -->
+            <rect x="143" y="114" width="24" height="40" rx="10" fill="#555832"></rect>
+            <rect x="146" y="148" width="7" height="20" rx="3" fill="#31302D"></rect>
+            <rect x="157" y="148" width="7" height="20" rx="3" fill="#31302D"></rect>
+            <circle cx="155" cy="99" r="12" fill="#C28168"></circle>
+            <path d="M143,97 C144,87 166,87 167,97 C163,91 147,91 143,97 Z" fill="#1C1C18"></path>
+            <!-- Braço estendido (mão livre para trocar objeto) -->
+            <path d="M164,122 L180,132" stroke="#C28168" stroke-width="6" stroke-linecap="round"></path>
+
+            <!-- Objeto trocável na mão -->
+            <g id="hand-cuia" style="transform-box: fill-box; transform-origin: center;">
+              <path d="M174,132 C174,140 186,140 186,132 Z" fill="#B9AB70"></path>
+            </g>
+            <g id="hand-cesto" hidden style="transform-box: fill-box; transform-origin: center;">
+              <rect x="172" y="124" width="16" height="12" rx="3" fill="#EBD3A2"></rect>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Plano 5: Sobreposição frontal (personagem passa por trás) -->
+        <svg id="plane-front" viewBox="0 0 360 202" class="absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-state-change ease-state-change" aria-hidden="true">
+          <path d="M0,0 C55,26 115,18 165,4 L165,0 L0,0 Z" fill="#3E411D" fill-opacity="0.72"></path>
+          <path d="M115,202 C122,158 140,145 152,202 Z" fill="#3E411D" fill-opacity="0.65"></path>
+          <path d="M235,0 C285,22 330,14 360,0 L235,0 Z" fill="#3E411D" fill-opacity="0.68"></path>
+        </svg>
+      </div>
+
+      <!-- Controle 1: 4 Ciclos do Personagem -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">CICLO DO PERSONAGEM</span>
+        <div class="grid grid-cols-4 gap-gutter-xs" role="group" aria-label="Ciclos de animação">
+          <button type="button" data-cycle="anim-idle" aria-pressed="true" class="cycle-btn rounded-full bg-light-primary text-light-on-primary py-gutter-sm px-gutter-xs font-body text-label-lg">
+            <span data-design-text-token="label-lg">Repouso</span>
+          </button>
+          <button type="button" data-cycle="anim-walk" aria-pressed="false" class="cycle-btn rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant py-gutter-sm px-gutter-xs font-body text-label-lg">
+            <span data-design-text-token="label-lg">Andar</span>
+          </button>
+          <button type="button" data-cycle="anim-craft" aria-pressed="false" class="cycle-btn rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant py-gutter-sm px-gutter-xs font-body text-label-lg">
+            <span data-design-text-token="label-lg">Ofício</span>
+          </button>
+          <button type="button" data-cycle="anim-serve" aria-pressed="false" class="cycle-btn rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant py-gutter-sm px-gutter-xs font-body text-label-lg">
+            <span data-design-text-token="label-lg">Servir</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Controle 2: Trocar objeto na mão -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">OBJETO NA MÃO (SEPARADO)</span>
+        <div class="grid grid-cols-3 gap-gutter-sm" role="group" aria-label="Objeto na mão">
+          <button type="button" data-hand="cuia" aria-pressed="true" class="hand-btn rounded-full bg-light-secondary text-light-on-secondary py-gutter-sm px-gutter-sm font-body text-label-lg">
+            <span data-design-text-token="label-lg">Cuia</span>
+          </button>
+          <button type="button" data-hand="cesto" aria-pressed="false" class="hand-btn rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant py-gutter-sm px-gutter-sm font-body text-label-lg">
+            <span data-design-text-token="label-lg">Cesto</span>
+          </button>
+          <button type="button" data-hand="livre" aria-pressed="false" class="hand-btn rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant py-gutter-sm px-gutter-sm font-body text-label-lg">
+            <span data-design-text-token="label-lg">Mão livre</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Controle 3: Ligar/Desligar cada plano -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">ISOLAR PLANOS DA CENA</span>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button type="button" data-plane="plane-bg" aria-pressed="true" class="plane-btn rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg">
+            <span data-design-text-token="label-lg">1. Fundo</span>
+          </button>
+          <button type="button" data-plane="plane-shadow" aria-pressed="true" class="plane-btn rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg">
+            <span data-design-text-token="label-lg">2. Sombra</span>
+          </button>
+          <button type="button" data-plane="plane-char-group" aria-pressed="true" class="plane-btn rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg">
+            <span data-design-text-token="label-lg">3. Pessoa</span>
+          </button>
+          <button type="button" data-plane="plane-pot" aria-pressed="true" class="plane-btn rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg">
+            <span data-design-text-token="label-lg">4. Pote</span>
+          </button>
+          <button type="button" data-plane="plane-front" aria-pressed="true" class="plane-btn rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg">
+            <span data-design-text-token="label-lg">5. Frente</span>
+          </button>
+        </div>
+      </div>
+
+      <a href="../elementos-vivos/ElementosVivos.html" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-DEFAULT bg-light-secondary text-light-on-secondary px-gutter-lg py-gutter-md font-body text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flutter_dash</span>
+        <span data-design-text-token="label-lg">Ver pássaros, botes, crianças e sons</span>
+      </a>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('anim-stage');
+      const playBtn = document.getElementById('play-pause-btn');
+      const playIcon = document.getElementById('play-pause-icon');
+      const playLabel = document.getElementById('play-pause-label');
+
+      playBtn.addEventListener('click', function () {
+        const playing = playBtn.getAttribute('aria-pressed') === 'true';
+        playBtn.setAttribute('aria-pressed', playing ? 'false' : 'true');
+        if (playing) {
+          stage.classList.add('is-paused');
+          playIcon.textContent = 'play_arrow';
+          playLabel.textContent = 'Animar';
+        } else {
+          stage.classList.remove('is-paused');
+          playIcon.textContent = 'pause';
+          playLabel.textContent = 'Pausar';
+        }
+      });
+
+      const charGroup = document.getElementById('plane-char-group');
+      const cycleBtns = document.querySelectorAll('.cycle-btn');
+      cycleBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const cycle = btn.getAttribute('data-cycle');
+          charGroup.setAttribute('class', cycle);
+          cycleBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'cycle-btn rounded-full bg-light-primary text-light-on-primary py-gutter-sm px-gutter-xs font-body text-label-lg'
+              : 'cycle-btn rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant py-gutter-sm px-gutter-xs font-body text-label-lg';
+          });
+        });
+      });
+
+      const handCuia = document.getElementById('hand-cuia');
+      const handCesto = document.getElementById('hand-cesto');
+      const handBtns = document.querySelectorAll('.hand-btn');
+      handBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const item = btn.getAttribute('data-hand');
+          if (item === 'cuia') { handCuia.removeAttribute('hidden'); handCesto.setAttribute('hidden', ''); }
+          else if (item === 'cesto') { handCesto.removeAttribute('hidden'); handCuia.setAttribute('hidden', ''); }
+          else { handCuia.setAttribute('hidden', ''); handCesto.setAttribute('hidden', ''); }
+
+          handBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'hand-btn rounded-full bg-light-secondary text-light-on-secondary py-gutter-sm px-gutter-sm font-body text-label-lg'
+              : 'hand-btn rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant py-gutter-sm px-gutter-sm font-body text-label-lg';
+          });
+        });
+      });
+
+      const planeBtns = document.querySelectorAll('.plane-btn');
+      planeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = document.getElementById(btn.getAttribute('data-plane'));
+          const visible = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', visible ? 'false' : 'true');
+          if (target) target.style.opacity = visible ? '0' : '1';
+          btn.className = visible
+            ? 'plane-btn rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg'
+            : 'plane-btn rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

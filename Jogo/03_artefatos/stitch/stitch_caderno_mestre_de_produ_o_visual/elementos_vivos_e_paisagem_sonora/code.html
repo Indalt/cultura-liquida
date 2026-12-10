@@ -1,0 +1,486 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elementos Vivos e Paisagem Sonora | Saberes Vivos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#3E411D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#555832',
+        'light-on-primary-container': '#CBCE9E',
+        'light-secondary': '#88503A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEB59A',
+        'light-on-secondary-container': '#7A442F',
+        'light-tertiary': '#695E2B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B9AB70',
+        'light-on-tertiary-container': '#493F0F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FCF9F3',
+        'light-surface-dim': '#DDDAD4',
+        'light-surface-bright': '#FCF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3ED',
+        'light-surface-container': '#F1EDE8',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E5E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#E5E3D5',
+        'light-on-surface-variant': '#47473D',
+        'light-outline': '#78786C',
+        'light-outline-variant': '#C9C7B9',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F4F0EA',
+        'light-inverse-primary': '#C7CA9A',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#C7CA9A',
+        'dark-on-primary': '#303310',
+        'dark-primary-container': '#555832',
+        'dark-on-primary-container': '#CBCE9E',
+        'dark-secondary': '#FEB59A',
+        'dark-on-secondary': '#502411',
+        'dark-secondary-container': '#6C3925',
+        'dark-on-secondary-container': '#EBA48A',
+        'dark-tertiary': '#D5C789',
+        'dark-on-tertiary': '#393002',
+        'dark-tertiary-container': '#B9AB70',
+        'dark-on-tertiary-container': '#493F0F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E5E2DC',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#141310',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0E0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2A2A26',
+        'dark-surface-container-highest': '#353531',
+        'dark-on-surface': '#E5E2DC',
+        'dark-surface-variant': '#47473D',
+        'dark-on-surface-variant': '#C9C7B9',
+        'dark-outline': '#929185',
+        'dark-outline-variant': '#47473D',
+        'dark-inverse-surface': '#E5E2DC',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#5E613A',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"DynaPuff"', 'sans-serif'],
+        'headline': ['"DynaPuff"', 'sans-serif'],
+        'title': ['"Varela Round"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;600&amp;family=Source+Code+Pro:wght@500&amp;family=Varela+Round&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes birdFly { 0% { transform: translateX(-40px) translateY(6px); } 50% { transform: translateX(140px) translateY(-8px); } 100% { transform: translateX(320px) translateY(4px); } }
+    @keyframes boatFloat { 0%, 100% { transform: translateY(0px) rotate(-1deg); } 50% { transform: translateY(-3px) rotate(1deg); } }
+    @keyframes childPlay { 0%, 100% { transform: translateX(-18px) translateY(0px); } 25% { transform: translateX(0px) translateY(-7px); } 50% { transform: translateX(18px) translateY(0px); } 75% { transform: translateX(0px) translateY(-5px); } }
+    @keyframes windLeaf { 0% { transform: translateX(-20px) translateY(0px) rotate(0deg); opacity: 0; } 25% { opacity: 0.85; } 100% { transform: translateX(160px) translateY(14px) rotate(45deg); opacity: 0; } }
+    @keyframes passengerBoard { 0% { transform: translate(0px, 0px); } 100% { transform: translate(28px, 10px); } }
+    .anim-bird { animation: birdFly 7s linear infinite; }
+    .anim-boat { animation: boatFloat 3s ease-in-out infinite; }
+    .anim-child { animation: childPlay 2.2s ease-in-out infinite; }
+    .anim-wind { animation: windLeaf 4s ease-in-out infinite; }
+    .is-boarded { transform: translate(26px, 8px); }
+    .is-ashore { transform: translate(0px, 0px); }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col gap-gutter-lg p-page-margin" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Cabeçalho contextual -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../palco-animado/PalcoAnimado.html" aria-label="Voltar para Palco Animável" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant shrink-0 hover:bg-light-surface-container-high">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">VIDA E SOM • POLO I (#01 A #13)</span>
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">Mundo Vivo</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Pássaros, botes, crianças, vento e áudio.</p>
+        </div>
+      </div>
+      <button id="sound-toggle-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-label-lg hover:bg-light-surface-container-high">
+        <span id="sound-icon" class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">volume_off</span>
+        <span id="sound-label" data-design-text-token="label-lg">Som</span>
+      </button>
+    </header>
+
+    <!-- Seletor dos ambientes do Polo I -->
+    <div class="flex items-center gap-gutter-xs overflow-x-auto pb-1" role="group" aria-label="Selecionar ambiente">
+      <button type="button" data-env="cauim" aria-pressed="true" class="env-btn shrink-0 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg">
+        <span data-design-text-token="label-lg">#01 Cauim</span>
+      </button>
+      <button type="button" data-env="cachaca" aria-pressed="false" class="env-btn shrink-0 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg">
+        <span data-design-text-token="label-lg">#02 Cachaça</span>
+      </button>
+      <button type="button" data-env="cajuina" aria-pressed="false" class="env-btn shrink-0 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg">
+        <span data-design-text-token="label-lg">#03 Cajuína</span>
+      </button>
+      <button type="button" data-env="chimarrao" aria-pressed="false" class="env-btn shrink-0 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg">
+        <span data-design-text-token="label-lg">#04 Chimarrão</span>
+      </button>
+      <button type="button" data-env="alua" aria-pressed="false" class="env-btn shrink-0 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg">
+        <span data-design-text-token="label-lg">#05 Aluá</span>
+      </button>
+      <button type="button" data-env="pulque" aria-pressed="false" class="env-btn shrink-0 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg">
+        <span data-design-text-token="label-lg">#07 Pulque</span>
+      </button>
+      <button type="button" data-env="mezcal" aria-pressed="false" class="env-btn shrink-0 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg">
+        <span data-design-text-token="label-lg">#08 Mezcal</span>
+      </button>
+      <button type="button" data-env="chicha" aria-pressed="false" class="env-btn shrink-0 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg">
+        <span data-design-text-token="label-lg">#09 Chicha</span>
+      </button>
+      <button type="button" data-env="viche" aria-pressed="false" class="env-btn shrink-0 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg">
+        <span data-design-text-token="label-lg">#10 Viche</span>
+      </button>
+      <button type="button" data-env="dolo" aria-pressed="false" class="env-btn shrink-0 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg">
+        <span data-design-text-token="label-lg">#11 Dolo</span>
+      </button>
+      <button type="button" data-env="buna" aria-pressed="false" class="env-btn shrink-0 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg">
+        <span data-design-text-token="label-lg">#12 Buna</span>
+      </button>
+      <button type="button" data-env="mursik" aria-pressed="false" class="env-btn shrink-0 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg">
+        <span data-design-text-token="label-lg">#13 Mursik</span>
+      </button>
+    </div>
+
+    <!-- Palco com elementos vivos -->
+    <section aria-label="Cena com elementos ambientais animados" class="flex flex-col gap-gutter-md">
+      <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-light-surface-container border border-light-outline-variant">
+        <img id="env-bg" src="https://lh3.googleusercontent.com/aida/ALJJyrD5zf6nB388bZtdasLvP_31M-6Oa9Gqgtw3xJkD03922weBE9Edb__WVpoVeB_gz8VE76qZK8uFyGZpsO_8-3062M66PACgE-rtm4j9DMKL_IiF5gocjpbsa6jVooYlWSC_uX-q28hMtd_0W7rRzwxQBFVWx2UzF-6kVYjqwKAYAN7YDFUl8TIRXuaCQZU49BtF2CXZ7CHFv8iCcUhswdiiXkIP811inb6RuQLOtsP6Viv7MPJty-bVaR05nnhKvI8" alt="Ambiente #01 Cauim" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-surface-enter ease-surface-enter">
+
+        <svg viewBox="0 0 360 202" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+          <!-- Pássaros em voo -->
+          <g id="layer-birds" class="anim-bird" style="transform-box: fill-box; transform-origin: center;">
+            <path d="M10,28 Q16,22 22,28 Q28,22 34,28" fill="none" stroke="#1C1C18" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M36,18 Q40,14 44,18 Q48,14 52,18" fill="none" stroke="#1C1C18" stroke-width="1.8" stroke-linecap="round"></path>
+          </g>
+
+          <!-- Vento / folhas ao vento -->
+          <g id="layer-wind" class="anim-wind" style="transform-box: fill-box; transform-origin: center;">
+            <path d="M40,56 Q65,50 90,58" fill="none" stroke="#FEFDF5" stroke-width="1.5" stroke-opacity="0.7" stroke-linecap="round"></path>
+            <ellipse cx="62" cy="64" rx="4" ry="2" fill="#B2B73E"></ellipse>
+            <ellipse cx="105" cy="48" rx="3.5" ry="1.8" fill="#B2B73E"></ellipse>
+          </g>
+
+          <!-- Bote / Canoa + Personagem entrando/saindo -->
+          <g id="layer-boat">
+            <g class="anim-boat" style="transform-box: fill-box; transform-origin: center;">
+              <path d="M258,142 Q285,152 316,142 L308,150 Q285,156 264,150 Z" fill="#502411"></path>
+              <ellipse cx="287" cy="153" rx="28" ry="3" fill="#FFFFFF" fill-opacity="0.35"></ellipse>
+            </g>
+            <!-- Passageiro que embarca/desembarca -->
+            <g id="boat-passenger" class="is-ashore transition-transform duration-surface-enter ease-surface-enter" style="transform-box: fill-box; transform-origin: center;">
+              <rect x="248" y="122" width="12" height="18" rx="5" fill="#88503A"></rect>
+              <circle cx="254" cy="115" r="6" fill="#C28168"></circle>
+            </g>
+          </g>
+
+          <!-- Crianças correndo e brincando -->
+          <g id="layer-children" class="anim-child" style="transform-box: fill-box; transform-origin: center;">
+            <rect x="114" y="152" width="10" height="14" rx="4" fill="#B9AB70"></rect>
+            <circle cx="119" cy="146" r="5" fill="#C28168"></circle>
+            <rect x="132" y="154" width="10" height="13" rx="4" fill="#FEB59A"></rect>
+            <circle cx="137" cy="148" r="5" fill="#A46850"></circle>
+          </g>
+        </svg>
+
+        <!-- Botão de embarque/desembarque -->
+        <button id="board-btn" type="button" class="absolute bottom-3 right-3 inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">directions_boat</span>
+          <span id="board-label" data-design-text-token="label-lg">Embarcar no bote</span>
+        </button>
+      </div>
+
+      <!-- Controles de elementos vivos -->
+      <div class="grid grid-cols-4 gap-gutter-xs">
+        <button type="button" data-target="layer-birds" aria-pressed="true" class="elem-toggle rounded-full bg-light-primary text-light-on-primary py-gutter-sm px-gutter-xs font-body text-label-lg">
+          <span data-design-text-token="label-lg">Pássaros</span>
+        </button>
+        <button type="button" data-target="layer-boat" aria-pressed="true" class="elem-toggle rounded-full bg-light-primary text-light-on-primary py-gutter-sm px-gutter-xs font-body text-label-lg">
+          <span data-design-text-token="label-lg">Bote</span>
+        </button>
+        <button type="button" data-target="layer-children" aria-pressed="true" class="elem-toggle rounded-full bg-light-primary text-light-on-primary py-gutter-sm px-gutter-xs font-body text-label-lg">
+          <span data-design-text-token="label-lg">Crianças</span>
+        </button>
+        <button type="button" data-target="layer-wind" aria-pressed="true" class="elem-toggle rounded-full bg-light-primary text-light-on-primary py-gutter-sm px-gutter-xs font-body text-label-lg">
+          <span data-design-text-token="label-lg">Vento</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Paisagem sonora do ambiente selecionado -->
+    <section aria-label="Camadas de som do ambiente" class="flex flex-col gap-gutter-sm">
+      <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Camadas de som e fauna</h2>
+      <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="sound-env-tag" class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">#01 CAUIM • MARGEM DO RIO</span>
+          <p id="sound-env-desc" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Água do rio correndo, cantos de pássaros, remo no bote, risos de crianças e borbulhar lento nos potes.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" data-cue="wind" class="cue-btn rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center gap-gutter-sm hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">air</span>
+            <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Vento</span>
+          </button>
+          <button type="button" data-cue="birds" class="cue-btn rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center gap-gutter-sm hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">flutter_dash</span>
+            <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Pássaros</span>
+          </button>
+          <button type="button" data-cue="water" class="cue-btn rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center gap-gutter-sm hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">water</span>
+            <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Rio / Água</span>
+          </button>
+          <button type="button" data-cue="fire" class="cue-btn rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center gap-gutter-sm hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-lg text-light-tertiary" aria-hidden="true">local_fire_department</span>
+            <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Fogo / Pote</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+  </div>
+
+  <script data-stitch-original-script="d2381a0348b8d9bf===../../images/cauim_scene_cotidiano.jpg|||ff73d31c50821168===../../images/cachaca_scene_engenho.jpg|||c2541bb832845697===../../images/cajuina_scene_quintal.jpg|||8999e62ce86c7cd0===../../images/chimarrao_scene_mata.jpg|||a8d2550dd3eecfe0===../../images/alua_scene_terreiro.jpg|||9d8a4a91b786eb0e===../../images/pulque_scene_tinacal.jpg|||1d9bc39e4a91d785===../../images/mezcal_scene_palenque.jpg|||693ea700256a30bf===../../images/chicha_scene_picanteria.jpg|||aa86df33151a6899===../../images/viche_scene_rio.jpg|||a3218f4165958c72===../../images/dolo_scene_cabaret.jpg|||35670284c6e676ee===../../images/buna_scene_cerimonia.jpg|||f3d8e76ed1f1b3cb===../../images/mursik_scene_cabaca.jpg">
+    (function () {
+      const envs = {
+        cauim: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrD5zf6nB388bZtdasLvP_31M-6Oa9Gqgtw3xJkD03922weBE9Edb__WVpoVeB_gz8VE76qZK8uFyGZpsO_8-3062M66PACgE-rtm4j9DMKL_IiF5gocjpbsa6jVooYlWSC_uX-q28hMtd_0W7rRzwxQBFVWx2UzF-6kVYjqwKAYAN7YDFUl8TIRXuaCQZU49BtF2CXZ7CHFv8iCcUhswdiiXkIP811inb6RuQLOtsP6Viv7MPJty-bVaR05nnhKvI8',
+          tag: '#01 CAUIM • MARGEM DO RIO',
+          desc: 'Água do rio correndo, cantos de pássaros, remo no bote, risos de crianças e borbulhar lento nos potes.'
+        },
+        cachaca: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrB6-iVtz8BUDjIa8CJY7kzs9D_PEhYL1Y2X3OrXr3Au8bXN7QObLdy9aWFfE0Oik8OL1of4qh_D6sImCAvhUzJfVspPi_KV0Rq0pZ0zL4tfDrGM6VPFJ5rEnI0pYj0YQvsbJu37JuuTFunM59iYkONz_2xrXIRuJJi4jjwUidjwCThJrB-o_H6Jd_jWZU_fg5vr8s6emCWpyFO2q8htu1jVtn-9WfYncI2H71mGxA2s6zrR4hJHgtVZyRyFVT5mzw4',
+          tag: '#02 CACHAÇA • ENGENHO RURAL',
+          desc: 'Vento no canavial, ritmo da moenda de cana, gotejar do alambique de cobre e cigarras da tarde.'
+        },
+        cajuina: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAJI5x4mzGq8RR0WSE2wKhel9Hzy0otjk74Jr9XFE3st6V_MyP0u6ChyuezrRsYfhJdCo7rUXYTfFBxppKg6CjvMC9KxAzihFs9HloUg5eHnABFsoMCjEu2cKx-MdaQbEh49kjATgE5m8-i0e_NqdIP9cbdH0EPeFK_gljxACEbJYqSJjaGOuMLQBUd50bOEAMs2T02CJjpVYDBe4h-g-bnD1xipaKppUhsIHx3e9YbTbmu7hp1h6JoBk4EeoRLUEo',
+          tag: '#03 CAJUÍNA • QUINTAL DE CAJUEIROS',
+          desc: 'Brisa nas folhas de cajueiro, estalar da lenha no fogão, banho-maria fervendo e pássaros do sertão.'
+        },
+        chimarrao: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBdce0cwNiFQItfL-w_gh8Lzz57GURQSwrfUlvD0NsHwXCGrnR-zstDFS8T41_pjVWYvdFur9yWQenMdXg5rT9BjkrVCk73hLDZDoS4x7ViAyAMZJ54X_SnHcEdh7kSCm6vtKSePUFFJREY2c5P5Ji_2Rmhq5QP4OYC_oW3pXSCkPz_O0q-xqpYc2VzB-YaA0cjHmKdw7iRp7rRXCq6cw1BeSqsehVda8UwoVsy3hzGRGTsbphOQ0OoOgOraP2sDA',
+          tag: '#04 CHIMARRÃO • MATA DE ARAUCÁRIAS',
+          desc: 'Vento frio nos pinheiros, chiado suave da chaleira antes de ferver e passos na varanda de madeira.'
+        },
+        alua: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCbvxI6R34HNLYl3QiQpHGeur7XZHjQBRuo3XXrhstnEiGpwRvmmFUAKLu2asPOQx8dKPrhoFXuZWbHksCTvN1D-zG2TAf2bEVe9b7fXWSMSUpis9mZq65_vkGjfJwgdloEQkcmBPBO4QhMXz7HsxBdiValn9c2t4BD6HJOWyGDFno2TOQbFWbAoj8zwwu5TjI67uI4TCNkODKCdQavgWxXhm3ek2rx6JdgdUXnj2Fafsuk-7-o5i7fV2qqBfRO',
+          tag: '#05 ALUÁ • TERREIRO DE FESTA',
+          desc: 'Tambores e palmas na festa comunitária, crianças brincando na praça e leve efervescência no barro.'
+        },
+        pulque: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrA0GuAyzgDFS9ZjFuzxHJkUvCRdK-Ym8zPv4mUKNJ6KI22dLzR6CcKll-IDkqvY1I2oqW6m7Rcks5wS8rJ9XIvqNtSo9oqQiLBN1VOJ2XyI3-8FeTv3VJm__rFjGPSqqITTEPPELtYpCVTNvVntKpzFGpuLJMADxXqHrwgV2ctLDdu5y4TqvvM6JC8UrfPipqvcSG7MwlB86mUuTMJZrrNTWKfkDTwiyQ9F3VjsExSC9DcwTly21_SK5eDfsNuL_A',
+          tag: '#07 PULQUE • TINACAL E MAGUEY',
+          desc: 'Vento seco no campo de maguey, sucção do acocote na aguamiel, murmúrio da praça e fermento espumando.'
+        },
+        mezcal: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAszNmlQKUC6Bo4WQiJgnZNefG27jhPdK2CxNAl_pXehLYnz6MnQHiux7gQRLv99Z8yBiQcaWq-imZpIW7_Cu6N5shVDWgMg4wJcw6ve3nfRoeTPQAjmOIWAzBo7KkG7pZEYLp_pwDcc8UUujKWsZAH_B6IPXmjtzMUcd5KhBL2G4R2OrAfju25l3fhKSmihAZWpPkcn5Dz-2PAkuEK4xURNhsejq8zT7OTTNvdomGaYnzJLfj6Ab0SNYMtoQQ9pEU',
+          tag: '#08 MEZCAL • PALENQUE DE MONTANHA',
+          desc: 'Estalar das pedras quentes no forno cônico, passos da tahona, grilos da noite e gotejar no barro.'
+        },
+        chicha: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAvM81ut-3nafn1TAd0W0HnnqpIKs6JEdMQqYxFiTbHUPlGnY7LuRqpuLh92i0VpNheezKlYziWfYHDPBUvA_hE5YqpAmkh9XAxdhs_VyPdcM08OiyR7ZOtkQfkmK8twystXcLljn5mQxBpwAI9u07vwmiVfZWAXSrDUIRtb_ZOPPTORJR1y7YAM282kl_OhpBnvFKOqJO08LuowSvIRrw2eG5GngKVqXt5x2bYZgFLoAbdzXSeIg-aoQtsWmP4cPdM',
+          tag: '#09 CHICHA • SALÃO DE PICANTERÍA',
+          desc: 'Conversa animada nas mesas longas, fervura nas chombas de barro e vento andino na entrada.'
+        },
+        viche: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrC5Efy-y1oF_G-23kqYX9VZGTyDOpovJmQaweigH_9ICD1AD3IXkPm4Pks3VLqyk9DxkAQW25Ms880awqfVPTMhPhE9eTV7ylBc4YmFI0HBT3qIpMG_x6cxEwSGeeYj5RPqf4flDJlFJFLkTGKOBhuidIf7H4h8-cMN1zgA1q-Wlxy-9rVAa9QjUIUQRDDlrwrtJvnUqCEavlOkP7NLbq6KJ7gqEZDt9lSaMgN8E9aY4NADFeZsFd1apOY',
+          tag: '#10 VICHE • RIO DO PACÍFICO',
+          desc: 'Chuva mansa na floresta, correnteza sob a palafita, cana moída no trapiche e cantos de alabaos.'
+        },
+        dolo: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAGHMSqgmi1oiNBt9vSFmoYG5YZGQ-VoEj9v3yEBEm29SmXqIUljz1HGXe_8vFx-nk_V1WL9QxalyVY0_38eDNBZ_gT0-o3bQ4RP-ndaDw_R39WvZlAjUi-dbgnk7sCd5zFg-bHaYMIRd3s1uRwgePM5UOYQY2a5KayOWpJCTVUJnfTuMn3zEkP1ip0QOsYEslumMb_7Kjg9IUJfY3w2lJwUSS8K7wjyyyaqlTPgZ1DNxao5QGgb39ytEr1Pbo',
+          tag: '#11 DOLO • PÁTIO DE BURKINA FASO',
+          desc: 'Lenha crepitando sob os potes de barro, sorgo seco ao vento, risos no pátio e cabaças sendo servidas.'
+        },
+        buna: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCMauh453dOTnb-d3DRgzEthM9h7ICh7TMVXKVelshwWXvZokIPXpOPVVFgkMjLWPtIeW9j-ZtXJfPA1stKe7SpsJ63IyVM5xUXYP18sNtQL0BpKVO-vDk88u2t0KOBr6a9tHMnibdRvVVTxkjT0EfhbpRfw6Lj1bBik4xUhd2W-EQ2RzLODA-0lYhmuxlXa0L0qTe8xWecrgIxN-m-_NhzasxS-oFfv3Hq9DfoIuCtaYz5mz1lHS1gcWjlXkfA6g',
+          tag: '#12 BUNA • CERIMÔNIA ETÍOPE',
+          desc: 'Grãos estalando na chapa de torra, brasa de incenso, tilintar suave das xícaras cini e conversa calma.'
+        },
+        mursik: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAgdjjdSHr09ari4w80wS7iVJ7jVsLarMzMv6e7fhddSeQOXCmYYNPN0tYEn9vPwzMio0OEydenCkUo1b89NJQsTWYGRzwrHB2aXDX_E3zCMMQFAbYHng0NLhu35N36s7KHDWbDr0AdKS5hCL-dDlvY9hPKXlSRrg59wiiZ487jNJOo8cpex5Y5tYNKtNR_U-i9FDH87OWLYgwzTBNjDvRVKI70jpyqX2-_W3u9HCJnhxpHYBLJrLvFrb4aianM',
+          tag: '#13 MURSIK • TERRAS ALTAS KALENJIN',
+          desc: 'Vento nas acácias do planalto, brasa de senetwet dentro da cabaça sotet e pássaros da manhã.'
+        }
+      };
+
+      const envBg = document.getElementById('env-bg');
+      const soundTag = document.getElementById('sound-env-tag');
+      const soundDesc = document.getElementById('sound-env-desc');
+      const envBtns = document.querySelectorAll('.env-btn');
+
+      envBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const data = envs[btn.getAttribute('data-env')];
+          if (!data) return;
+          envBg.src = data.img;
+          soundTag.textContent = data.tag;
+          soundDesc.textContent = data.desc;
+          envBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'env-btn shrink-0 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-lg'
+              : 'env-btn shrink-0 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg';
+          });
+        });
+      });
+
+      const boardBtn = document.getElementById('board-btn');
+      const boardLabel = document.getElementById('board-label');
+      const passenger = document.getElementById('boat-passenger');
+      let boarded = false;
+
+      boardBtn.addEventListener('click', function () {
+        boarded = !boarded;
+        passenger.setAttribute('class', (boarded ? 'is-boarded' : 'is-ashore') + ' transition-transform duration-surface-enter ease-surface-enter');
+        boardLabel.textContent = boarded ? 'Desembarcar' : 'Embarcar no bote';
+      });
+
+      const elemToggles = document.querySelectorAll('.elem-toggle');
+      elemToggles.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = document.getElementById(btn.getAttribute('data-target'));
+          const visible = btn.getAttribute('aria-pressed') === 'true';
+          btn.setAttribute('aria-pressed', visible ? 'false' : 'true');
+          if (target) target.style.opacity = visible ? '0' : '1';
+          btn.className = visible
+            ? 'elem-toggle rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant py-gutter-sm px-gutter-xs font-body text-label-lg'
+            : 'elem-toggle rounded-full bg-light-primary text-light-on-primary py-gutter-sm px-gutter-xs font-body text-label-lg';
+        });
+      });
+
+      let audioCtx = null;
+      let soundOn = false;
+      const soundBtn = document.getElementById('sound-toggle-btn');
+      const soundIcon = document.getElementById('sound-icon');
+      const soundLabel = document.getElementById('sound-label');
+
+      function playSoftCue(type) {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          if (type === 'birds') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(1400, now);
+            osc.frequency.exponentialRampToValueAtTime(2100, now + 0.12);
+            gain.gain.setValueAtTime(0.06, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          } else if (type === 'water') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(320, now);
+            osc.frequency.exponentialRampToValueAtTime(180, now + 0.25);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          } else {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.exponentialRampToValueAtTime(140, now + 0.3);
+            gain.gain.setValueAtTime(0.04, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          }
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } catch (e) {}
+      }
+
+      soundBtn.addEventListener('click', function () {
+        soundOn = !soundOn;
+        soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+        soundIcon.textContent = soundOn ? 'volume_up' : 'volume_off';
+        soundLabel.textContent = soundOn ? 'Ativo' : 'Som';
+        if (soundOn) playSoftCue('birds');
+      });
+
+      document.querySelectorAll('.cue-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          playSoftCue(btn.getAttribute('data-cue'));
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

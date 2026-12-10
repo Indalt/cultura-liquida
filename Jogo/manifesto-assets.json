@@ -1,0 +1,387 @@
+{
+ "svg": [
+  {
+   "arquivo": "04_assets/svg/02_alambique_de_cobre.svg",
+   "origem": "stitch/svg_02_alambique_de_cobre",
+   "viewBox": "0 0 200 150",
+   "grupos": [
+    "alambique-sombra",
+    "fornalha-tijolo",
+    "bojo-cobre",
+    "capelo-pescoco",
+    "serpentina-resfriamento",
+    "gota-caindo",
+    "garrafao-cachaca"
+   ],
+   "bytes": 1418
+  },
+  {
+   "arquivo": "04_assets/svg/04_chaleira_cuia_e_guampa.svg",
+   "origem": "stitch/svg_04_chaleira_cuia_e_guampa",
+   "viewBox": "0 0 200 130",
+   "grupos": [
+    "chimarrao-sombra",
+    "chaleira-ferro",
+    "vapor-chaleira",
+    "cuia-porongo",
+    "erva-mate-verde",
+    "bomba-metal",
+    "guampa-terere"
+   ],
+   "bytes": 1281
+  },
+  {
+   "arquivo": "04_assets/svg/05_pote_de_alu_e_abacaxi.svg",
+   "origem": "stitch/svg_05_pote_de_alu_e_abacaxi",
+   "viewBox": "0 0 180 130",
+   "grupos": [
+    "pote-alua-sombra",
+    "abacaxi-cascas",
+    "rapadura-gengibre",
+    "pote-barro-fechado",
+    "copo-alua-frisante",
+    "espuma-bolhas"
+   ],
+   "bytes": 1051
+  },
+  {
+   "arquivo": "04_assets/svg/07_maguey_acocote_e_tinacal.svg",
+   "origem": "stitch/svg_07_maguey_acocote_e_tinacal",
+   "viewBox": "0 0 200 150",
+   "grupos": [
+    "pulque-sombra",
+    "maguey-planta",
+    "acocote-extrator",
+    "tinacal-barril"
+   ],
+   "bytes": 1175
+  },
+  {
+   "arquivo": "04_assets/svg/08_forno_conico_e_alambique.svg",
+   "origem": "stitch/svg_08_forno_c_nico_e_alambique",
+   "viewBox": "0 0 200 150",
+   "grupos": [
+    "mezcal-sombra",
+    "forno-conico",
+    "forno-fumaca",
+    "pina-agave",
+    "alambique-barro"
+   ],
+   "bytes": 1368
+  },
+  {
+   "arquivo": "04_assets/svg/09_chomba_jora_e_quero.svg",
+   "origem": "stitch/svg_09_chomba_jora_e_quero",
+   "viewBox": "0 0 200 150",
+   "grupos": [
+    "chicha-sombra",
+    "chomba-barro",
+    "milho-jora",
+    "quero-vaso"
+   ],
+   "bytes": 1083
+  },
+  {
+   "arquivo": "04_assets/svg/10_trapiche_e_curado.svg",
+   "origem": "stitch/svg_10_trapiche_e_curado",
+   "viewBox": "0 0 200 150",
+   "grupos": [
+    "viche-sombra",
+    "trapiche-madeira",
+    "alambique-ribeirinho",
+    "garrafa-curado"
+   ],
+   "bytes": 1134
+  },
+  {
+   "arquivo": "04_assets/svg/11_pote_de_dolo_e_cabaca.svg",
+   "origem": "stitch/svg_11_pote_de_dolo_e_caba_a",
+   "viewBox": "0 0 200 150",
+   "grupos": [
+    "dolo-sombra",
+    "fogo-lenha",
+    "pote-dolo",
+    "cabaca-dolo",
+    "esteira-sorgo"
+   ],
+   "bytes": 964
+  },
+  {
+   "arquivo": "04_assets/svg/12_jebena_cini_e_capim.svg",
+   "origem": "stitch/svg_12_jebena_cini_e_capim",
+   "viewBox": "0 0 200 150",
+   "grupos": [
+    "buna-sombra",
+    "capim-fresco",
+    "jebena-barro",
+    "bandeja-cini"
+   ],
+   "bytes": 1099
+  },
+  {
+   "arquivo": "04_assets/svg/13_cabaca_sotet_e_senetwet.svg",
+   "origem": "stitch/svg_13_caba_a_sotet_e_senetwet",
+   "viewBox": "0 0 200 150",
+   "grupos": [
+    "mursik-sombra",
+    "cabaca-sotet",
+    "brasa-senetwet"
+   ],
+   "bytes": 903
+  },
+  {
+   "arquivo": "04_assets/svg/bote_marola_e_remo.svg",
+   "origem": "stitch/svg_bote_marola_e_remo",
+   "viewBox": "0 0 180 90",
+   "grupos": [
+    "marola-agua",
+    "casco-bote",
+    "remo-avulso"
+   ],
+   "bytes": 603
+  },
+  {
+   "arquivo": "04_assets/svg/criancas_articulaveis.svg",
+   "origem": "stitch/svg_crian_as_articul_veis",
+   "viewBox": "0 0 180 120",
+   "grupos": [
+    "crianca-1",
+    "crianca-1-sombra",
+    "crianca-1-pernas",
+    "crianca-1-corpo",
+    "crianca-1-cabeca",
+    "crianca-2",
+    "crianca-2-sombra",
+    "crianca-2-pernas",
+    "crianca-2-corpo",
+    "crianca-2-cabeca"
+   ],
+   "bytes": 1264
+  },
+  {
+   "arquivo": "04_assets/svg/forno_de_cajuina_e_banho_maria.svg",
+   "origem": "stitch/svg_forno_de_caju_na_e_banho_maria",
+   "viewBox": "0 0 180 150",
+   "grupos": [
+    "forno-sombra",
+    "forno-barro",
+    "lenha-fogo",
+    "tacho-banho-maria",
+    "garrafas-ambar",
+    "vapor"
+   ],
+   "bytes": 1530
+  },
+  {
+   "arquivo": "04_assets/svg/objetos_de_mao_avulsos.svg",
+   "origem": "stitch/svg_objetos_de_m_o_avulsos",
+   "viewBox": "0 0 240 80",
+   "grupos": [
+    "obj-cuia",
+    "obj-cesto",
+    "obj-pote-pequeno",
+    "obj-prancheta"
+   ],
+   "bytes": 947
+  },
+  {
+   "arquivo": "04_assets/svg/passaros_e_vento.svg",
+   "origem": "stitch/svg_p_ssaros_e_vento",
+   "viewBox": "0 0 200 100",
+   "grupos": [
+    "passaro-asa-cima",
+    "passaro-asa-baixo",
+    "rajada-vento",
+    "folha-1",
+    "folha-2"
+   ],
+   "bytes": 873
+  },
+  {
+   "arquivo": "04_assets/svg/personagem_articulavel_maos_livres.svg",
+   "origem": "stitch/svg_personagem_articul_vel_m_os_livres",
+   "viewBox": "0 0 120 160",
+   "grupos": [
+    "sombra",
+    "perna-esq",
+    "perna-dir",
+    "braco-tras",
+    "tronco",
+    "cabeca",
+    "braco-frente",
+    "mao-livre-ancora"
+   ],
+   "bytes": 974
+  },
+  {
+   "arquivo": "04_assets/svg/pote_e_bolhas_em_camadas.svg",
+   "origem": "stitch/svg_pote_e_bolhas_em_camadas",
+   "viewBox": "0 0 120 120",
+   "grupos": [
+    "pote-sombra",
+    "pote-corpo",
+    "liquido-fermentado",
+    "bolha-1",
+    "bolha-2",
+    "bolha-3"
+   ],
+   "bytes": 699
+  }
+ ],
+ "img": [
+  {
+   "arquivo": "04_assets/img/01_cauim_amaz_nia_1.png",
+   "extraida_de": "01_cauim_amaz_nia"
+  },
+  {
+   "arquivo": "04_assets/img/agentes_das_for_as_externas_1.png",
+   "extraida_de": "agentes_das_for_as_externas"
+  }
+ ],
+ "telas": [
+  {
+   "arquivo": "05_telas-stitch/01_cauim_amaz_nia.html",
+   "titulo": "#01 Cauim — Amazônia | Saberes Vivos",
+   "bytes_original": 1509521,
+   "bytes_leve": 34703,
+   "usa_cdn": true,
+   "imagens_extraidas": 1
+  },
+  {
+   "arquivo": "05_telas-stitch/02_cacha_a_alambique.html",
+   "titulo": "#02 Cachaça — Alambique vs. Industrial | Saberes Vivos",
+   "bytes_original": 26541,
+   "bytes_leve": 26541,
+   "usa_cdn": true,
+   "imagens_extraidas": 0
+  },
+  {
+   "arquivo": "05_telas-stitch/03_caju_na_piau_e_cear.html",
+   "titulo": "#03 Cajuína — Piauí e Ceará | Saberes Vivos",
+   "bytes_original": 34636,
+   "bytes_leve": 34636,
+   "usa_cdn": true,
+   "imagens_extraidas": 0
+  },
+  {
+   "arquivo": "05_telas-stitch/04_chimarr_o_e_terer.html",
+   "titulo": "#04 Chimarrão e Tereré — Cone Sul | Saberes Vivos",
+   "bytes_original": 23088,
+   "bytes_leve": 23088,
+   "usa_cdn": true,
+   "imagens_extraidas": 0
+  },
+  {
+   "arquivo": "05_telas-stitch/05_alu_nordeste.html",
+   "titulo": "#05 Aluá — Nordeste Afro-Indígena | Saberes Vivos",
+   "bytes_original": 23113,
+   "bytes_leve": 23113,
+   "usa_cdn": true,
+   "imagens_extraidas": 0
+  },
+  {
+   "arquivo": "05_telas-stitch/07_pulque_pozol_e_tejate.html",
+   "titulo": "#07 Pulque, Pozol e Tejate | Saberes Vivos",
+   "bytes_original": 18221,
+   "bytes_leve": 18221,
+   "usa_cdn": true,
+   "imagens_extraidas": 0
+  },
+  {
+   "arquivo": "05_telas-stitch/08_mezcal_artesanal_oaxaca.html",
+   "titulo": "#08 Mezcal Artesanal — Oaxaca | Saberes Vivos",
+   "bytes_original": 18235,
+   "bytes_leve": 18235,
+   "usa_cdn": true,
+   "imagens_extraidas": 0
+  },
+  {
+   "arquivo": "05_telas-stitch/09_chicha_e_picanter_as.html",
+   "titulo": "#09 Chicha e Picanterías — Andes | Saberes Vivos",
+   "bytes_original": 18262,
+   "bytes_leve": 18262,
+   "usa_cdn": true,
+   "imagens_extraidas": 0
+  },
+  {
+   "arquivo": "05_telas-stitch/10_viche_pac_fico.html",
+   "titulo": "#10 Viche / Biche — Pacífico | Saberes Vivos",
+   "bytes_original": 18155,
+   "bytes_leve": 18155,
+   "usa_cdn": true,
+   "imagens_extraidas": 0
+  },
+  {
+   "arquivo": "05_telas-stitch/11_dolo_e_pito_frica_ocidental.html",
+   "titulo": "#11 Dolo e Pito — África Ocidental | Saberes Vivos",
+   "bytes_original": 18359,
+   "bytes_leve": 18359,
+   "usa_cdn": true,
+   "imagens_extraidas": 0
+  },
+  {
+   "arquivo": "05_telas-stitch/12_buna_e_tella_eti_pia.html",
+   "titulo": "#12 Buna e Tella — Etiópia | Saberes Vivos",
+   "bytes_original": 18336,
+   "bytes_leve": 18336,
+   "usa_cdn": true,
+   "imagens_extraidas": 0
+  },
+  {
+   "arquivo": "05_telas-stitch/13_mursik_qu_nia.html",
+   "titulo": "#13 Mursik — Quênia (Kalenjin) | Saberes Vivos",
+   "bytes_original": 18422,
+   "bytes_leve": 18422,
+   "usa_cdn": true,
+   "imagens_extraidas": 0
+  },
+  {
+   "arquivo": "05_telas-stitch/agentes_das_for_as_externas.html",
+   "titulo": "Forças Externas | Saberes Vivos",
+   "bytes_original": 1227715,
+   "bytes_leve": 18495,
+   "usa_cdn": true,
+   "imagens_extraidas": 1
+  },
+  {
+   "arquivo": "05_telas-stitch/base_de_anima_o_palco_em_camadas.html",
+   "titulo": "Base de Animação — Palco em Camadas | Saberes Vivos",
+   "bytes_original": 22475,
+   "bytes_leve": 22475,
+   "usa_cdn": true,
+   "imagens_extraidas": 0
+  },
+  {
+   "arquivo": "05_telas-stitch/biblioteca_de_pictogramas_mudos.html",
+   "titulo": "Pictogramas Mudos | Saberes Vivos",
+   "bytes_original": 22458,
+   "bytes_leve": 22458,
+   "usa_cdn": true,
+   "imagens_extraidas": 0
+  },
+  {
+   "arquivo": "05_telas-stitch/camadas_e_entrega_t_cnica.html",
+   "titulo": "Camadas e Entrega Técnica | Saberes Vivos",
+   "bytes_original": 18137,
+   "bytes_leve": 18137,
+   "usa_cdn": true,
+   "imagens_extraidas": 0
+  },
+  {
+   "arquivo": "05_telas-stitch/elementos_vivos_e_paisagem_sonora.html",
+   "titulo": "Elementos Vivos e Paisagem Sonora | Saberes Vivos",
+   "bytes_original": 33380,
+   "bytes_leve": 33380,
+   "usa_cdn": true,
+   "imagens_extraidas": 0
+  },
+  {
+   "arquivo": "05_telas-stitch/in_cio_5_polos.html",
+   "titulo": "Início — 5 Polos | Saberes Vivos",
+   "bytes_original": 43450,
+   "bytes_leve": 43450,
+   "usa_cdn": true,
+   "imagens_extraidas": 0
+  }
+ ]
+}

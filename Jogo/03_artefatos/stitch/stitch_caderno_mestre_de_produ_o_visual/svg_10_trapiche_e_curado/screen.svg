@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="640" height="480">
+  <g id="viche-sombra">
+    <ellipse cx="100" cy="136" rx="78" ry="9" fill="#1C1C18" fill-opacity="0.22"/>
+  </g>
+  <g id="trapiche-madeira">
+    <rect x="28" y="72" width="8" height="62" rx="3" fill="#502411"/>
+    <rect x="68" y="72" width="8" height="62" rx="3" fill="#502411"/>
+    <rect x="24" y="88" width="56" height="16" rx="4" fill="#88503A"/>
+    <path d="M16,96 L88,96" stroke="#555832" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g id="alambique-ribeirinho">
+    <path d="M98,94 C94,118 104,132 122,132 C140,132 150,118 146,94 L138,76 L106,76 Z" fill="#78786C"/>
+    <path d="M122,76 C122,52 148,52 158,78" fill="none" stroke="#C56127" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g id="garrafa-curado">
+    <rect x="156" y="88" width="22" height="46" rx="6" fill="#C7CA9A" fill-opacity="0.85"/>
+    <rect x="163" y="76" width="8" height="12" rx="2" fill="#502411"/>
+    <path d="M164,122 Q168,108 162,98 M170,124 Q174,110 172,100" fill="none" stroke="#3E411D" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

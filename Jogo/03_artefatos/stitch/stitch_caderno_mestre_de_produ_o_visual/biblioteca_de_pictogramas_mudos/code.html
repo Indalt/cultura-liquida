@@ -1,0 +1,303 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pictogramas Mudos | Saberes Vivos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#3E411D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#555832',
+        'light-on-primary-container': '#CBCE9E',
+        'light-secondary': '#88503A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEB59A',
+        'light-on-secondary-container': '#7A442F',
+        'light-tertiary': '#695E2B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B9AB70',
+        'light-on-tertiary-container': '#493F0F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FCF9F3',
+        'light-surface-dim': '#DDDAD4',
+        'light-surface-bright': '#FCF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3ED',
+        'light-surface-container': '#F1EDE8',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E5E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#E5E3D5',
+        'light-on-surface-variant': '#47473D',
+        'light-outline': '#78786C',
+        'light-outline-variant': '#C9C7B9',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F4F0EA',
+        'light-inverse-primary': '#C7CA9A',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#C7CA9A',
+        'dark-on-primary': '#303310',
+        'dark-primary-container': '#555832',
+        'dark-on-primary-container': '#CBCE9E',
+        'dark-secondary': '#FEB59A',
+        'dark-on-secondary': '#502411',
+        'dark-secondary-container': '#6C3925',
+        'dark-on-secondary-container': '#EBA48A',
+        'dark-tertiary': '#D5C789',
+        'dark-on-tertiary': '#393002',
+        'dark-tertiary-container': '#B9AB70',
+        'dark-on-tertiary-container': '#493F0F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E5E2DC',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#141310',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0E0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2A2A26',
+        'dark-surface-container-highest': '#353531',
+        'dark-on-surface': '#E5E2DC',
+        'dark-surface-variant': '#47473D',
+        'dark-on-surface-variant': '#C9C7B9',
+        'dark-outline': '#929185',
+        'dark-outline-variant': '#47473D',
+        'dark-inverse-surface': '#E5E2DC',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#5E613A',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"DynaPuff"', 'sans-serif'],
+        'headline': ['"DynaPuff"', 'sans-serif'],
+        'title': ['"Varela Round"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;600&amp;family=Source+Code+Pro:wght@500&amp;family=Varela+Round&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col gap-gutter-lg p-page-margin pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Cabeçalho -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">BASE VISUAL • SEM TEXTO NA ARTE</span>
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">Sinais Mudos</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Toque em qualquer símbolo para ler o sentido.</p>
+      </div>
+      <div class="w-11 h-11 rounded-full bg-light-tertiary-container text-light-on-tertiary-container inline-flex items-center justify-center shrink-0" aria-hidden="true">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">gesture</span>
+      </div>
+    </header>
+
+    <!-- Legenda ativa do pictograma tocado -->
+    <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center gap-gutter-md">
+      <div id="active-icon-box" class="w-12 h-12 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+        <span id="active-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">nutrition</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span id="active-cat" class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">TRANSFORMAÇÃO</span>
+        <p id="active-meaning" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Nutrição e energia cotidiana para o corpo.</p>
+      </div>
+    </article>
+
+    <!-- Grupo 1: Transformação & Bioquímica -->
+    <section aria-label="Transformação e Bioquímica" class="flex flex-col gap-gutter-sm">
+      <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Transformação &amp; Bioquímica</h2>
+      <div class="grid grid-cols-4 gap-gutter-sm">
+        <button type="button" data-cat="TRANSFORMAÇÃO" data-icon="nutrition" data-meaning="Nutrição e energia cotidiana para o corpo." class="picto-btn h-14 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center transition-colors duration-state-change ease-state-change" aria-label="Nutrição">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">nutrition</span>
+        </button>
+        <button type="button" data-cat="TRANSFORMAÇÃO" data-icon="bubble_chart" data-meaning="Fermentação viva com múltiplos micróbios em bolhas." class="picto-btn h-14 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-high" aria-label="Fermentação viva">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">bubble_chart</span>
+        </button>
+        <button type="button" data-cat="TRANSFORMAÇÃO" data-icon="science" data-meaning="Cepa única isolada em laboratório industrial." class="picto-btn h-14 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-high" aria-label="Cepa única">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">science</span>
+        </button>
+        <button type="button" data-cat="TRANSFORMAÇÃO" data-icon="local_fire_department" data-meaning="Calor, fogo direto ou destilação artesanal." class="picto-btn h-14 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-high" aria-label="Calor e destilação">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_fire_department</span>
+        </button>
+        <button type="button" data-cat="TRANSFORMAÇÃO" data-icon="ac_unit" data-meaning="Infusão fria ou preparo gelado à sombra." class="picto-btn h-14 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-high" aria-label="Infusão fria">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">ac_unit</span>
+        </button>
+        <button type="button" data-cat="TRANSFORMAÇÃO" data-icon="schedule" data-meaning="Tempo curto (horas) vs. maturação longa (dias/meses)." class="picto-btn h-14 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-high" aria-label="Tempo de preparo">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">schedule</span>
+        </button>
+        <button type="button" data-cat="TRANSFORMAÇÃO" data-icon="no_drinks" data-meaning="Zero álcool (0,0%) vs. graduação crescente." class="picto-btn h-14 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-high" aria-label="Zero álcool">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">no_drinks</span>
+        </button>
+        <button type="button" data-cat="TRANSFORMAÇÃO" data-icon="recycling" data-meaning="Economia circular: bagaço alimentando animais e solo." class="picto-btn h-14 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-high" aria-label="Economia circular">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">recycling</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Grupo 2: Vida Social & Transmissão -->
+    <section aria-label="Vida Social e Transmissão" class="flex flex-col gap-gutter-sm">
+      <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Vida Social &amp; Transmissão</h2>
+      <div class="grid grid-cols-4 gap-gutter-sm">
+        <button type="button" data-cat="VIDA SOCIAL" data-icon="diversity_3" data-meaning="Trabalho feminino coletivo e roda horizontal de reciprocidade." class="picto-btn h-14 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-high" aria-label="Roda coletiva">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">diversity_3</span>
+        </button>
+        <button type="button" data-cat="VIDA SOCIAL" data-icon="volunteer_activism" data-meaning="Dádiva gratuita: mão entregando muda ou porção viva." class="picto-btn h-14 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-high" aria-label="Dádiva gratuita">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">volunteer_activism</span>
+        </button>
+        <button type="button" data-cat="VIDA SOCIAL" data-icon="elderly_woman" data-meaning="Transmissão de saberes da avó para a pessoa jovem." class="picto-btn h-14 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-high" aria-label="Transmissão avó para jovem">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">elderly_woman</span>
+        </button>
+        <button type="button" data-cat="VIDA SOCIAL" data-icon="local_cafe" data-meaning="Solidariedade anônima: xícara ou prato reservado para outro." class="picto-btn h-14 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-high" aria-label="Solidariedade anônima">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_cafe</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Grupo 3: Pressões Externas -->
+    <section aria-label="Pressões Externas" class="flex flex-col gap-gutter-sm">
+      <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Pressões Externas</h2>
+      <div class="grid grid-cols-4 gap-gutter-sm">
+        <button type="button" data-cat="PRESSÃO EXTERNA" data-icon="gavel" data-meaning="Tributo fiscal, corte rígido ou bloqueio policial." class="picto-btn h-14 rounded-lg bg-light-surface-container text-light-error border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-high" aria-label="Tributo e confisco">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">gavel</span>
+        </button>
+        <button type="button" data-cat="PRESSÃO EXTERNA" data-icon="lock" data-meaning="Cadeado e registro de marca privada exclusiva." class="picto-btn h-14 rounded-lg bg-light-surface-container text-light-error border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-high" aria-label="Marca privada">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">lock</span>
+        </button>
+        <button type="button" data-cat="PRESSÃO EXTERNA" data-icon="workspace_premium" data-meaning="Medalhão ou vitrine de patrimônio congelado para turismo." class="picto-btn h-14 rounded-lg bg-light-surface-container text-light-secondary border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-high" aria-label="Vitrine patrimonial">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">workspace_premium</span>
+        </button>
+        <button type="button" data-cat="PRESSÃO EXTERNA" data-icon="wb_sunny" data-meaning="Seca, aquecimento climático, monocultura ou expulsão." class="picto-btn h-14 rounded-lg bg-light-surface-container text-light-secondary border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-high" aria-label="Clima e monocultura">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">wb_sunny</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Grupo 4: 3 Selos de Natureza da Fonte -->
+    <section aria-label="Natureza da Fonte" class="flex flex-col gap-gutter-sm">
+      <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">3 Selos de Natureza da Fonte</h2>
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <button type="button" data-cat="SELO 1" data-icon="straighten" data-meaning="Selo 1: Medição, documento e fato empírico." class="picto-btn rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col items-center gap-gutter-xs hover:bg-light-surface-container" aria-label="Selo 1 Medição">
+          <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">straighten</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">SELO 1</span>
+        </button>
+        <button type="button" data-cat="SELO 2" data-icon="balance" data-meaning="Selo 2: Balança e lente analítica de conflito social." class="picto-btn rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col items-center gap-gutter-xs hover:bg-light-surface-container" aria-label="Selo 2 Balança">
+          <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">balance</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">SELO 2</span>
+        </button>
+        <button type="button" data-cat="SELO 3" data-icon="local_fire_department" data-meaning="Selo 3: Voz, fogueira, tradição oral e memória popular." class="picto-btn rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col items-center gap-gutter-xs hover:bg-light-surface-container" aria-label="Selo 3 Fogueira">
+          <span class="material-symbols-outlined text-headline-md text-light-tertiary" aria-hidden="true">local_fire_department</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">SELO 3</span>
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Navegação inferior compartilhada -->
+  <nav aria-label="Navegação principal" class="fixed bottom-0 inset-x-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant">
+    <div class="max-w-md mx-auto grid grid-cols-4 gap-gutter-xs p-gutter-sm">
+      <a href="../atlas-home/AtlasHome.html" class="rounded-DEFAULT text-light-on-surface-variant py-gutter-sm px-gutter-xs flex flex-col items-center justify-center gap-gutter-xs hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Polos</span>
+      </a>
+      <a href="../pictogramas-mudos/PictogramasMudos.html" aria-current="page" class="rounded-DEFAULT bg-light-primary text-light-on-primary py-gutter-sm px-gutter-xs flex flex-col items-center justify-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">gesture</span>
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Sinais</span>
+      </a>
+      <a href="../forcas-externas/ForcasExternas.html" class="rounded-DEFAULT text-light-on-surface-variant py-gutter-sm px-gutter-xs flex flex-col items-center justify-center gap-gutter-xs hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">gavel</span>
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Forças</span>
+      </a>
+      <a href="../arquitetura-camadas/ArquiteturaCamadas.html" class="rounded-DEFAULT text-light-on-surface-variant py-gutter-sm px-gutter-xs flex flex-col items-center justify-center gap-gutter-xs hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">layers</span>
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Camadas</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const btns = document.querySelectorAll('.picto-btn');
+      const activeCat = document.getElementById('active-cat');
+      const activeMeaning = document.getElementById('active-meaning');
+      const activeIcon = document.getElementById('active-icon');
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCat.textContent = btn.getAttribute('data-cat');
+          activeMeaning.textContent = btn.getAttribute('data-meaning');
+          activeIcon.textContent = btn.getAttribute('data-icon');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 90" width="576" height="288">
+  <g id="marola-agua">
+    <ellipse cx="90" cy="64" rx="74" ry="8" fill="#C7CA9A" fill-opacity="0.45"/>
+  </g>
+  <g id="casco-bote">
+    <path d="M24,42 Q90,62 156,42 L142,58 Q90,70 38,58 Z" fill="#502411"/>
+    <path d="M36,44 Q90,56 144,44" fill="none" stroke="#88503A" stroke-width="3"/>
+  </g>
+  <g id="remo-avulso">
+    <path d="M98,16 L116,66" stroke="#C28168" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="118" cy="70" rx="5" ry="10" transform="rotate(-18 118 70)" fill="#88503A"/>
+  </g>
+</svg>

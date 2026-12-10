@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 130" width="576" height="416">
+  <g id="pote-alua-sombra">
+    <ellipse cx="90" cy="116" rx="68" ry="8" fill="#1C1C18" fill-opacity="0.20"/>
+  </g>
+  <g id="abacaxi-cascas">
+    <ellipse cx="38" cy="96" rx="16" ry="18" fill="#D5C789"/>
+    <path d="M30,78 L38,62 L46,78 Z" fill="#555832"/>
+  </g>
+  <g id="rapadura-gengibre">
+    <rect x="24" y="104" width="24" height="12" rx="3" fill="#88503A"/>
+  </g>
+  <g id="pote-barro-fechado">
+    <path d="M64,54 C58,92 70,114 96,114 C122,114 134,92 128,54 L118,40 L74,40 Z" fill="#C27544"/>
+    <ellipse cx="96" cy="40" rx="22" ry="6" fill="#502411"/>
+    <ellipse cx="96" cy="36" rx="20" ry="5" fill="#EBD3A2"/>
+  </g>
+  <g id="copo-alua-frisante">
+    <path d="M140,74 L164,74 L160,112 L144,112 Z" fill="#F3A257" fill-opacity="0.85"/>
+    <ellipse cx="152" cy="74" rx="12" ry="3" fill="#FFF1BA"/>
+  </g>
+  <g id="espuma-bolhas">
+    <circle cx="148" cy="68" r="2.5" fill="#FFF1BA"/>
+    <circle cx="156" cy="64" r="2" fill="#FFF1BA"/>
+  </g>
+</svg>

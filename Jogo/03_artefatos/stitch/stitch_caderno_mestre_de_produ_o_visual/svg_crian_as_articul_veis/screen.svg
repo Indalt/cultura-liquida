@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" width="576" height="384">
+  <g id="crianca-1">
+    <g id="crianca-1-sombra"><ellipse cx="50" cy="106" rx="16" ry="5" fill="#1C1C18" fill-opacity="0.22"/></g>
+    <g id="crianca-1-pernas">
+      <rect x="41" y="78" width="7" height="24" rx="3.5" fill="#31302D"/>
+      <rect x="52" y="78" width="7" height="24" rx="3.5" fill="#31302D"/>
+    </g>
+    <g id="crianca-1-corpo"><rect x="38" y="48" width="24" height="34" rx="10" fill="#B9AB70"/></g>
+    <g id="crianca-1-cabeca">
+      <circle cx="50" cy="34" r="12" fill="#C28168"/>
+      <path d="M38,32 C40,20 60,20 62,32 Z" fill="#1C1C18"/>
+    </g>
+  </g>
+  <g id="crianca-2">
+    <g id="crianca-2-sombra"><ellipse cx="126" cy="106" rx="16" ry="5" fill="#1C1C18" fill-opacity="0.22"/></g>
+    <g id="crianca-2-pernas">
+      <rect x="117" y="78" width="7" height="24" rx="3.5" fill="#31302D"/>
+      <rect x="128" y="78" width="7" height="24" rx="3.5" fill="#31302D"/>
+    </g>
+    <g id="crianca-2-corpo"><rect x="114" y="50" width="24" height="32" rx="10" fill="#FEB59A"/></g>
+    <g id="crianca-2-cabeca">
+      <circle cx="126" cy="36" r="12" fill="#A46850"/>
+      <path d="M114,34 C116,22 136,22 138,34 Z" fill="#1C1C18"/>
+    </g>
+  </g>
+</svg>

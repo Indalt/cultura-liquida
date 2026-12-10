@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="640" height="480">
+  <g id="mursik-sombra">
+    <ellipse cx="100" cy="136" rx="72" ry="9" fill="#1C1C18" fill-opacity="0.22"/>
+  </g>
+  <g id="cabaca-sotet">
+    <path d="M78,44 C72,62 82,76 74,94 C66,114 78,132 96,132 C114,132 124,114 116,94 C108,76 114,62 108,44 Z" fill="#88503A"/>
+    <rect x="82" y="34" width="22" height="12" rx="4" fill="#502411"/>
+    <path d="M76,72 C64,84 64,104 74,116" fill="none" stroke="#502411" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g id="brasa-senetwet">
+    <ellipse cx="144" cy="126" rx="18" ry="6" fill="#31302D"/>
+    <circle cx="138" cy="124" r="4" fill="#F3A257"/>
+    <circle cx="148" cy="123" r="3.5" fill="#BA1A1A"/>
+    <path d="M142,114 Q138,100 146,88 Q152,78 144,66" fill="none" stroke="#E5E2DC" stroke-width="4" stroke-linecap="round" stroke-opacity="0.75"/>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" width="640" height="480">
+  <g id="alambique-sombra">
+    <ellipse cx="98" cy="136" rx="76" ry="9" fill="#1C1C18" fill-opacity="0.22"/>
+  </g>
+  <g id="fornalha-tijolo">
+    <rect x="28" y="96" width="68" height="38" rx="6" fill="#88503A"/>
+    <path d="M48,134 L48,112 C48,104 76,104 76,112 L76,134 Z" fill="#31302D"/>
+    <path d="M54,134 Q62,116 70,134 Z" fill="#F3A257"/>
+  </g>
+  <g id="bojo-cobre">
+    <path d="M34,70 C30,92 42,98 62,98 C82,98 94,92 90,70 L80,56 L44,56 Z" fill="#C56127"/>
+    <ellipse cx="62" cy="56" rx="18" ry="5" fill="#C27544"/>
+  </g>
+  <g id="capelo-pescoco">
+    <path d="M52,56 C52,32 72,32 72,56" fill="#C56127"/>
+    <path d="M62,36 C86,16 116,24 128,48" fill="none" stroke="#C56127" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g id="serpentina-resfriamento">
+    <rect x="116" y="48" width="44" height="58" rx="6" fill="#787772"/>
+    <path d="M126,56 C148,56 148,68 126,68 C148,68 148,80 126,80 C148,80 148,92 146,98" fill="none" stroke="#C56127" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="gota-caindo">
+    <path d="M148,100 C145,106 151,106 148,100 Z" fill="#FFEFAE"/>
+  </g>
+  <g id="garrafao-cachaca">
+    <path d="M138,110 L158,110 L162,134 C162,138 134,138 134,134 Z" fill="#C7CA9A" fill-opacity="0.75"/>
+    <rect x="144" y="102" width="8" height="8" rx="2" fill="#502411"/>
+  </g>
+</svg>

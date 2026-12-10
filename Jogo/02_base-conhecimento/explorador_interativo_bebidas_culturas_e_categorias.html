@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Levantamento Estruturado: Bebidas, Culturas e Categorias</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-warm: #FAF8F5;
+      --surface-card: #FFFFFF;
+      --surface-sand: #F2EDE4;
+      --ink-primary: #231F20;
+      --ink-secondary: #57504A;
+      --accent-terracotta: #9A4E28;
+      --accent-terracotta-soft: #F7EAE2;
+      --accent-sage: #3B6654;
+      --accent-sage-soft: #E6F0EC;
+      --border-sand: #E6E0D6;
+    }
+    body {
+      background-color: var(--bg-warm);
+      color: var(--ink-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-serif-display {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 320px;
+      max-height: 400px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 360px;
+      }
+    }
+    .nav-pill.active {
+      background-color: #9A4E28;
+      color: #FFFFFF;
+      border-color: #9A4E28;
+    }
+    .card-interactive {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -6px rgba(35, 31, 32, 0.08);
+      border-color: #C7BCA9;
+    }
+    .status-fato {
+      background-color: #E6F0EC;
+      color: #244738;
+      border: 1px solid #B7D4C7;
+    }
+    .status-interp {
+      background-color: #F7EAE2;
+      color: #823E1C;
+      border: 1px solid #E5C2AE;
+    }
+    .status-folclore {
+      background-color: #FEF3C7;
+      color: #78350F;
+      border: 1px solid #FDE68A;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#F7EAE2] selection:text-[#9A4E28]">
+  <!-- Chosen Palette: Terracota Fermentada & Botânica Calma (Warm Alabaster #FAF8F5, Espresso Charcoal #231F20, Fermented Terracotta #9A4E28, Botanical Sage #3B6654, Warm Sand #F2EDE4) -->
+  <!-- Application Structure Plan: A aplicação foi estruturada em cinco módulos temáticos interligados que transformam o levantamento estruturado e a tabela mestra de 27 entradas em uma experiência de descoberta não linear: (1) Panorama & As 5 Disputas Paradigmáticas (sintetiza o levantamento com indicadores-chave e permite contrastar interativamente as 5 tensões estruturais com links diretos aos casos); (2) Contínuo Bioquímico & Panorama Quantitativo (apresenta em Canvas o espectro real de % ABV frente ao corte fiscal de 0,5% ABV e um painel alternável com a distribuição dos 27 sistemas por macro-eixo/status epistêmico e métricas críticas de pressão); (3) Explorador Interativo da Tabela Mestra — 27 Sistemas (núcleo central com busca textual, filtros por macro-região, status epistêmico e marcadores transversais, alternância entre grade analítica e tabela comparativa completa, além de modal de dossiê detalhado com navegação sequencial #01 a #27); (4) Eixos Transversais: Protagonismo Feminino & Terceiros Lugares (mapeamento interativo das redes de mulheres produtoras e dos espaços públicos de convívio conectados aos 27 registros); (5) Auditoria Epistêmica (classificação transparente entre Fatos Verificáveis, Interpretações Analíticas e Relatos/Folclore). Essa arquitetura prioriza a síntese conceitual antes da imersão tabular, mantendo cada dado rastreável ao seu número original (#01–#27). -->
+  <!-- Visualization & Content Choices: 1) Disputas Paradigmáticas -> Comparar/Informar -> Painel seletor de 5 tensões com contraste lado a lado e chips clicáveis que abrem o dossiê da bebida -> HTML/Tailwind + Vanilla JS. 2) Contínuo Bioquímico (% ABV vs. 0,5% ABV) -> Comparar/Informar -> Gráfico de barras horizontais em Canvas com tooltips de densidade calórica e pressão jurídica -> Chart.js (Canvas). 3) Distribuição dos 27 Sistemas & Indicadores Críticos -> Organizar/Comparar -> Gráfico em Canvas alternável (barras empilhadas por macro-eixo e status epistêmico vs. indicadores quantitativos de pressão patrimonial/econômica) -> Chart.js (Canvas) + JS. 4) Explorador dos 27 Sistemas -> Organizar/Explorar -> Filtros combinados, busca em tempo real, alternância Grade/Tabela e Modal de Dossiê completo (#01–#27) -> HTML Grid/Table + Vanilla JS. 5) Eixos Transversais & Auditoria Epistêmica -> Organizar/Validar -> Painéis interativos cruzados com abertura direta dos dossiês numerados -> HTML/Tailwind + Vanilla JS. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E6E0D6]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <div class="flex items-center justify-between">
+          <a href="#topo" class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-[#9A4E28] text-white flex items-center justify-center text-lg font-bold shadow-sm">🏺</span>
+            <div>
+              <span class="block font-serif-display font-bold text-base sm:text-lg leading-tight text-[#231F20]">Bebidas, Culturas &amp; Categorias</span>
+              <span class="block text-[11px] uppercase tracking-wider text-[#57504A] font-medium">Levantamento Estruturado • 27 Sistemas</span>
+            </div>
+          </a>
+          <button id="mobile-nav-toggle" type="button" class="md:hidden px-3 py-1.5 rounded-lg border border-[#E6E0D6] bg-white text-xs font-semibold text-[#231F20]" aria-label="Alternar menu">
+            Navegar ☰
+          </button>
+        </div>
+        <nav id="top-nav" class="hidden md:flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-medium">
+          <a href="#tensoes" class="nav-pill px-3 py-1.5 rounded-full border border-[#E6E0D6] bg-white text-[#57504A] hover:border-[#9A4E28] transition">1. 5 Tensões</a>
+          <a href="#quantitativo" class="nav-pill px-3 py-1.5 rounded-full border border-[#E6E0D6] bg-white text-[#57504A] hover:border-[#9A4E28] transition">2. Contínuo &amp; Dados</a>
+          <a href="#tabela-mestra" class="nav-pill px-3 py-1.5 rounded-full border border-[#E6E0D6] bg-white text-[#57504A] hover:border-[#9A4E28] transition">3. Tabela Mestra (27)</a>
+          <a href="#transversais" class="nav-pill px-3 py-1.5 rounded-full border border-[#E6E0D6] bg-white text-[#57504A] hover:border-[#9A4E28] transition">4. Gênero &amp; Espaços</a>
+          <a href="#epistemologia" class="nav-pill px-3 py-1.5 rounded-full border border-[#E6E0D6] bg-white text-[#57504A] hover:border-[#9A4E28] transition">5. Status Epistêmico</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16 sm:space-y-24">
+
+    <section class="bg-white rounded-2xl border border-[#E6E0D6] p-6 sm:p-10 shadow-sm space-y-8">
+      <div class="space-y-4 max-w-4xl">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#F7EAE2] text-[#9A4E28]">Cartografia Sociotécnica Global</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#E6F0EC] text-[#3B6654]">14 Polos • 5 Macro-Eixos Institucionais</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#F2EDE4] text-[#57504A]">27 Bebidas &amp; Sistemas Mapeados</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#231F20] leading-tight">
+          Bebidas, Culturas e Forças Externas
+        </h1>
+        <p class="text-base sm:text-lg text-[#57504A] leading-relaxed">
+          Este painel interativo organiza os resultados do levantamento comparativo sobre <strong class="text-[#231F20]">27 bebidas e sistemas sociotécnicos</strong> distribuídos por 14 polos regionais. Em vez de reduzir fermentados, infusões e destilados a meras mercadorias ou categorias fiscais binárias, a investigação examina como perfis bioquímicos, ontologias locais de hospitalidade, trabalho feminino e "terceiros lugares" colidem com leis coloniais, fronteiras de <code class="px-1.5 py-0.5 rounded bg-[#F2EDE4] text-[#9A4E28] text-sm font-semibold">0,5% ABV</code>, marcas privadas e armadilhas de patrimonialização.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-xl bg-[#FAF8F5] border border-[#E6E0D6] p-4">
+          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#9A4E28]">
+            <span>Sistemas Catalogados</span>
+            <span>📋</span>
+          </div>
+          <p class="mt-2 text-3xl font-serif-display font-bold text-[#231F20]">27 Casos</p>
+          <p class="mt-1 text-xs text-[#57504A] leading-relaxed">Do <em>Cauim</em> amazônico (#01) às bebidas com adaptógenos e THC/CBD nos EUA (#27), cruzando bioquímica, ontologia e lei.</p>
+        </div>
+        <div class="rounded-xl bg-[#FAF8F5] border border-[#E6E0D6] p-4">
+          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#9A4E28]">
+            <span>Disputas Paradigmáticas</span>
+            <span>⚖️</span>
+          </div>
+          <p class="mt-2 text-3xl font-serif-display font-bold text-[#231F20]">5 Tensões</p>
+          <p class="mt-1 text-xs text-[#57504A] leading-relaxed">Confronto entre normas ocidentais/mercantis e práticas ancestrais de alimento líquido, território coletivo e solidariedade.</p>
+        </div>
+        <div class="rounded-xl bg-[#FAF8F5] border border-[#E6E0D6] p-4">
+          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#3B6654]">
+            <span>Liderança Feminina</span>
+            <span>👩🏽‍🌾</span>
+          </div>
+          <p class="mt-2 text-3xl font-serif-display font-bold text-[#231F20]">10+ Redes</p>
+          <p class="mt-1 text-xs text-[#57504A] leading-relaxed"><em>Dolotières</em>, <em>sacadoras</em>, <em>picanteras</em>, <em>tlachiqueras</em>, <em>Maestras Mezcaleras</em> e produtoras de <em>Hulu-Mur</em>, <em>Buna</em>, <em>Judima</em>, <em>Cajuína</em> e <em>Cauim</em>.</p>
+        </div>
+        <div class="rounded-xl bg-[#FAF8F5] border border-[#E6E0D6] p-4">
+          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#3B6654]">
+            <span>Auditoria Epistêmica</span>
+            <span>🔍</span>
+          </div>
+          <p class="mt-2 text-3xl font-serif-display font-bold text-[#231F20]">3 Níveis</p>
+          <p class="mt-1 text-xs text-[#57504A] leading-relaxed">16 registros puros de Fatos Verificáveis, 7 combinados com Interpretações Analíticas e 4 articulados a Relatos/Folclore.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tensoes" class="scroll-mt-24 space-y-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#9A4E28]">Eixo 01 • Disputas Paradigmáticas</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-[#231F20]">As 5 Tensões Estruturais do Levantamento</h2>
+        <p class="mt-2 text-sm sm:text-base text-[#57504A] leading-relaxed">
+          O levantamento identifica cinco eixos de conflito onde categorias jurídicas, mercantis ou eurocêntricas colidem com ecologias tradicionais de produção e consumo. Selecione cada tensão para comparar os dois polos e clicar diretamente nos casos da tabela mestra (#01 a #27) que exemplificam o conflito.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 flex flex-col gap-2.5" id="tensions-list"></div>
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-[#E6E0D6] p-6 sm:p-8 shadow-sm" id="tension-detail"></div>
+      </div>
+    </section>
+
+    <section id="quantitativo" class="scroll-mt-24 space-y-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#3B6654]">Eixo 02 • Bioquímica &amp; Estrutura do Levantamento</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-[#231F20]">O Contínuo Bioquímico vs. Fronteira de 0,5% ABV e Métricas do Corpus</h2>
+        <p class="mt-2 text-sm sm:text-base text-[#57504A] leading-relaxed">
+          As visualizações abaixo sintetizam os parâmetros quantitativos extraídos diretamente das 27 linhas da tabela mestra. À esquerda, observa-se como o espectro contínuo de graduação alcoólica (% ABV) e densidade calórica das bebidas tradicionais desafia o corte fiscal rígido de <code class="px-1.5 py-0.5 rounded bg-[#F2EDE4] text-[#9A4E28] text-xs font-semibold">0,5% ABV</code>. À direita, alterne entre a composição estrutural dos 27 sistemas e os indicadores empíricos de pressão econômica e sucessão geracional.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-[#E6E0D6] p-5 sm:p-6 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <h3 class="text-lg font-bold text-[#231F20]">Espectro de Teor Alcoólico (% ABV) nos Casos</h3>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-[#F2EDE4] text-[#57504A]">Interativo (hover)</span>
+            </div>
+            <p class="text-xs text-[#57504A] mb-4">
+              Da nutrição probiótica cotidiana (~0% ABV) aos destilados patrimoniais (até 51% ABV), evidenciando o contínuo bioquímico.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="abvChart"></canvas>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#E6E0D6] flex flex-wrap gap-3 text-xs text-[#57504A]">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#3B6654] inline-block"></span> Alimento líquido / Baixo ABV (&le;1,2%)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#D9822B] inline-block"></span> Fermentados (3,5%–20%)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#9A4E28] inline-block"></span> Destilados (31%–51%)</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-[#E6E0D6] p-5 sm:p-6 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <h3 class="text-lg font-bold text-[#231F20]" id="secondary-chart-title">Composição dos 27 Sistemas por Macro-Eixo</h3>
+              <div class="inline-flex rounded-lg border border-[#E6E0D6] p-0.5 bg-[#FAF8F5] text-xs">
+                <button type="button" id="btn-chart-corpus" class="px-2.5 py-1 rounded-md font-semibold bg-[#231F20] text-white transition">27 Sistemas</button>
+                <button type="button" id="btn-chart-metrics" class="px-2.5 py-1 rounded-md font-semibold text-[#57504A] transition">Indicadores Críticos</button>
+              </div>
+            </div>
+            <p class="text-xs text-[#57504A] mb-4" id="secondary-chart-desc">
+              Distribuição das 27 entradas da tabela mestra por macro-região institucional e status epistêmico.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="corpusChart"></canvas>
+          </div>
+          <p class="mt-4 pt-3 border-t border-[#E6E0D6] text-xs text-[#57504A]" id="secondary-chart-note">
+            <strong>Leitura estrutural:</strong> América Latina &amp; África concentram 12 dos 27 registros, com forte presença de matriarcados alimentares e fármacos ancestrais.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tabela-mestra" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#9A4E28]">Eixo 03 • Base Completa da Investigação</span>
+          <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-[#231F20]">Explorador da Tabela Mestra: 27 Bebidas, Culturas e Forças Externas</h2>
+          <p class="mt-2 text-sm sm:text-base text-[#57504A] leading-relaxed">
+            Consulte integralmente os 27 registros numerados (<code class="px-1.5 py-0.5 rounded bg-[#F2EDE4] text-[#231F20] text-xs font-semibold">#01</code> a <code class="px-1.5 py-0.5 rounded bg-[#F2EDE4] text-[#231F20] text-xs font-semibold">#27</code>). Utilize os filtros combinados por macro-eixo, status epistêmico, marcadores transversais ou busca livre, alterne entre <strong>Grade Analítica</strong> e <strong>Tabela Comparativa</strong> e clique em qualquer item para abrir seu dossiê completo.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 self-start lg:self-end bg-white p-1 rounded-xl border border-[#E6E0D6]">
+          <button type="button" id="view-cards-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#231F20] text-white transition">Grade Analítica</button>
+          <button type="button" id="view-table-btn" class="px-3 py-1.5 rounded-lg text-xs font-bold text-[#57504A] hover:text-[#231F20] transition">Tabela Mestra</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-[#E6E0D6] p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-5">
+            <label for="search-input" class="block text-[11px] font-bold uppercase tracking-wider text-[#57504A] mb-1">Busca Textual</label>
+            <input id="search-input" type="text" placeholder="Ex.: Cauim, Koji, Viche, 1883, UNESCO, Dolotières, TTB..." class="w-full px-3.5 py-2 rounded-xl border border-[#E6E0D6] bg-[#FAF8F5] text-sm text-[#231F20] placeholder-[#8C837A] focus:outline-none focus:border-[#9A4E28] focus:bg-white" />
+          </div>
+          <div class="md:col-span-4">
+            <label for="macro-select" class="block text-[11px] font-bold uppercase tracking-wider text-[#57504A] mb-1">Categoria / Macro-Eixo</label>
+            <select id="macro-select" class="w-full px-3.5 py-2 rounded-xl border border-[#E6E0D6] bg-[#FAF8F5] text-sm text-[#231F20] focus:outline-none focus:border-[#9A4E28] focus:bg-white">
+              <option value="Todos">Todos os Macro-Eixos (27)</option>
+              <option value="América Latina & África">América Latina &amp; África • Matriarcados &amp; Alimento Líquido (12)</option>
+              <option value="Sul da Ásia, Turquia & Árabe">Sul da Ásia, Turquia &amp; Árabe • Hospitalidade &amp; Colonialismo Fiscal (4)</option>
+              <option value="Ásia Leste & Sudeste">Ásia Leste &amp; Sudeste • Linhagem &amp; Biotecnologia (4)</option>
+              <option value="Europa & Nórdicos">Europa &amp; Nórdicos • Território &amp; Associativismo (5)</option>
+              <option value="Digital & Mercado Contemporâneo">Ecossistemas Digitais &amp; Mercado Contemporâneo (2)</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <label for="status-select" class="block text-[11px] font-bold uppercase tracking-wider text-[#57504A] mb-1">Status Epistêmico</label>
+            <select id="status-select" class="w-full px-3.5 py-2 rounded-xl border border-[#E6E0D6] bg-[#FAF8F5] text-sm text-[#231F20] focus:outline-none focus:border-[#9A4E28] focus:bg-white">
+              <option value="Todos">Todos os Status (27)</option>
+              <option value="Fato Verificável Puro">Fato Verificável (16)</option>
+              <option value="Interpretação">Fato + Interpretação (7)</option>
+              <option value="Folclore">Fato + Relato/Folclore (4)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E6E0D6]">
+          <div class="flex flex-wrap items-center gap-1.5" id="tag-filters"></div>
+          <div class="flex items-center gap-3 text-xs">
+            <span id="results-counter" class="font-bold text-[#231F20]">Exibindo 27 de 27 sistemas</span>
+            <button type="button" id="reset-filters-btn" class="text-[#9A4E28] font-semibold hover:underline">Limpar filtros</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="entries-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <div id="entries-table-container" class="hidden bg-white rounded-2xl border border-[#E6E0D6] shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-[#E6E0D6] text-left text-xs">
+            <thead class="bg-[#F2EDE4] text-[#231F20] font-bold uppercase tracking-wider">
+              <tr>
+                <th class="px-3 py-3.5 w-12">#</th>
+                <th class="px-3 py-3.5 min-w-[170px]">Bebida / Sistema</th>
+                <th class="px-3 py-3.5 min-w-[150px]">Cultura / Região</th>
+                <th class="px-3 py-3.5 min-w-[170px]">Categoria / Macro-Eixo</th>
+                <th class="px-3 py-3.5 min-w-[220px]">Processo &amp; Perfil Bioquímico</th>
+                <th class="px-3 py-3.5 min-w-[220px]">Ontologia &amp; Papel Social</th>
+                <th class="px-3 py-3.5 min-w-[220px]">Sistema Externo / Pressão</th>
+                <th class="px-3 py-3.5 min-w-[160px]">Status Epistêmico</th>
+              </tr>
+            </thead>
+            <tbody id="entries-table-body" class="divide-y divide-[#E6E0D6] bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="transversais" class="scroll-mt-24 space-y-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#3B6654]">Eixo 04 • Infraestruturas Sociais Compartilhadas</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-[#231F20]">Eixos Transversais: Protagonismo Feminino e Terceiros Lugares</h2>
+        <p class="mt-2 text-sm sm:text-base text-[#57504A] leading-relaxed">
+          Ao cruzar os 27 registros, duas dimensões atravessam fronteiras geográficas e tecnológicas: a liderança técnica e ritual de mulheres frequentemente invisibilizadas por registros oficiais e a manutenção de "terceiros lugares" onde a bebida estrutura democracia cotidiana e pertencimento. Clique em qualquer cartão abaixo para abrir o dossiê da bebida correspondente.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-[#E6E0D6] p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-[#E6E0D6] pb-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#9A4E28]">Dimensão Transversal A</span>
+              <h3 class="text-xl font-bold text-[#231F20]">Protagonismo Feminino Invisibilizado</h3>
+            </div>
+            <span class="text-2xl">👩🏽‍🌾</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#57504A] leading-relaxed">
+            Cadeias inteiras de fermentação, destilação, desidratação e ritualidade são conduzidas por mulheres guardiãs de saberes bioquímicos e ecológicos:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="women-axis-grid"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#E6E0D6] p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-[#E6E0D6] pb-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#3B6654]">Dimensão Transversal B</span>
+              <h3 class="text-xl font-bold text-[#231F20]">Terceiros Lugares &amp; Espaços de Convívio</h3>
+            </div>
+            <span class="text-2xl">🏛️</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#57504A] leading-relaxed">
+            Arenas públicas e semi-públicas que dissolvem hierarquias de classe ou enfrentam gentrificação, congelamento de preços e mudanças geracionais:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="third-places-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="epistemologia" class="scroll-mt-24 space-y-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#9A4E28]">Eixo 05 • Rigor Metodológico</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-[#231F20]">Separação de Status Epistêmico no Levantamento</h2>
+        <p class="mt-2 text-sm sm:text-base text-[#57504A] leading-relaxed">
+          Para evitar que tradições orais, crenças populares ou diagnósticos sociológicos sejam confundidos com dados bromatológicos ou marcos legais primários, cada uma das 27 linhas da tabela mestra recebeu uma classificação epistêmica explícita. Explore os três estratos abaixo e clique nos códigos para inspecionar os casos.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="epistemic-columns"></div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#E6E0D6] bg-white mt-16 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#57504A]">
+      <div>
+        <strong class="text-[#231F20]">Levantamento Estruturado: Bebidas, Culturas e Categorias</strong> — 5 Tensões Paradigmáticas, 14 Polos e 27 Sistemas.
+      </div>
+      <div>
+        Baseado integralmente no documento de referência (Tabela Mestra #01–#27).
+      </div>
+    </div>
+  </footer>
+
+  <div id="dossier-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#231F20]/60 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-2xl border border-[#E6E0D6] max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 bg-[#FAF8F5] border-b border-[#E6E0D6]">
+        <div class="flex items-center gap-2.5">
+          <span id="modal-num" class="px-2.5 py-1 rounded-lg bg-[#9A4E28] text-white text-xs font-bold">#01</span>
+          <span id="modal-macro" class="text-xs font-semibold text-[#57504A]">Macro-Eixo</span>
+        </div>
+        <button id="modal-close-btn" type="button" class="w-8 h-8 rounded-lg border border-[#E6E0D6] bg-white text-[#231F20] font-bold hover:bg-[#F2EDE4] transition" aria-label="Fechar dossiê">✕</button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto space-y-5"></div>
+      <div class="flex items-center justify-between px-6 py-3.5 bg-[#FAF8F5] border-t border-[#E6E0D6] text-xs">
+        <button id="modal-prev-btn" type="button" class="px-3.5 py-1.5 rounded-lg border border-[#E6E0D6] bg-white font-semibold text-[#231F20] hover:border-[#9A4E28] transition">← Anterior</button>
+        <span id="modal-position" class="font-medium text-[#57504A]">Registro 1 de 27</span>
+        <button id="modal-next-btn" type="button" class="px-3.5 py-1.5 rounded-lg border border-[#E6E0D6] bg-white font-semibold text-[#231F20] hover:border-[#9A4E28] transition">Próximo →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function wrapLabel(label, maxChars) {
+      if (label.length <= maxChars) return label;
+      const words = label.split(' ');
+      const lines = [];
+      let current = '';
+      for (let i = 0; i < words.length; i++) {
+        const w = words[i];
+        if ((current + (current ? ' ' : '') + w).length <= maxChars) {
+          current += (current ? ' ' : '') + w;
+        } else {
+          if (current) lines.push(current);
+          current = w;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    const masterBeverages = [
+      {
+        num: '01',
+        name: 'Cauim (Cotidiano <24h e Ritual 4–5 dias)',
+        region: 'Brasil (Povos Indígenas da Amazônia / Tupi)',
+        macroGroup: 'América Latina & África',
+        macroFull: 'América Latina & África • Matriarcados & Alimento Líquido',
+        process: 'Fermentação de mandioca ou milho conduzida por mulheres. Cotidiano (<24h): ~0% ABV e ~75 kcal/100 mL. Ritual (4–5 dias): 4%–7% ABV e ~35 kcal/100 mL.',
+        ontology: 'Contínuo funcional: alimento líquido probiótico diário (infantil e de viagem) e bebida ritual de reciprocidade comunitária.',
+        external: 'Dicotomia fiscal ocidental (0,5% ABV), estigma colonial que o reduziu a mero intoxicante e penetração da cachaça industrial ("não tem parente" entre os Mbyá-Guarani).',
+        status: 'Fato Verificável (Bromatologia SciELO Goeldi / Etnografia)',
+        statusCat: 'Fato Verificável Puro',
+        tags: ['feminino', 'alimento-liquido', 'colonial']
+      },
+      {
+        num: '02',
+        name: 'Cachaça de Alambique (vs. Cachaça Industrial)',
+        region: 'Brasil (Alambiques tradicionais / Aldeias Mbyá-Guarani)',
+        macroGroup: 'América Latina & África',
+        macroFull: 'América Latina & África • Matriarcados & Alimento Líquido',
+        process: 'Moagem da cana, fermentação do caldo e destilação em alambique (38%–48% ABV).',
+        ontology: 'Saber patrimonial de alambique (estudos IPHAN mai. 2025); quando industrializada e inserida sem reciprocidade nas aldeias Mbyá-Guarani, é lida como bebida antissocial ("não tem parente").',
+        external: 'Padronização estatal (MAPA Decreto nº 12.709/2025 reservando o termo ao Brasil) e avanço mercantil industrial desagregador.',
+        status: 'Fato Verificável + Interpretação Etnográfica',
+        statusCat: 'Interpretação',
+        tags: ['patrimonio', 'colonial']
+      },
+      {
+        num: '03',
+        name: 'Cajuína',
+        region: 'Brasil (Piauí e Ceará)',
+        macroGroup: 'América Latina & África',
+        macroFull: 'América Latina & África • Matriarcados & Alimento Líquido',
+        process: 'Extração do suco de caju, clarificação com resina/gelatina vegetal e cozimento térmico em garrafas sem fermentação (0% ABV), com corte e preparo feminino.',
+        ontology: 'Bebida festiva e doméstica não alcoólica de hospitalidade nordestina, transmitida por redes familiares.',
+        external: 'Registro patrimonial estatal (IPHAN 2014 no Piauí, com pleito de extensão ao Ceará) e padronização vegetal (MAPA).',
+        status: 'Fato Verificável (IPHAN / MAPA)',
+        statusCat: 'Fato Verificável Puro',
+        tags: ['feminino', 'patrimonio', 'nao-alcoolico']
+      },
+      {
+        num: '04',
+        name: 'Chimarrão e Tereré',
+        region: 'Brasil / Cone Sul (Culturas Guarani, Gaúcha, Sul-Mato-Grossense)',
+        macroGroup: 'América Latina & África',
+        macroFull: 'América Latina & África • Matriarcados & Alimento Líquido',
+        process: 'Infusão quente (chimarrão) ou fria (tereré) de erva-mate (Ilex paraguariensis) servida em cuia/guampa com bomba compartilhada.',
+        ontology: 'Roda comunitária horizontal ("terceiro lugar" portátil) em que o recipiente compartilhado materializa igualdade, escuta e pertencimento.',
+        external: 'Reconhecimento UNESCO (tereré) e tensão entre erva-mate tradicional sombreada e monocultura agroindustrial.',
+        status: 'Fato Verificável (UNESCO / Etnografia)',
+        statusCat: 'Fato Verificável Puro',
+        tags: ['terceiro-lugar', 'patrimonio', 'nao-alcoolico']
+      },
+      {
+        num: '05',
+        name: 'Aluá',
+        region: 'Brasil (Nordeste / Tradições afro-indígenas)',
+        macroGroup: 'América Latina & África',
+        macroFull: 'América Latina & África • Matriarcados & Alimento Líquido',
+        process: 'Fermentação espontânea rápida de cascas de abacaxi, milho ou arroz com rapadura e especiarias em potes de barro.',
+        ontology: 'Refresco fermentado vivo de festas populares e cuidado cotidiano (associado popularmente à imunidade).',
+        external: 'Risco de enquadramento fiscal se ultrapassar o teto de ABV e apropriação digital como "probiótico milagroso".',
+        status: 'Fato Verificável (prática) + Relato/Folclore (alegação clínica)',
+        statusCat: 'Folclore',
+        tags: ['alimento-liquido']
+      },
+      {
+        num: '06',
+        name: 'Kefir, Kombucha e Levain (Redes de Dádiva)',
+        region: 'Brasil / Comunidades Globais (Blogs 2012–2023, Reddit)',
+        macroGroup: 'Digital & Mercado Contemporâneo',
+        macroFull: 'Ecossistemas Digitais • Ciência Cidadã & Dádiva',
+        process: 'Cultivo simbiótico doméstico (SCOBY líquido/película e grãos de kefir); risco de refermentação pós-envase (~1,2% ABV).',
+        ontology: 'Economia da dádiva microbiana (doação gratuita de mudas pelos Correios) e desmistificação comunitária contra o fetichismo comercial da película de celulose.',
+        external: 'Limiar fiscal dos EUA (0,5% ABV TTB/FDA tributando kombucha refermentada), IN 41/2019 (MAPA Brasil) e venda de kits comerciais caros.',
+        status: 'Fato Verificável (IN 41/2019 / TTB / Acervos digitais)',
+        statusCat: 'Fato Verificável Puro',
+        tags: ['alimento-liquido', 'colonial']
+      },
+      {
+        num: '07',
+        name: 'Pulque, Pozol, Tejate e Tesgüino',
+        region: 'México (Povos Mesoamericanos / Tlachiqueras)',
+        macroGroup: 'América Latina & África',
+        macroFull: 'América Latina & África • Matriarcados & Alimento Líquido',
+        process: 'Fermentados pré-hispânicos: aguamiel de maguey fermentado por Zymomonas mobilis (pulque, 4%–7% v/v); milho nixtamalizado com bactérias fixadoras de nitrogênio (pozol/tesgüino); espuma de cacau e milho (tejate).',
+        ontology: 'Alimento líquido sagrado e reserva calórica/nutricional comunitária conduzida por mulheres tlachiqueras.',
+        external: 'Campanhas sanitárias coloniais/republicanas de estigmatização em favor da cerveja industrial europeia e regras modernas de embalagem/ABV.',
+        status: 'Fato Verificável (Microbiologia / Historiografia)',
+        statusCat: 'Fato Verificável Puro',
+        tags: ['feminino', 'alimento-liquido', 'colonial']
+      },
+      {
+        num: '08',
+        name: 'Mezcal Artesanal (Maestras Mezcaleras)',
+        region: 'México (Oaxaca e territórios mezcaleros)',
+        macroGroup: 'América Latina & África',
+        macroFull: 'América Latina & África • Matriarcados & Alimento Líquido',
+        process: 'Cocção subterrânea de piñas de agave em fornos cônicos de pedra, maceração, fermentação selvagem e destilação artesanal.',
+        ontology: 'Saber familiar intergeracional e liderança feminina historicamente invisibilizada (Maestras Mezcaleras).',
+        external: 'Denominação de Origem (DOM) excludente para pequenos produtores e boom global de premiumização/exportação.',
+        status: 'Fato Verificável + Interpretação Analítica',
+        statusCat: 'Interpretação',
+        tags: ['feminino', 'patrimonio']
+      },
+      {
+        num: '09',
+        name: 'Chicha e Picanterías',
+        region: 'Peru (Arequipa, Cusco e Andes • Picanteras)',
+        macroGroup: 'América Latina & África',
+        macroFull: 'América Latina & África • Matriarcados & Alimento Líquido',
+        process: 'Germinação (jora), cocção e fermentação de milho em chombas de barro harmonizada com culinária regional.',
+        ontology: 'Matriarcados culinários ativos desde 1575; "terceiros lugares" democráticos que dissolvem barreiras de classe em torno da mesa e da chicha.',
+        external: 'Patrimonialização estatal (2014–2015) e pressões de gentrificação turística e gastronômica urbana.',
+        status: 'Fato Verificável (Patrimônio Peru) + Interpretação',
+        statusCat: 'Interpretação',
+        tags: ['feminino', 'terceiro-lugar', 'patrimonio']
+      },
+      {
+        num: '10',
+        name: 'Viche / Biche',
+        region: 'Colômbia (Pacífico Afro-Colombiano • Sacadoras/Sabedoras)',
+        macroGroup: 'América Latina & África',
+        macroFull: 'América Latina & África • Matriarcados & Alimento Líquido',
+        process: 'Moagem de cana verde, fermentação e destilação artesanal (31%–51% ABV) transmitida por mulheres sacadoras/sabedoras.',
+        ontology: 'Destilado ancestral de cura, parteria, rituais fúnebres (alabaos) e resistência afro-pacífica.',
+        external: 'Lei antialcoólica de 1923, tentativa de apropriação por marca privada (revogada em 2018), confiscos policiais na rota Buenaventura–Cali (mesmo após Lei 2158/2021) e exotização em Bogotá.',
+        status: 'Fato Verificável (Sentença C-480/19 / Lei 2158/2021)',
+        statusCat: 'Fato Verificável Puro',
+        tags: ['feminino', 'patrimonio', 'colonial']
+      },
+      {
+        num: '11',
+        name: 'Dolo e Pito',
+        region: 'África Ocidental (Burkina Faso, Gana • Dolotières)',
+        macroGroup: 'América Latina & África',
+        macroFull: 'América Latina & África • Matriarcados & Alimento Líquido',
+        process: 'Maltagem, brassagem e fermentação de sorgo vermelho (~3,5% ABV) por dolotières, reaproveitando levedura seca (rabilé) e bagaço (dolo dreche) na criação suína.',
+        ontology: 'Economia circular feminina; definida pela FAO como "mais alimento que bebida" e espaço comunitário de convívio (associado localmente a crenças protetivas).',
+        external: 'Concorrência de cervejarias industriais multinacionais (com marketing de baixo custo no Sul Global) e normas fiscais/sanitárias importadas.',
+        status: 'Fato Verificável (FAO) + Folclore (crença antimalária)',
+        statusCat: 'Folclore',
+        tags: ['feminino', 'alimento-liquido', 'terceiro-lugar']
+      },
+      {
+        num: '12',
+        name: 'Buna (Cerimônia do Café) e Tella',
+        region: 'Etiópia',
+        macroGroup: 'América Latina & África',
+        macroFull: 'América Latina & África • Matriarcados & Alimento Líquido',
+        process: 'Torra fresca na chapa, moagem manual e infusão em jebena servida em 3 rodadas (abol, tona, baraka) conduzida por mulheres, ao lado da cerveja doméstica tella.',
+        ontology: 'Ritmo temporal de coesão social, bênção comunitária e protagonismo ritual feminino.',
+        external: 'Narrativa linear das "Três Ondas" e métricas SCA/CVA que deslocam o valor simbólico do rito doméstico para o barista urbano e exportação.',
+        status: 'Fato Verificável (Etnografia)',
+        statusCat: 'Fato Verificável Puro',
+        tags: ['feminino', 'nao-alcoolico']
+      },
+      {
+        num: '13',
+        name: 'Mursik',
+        region: 'Quênia (Comunidades Kalenjin)',
+        macroGroup: 'América Latina & África',
+        macroFull: 'América Latina & África • Matriarcados & Alimento Líquido',
+        process: 'Leite fermentado maturado no interior de cabaças (sotet) higienizadas e defumadas com brasas de árvores específicas.',
+        ontology: 'Bebida probiótica pastoril de hospitalidade, celebração atlética/comunitária e identidade intergeracional.',
+        external: 'Risco de desaparecimento de saberes ecológicos e artesanais (alertado pela UNESCO em jan. 2026) frente à urbanização e laticínios industriais.',
+        status: 'Fato Verificável (UNESCO jan. 2026)',
+        statusCat: 'Fato Verificável Puro',
+        tags: ['alimento-liquido', 'patrimonio']
+      },
+      {
+        num: '14',
+        name: 'Hulu-Mur (Abreh)',
+        region: 'Sudão',
+        macroGroup: 'Sul da Ásia, Turquia & Árabe',
+        macroFull: 'Sul da Ásia, Turquia & Árabe • Hospitalidade & Colonialismo Fiscal',
+        process: 'Germinação de sorgo, fermentação láctica com especiarias e cocção em lâminas finíssimas desidratadas em chapas (saj) por coletivos de mulheres, reidratadas em água.',
+        ontology: 'Biotecnologia alimentar feminina de preservação e hidratação comunitária para o iftar do Ramadã (com memória folclórica atribuída a Amna Abdel-Razaq, 1860), mantida viva em abrigos de guerra.',
+        external: 'Guerra civil e deslocamento forçado no Sudão ameaçando cadeias de insumos e transmissão doméstica.',
+        status: 'Fato Verificável (prática) + Relato/Folclore (origem 1860)',
+        statusCat: 'Folclore',
+        tags: ['feminino', 'alimento-liquido', 'nao-alcoolico']
+      },
+      {
+        num: '15',
+        name: 'Al-Qahwa, Majlis, Al-Maqha e Atay',
+        region: 'Mundo Árabe & Magreb (Península Arábica, Egito, Síria, Marrocos, Mauritânia)',
+        macroGroup: 'Sul da Ásia, Turquia & Árabe',
+        macroFull: 'Sul da Ásia, Turquia & Árabe • Hospitalidade & Colonialismo Fiscal',
+        process: 'Infusão leve de café com cardamomo servida em dallah e finjan (Al-Qahwa); chá verde com hortelã e açúcar vertido em espuma alta (Atay).',
+        ontology: 'Protocolo diplomático e comunitário sem álcool no Majlis (UNESCO); casas públicas Al-Maqha (Egito/Damasco, séc. XVI) como arenas interclassistas um século antes de Oxford/Londres.',
+        external: 'Apagamento eurocêntrico da história das cafeterias e mercantilização recente via movimento sober curious.',
+        status: 'Fato Verificável (UNESCO / Historiografia)',
+        statusCat: 'Fato Verificável Puro',
+        tags: ['terceiro-lugar', 'nao-alcoolico', 'patrimonio']
+      },
+      {
+        num: '16',
+        name: 'Café Turco, Çay e Boza',
+        region: 'Turquia (Anatólia / Velimeşe)',
+        macroGroup: 'Sul da Ásia, Turquia & Árabe',
+        macroFull: 'Sul da Ásia, Turquia & Árabe • Hospitalidade & Colonialismo Fiscal',
+        process: 'Decocção fina em cezve com borra (Café Turco, UNESCO 2013); chá preto de Rize em bule duplo no copo ince belli; fermentação espessa de painço/milho (~1% ABV, Boza).',
+        ontology: 'Ética relacional codificada do hatır ("uma xícara tem 40 anos de memória"), ritos de noivado e jurisprudência Hanafi que valida a boza como nebiz halal.',
+        external: 'Classificações ocidentais rígidas de ABV que ignoram fermentados alimentares de baixa graduação e padronização global de cafeterias.',
+        status: 'Fato Verificável (UNESCO / Direito Hanafi)',
+        statusCat: 'Fato Verificável Puro',
+        tags: ['alimento-liquido', 'nao-alcoolico', 'patrimonio']
+      },
+      {
+        num: '17',
+        name: 'Mahua, Feni, Judima e Chai no Kulhad',
+        region: 'Índia (Bastar/Povos Adivasi, Goa, Assam/Mulheres Dimasa, Bihar)',
+        macroGroup: 'Sul da Ásia, Turquia & Árabe',
+        macroFull: 'Sul da Ásia, Turquia & Árabe • Hospitalidade & Colonialismo Fiscal',
+        process: 'Coleta e fermentação/destilação de flores de Mahua; destilação de caju (Urrac 23–30%, Feni 40–45%); fermentação de arroz com ervas thembra por mulheres Dimasa (Judima, IG 2021); chá em copos de barro descartáveis (kulhad).',
+        ontology: 'Reserva alimentar contra fomes e oferenda ancestral Adivasi (Mahua); saber feminino patrimonial (Judima) e economia rural de oleiras (Kulhad).',
+        external: 'Colonialismo fiscal britânico (Bombay Abkari Act 1878, Mhowra Act 1892), batidas policiais contra Adivasis em Bastar (até 2026, limite 5 L), estigma de "Country Liquor" travando o Feni e apropriação urbana como "renascimento descolonial".',
+        status: 'Fato Verificável (Leis coloniais / GI Índia / Imprensa 2026)',
+        statusCat: 'Fato Verificável Puro',
+        tags: ['feminino', 'colonial', 'patrimonio']
+      },
+      {
+        num: '18',
+        name: 'Saquê com Koji, Ginjo-zukuri e Chadō (Iemoto)',
+        region: 'Japão',
+        macroGroup: 'Ásia Leste & Sudeste',
+        macroFull: 'Ásia Leste & Sudeste • Linhagem & Biotecnologia',
+        process: 'Sacarificação de arroz polido pelo fungo Aspergillus oryzae (bara-koji) simultânea à fermentação por levedura (fermentação paralela múltipla, ~20% ABV sem destilação); cerimônia do chá matcha sob sistema Iemoto.',
+        ontology: 'Biotecnologia ancestral sagrada (UNESCO 5 dez. 2024), maestria artesanal extrema (mestres cervejeiros idosos indicados como "Tesouro Nacional Vivo") e disciplina estética Chadō.',
+        external: 'Crise demográfica de sucessão (~70% dos 2 milhões de praticantes de Chadō têm ≥50 anos) e barreiras fiscais externas para fermentados de alto ABV.',
+        status: 'Fato Verificável (UNESCO 2024 / Agência Cultural Japão 2026)',
+        statusCat: 'Fato Verificável Puro',
+        tags: ['patrimonio']
+      },
+      {
+        num: '19',
+        name: '6 Classes de Chá Chinês e Baijiu (Jiuqu)',
+        region: 'China',
+        macroGroup: 'Ásia Leste & Sudeste',
+        macroFull: 'Ásia Leste & Sudeste • Linhagem & Biotecnologia',
+        process: 'Processamento artesanal das 6 classes de chá (verde, branco, amarelo, oolong, preto, escuro — 44 projetos UNESCO 2022); fermentação sólida com tijolos microbianos jiuqu e destilação em vapor (Baijiu).',
+        ontology: 'Ética confuciana de contenção ritual (Jiu De / Jiu Li — "jamais até a desordem") e apropriação juvenil Guochao / weiluzhucha (assar chá ao redor do fogão, >1,6 bi views).',
+        external: 'Orientalismo comercial ocidental (misticismo de mercado) e gatekeeping de extração técnica (gongfu cha em fóruns ocidentais).',
+        status: 'Fato Verificável (UNESCO 2022) + Interpretação Cultural',
+        statusCat: 'Interpretação',
+        tags: ['nao-alcoolico', 'patrimonio']
+      },
+      {
+        num: '20',
+        name: 'Makgeolli (Bitgi / Nuruk) e Jeda',
+        region: 'Coreia do Sul',
+        macroGroup: 'Ásia Leste & Sudeste',
+        macroFull: 'Ásia Leste & Sudeste • Linhagem & Biotecnologia',
+        process: 'Fermentação doméstica de arroz com iniciador selvagem de trigo (nuruk) para produzir vinho turvo de arroz (makgeolli / cultura doméstica gayangju).',
+        ontology: 'Cultura popular inscrita como Patrimônio Nacional (Jeda nº 130; Makgeolli Bitgi nº 144 por iniciativa cidadã em 2021) sem detentor exclusivo, afirmando o bem comum.',
+        external: 'Ruptura histórica causada pela proibição fiscal da fermentação doméstica durante o domínio colonial japonês (1910–1945).',
+        status: 'Fato Verificável (Patrimônio Nacional Coreia)',
+        statusCat: 'Fato Verificável Puro',
+        tags: ['patrimonio', 'colonial']
+      },
+      {
+        num: '21',
+        name: 'Kopi, Teh Tarik e Hawker Centres',
+        region: 'Singapura',
+        macroGroup: 'Ásia Leste & Sudeste',
+        macroFull: 'Ásia Leste & Sudeste • Linhagem & Biotecnologia',
+        process: 'Torra de grãos Robusta com açúcar e margarina, coadura em meia de pano (kopi) e aeração teatral do chá com leite condensado (teh tarik).',
+        ontology: '"Salas de jantar multirraciais" e terceiros lugares populares onde classes e etnias convivem diariamente.',
+        external: '"Armadilha da patrimonialização": inscrição UNESCO e expectativa de preços baixos congelam margens frente à inflação (frango +36,7% vs. prato +8,2%), gerando idade mediana de 60 anos e rejeição de 87,3% dos jovens.',
+        status: 'Fato Verificável + Interpretação (NUS / Lee Kuan Yew School)',
+        statusCat: 'Interpretação',
+        tags: ['terceiro-lugar', 'patrimonio', 'nao-alcoolico']
+      },
+      {
+        num: '22',
+        name: 'Cerveja Artesanal Alemã e Apfelwein / Viez',
+        region: 'Alemanha (Francônia, Hesse, Sarre)',
+        macroGroup: 'Europa & Nórdicos',
+        macroFull: 'Europa & Nórdicos • Território & Associativismo',
+        process: 'Brassagem comunitária em Kommunbrauhäuser e fermentação de maçãs de pomares biodiversos de altitude (Streuobstwiesen) para o Apfelwein/Viez.',
+        ontology: 'Associativismo cívico de mesa (Stammtische), cervejarias familiares locais e conservação agroecológica de pomares tradicionais.',
+        external: 'Tentativa industrial de inscrever o Reinheitsgebot de 1516 na UNESCO (derrotada pela sociedade civil em favor do Handwerkliches Bierbrauen, 2020, e Apfelwein, 2022).',
+        status: 'Fato Verificável (Comissão Alemã UNESCO)',
+        statusCat: 'Fato Verificável Puro',
+        tags: ['terceiro-lugar', 'patrimonio']
+      },
+      {
+        num: '23',
+        name: 'Vinhos DOCG, Presìdi Slow Food e Caffè Sospeso',
+        region: 'Itália (Valpolicella, Etna, Nápoles)',
+        macroGroup: 'Europa & Nórdicos',
+        macroFull: 'Europa & Nórdicos • Território & Associativismo',
+        process: 'Viticultura de encosta/vulcânica (Consorzi di Tutela, Etichetta Narrante) e extração doméstica na cafeteira napolitana cuccuma.',
+        ontology: 'Solidariedade anônima urbana (caffè sospeso — pagar um café antecipado para um desconhecido) e crítica ao elitismo da Terceira Onda ("não existe segunda nem terceira onda na Itália").',
+        external: 'Volatilidade climática/comercial (retenção de 20% da safra em Valpolicella 2026) e mercantilização individualista dos cafés especiais.',
+        status: 'Fato Verificável + Interpretação Cultural',
+        statusCat: 'Interpretação',
+        tags: ['terceiro-lugar', 'patrimonio']
+      },
+      {
+        num: '24',
+        name: 'Vinhos AOP/AOC e Bistrots / Cafés Franceses',
+        region: 'França',
+        macroGroup: 'Europa & Nórdicos',
+        macroFull: 'Europa & Nórdicos • Território & Associativismo',
+        process: 'Vinificação regulada por cadernos de encargos territoriais (INAO / Reg. UE 2024/1143) e sociabilidade cotidiana nos bistrots.',
+        ontology: 'Terroir como propriedade coletiva inalienável (proibida de pertencer a marca privada) e bistrots como infraestrutura cívica de vizinhança (Inventário PCI set. 2024).',
+        external: 'Crise climática (exigindo adaptações reversíveis "inovar para permanecer" desde 2023) e especulação imobiliária ameaçando cafés de bairro.',
+        status: 'Fato Verificável (INAO / Ministério Cultura França)',
+        statusCat: 'Fato Verificável Puro',
+        tags: ['terceiro-lugar', 'patrimonio']
+      },
+      {
+        num: '25',
+        name: 'Vossaøl / Kveik e Vinmonopolet',
+        region: 'Noruega (Voss / Oeste Norueguês)',
+        macroGroup: 'Europa & Nórdicos',
+        macroFull: 'Europa & Nórdicos • Território & Associativismo',
+        process: 'Brassagem de fazenda com infusão de zimbro, inoculação com consórcios multi-cepa secos em anéis de madeira (kveikring) fermentando rápido a até 40 °C (Vossaøl 10% ABV; rito Stjørdalsøl / "Yeast Scream").',
+        ontology: 'Linhagens microbianas domésticas herdadas por famílias, preservadas pela ciência cidadã (registro colaborativo de leveduras de fazenda).',
+        external: 'Monopólio sanitário estatal Vinmonopolet (1922, nascido de tratados na Lei Seca 1916–1926, com veto publicitário desde 1975) e monocultura industrial de cepa única.',
+        status: 'Fato Verificável (Current Biology 2026) + Folclore ("Yeast Scream")',
+        statusCat: 'Folclore',
+        tags: ['nao-alcoolico']
+      },
+      {
+        num: '26',
+        name: 'Lager Industrial Pura (1883), Mjød e Bodegas',
+        region: 'Dinamarca (Copenhague / Vesterbro)',
+        macroGroup: 'Europa & Nórdicos',
+        macroFull: 'Europa & Nórdicos • Território & Associativismo',
+        process: 'Isolamento laboratorial da levedura Saccharomyces pastorianus de cepa única (Emil Christian Hansen, Carlsberg, 1883) vs. hidroméis (mjød) e tabernas populares (bodegas).',
+        ontology: 'Tabernas populares de bairro (bodegas / værtshuse) como refúgios intergeracionais da classe trabalhadora.',
+        external: 'Hegemonia global da levedura pura industrial (apagando consórcios selvagens) e gentrificação urbana (fechamento de ~100 bodegas em Vesterbro em 40 anos).',
+        status: 'Fato Verificável (História Ciência / Urbanismo DK)',
+        statusCat: 'Fato Verificável Puro',
+        tags: ['terceiro-lugar']
+      },
+      {
+        num: '27',
+        name: 'Cervejas 0,0%, Seltzers, Adaptógenos e THC/CBD',
+        region: 'Estados Unidos / Mercado Anglo-Americano',
+        macroGroup: 'Digital & Mercado Contemporâneo',
+        macroFull: 'Contínuo Bioquímico & Mercado Contemporâneo',
+        process: 'Desalcoolização, fermentação de açúcar (<7% ABV), cerveja 0,0% de malte e lúpulo, e formulações com adaptógenos, nootrópicos, THC de baixa dose e CBD.',
+        ontology: 'Movimento sober curious, NA bottle shops e clubes de corrida como novos espaços sem álcool (impulsionados também por aperto inflacionário: >50% citam economia financeira).',
+        external: 'Labirinto jurídico TTB/FDA (0,5% ABV; exigência de COLA e proibição do termo "beer" na 0,0% de malte), "misturas proprietárias" opacas sem ensaios clínicos, novos limites federais para cânhamo (11 dez. 2026) e lobby/COI corporativo (SAPROs, GEBN, ISIC).',
+        status: 'Fato Verificável (TTB/FDA) + Interpretação (dados de consultoria)',
+        statusCat: 'Interpretação',
+        tags: ['terceiro-lugar', 'nao-alcoolico', 'colonial']
+      }
+    ];
+
+    const structuralTensions = [
+      {
+        id: 't1',
+        title: '1. Fronteira de 0,5% ABV vs. Alimento Líquido',
+        leftLabel: 'Norma Jurídica Binária (0,5% ABV)',
+        leftText: 'Marcos fiscais ocidentais (como TTB/FDA nos EUA) traçam uma fronteira rígida em 0,5% ABV, separando artificialmente "alimento" de "álcool tributável" — chegando ao paradoxo de exigir aprovação COLA e proibir o termo "beer" na cerveja 0,0% de malte e lúpulo.',
+        rightLabel: 'Contínuo Bioquímico de Alimento Líquido',
+        rightText: 'Fermentados tradicionais operam como alimento líquido probiótico, reserva calórica e veículo nutricional diário que evolui gradualmente conforme o tempo de fermentação e o uso social.',
+        relatedNums: ['01', '05', '06', '07', '11', '16', '27']
+      },
+      {
+        id: 't2',
+        title: '2. Mercado Sober Curious vs. Ecologias Seculares',
+        leftLabel: 'Nicho Mercantil Contemporâneo',
+        leftText: 'O movimento sober curious enquadra a abstinência ou redução como tendência recente de bem-estar urbano baseada em mocktails RTD, adaptógenos, nootrópicos e bebidas com THC/CBD (frequentemente sob pressão inflacionária: >50% citam economia).',
+        rightLabel: 'Ecologias Não Alcoólicas Seculares & Contenção',
+        rightText: 'Diversas civilizações consolidaram há séculos protocolos diplomáticos sem álcool, biotecnologias femininas de hidratação para o jejum, éticas confucianas de contenção e monopólios sanitários estatais.',
+        relatedNums: ['03', '04', '14', '15', '16', '19', '25', '27']
+      },
+      {
+        id: 't3',
+        title: '3. "Três Ondas" do Café vs. Solidariedade & Al-Maqha',
+        leftLabel: 'Narrativa Linear das "Três Ondas"',
+        rightLabel: 'Solidariedade Comunitária & Casas Pré-Europeias',
+        leftText: 'Historiografia comercial que concentra o valor simbólico e econômico no barista urbano, na extração tecnicista e nos microlotes de exportação.',
+        rightText: 'O café e o chá estruturam solidariedade anônima (caffè sospeso), rituais femininos de coesão (Buna), salas de jantar multirraciais (kopitiams) e casas públicas interclassistas (Al-Maqha no séc. XVI, um século antes de Oxford/Londres).',
+        relatedNums: ['12', '15', '16', '21', '23']
+      },
+      {
+        id: 't4',
+        title: '4. Marca Privada (1883) vs. Território & Consórcios Coletivos',
+        leftLabel: 'Propriedade Privada & Cepa Única (1883)',
+        leftText: 'Modelo industrial inaugurado pelo isolamento da levedura Saccharomyces pastorianus na Carlsberg (1883) e pela apropriação privada de receitas, marcas e denominações.',
+        rightLabel: 'Propriedade Territorial Coletiva & Consórcios Multi-Cepa',
+        rightText: 'O terroir é patrimônio coletivo inalienável proibido de pertencer a marca privada (AOP francesa), registrado sem detentor exclusivo (Makgeolli coreano) ou sustentado por consórcios microbianos familiares (Kveik, Koji, Jiuqu).',
+        relatedNums: ['06', '18', '19', '20', '24', '25', '26']
+      },
+      {
+        id: 't5',
+        title: '5. Selos UNESCO/IG vs. Armadilha da Patrimonialização',
+        leftLabel: 'Vitrine Patrimonial & Turismo',
+        leftText: 'Expectativa de que inscrições na UNESCO ou Indicações Geográficas (IG) garantam automaticamente preservação cultural e valorização econômica aos produtores.',
+        rightLabel: 'Congelamento de Preços, Sucessão & Repressão Colonial',
+        rightText: 'Selos podem travar preços frente à inflação e afastar jovens (Singapura: 87,3% de rejeição), conviver com envelhecimento severo (Chadō: 70% ≥50 anos) ou falhar em deter confiscos policiais herdados de leis coloniais (Mahua, Feni, Viche).',
+        relatedNums: ['08', '09', '10', '13', '17', '18', '21', '22']
+      }
+    ];
+
+    const womenTraditions = [
+      { num: '01', role: 'Mulheres Tupi / Amazônia', drink: 'Cauim', note: 'Condução integral da fermentação de mandioca e milho (alimento cotidiano <24h e ritual).' },
+      { num: '03', role: 'Redes Familiares Nordestinas', drink: 'Cajuína (PI/CE)', note: 'Corte, extração, clarificação e cozimento térmico não alcoólico de hospitalidade.' },
+      { num: '07', role: 'Tlachiqueras Mesoamericanas', drink: 'Pulque, Pozol & Tejate', note: 'Extração de aguamiel de maguey e fermentação nutricional pré-hispânica.' },
+      { num: '08', role: 'Maestras Mezcaleras', drink: 'Mezcal Artesanal (Oaxaca)', note: 'Liderança intergeracional na cocção subterrânea e destilação selvagem.' },
+      { num: '09', role: 'Picanteras Andinas (desde 1575)', drink: 'Chicha de Jora & Picanterías', note: 'Matriarcados culinários que operam terceiros lugares democráticos no Peru.' },
+      { num: '10', role: 'Sacadoras / Sabedoras', drink: 'Viche / Biche (Pacífico CO)', note: 'Destilação de cana verde para cura, parteria, rituais fúnebres e resistência.' },
+      { num: '11', role: 'Dolotières (Burkina Faso / Gana)', drink: 'Dolo e Pito', note: 'Economia circular de sorgo reaproveitando levedura rabilé e bagaço dreche.' },
+      { num: '12', role: 'Anfitriãs Rituais Etíopes', drink: 'Cerimônia do Buna & Tella', note: 'Torra, infusão em jebena em 3 rodadas (abol, tona, baraka) e bênção social.' },
+      { num: '14', role: 'Coletivos de Mulheres Sudanesas', drink: 'Hulu-Mur (Abreh)', note: 'Germinação de sorgo e desidratação em chapas saj para o iftar, ativa até em abrigos.' },
+      { num: '17', role: 'Mulheres Dimasa & Oleiras (Assam/Bihar)', drink: 'Judima (IG) & Kulhad', note: 'Fermentação de arroz com ervas thembra (IG 2021) e olaria rural de copos.' }
+    ];
+
+    const thirdPlacesList = [
+      { num: '04', space: 'Rodas de Chimarrão e Tereré', region: 'Brasil / Cone Sul', note: 'Terceiro lugar portátil em que cuia e bomba compartilhadas materializam igualdade.' },
+      { num: '09', space: 'Chicherías e Picanterías', region: 'Andes (Peru)', note: 'Mesas comunitárias lideradas por picanteras que dissolvem barreiras de classe.' },
+      { num: '11', space: 'Pátios das Dolotières', region: 'África Ocidental', note: 'Espaços comunitários de convívio sustentados pela cerveja nutritiva de sorgo.' },
+      { num: '15', space: 'Majlis e Casas Al-Maqha', region: 'Mundo Árabe', note: 'Arenas públicas interclassistas desde o séc. XVI e protocolo diplomático sem álcool.' },
+      { num: '21', space: 'Hawker Centres e Kopitiams', region: 'Singapura', note: 'Salas de jantar multirraciais ameaçadas pelo congelamento de margens e sucessão.' },
+      { num: '22', space: 'Stammtische & Kommunbrauhäuser', region: 'Alemanha', note: 'Mesas cívicas regulares e casas comunitárias de brassagem artesanal.' },
+      { num: '23', space: 'Cafés Napolitanos (Caffè Sospeso)', region: 'Itália (Nápoles)', note: 'Prática de solidariedade urbana anônima em torno do café cotidiano.' },
+      { num: '24', space: 'Bistrots e Cafés de Bairro', region: 'França', note: 'Infraestrutura cívica de vizinhança (Inventário PCI set. 2024) sob pressão imobiliária.' },
+      { num: '26', space: 'Bodegas / Værtshuse', region: 'Dinamarca (Vesterbro)', note: 'Tabernas da classe trabalhadora (~100 fechadas em Vesterbro em 40 anos).' },
+      { num: '27', space: 'NA Bottle Shops & Clubes de Corrida', region: 'EUA / Anglo-Americano', note: 'Novos espaços urbanos sem álcool impulsionados pelo movimento sober curious.' }
+    ];
+
+    let activeTensionIdx = 0;
+    let currentFilterMacro = 'Todos';
+    let currentFilterStatus = 'Todos';
+    let currentFilterTag = 'all';
+    let currentSearch = '';
+    let currentView = 'cards';
+    let currentModalIndex = 0;
+    let secondaryChartInstance = null;
+
+    function renderTensions() {
+      const listEl = document.getElementById('tensions-list');
+      listEl.innerHTML = structuralTensions.map((t, i) => `
+        <button type="button" data-idx="${i}" class="tension-btn text-left p-4 rounded-xl border transition ${i === activeTensionIdx ? 'bg-[#231F20] text-white border-[#231F20] shadow-sm' : 'bg-white text-[#231F20] border-[#E6E0D6] hover:border-[#9A4E28]'}">
+          <span class="block text-sm font-bold">${t.title}</span>
+          <span class="block text-xs mt-1 ${i === activeTensionIdx ? 'text-[#D6CFC5]' : 'text-[#57504A]'}">${t.relatedNums.length} sistemas relacionados na tabela mestra</span>
+        </button>
+      `).join('');
+
+      listEl.querySelectorAll('.tension-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTensionIdx = Number(btn.dataset.idx);
+          renderTensions();
+        });
+      });
+
+      const current = structuralTensions[activeTensionIdx];
+      const relatedBadges = current.relatedNums.map(num => {
+        const bev = masterBeverages.find(b => b.num === num);
+        return `<button type="button" onclick="openDossierByNum('${num}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF8F5] border border-[#E6E0D6] hover:border-[#9A4E28] hover:bg-[#F7EAE2]/50 text-xs font-semibold text-[#231F20] transition">
+          <span class="text-[#9A4E28] font-bold">#${num}</span>
+          <span>${bev ? bev.name.split('(')[0].trim() : num}</span>
+        </button>`;
+      }).join('');
+
+      document.getElementById('tension-detail').innerHTML = `
+        <div class="space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#9A4E28]">Tensão Estrutural ${activeTensionIdx + 1} de 5</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-[#231F20] mt-1">${current.title}</h3>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6E0D6]">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#57504A] block mb-1.5">⚖️ ${current.leftLabel}</span>
+              <p class="text-xs sm:text-sm text-[#231F20] leading-relaxed">${current.leftText}</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#E6F0EC]/60 border border-[#B7D4C7]">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#3B6654] block mb-1.5">🌱 ${current.rightLabel}</span>
+              <p class="text-xs sm:text-sm text-[#231F20] leading-relaxed">${current.rightText}</p>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-[#E6E0D6]">
+            <span class="block text-xs font-bold uppercase tracking-wider text-[#57504A] mb-2.5">Sistemas da Tabela Mestra (clique para abrir dossiê):</span>
+            <div class="flex flex-wrap gap-2">${relatedBadges}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function initAbvChart() {
+      const ctx = document.getElementById('abvChart').getContext('2d');
+      const labels = [
+        '#03 Cajuína (PI/CE)',
+        '#01 Cauim Cotidiano (<24h)',
+        '#16 Boza (Turquia)',
+        '#06 Kombucha Refermentada',
+        '#11 Dolo e Pito (Sorgo)',
+        '#01/#07 Cauim Ritual & Pulque',
+        '#25 Vossaøl / Kveik',
+        '#18 Saquê com Koji',
+        '#17 Feni de Caju (Goa)',
+        '#02 Cachaça de Alambique',
+        '#10 Viche / Biche (Pacífico)'
+      ].map(l => wrapLabel(l, 22));
+
+      const details = [
+        '0% ABV | Clarificação vegetal e cozimento térmico sem fermentação',
+        '~0% ABV | ~75 kcal/100 mL (alimento líquido probiótico infantil/viagem)',
+        '~1,0% ABV | Fermentação espessa de painço/milho aceita como nebiz halal',
+        '~1,2% ABV | Cruza o teto fiscal de 0,5% ABV nos EUA por refermentação',
+        '~3,5% ABV | Definida pela FAO como "mais alimento que bebida"',
+        '4%–7% ABV | Cauim ritual (~35 kcal/100 mL) e Pulque (Zymomonas mobilis)',
+        '10,0% ABV | Fermentação rápida até 40 °C com consórcios multi-cepa kveik',
+        '~20,0% ABV | Fermentação paralela múltipla com Aspergillus oryzae sem destilação',
+        '40%–45% ABV | Urrac (23–30%) e Feni (40–45%) sob estigma "Country Liquor"',
+        '38%–48% ABV | Destilação em alambique (Decreto nº 12.709/2025)',
+        '31%–51% ABV | Destilado ancestral afro-pacífico de cana verde (Lei 2158/2021)'
+      ];
+
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: '% ABV Típico',
+            data: [0.1, 0.2, 1.0, 1.2, 3.5, 5.5, 10.0, 20.0, 42.5, 43.0, 46.0],
+            backgroundColor: [
+              '#3B6654',
+              '#3B6654',
+              '#3B6654',
+              '#3B6654',
+              '#D9822B',
+              '#D9822B',
+              '#D9822B',
+              '#D9822B',
+              '#9A4E28',
+              '#9A4E28',
+              '#9A4E28'
+            ],
+            borderRadius: 5,
+            barThickness: 15
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#231F20',
+              padding: 10,
+              callbacks: {
+                label: function(c) {
+                  return details[c.dataIndex];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 55,
+              grid: { color: '#EFECE6' },
+              ticks: { color: '#57504A', font: { size: 11 }, callback: v => v + '%' },
+              title: {
+                display: true,
+                text: 'Graduação Alcoólica (% ABV) — Corte fiscal dos EUA = 0,5% ABV',
+                color: '#57504A',
+                font: { size: 11, weight: '600' }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: '#231F20', font: { size: 10, weight: '500' } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderSecondaryChart(mode) {
+      const ctx = document.getElementById('corpusChart').getContext('2d');
+      if (secondaryChartInstance) {
+        secondaryChartInstance.destroy();
+      }
+
+      const titleEl = document.getElementById('secondary-chart-title');
+      const descEl = document.getElementById('secondary-chart-desc');
+      const noteEl = document.getElementById('secondary-chart-note');
+
+      if (mode === 'corpus') {
+        titleEl.textContent = 'Composição dos 27 Sistemas por Macro-Eixo';
+        descEl.textContent = 'Distribuição das 27 entradas da tabela mestra por macro-região institucional e status epistêmico.';
+        noteEl.innerHTML = '<strong>Leitura estrutural:</strong> América Latina &amp; África concentram 12 dos 27 registros, com forte presença de matriarcados alimentares e fármacos ancestrais.';
+
+        const labels = [
+          'América Latina & África',
+          'Europa & Nórdicos',
+          'Sul da Ásia, Turquia & Árabe',
+          'Ásia Leste & Sudeste',
+          'Digital & Mercado EUA'
+        ].map(l => wrapLabel(l, 18));
+
+        secondaryChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: 'Fato Verificável',
+                data: [7, 3, 3, 2, 1],
+                backgroundColor: '#3B6654',
+                borderRadius: 4
+              },
+              {
+                label: 'Fato + Interpretação',
+                data: [3, 1, 0, 2, 1],
+                backgroundColor: '#9A4E28',
+                borderRadius: 4
+              },
+              {
+                label: 'Fato + Relato/Folclore',
+                data: [2, 1, 1, 0, 0],
+                backgroundColor: '#D9822B',
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'top',
+                labels: { color: '#231F20', font: { size: 11, weight: '600' }, boxWidth: 12 }
+              },
+              tooltip: {
+                backgroundColor: '#231F20',
+                padding: 10
+              }
+            },
+            scales: {
+              x: {
+                stacked: true,
+                grid: { display: false },
+                ticks: { color: '#231F20', font: { size: 10.5, weight: '500' } }
+              },
+              y: {
+                stacked: true,
+                beginAtZero: true,
+                max: 14,
+                grid: { color: '#EFECE6' },
+                ticks: { stepSize: 2, color: '#57504A', font: { size: 11 } }
+              }
+            }
+          }
+        });
+      } else {
+        titleEl.textContent = 'Indicadores Críticos de Pressão & Sucessão';
+        descEl.textContent = 'Métricas quantitativas citadas na tabela mestra (#01, #18, #21, #27) sobre sucessão geracional, inflação e nutrição.';
+        noteEl.innerHTML = '<strong>Armadilha patrimonial:</strong> Em Singapura (#21), o frango subiu +36,7% contra +8,2% no preço do prato, gerando 87,3% de rejeição juvenil.';
+
+        const labels = [
+          'Rejeição Jovem Hawkers (SG #21)',
+          'Energia Cauim <24h kcal/100mL (#01)',
+          'Praticantes Chadō >=50 anos (JP #18)',
+          'Idade Mediana Hawkers (SG #21)',
+          'EUA: Bebem Menos p/ Economizar (#27)',
+          'Inflação Frango vs Prato +8,2% (#21)'
+        ].map(l => wrapLabel(l, 20));
+
+        const info = [
+          '87,3% dos jovens rejeitam o ofício de hawker em Singapura (#21)',
+          '~75 kcal/100 mL no cauim cotidiano (<24h), caindo para ~35 kcal no ritual (#01)',
+          '~70% dos 2 milhões de praticantes de Chadō no Japão têm 50 anos ou mais (#18)',
+          '60 anos é a idade mediana dos operadores de hawker centres em Singapura (#21)',
+          '>50% citam economia financeira como motor para reduzir álcool nos EUA (#27)',
+          '+36,7% de alta no custo do frango contra apenas +8,2% no preço final do prato (#21)'
+        ];
+
+        secondaryChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: labels,
+            datasets: [{
+              label: 'Valor do Indicador',
+              data: [87.3, 75, 70, 60, 52, 36.7],
+              backgroundColor: ['#9A4E28', '#3B6654', '#B86B43', '#57504A', '#D9822B', '#9A4E28'],
+              borderRadius: 5,
+              barThickness: 18
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#231F20',
+                padding: 10,
+                callbacks: {
+                  label: function(c) {
+                    return info[c.dataIndex];
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                max: 100,
+                grid: { color: '#EFECE6' },
+                ticks: { color: '#57504A', font: { size: 11 } }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: '#231F20', font: { size: 10, weight: '500' } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    function getStatusBadgeClass(statusCat) {
+      if (statusCat === 'Fato Verificável Puro') return 'status-fato';
+      if (statusCat === 'Interpretação') return 'status-interp';
+      return 'status-folclore';
+    }
+
+    function renderTagFilters() {
+      const tags = [
+        { id: 'all', label: 'Todos os Eixos' },
+        { id: 'feminino', label: '👩🏽‍🌾 Protagonismo Feminino' },
+        { id: 'terceiro-lugar', label: '🏛️ Terceiros Lugares' },
+        { id: 'alimento-liquido', label: '🌾 Alimento Líquido' },
+        { id: 'patrimonio', label: '🏷️ UNESCO / IG / Patrimônio' },
+        { id: 'colonial', label: '⚖️ Pressão Colonial / Fiscal' },
+        { id: 'nao-alcoolico', label: '🍵 Ecologia Não Alcoólica' }
+      ];
+
+      const container = document.getElementById('tag-filters');
+      container.innerHTML = tags.map(t => `
+        <button type="button" data-tag="${t.id}" class="tag-chip px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${currentFilterTag === t.id ? 'bg-[#3B6654] text-white border-[#3B6654]' : 'bg-[#FAF8F5] text-[#57504A] border-[#E6E0D6] hover:border-[#3B6654]'}">
+          ${t.label}
+        </button>
+      `).join('');
+
+      container.querySelectorAll('.tag-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilterTag = btn.dataset.tag;
+          renderTagFilters();
+          renderMasterExplorer();
+        });
+      });
+    }
+
+    function getFilteredBeverages() {
+      return masterBeverages.filter(item => {
+        const matchMacro = currentFilterMacro === 'Todos' || item.macroGroup === currentFilterMacro;
+        const matchStatus = currentFilterStatus === 'Todos' || item.statusCat === currentFilterStatus;
+        const matchTag = currentFilterTag === 'all' || item.tags.includes(currentFilterTag);
+        const q = currentSearch.toLowerCase().trim();
+        const matchSearch = !q ||
+          item.num.includes(q) ||
+          item.name.toLowerCase().includes(q) ||
+          item.region.toLowerCase().includes(q) ||
+          item.macroFull.toLowerCase().includes(q) ||
+          item.process.toLowerCase().includes(q) ||
+          item.ontology.toLowerCase().includes(q) ||
+          item.external.toLowerCase().includes(q) ||
+          item.status.toLowerCase().includes(q);
+        return matchMacro && matchStatus && matchTag && matchSearch;
+      });
+    }
+
+    function renderMasterExplorer() {
+      const filtered = getFilteredBeverages();
+      document.getElementById('results-counter').textContent = `Exibindo ${filtered.length} de 27 sistemas`;
+
+      const cardsContainer = document.getElementById('entries-cards-container');
+      const tableContainer = document.getElementById('entries-table-container');
+      const tableBody = document.getElementById('entries-table-body');
+
+      if (currentView === 'cards') {
+        cardsContainer.classList.remove('hidden');
+        tableContainer.classList.add('hidden');
+      } else {
+        cardsContainer.classList.add('hidden');
+        tableContainer.classList.remove('hidden');
+      }
+
+      if (filtered.length === 0) {
+        cardsContainer.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-[#E6E0D6] p-10 text-center text-sm text-[#57504A]">Nenhum sistema corresponde aos filtros aplicados. Clique em <strong>Limpar filtros</strong> para visualizar todos os 27 registros.</div>`;
+        tableBody.innerHTML = `<tr><td colspan="8" class="px-4 py-8 text-center text-sm text-[#57504A]">Nenhum registro encontrado.</td></tr>`;
+        return;
+      }
+
+      cardsContainer.innerHTML = filtered.map(b => `
+        <article onclick="openDossierByNum('${b.num}')" class="cursor-pointer bg-white rounded-2xl border border-[#E6E0D6] p-5 flex flex-col justify-between card-interactive">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-[#9A4E28] text-white">#${b.num}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${getStatusBadgeClass(b.statusCat)}">${b.statusCat === 'Fato Verificável Puro' ? 'Fato Verificável' : b.statusCat === 'Interpretação' ? 'Fato + Interpretação' : 'Fato + Folclore'}</span>
+            </div>
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-[#231F20] leading-snug">${b.name}</h3>
+              <p class="text-xs font-semibold text-[#3B6654] mt-0.5">${b.region}</p>
+            </div>
+            <div class="space-y-2 text-xs text-[#57504A] leading-relaxed">
+              <p><strong class="text-[#231F20]">Bioquímica &amp; Processo:</strong> ${b.process}</p>
+              <p><strong class="text-[#231F20]">Ontologia Local:</strong> ${b.ontology}</p>
+              <p class="p-2.5 rounded-lg bg-[#FAF8F5] border border-[#E6E0D6]"><strong class="text-[#9A4E28]">Pressão Externa:</strong> ${b.external}</p>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-[#E6E0D6] flex items-center justify-between text-[11px] font-semibold text-[#9A4E28]">
+            <span class="truncate max-w-[200px] text-[#57504A]">${b.macroGroup}</span>
+            <span>Abrir dossiê completo →</span>
+          </div>
+        </article>
+      `).join('');
+
+      tableBody.innerHTML = filtered.map(b => `
+        <tr onclick="openDossierByNum('${b.num}')" class="cursor-pointer hover:bg-[#FAF8F5] transition align-top">
+          <td class="px-3 py-3.5 font-bold text-[#9A4E28]">#${b.num}</td>
+          <td class="px-3 py-3.5 font-bold text-[#231F20]">${b.name}</td>
+          <td class="px-3 py-3.5 text-[#3B6654] font-medium">${b.region}</td>
+          <td class="px-3 py-3.5 text-[#57504A]">${b.macroFull}</td>
+          <td class="px-3 py-3.5 text-[#57504A] leading-relaxed">${b.process}</td>
+          <td class="px-3 py-3.5 text-[#57504A] leading-relaxed">${b.ontology}</td>
+          <td class="px-3 py-3.5 text-[#57504A] leading-relaxed">${b.external}</td>
+          <td class="px-3 py-3.5"><span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold ${getStatusBadgeClass(b.statusCat)}">${b.status}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderTransversalSections() {
+      document.getElementById('women-axis-grid').innerHTML = womenTraditions.map(w => `
+        <button type="button" onclick="openDossierByNum('${w.num}')" class="text-left p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6E0D6] hover:border-[#9A4E28] transition">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-xs font-bold text-[#9A4E28]">#${w.num} • ${w.drink}</span>
+            <span class="text-[11px] text-[#57504A]">Ver →</span>
+          </div>
+          <span class="block text-xs font-bold text-[#231F20]">${w.role}</span>
+          <span class="block text-[11px] text-[#57504A] mt-1 leading-relaxed">${w.note}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('third-places-grid').innerHTML = thirdPlacesList.map(tp => `
+        <button type="button" onclick="openDossierByNum('${tp.num}')" class="text-left p-3.5 rounded-xl bg-[#FAF8F5] border border-[#E6E0D6] hover:border-[#3B6654] transition">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-xs font-bold text-[#3B6654]">#${tp.num} • ${tp.region}</span>
+            <span class="text-[11px] text-[#57504A]">Ver →</span>
+          </div>
+          <span class="block text-xs font-bold text-[#231F20]">${tp.space}</span>
+          <span class="block text-[11px] text-[#57504A] mt-1 leading-relaxed">${tp.note}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderEpistemicColumns() {
+      const groups = [
+        {
+          cat: 'Fato Verificável Puro',
+          title: '1. Fatos Verificáveis (16 registros)',
+          badgeClass: 'status-fato',
+          desc: 'Sustentados por bromatologia revisada por pares, marcos legais primários, jurisprudência, registros UNESCO/IPHAN/GI e historiografia documentada.'
+        },
+        {
+          cat: 'Interpretação',
+          title: '2. Fato + Interpretação Analítica (7 registros)',
+          badgeClass: 'status-interp',
+          desc: 'Articulam dados empíricos a leituras etnográficas, diagnósticos de economia política (ex.: "armadilha da patrimonialização") ou dados de consultoria.'
+        },
+        {
+          cat: 'Folclore',
+          title: '3. Fato + Relato / Folclore (4 registros)',
+          badgeClass: 'status-folclore',
+          desc: 'Preservam memórias orais, ritos comunitários ("Yeast Scream", origem do Hulu-Mur em 1860) e crenças terapêuticas sem validação clínica.'
+        }
+      ];
+
+      document.getElementById('epistemic-columns').innerHTML = groups.map(g => {
+        const items = masterBeverages.filter(b => b.statusCat === g.cat);
+        return `
+          <div class="bg-white rounded-2xl border border-[#E6E0D6] p-5 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold ${g.badgeClass}">${items.length} registros</span>
+              <h3 class="text-lg font-bold text-[#231F20]">${g.title}</h3>
+              <p class="text-xs text-[#57504A] leading-relaxed">${g.desc}</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-3 border-t border-[#E6E0D6]">
+              ${items.map(it => `
+                <button type="button" onclick="openDossierByNum('${it.num}')" class="px-2.5 py-1 rounded-md bg-[#FAF8F5] border border-[#E6E0D6] hover:border-[#231F20] text-xs font-semibold text-[#231F20] transition">
+                  #${it.num} ${it.name.split('(')[0].trim()}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDossierByNum(num) {
+      const idx = masterBeverages.findIndex(b => b.num === num);
+      if (idx === -1) return;
+      currentModalIndex = idx;
+      renderModalContent();
+      const modal = document.getElementById('dossier-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDossierModal() {
+      const modal = document.getElementById('dossier-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderModalContent() {
+      const item = masterBeverages[currentModalIndex];
+      document.getElementById('modal-num').textContent = `#${item.num}`;
+      document.getElementById('modal-macro').textContent = item.macroFull;
+      document.getElementById('modal-position').textContent = `Registro ${currentModalIndex + 1} de ${masterBeverages.length}`;
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-[#231F20]">${item.name}</h3>
+              <p class="text-sm font-semibold text-[#3B6654] mt-0.5">${item.region}</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold ${getStatusBadgeClass(item.statusCat)}">${item.status}</span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3.5 text-xs sm:text-sm">
+            <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#E6E0D6]">
+              <span class="block text-xs font-bold uppercase tracking-wider text-[#231F20] mb-1">🔬 Processo de Produção &amp; Perfil Bioquímico</span>
+              <p class="text-[#57504A] leading-relaxed">${item.process}</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#E6F0EC]/50 border border-[#B7D4C7]">
+              <span class="block text-xs font-bold uppercase tracking-wider text-[#3B6654] mb-1">🌍 Ontologia / Perspectiva Local &amp; Papel Social</span>
+              <p class="text-[#231F20] leading-relaxed">${item.ontology}</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#F7EAE2]/60 border border-[#E5C2AE]">
+              <span class="block text-xs font-bold uppercase tracking-wider text-[#9A4E28] mb-1">⚖️ Sistema Externo / Pressão Jurídica, Colonial ou Mercantil</span>
+              <p class="text-[#231F20] leading-relaxed">${item.external}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTensions();
+      initAbvChart();
+      renderSecondaryChart('corpus');
+      renderTagFilters();
+      renderMasterExplorer();
+      renderTransversalSections();
+      renderEpistemicColumns();
+
+      document.getElementById('btn-chart-corpus').addEventListener('click', () => {
+        document.getElementById('btn-chart-corpus').className = 'px-2.5 py-1 rounded-md font-semibold bg-[#231F20] text-white transition';
+        document.getElementById('btn-chart-metrics').className = 'px-2.5 py-1 rounded-md font-semibold text-[#57504A] transition';
+        renderSecondaryChart('corpus');
+      });
+
+      document.getElementById('btn-chart-metrics').addEventListener('click', () => {
+        document.getElementById('btn-chart-metrics').className = 'px-2.5 py-1 rounded-md font-semibold bg-[#231F20] text-white transition';
+        document.getElementById('btn-chart-corpus').className = 'px-2.5 py-1 rounded-md font-semibold text-[#57504A] transition';
+        renderSecondaryChart('metrics');
+      });
+
+      document.getElementById('search-input').addEventListener('input', e => {
+        currentSearch = e.target.value;
+        renderMasterExplorer();
+      });
+
+      document.getElementById('macro-select').addEventListener('change', e => {
+        currentFilterMacro = e.target.value;
+        renderMasterExplorer();
+      });
+
+      document.getElementById('status-select').addEventListener('change', e => {
+        currentFilterStatus = e.target.value;
+        renderMasterExplorer();
+      });
+
+      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+        currentSearch = '';
+        currentFilterMacro = 'Todos';
+        currentFilterStatus = 'Todos';
+        currentFilterTag = 'all';
+        document.getElementById('search-input').value = '';
+        document.getElementById('macro-select').value = 'Todos';
+        document.getElementById('status-select').value = 'Todos';
+        renderTagFilters();
+        renderMasterExplorer();
+      });
+
+      document.getElementById('view-cards-btn').addEventListener('click', () => {
+        currentView = 'cards';
+        document.getElementById('view-cards-btn').className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#231F20] text-white transition';
+        document.getElementById('view-table-btn').className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-[#57504A] hover:text-[#231F20] transition';
+        renderMasterExplorer();
+      });
+
+      document.getElementById('view-table-btn').addEventListener('click', () => {
+        currentView = 'table';
+        document.getElementById('view-table-btn').className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-[#231F20] text-white transition';
+        document.getElementById('view-cards-btn').className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-[#57504A] hover:text-[#231F20] transition';
+        renderMasterExplorer();
+      });
+
+      document.getElementById('modal-close-btn').addEventListener('click', closeDossierModal);
+      document.getElementById('dossier-modal').addEventListener('click', e => {
+        if (e.target.id === 'dossier-modal') closeDossierModal();
+      });
+
+      document.getElementById('modal-prev-btn').addEventListener('click', () => {
+        currentModalIndex = (currentModalIndex - 1 + masterBeverages.length) % masterBeverages.length;
+        renderModalContent();
+      });
+
+      document.getElementById('modal-next-btn').addEventListener('click', () => {
+        currentModalIndex = (currentModalIndex + 1) % masterBeverages.length;
+        renderModalContent();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') closeDossierModal();
+      });
+
+      document.getElementById('mobile-nav-toggle').addEventListener('click', () => {
+        const nav = document.getElementById('top-nav');
+        nav.classList.toggle('hidden');
+        nav.classList.toggle('flex');
+      });
+
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-pill');
+      window.addEventListener('scroll', () => {
+        let activeId = '';
+        sections.forEach(sec => {
+          if (window.scrollY >= sec.offsetTop - 130) {
+            activeId = sec.getAttribute('id');
+          }
+        });
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + activeId) {
+            link.classList.add('active');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

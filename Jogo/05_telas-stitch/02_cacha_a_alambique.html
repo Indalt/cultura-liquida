@@ -1,0 +1,388 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>#02 Cachaça — Alambique vs. Industrial | Saberes Vivos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#3E411D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#555832',
+        'light-on-primary-container': '#CBCE9E',
+        'light-secondary': '#88503A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEB59A',
+        'light-on-secondary-container': '#7A442F',
+        'light-tertiary': '#695E2B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B9AB70',
+        'light-on-tertiary-container': '#493F0F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F3',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FCF9F3',
+        'light-surface-dim': '#DDDAD4',
+        'light-surface-bright': '#FCF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3ED',
+        'light-surface-container': '#F1EDE8',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E5E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#E5E3D5',
+        'light-on-surface-variant': '#47473D',
+        'light-outline': '#78786C',
+        'light-outline-variant': '#C9C7B9',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F4F0EA',
+        'light-inverse-primary': '#C7CA9A',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#C7CA9A',
+        'dark-on-primary': '#303310',
+        'dark-primary-container': '#555832',
+        'dark-on-primary-container': '#CBCE9E',
+        'dark-secondary': '#FEB59A',
+        'dark-on-secondary': '#502411',
+        'dark-secondary-container': '#6C3925',
+        'dark-on-secondary-container': '#EBA48A',
+        'dark-tertiary': '#D5C789',
+        'dark-on-tertiary': '#393002',
+        'dark-tertiary-container': '#B9AB70',
+        'dark-on-tertiary-container': '#493F0F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141310',
+        'dark-on-background': '#E5E2DC',
+        'dark-surface': '#141310',
+        'dark-surface-dim': '#141310',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0E0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2A2A26',
+        'dark-surface-container-highest': '#353531',
+        'dark-on-surface': '#E5E2DC',
+        'dark-surface-variant': '#47473D',
+        'dark-on-surface-variant': '#C9C7B9',
+        'dark-outline': '#929185',
+        'dark-outline-variant': '#47473D',
+        'dark-inverse-surface': '#E5E2DC',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#5E613A',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"DynaPuff"', 'sans-serif'],
+        'headline': ['"DynaPuff"', 'sans-serif'],
+        'title': ['"Varela Round"', 'sans-serif'],
+        'body': ['"Varela Round"', 'sans-serif'],
+        'label': ['"Source Code Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;600&amp;family=Source+Code+Pro:wght@500&amp;family=Varela+Round&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col gap-gutter-lg p-page-margin" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Cabeçalho contextual -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../atlas-home/AtlasHome.html" aria-label="Voltar para Polos" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant shrink-0 hover:bg-light-surface-container-high">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">#02 • POLO I • BRASIL</span>
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface text-balance" data-design-text-token="headline-lg-mobile">Cachaça</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Alambique vs. Industrial • Mbyá-Guarani</p>
+        </div>
+      </div>
+      <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-sm" title="Selo 2: Lente Analítica de Conflito Social">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">balance</span>
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Conflito</span>
+      </div>
+    </header>
+
+    <!-- Palco visual em camadas -->
+    <section aria-label="Cena interativa do ambiente" class="flex flex-col gap-gutter-md">
+      <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-light-surface-container border border-light-outline-variant">
+        <img id="scene-image" src="https://lh3.googleusercontent.com/aida/ALJJyrDi2tqbhFNj0oOz5bjFLXhkrAhu7kG3YsITfv4UaUDb1XDKXWtuEnfX3iY6I_77cA6Se9BWnTJlWIJ5uJP8yXx0z05L60MW70VLuzzF5NHBhHK0OItIsz_BFFpeVtxETWKv6DbUtIUWGviSMBxe63w7Yt0yNI8Izj_JFkoOrQfbgHGOqs7I5xxMUMNfCeaPNPl4UBmjF3cLU_xIRiHymx4Cndg_tedUZDgSOeXtr5JlxEnVFMTnyuIhwnDbEOPBwhw" alt="Engenho rural com alambique de cobre artesanal e dornas de madeira" class="w-full h-full object-cover transition-opacity duration-surface-enter ease-surface-enter">
+        <div id="foreground-layer" class="pointer-events-none absolute inset-0 transition-opacity duration-state-change ease-state-change opacity-100">
+          <svg viewBox="0 0 360 202" class="w-full h-full" aria-hidden="true">
+            <path d="M0,0 C50,16 95,8 140,0 L0,0 Z" fill="#3E411D" fill-opacity="0.28"></path>
+            <path d="M240,0 C285,18 325,10 360,0 L240,0 Z" fill="#88503A" fill-opacity="0.22"></path>
+          </svg>
+        </div>
+        <button id="toggle-layer-btn" type="button" aria-pressed="true" class="absolute bottom-3 right-3 inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">layers</span>
+          <span id="toggle-layer-label" data-design-text-token="label-lg">Camada frontal</span>
+        </button>
+      </div>
+
+      <!-- Seletor dos 3 estados -->
+      <div class="grid grid-cols-3 gap-gutter-sm" role="group" aria-label="Estados do ambiente">
+        <button type="button" data-state="engenho" aria-pressed="true" class="state-pill inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-sm py-gutter-sm font-body text-label-lg transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Engenho</span>
+        </button>
+        <button type="button" data-state="aldeia" aria-pressed="false" class="state-pill inline-flex items-center justify-center rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-sm py-gutter-sm font-body text-label-lg hover:bg-light-surface-container-high">
+          <span data-design-text-token="label-lg">Aldeia Mbyá</span>
+        </button>
+        <button type="button" data-state="galpao" aria-pressed="false" class="state-pill inline-flex items-center justify-center rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-sm py-gutter-sm font-body text-label-lg hover:bg-light-surface-container-high">
+          <span data-design-text-token="label-lg">Galpão</span>
+        </button>
+      </div>
+
+      <!-- Faixa de pictogramas mudos -->
+      <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm" id="active-pictograms" aria-label="Sinais visuais do momento">
+          <span class="w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant inline-flex items-center justify-center text-light-secondary" title="Destilação em cobre">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_fire_department</span>
+          </span>
+          <span class="w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant inline-flex items-center justify-center text-light-primary" title="Fermentação em dornas">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bubble_chart</span>
+          </span>
+        </div>
+        <p id="state-summary" class="font-body text-body-md text-light-on-surface text-right" data-design-text-token="body-md">
+          Alambique de cobre gotejando no engenho rural.
+        </p>
+      </div>
+    </section>
+
+    <!-- Inspetor em abas -->
+    <section class="flex flex-col gap-gutter-md flex-1">
+      <div role="tablist" aria-label="Camadas do sistema Cachaça" class="grid grid-cols-4 gap-gutter-xs rounded-lg bg-light-surface-container p-gutter-xs border border-light-outline-variant">
+        <button role="tab" id="tab-ambiente" aria-selected="true" aria-controls="panel-ambiente" tabindex="0" class="inspector-tab rounded-md bg-light-primary text-light-on-primary py-gutter-sm px-gutter-xs font-body text-label-lg">
+          <span data-design-text-token="label-lg">Ambiente</span>
+        </button>
+        <button role="tab" id="tab-pessoas" aria-selected="false" aria-controls="panel-pessoas" tabindex="-1" class="inspector-tab rounded-md text-light-on-surface-variant py-gutter-sm px-gutter-xs font-body text-label-lg hover:bg-light-surface-container-high">
+          <span data-design-text-token="label-lg">Pessoas</span>
+        </button>
+        <button role="tab" id="tab-utensilios" aria-selected="false" aria-controls="panel-utensilios" tabindex="-1" class="inspector-tab rounded-md text-light-on-surface-variant py-gutter-sm px-gutter-xs font-body text-label-lg hover:bg-light-surface-container-high">
+          <span data-design-text-token="label-lg">Utensílios</span>
+        </button>
+        <button role="tab" id="tab-sinais" aria-selected="false" aria-controls="panel-sinais" tabindex="-1" class="inspector-tab rounded-md text-light-on-surface-variant py-gutter-sm px-gutter-xs font-body text-label-lg hover:bg-light-surface-container-high">
+          <span data-design-text-token="label-lg">Sinais</span>
+        </button>
+      </div>
+
+      <div role="tabpanel" id="panel-ambiente" aria-labelledby="tab-ambiente" tabindex="0" class="inspector-panel flex flex-col gap-gutter-md">
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Camada base limpa</h2>
+            <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">ENGENHO + ALDEIA</span>
+          </header>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Engenho rural tradicional em contraponto com espaço comunitário indígena Mbyá-Guarani e galpão industrial.
+          </p>
+        </article>
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <article class="h-full rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">layers</span>
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Sobrepostos</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Telhado do engenho, vapor e colunas avulsas.</p>
+          </article>
+          <article class="h-full rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">change_circle</span>
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Transição</h3>
+            <p id="panel-env-transition" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Engenho artesanal vivo e patrimonializado.</p>
+          </article>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-pessoas" aria-labelledby="tab-pessoas" tabindex="0" hidden class="inspector-panel flex flex-col gap-gutter-md">
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Mestre(a) alambiqueiro(a)</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Conduz a fermentação em dornas, o corte de cabeça/coração/cauda e a partilha no engenho.</p>
+        </article>
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <article class="h-full rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Moagem rural</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Trabalhadores na colheita e moenda de cana.</p>
+          </article>
+          <article class="h-full rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Microbiologista</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Padronização industrial de cepa única.</p>
+          </article>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-utensilios" aria-labelledby="tab-utensilios" tabindex="0" hidden class="inspector-panel flex flex-col gap-gutter-md">
+        <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkrW87FHpg36J3KSx9Nb7wse9VVP9eEe64c5qsheHldlNsinCNy8EgPuYq-CO8_oqH0p-SFpZCaiFtT0WAUEI2oc_Dz9bjy4Z0BEdHAECDk2mDLRYyMl_9vPyJcXjGfr3Z55S-_7HLsuP7P6NtTm7cYaAbt32E5nUm1rtJD7bb3AkNn9ZQeQHBXp9t7M-sILzHniUfj9tyzCS0S5dENPYSL4SM2G-wJt1mtaFYheK1OtiwRiHiTk-y07PxHR471Ifv_g" alt="Alambique de cobre artesanal e cana" class="w-20 h-20 rounded-lg object-cover shrink-0 bg-light-surface-container">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Cobre vs. Fardos</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Cana → moenda → dornas → alambique vs. garrafas industriais.</p>
+          </div>
+        </article>
+      </div>
+
+      <div role="tabpanel" id="panel-sinais" aria-labelledby="tab-sinais" tabindex="0" hidden class="inspector-panel flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" data-signal="Calor e destilação artesanal em alambique de cobre." class="signal-btn h-14 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center" aria-label="Destilação">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">local_fire_department</span>
+          </button>
+          <button type="button" data-signal="Cepa única e padronização industrial de massa." class="signal-btn h-14 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant flex items-center justify-center" aria-label="Industrial">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">science</span>
+          </button>
+          <button type="button" data-signal="Ruptura da rede de parentesco e consumo isolado." class="signal-btn h-14 rounded-lg bg-light-surface-container text-light-error border border-light-outline-variant flex items-center justify-center" aria-label="Ruptura social">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">warning</span>
+          </button>
+        </div>
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+          <p id="signal-caption" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Calor e destilação artesanal em alambique de cobre.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script data-stitch-original-script="f986466229c1d373===../../images/cachaca_scene_engenho.jpg|||67dc684637688c2c===../../images/cauim_scene_cotidiano.jpg|||f4e2af592b02025c===../../images/cachaca_scene_galpao.jpg">
+    (function () {
+      const states = {
+        engenho: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDi2tqbhFNj0oOz5bjFLXhkrAhu7kG3YsITfv4UaUDb1XDKXWtuEnfX3iY6I_77cA6Se9BWnTJlWIJ5uJP8yXx0z05L60MW70VLuzzF5NHBhHK0OItIsz_BFFpeVtxETWKv6DbUtIUWGviSMBxe63w7Yt0yNI8Izj_JFkoOrQfbgHGOqs7I5xxMUMNfCeaPNPl4UBmjF3cLU_xIRiHymx4Cndg_tedUZDgSOeXtr5JlxEnVFMTnyuIhwnDbEOPBwhw',
+          alt: 'Engenho rural com alambique de cobre artesanal',
+          summary: 'Alambique de cobre gotejando no engenho rural.',
+          transition: 'Engenho artesanal vivo e patrimonializado.'
+        },
+        aldeia: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBMNP1_vqxnaIGuj81-g8Sdj0XCPhp2RGdkvb3aRaoLd030Hoo0vbtbLmcqw2x9CRUHyZTEXRu0XQJ_BHUoOKkF4shAz1lf9O8CX-bZwoo6rVgyyd5YIpUC1ONJlxOD9UTXgDs1LsGooARb4wG8bGz2yZYoRzZwv6zUr9hnP66GV0qYXmZWgkeVqcolOJbwkgIlAep0MFBmTE3Yizt5WgAeSxWo5Kg0QfbSeHgYqXedSKFg8bMaHiUjtMvKU4RLph8',
+          alt: 'Espaço comunitário indígena Mbyá-Guarani',
+          summary: 'Contraponto comunitário na aldeia Mbyá-Guarani.',
+          transition: 'Roda de parentesco contrastada com bebida industrial.'
+        },
+        galpao: {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDcKzfiq0uIjZsLWNDDLRuu3HfyYWqoLqbR0Agf5E1pNw6bd0ujFHFTxoRXjQjoMblTqXlo-cD3z0-CLErI7fxzP7yvK-Cn0Ukhvu7uZ-jwPtzJ0o6iWRbh6WWr2KDUz5-HADyWXkJgIsrZium9e8wrVzwM42NXwKop4Xi0oOg3LXwnlyqDdHOkA6QIX9qNy2X7iX5ilLk6uvjGltsHYZHQXc12QtLaZxBY5I6AJBWEoEPQyH0R3NpA-ZJXIeI3bg',
+          alt: 'Galpão industrial com fardos padronizados',
+          summary: 'Fardos industriais padronizados e consumo isolado.',
+          transition: 'Galpão massificado fora da rede comunitária.'
+        }
+      };
+
+      const sceneImg = document.getElementById('scene-image');
+      const stateSummary = document.getElementById('state-summary');
+      const panelEnvTransition = document.getElementById('panel-env-transition');
+      const statePills = document.querySelectorAll('.state-pill');
+
+      statePills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          const data = states[pill.getAttribute('data-state')];
+          if (!data) return;
+          sceneImg.src = data.img;
+          sceneImg.alt = data.alt;
+          stateSummary.textContent = data.summary;
+          panelEnvTransition.textContent = data.transition;
+          statePills.forEach(function (p) {
+            const active = p === pill;
+            p.setAttribute('aria-pressed', active ? 'true' : 'false');
+            p.className = active
+              ? 'state-pill inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-sm py-gutter-sm font-body text-label-lg transition-colors duration-state-change ease-state-change'
+              : 'state-pill inline-flex items-center justify-center rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant px-gutter-sm py-gutter-sm font-body text-label-lg hover:bg-light-surface-container-high';
+          });
+        });
+      });
+
+      const toggleLayerBtn = document.getElementById('toggle-layer-btn');
+      const foregroundLayer = document.getElementById('foreground-layer');
+      const toggleLayerLabel = document.getElementById('toggle-layer-label');
+      toggleLayerBtn.addEventListener('click', function () {
+        const visible = toggleLayerBtn.getAttribute('aria-pressed') === 'true';
+        toggleLayerBtn.setAttribute('aria-pressed', visible ? 'false' : 'true');
+        foregroundLayer.style.opacity = visible ? '0' : '1';
+        toggleLayerLabel.textContent = visible ? 'Só fundo limpo' : 'Camada frontal';
+      });
+
+      const tabs = document.querySelectorAll('.inspector-tab');
+      const panels = document.querySelectorAll('.inspector-panel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const targetId = tab.getAttribute('aria-controls');
+          tabs.forEach(function (t) {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.setAttribute('tabindex', active ? '0' : '-1');
+            t.className = active
+              ? 'inspector-tab rounded-md bg-light-primary text-light-on-primary py-gutter-sm px-gutter-xs font-body text-label-lg'
+              : 'inspector-tab rounded-md text-light-on-surface-variant py-gutter-sm px-gutter-xs font-body text-label-lg hover:bg-light-surface-container-high';
+          });
+          panels.forEach(function (p) {
+            if (p.id === targetId) p.removeAttribute('hidden');
+            else p.setAttribute('hidden', '');
+          });
+        });
+      });
+
+      const signalBtns = document.querySelectorAll('.signal-btn');
+      const signalCaption = document.getElementById('signal-caption');
+      signalBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          signalCaption.textContent = btn.getAttribute('data-signal');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
