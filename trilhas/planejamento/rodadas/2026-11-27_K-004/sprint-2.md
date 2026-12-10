@@ -1,6 +1,6 @@
 # Sprint 2 do K-004: a coleta verificada
 
-**Preparado em 10/12/2026** pelo Claude Code (Opus 5.5, esforço médio), a pedido de Vicente ("sim, preparar mas não executar ainda"), só por leitura, sem agentes e sem mudar nada no sistema. **Estado: preparado, à espera da aprovação de Vicente. Nada executa antes dela** (o plano aprovado não autoriza executar; cada prompt da seção 10 abre só com o pedido dele). Nada aqui é decisão nova: o que muda regra entra no O1, só com a confirmação dele (`registrar-decisao`).
+**Preparado em 10/12/2026** pelo Claude Code (Opus 5.5, esforço médio), a pedido de Vicente ("sim, preparar mas não executar ainda"), só por leitura, sem agentes e sem mudar nada no sistema. **Estado: aprovado por Vicente em 10/12 ("aprovo"); o prazo depende do tamanho em tokens (seção 7). Cada prompt da seção 10 abre só com o pedido dele** (o plano aprovado não autoriza executar; cada prompt da seção 10 abre só com o pedido dele). Nada aqui é decisão nova: o que muda regra entra no O1, só com a confirmação dele (`registrar-decisao`).
 
 **De onde vem:** a D-062, item 2 ("primeiro se resolve o que impede a coleta verificada, a organização e os planos de aula; o resto vira sprints e módulos, programados de uma vez, Bloco 8") e item 6 (o [ABERTO] da D-058 "só se decide depois do sprint em curso e da auditoria"). O Sprint 1 e a auditoria fecharam em 10/12 (`sprint-1.md`, seção 8, commits `8441622` e `26c1dce`).
 
@@ -86,7 +86,7 @@
 
 ## 7. Em aberto para Vicente (antes de executar)
 - **Prazo:** o sprint tem prazo (D-062); nenhum foi dito. Sem prazo, segue até o pronto.
-- **A aprovação deste preparo.**
+- **Aprovação:** dada em 10/12 ("aprovo. depende do tamanho em tokens").
 
 ## 8. Leituras e troca (a preencher)
 *(O1: as duas leituras do Claude Code, o contraponto da Antigravity e a deliberação de Vicente; depois, a auditoria, no formato do `sprint-1.md`, seção 8.)*

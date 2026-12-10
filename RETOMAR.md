@@ -2,7 +2,7 @@
 
 **Bastão (D-060, 10/12/2026, Claude Code, Sprint 2 preparado):** cartões em `Fazendo`: **K-121** e **K-004**.
 - **Feito (Claude Code em Opus 5.5, médio; sem agentes, só leitura):** `trilhas/planejamento/rodadas/2026-11-27_K-004/sprint-2.md`, a coleta verificada (D-062, item 2): O1 o [ABERTO] da D-058 decidido; O2 a fila pronta para liberar a leitura; O3 a leitura das 2.544 Entradas em bruto na rotina do Claude (o avaliador propõe, o auditor relê, o portão decide; D-056, nos tetos da D-050). Backlog isolado na seção 5; prompts na seção 10.
-- **Estado:** preparado, **não executar**: Vicente pediu só o preparo (10/12). Em aberto com ele: a aprovação e o prazo (seção 7).
+- **Estado:** aprovado por Vicente (10/12, "aprovo"); o prazo depende do tamanho em tokens. Ele pediu a D-058 em linguagem simples antes do Prompt 1.
 - **Próximo:** com o pedido de Vicente, o Prompt 1 do `sprint-2.md` (Claude Code, Opus 5.5, médio). A leitura das aulas do K-121 segue com ele.
 
 **Bastão (D-060, 10/12/2026, Claude Code, resposta à Volta 1 da auditoria — Prompt 5):** cartões em `Fazendo`: **K-121** e **K-004**.
