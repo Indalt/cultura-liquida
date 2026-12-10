@@ -42,7 +42,7 @@ PERMITIDOS = {
     # e escopo de pacote npm ("@anthropic"); não são perfis de pessoas:
     "@v1", "@beta", "@claude", "@anthropic",
     # regras de CSS nas páginas HTML (o mockup do jogo em Jogo/, 10/12); são sintaxe, não perfis:
-    "@media", "@keyframes", "@import", "@font-face", "@supports", "@layer", "@page", "@charset",
+    "@media", "@keyframes", "@import", "@font", "@supports", "@layer", "@page", "@charset",
     "@tailwind", "@apply",
 }
 
