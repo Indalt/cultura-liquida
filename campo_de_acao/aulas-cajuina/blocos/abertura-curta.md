@@ -5,7 +5,7 @@
 **O que precisa ser dito**
 - Esta abertura é rápida e serve para despertar a curiosidade da turma sobre a cajuína.
 - Hoje vamos olhar a bebida de quatro lados e aprender como se sabe o que se diz dela.
-- O programa completo vem logo em seguida, no panorama.
+- Logo em seguida, o panorama faz um passeio pelos quatro lados da bebida.
 
 **Como conduzir**
 - *A pergunta à turma.* Pergunte: "Alguém aqui já viu fazer, já provou ou já ouviu falar de cajuína?" Anote duas ou três respostas, sem corrigir. Provar a bebida é escolha do educador.

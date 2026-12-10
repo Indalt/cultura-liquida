@@ -271,7 +271,7 @@ Digite aqui:
 - **Versão da ficha:** ficha da cajuína de 30/10/2026 (versão do piloto)
 - **Nível:** rascunho de aula: fontes reunidas e lidas, sem revisão de especialista; nenhuma norma de duração de aula foi aberta (não conferido)
 - **Faltas:** ver "O que as fontes ainda não dizem"
-- **Data:** 2026-11-28
-- **Como citar:** Programa de aulas sobre a cajuína (rascunho de 28/11/2026, não publicado), para uso de Vicente e das turmas; cite as fontes listadas nas referências de cada aula.
+- **Data:** 2026-12-10
+- **Como citar:** Programa de aulas sobre a cajuína (rascunho de 10/12/2026, não publicado), para uso de Vicente e das turmas; cite as fontes listadas nas referências de cada aula.
 - **Aviso:** não é orientação jurídica nem sanitária.
 - **Montado por:** scripts/montar_programa.py (montar-programa-0.2)
