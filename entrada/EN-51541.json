@@ -3,7 +3,8 @@
   "canal": "monitoramento e escavação",
   "ambiente": "AM-0022",
   "recortes": [
-    "RC-50013"
+    "RC-50013",
+    "RC-50030"
   ],
   "data_entrada": "2026-11-13",
   "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/SBZ-1_8d2f732a44f4ed03c5710c5e00b329f9",

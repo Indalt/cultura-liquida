@@ -1,0 +1,37 @@
+{
+  "id": "EN-52169",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://repository.ufrpe.br/handle/123456789/6367",
+  "identificador": "AM-0022:repository.ufrpe.br/handle/123456789/6367",
+  "titulo": "Osteossíntese de ulna em potra – Relato de caso",
+  "ano": "2023",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'cajú' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…de 2023, realizadas no Hospital de Cavalos de Paudalho/PE, sob supervisão da Médica Veterinária Fernanda Mafra Cajú, em Clínica Médica e Cirúrgica de Equinos, totalizando 420 horas de estágio. Durante esse período foi acompanhado um…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

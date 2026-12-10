@@ -1,0 +1,37 @@
+{
+  "id": "EN-52094",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UFS-13_62c872f1d0afbd03ef3c9799c6112237",
+  "identificador": "AM-0022:UFS-13_62c872f1d0afbd03ef3c9799c6112237",
+  "titulo": "CAJUCULTURA CEARENSE: A PRODUÇÃO FAMILIAR EM BEBERIBE - CE (CEARENSES CASHEW CULTURE: THE FAMILY PRODUCTION IN BEBERIBE - CE)",
+  "ano": "2018",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…e ocupa o segundo lugar em exportações, além de proporcionar ao estado o posto de maior produtor de castanha-de-caju do país, responsável por aproximadamente 50% de toda produção nacional. Diante do exposto, o artigo objetiva…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

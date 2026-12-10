@@ -1,0 +1,37 @@
+{
+  "id": "EN-52084",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UFG-34_4b87563d80b219eb282a752ff3ee9d07",
+  "identificador": "AM-0022:UFG-34_4b87563d80b219eb282a752ff3ee9d07",
+  "titulo": "APLICAÇÃO DE BIOFERTILIZANTE E HÚMUS DE MINHOCA EM PLANTAS DE CAJUEIRO - DOI: 10.5216/teri.v4i2.35234",
+  "ano": "2014",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "O caju é uma planta de origem nordestina, onde é fonte de renda para diversos agricultores. Neste sentido, objetivou-se com…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

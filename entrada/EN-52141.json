@@ -1,0 +1,37 @@
+{
+  "id": "EN-52141",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/SOBENFE-1_5dcfcf62766c65d0cd270a6721d6f967",
+  "identificador": "AM-0022:SOBENFE-1_5dcfcf62766c65d0cd270a6721d6f967",
+  "titulo": "EQUIPAMENTOS DE PROTEÇÃO INDIVIDUAL E EXPOSIÇÃO OCUPACIONAL SOLAR DIANTE DA SAÚDE DO TRABALHADOR DA CAJUCULTURA",
+  "ano": "2021",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…de proteção individual e a exposição solar entre trabalhadores que atuam no beneficiamento da castanha de caju e seus derivados. Método: Trata-se de uma pesquisa transversal, quantitativa, epidemiológica, realizada no município…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

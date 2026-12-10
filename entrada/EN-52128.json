@@ -1,0 +1,37 @@
+{
+  "id": "EN-52128",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UFLA-3_bee5811900384edbd7a16b00a2cf08cc",
+  "identificador": "AM-0022:UFLA-3_bee5811900384edbd7a16b00a2cf08cc",
+  "titulo": "PRODUCTION AND PRICE EVOLUTION OF THE MAIN EXTRACTIVE NON TIMBER FOREST PRODUCTS IN BRAZIL",
+  "ano": "2015",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…and amount marketed in the period from 1982 to 2005. The evolution of the market for babaçu, hevea, castanha de caju, cumaru, buriti was characterized by a displacement of the demand curve to the left side. For the palmito,…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

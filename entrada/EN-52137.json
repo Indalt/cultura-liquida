@@ -1,0 +1,37 @@
+{
+  "id": "EN-52137",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "http://hdl.handle.net/10437/8670",
+  "identificador": "hdl:10437/8670",
+  "titulo": "Sistema Permanente de Avaliação da Educação Básica do Ceará (SPAECE): uma análise de sua contribuição, enquanto política pública, para as escolas estaduais de ensino médio da CREDE 3 -Acaraú",
+  "ano": "2017",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…de aplicação de questionários e entrevistas semiestruturadas, ambos realizados nas Escolas Estaduais de Ensino Médio Caju, no município de Jijoca de Jericoacoara; e Escola Estadual de Ensino Médio Carnaúba, no município de Morrinhos,…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

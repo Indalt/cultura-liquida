@@ -1,0 +1,37 @@
+{
+  "id": "EN-52088",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "http://hdl.handle.net/10362/23800",
+  "identificador": "hdl:10362/23800",
+  "titulo": "Desenvolvimento de técnicas de pastelaria para a produção de produtos isentos de leite, ovos e glúten",
+  "ano": "2017",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…gateau com aquafaba e gelano, macarons com aquafaba e gelano, “queijo mozarela” com agar, “queijo” de castanha de caju com agar, queijo de castanhas de caju para barrar, pão de queijo com e sem adição de agar e massa folhada com goma…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

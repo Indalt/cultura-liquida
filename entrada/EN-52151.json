@@ -1,0 +1,37 @@
+{
+  "id": "EN-52151",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UNIFEI_fafa296c09b107461169fb550f2dc228",
+  "identificador": "AM-0022:UNIFEI_fafa296c09b107461169fb550f2dc228",
+  "titulo": "Analysis of the physical and chemical aspects of frozen pulp of native fruit from the cerrado",
+  "ano": "2023",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…measure and evaluate pH values of frozen fruit pulps from cerrado region of Brazil, such as açaí, bacuri, cupuaçu, caju, cajá, graviola, murici and tamarindo, through a quantitative experimental research, evaluated with selected water…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

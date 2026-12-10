@@ -1,0 +1,37 @@
+{
+  "id": "EN-52136",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/ITAL-1_291a9105253fb68ea5e386bb465fd08a",
+  "identificador": "AM-0022:ITAL-1_291a9105253fb68ea5e386bb465fd08a",
+  "titulo": "Estudo da estabilidade de polpas de frutas tropicais mistas congeladas utilizadas na formulação de bebidas",
+  "ano": "2017",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…365 dias, a partir de sucos tropicais mistos: F1 - suco tropical misto de acerola (10%), abacaxi (20%), açaí (5%), caju (5%), cajá (5%), camu-camu (5%), água (43,1%) e açúcar (6,9%) e F2 - suco tropical misto de acerola (10%), abacaxi…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

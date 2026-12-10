@@ -3,7 +3,8 @@
   "canal": "monitoramento e escavação",
   "ambiente": "AM-0022",
   "recortes": [
-    "RC-50017"
+    "RC-50017",
+    "RC-50030"
   ],
   "data_entrada": "2026-12-03",
   "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/SLMC-1_47379d0e2bd7fc33690a756edfd391d3",

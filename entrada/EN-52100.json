@@ -1,0 +1,37 @@
+{
+  "id": "EN-52100",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UNICETO-1_912889ea9d8a428111183c77de8e3073",
+  "identificador": "AM-0022:UNICETO-1_912889ea9d8a428111183c77de8e3073",
+  "titulo": "Avaliação de diferentes métodos de preservação de culturas fúngicasEvaluation of different methods for preservation of fungal cultures",
+  "ano": "2015",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…periódica foi de seis dias, sem diferença do tempo de colonização entre os métodos. A linhagem de Pleurotus sajor-caju e as linhagens de P. ostreatus colonizaram o meio em sete dias de incubação em todos os métodos, exceto em sílica…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

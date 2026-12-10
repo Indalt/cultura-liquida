@@ -1,0 +1,37 @@
+{
+  "id": "EN-52122",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "http://www.alice.cnptia.embrapa.br/alice/handle/doc/971123",
+  "identificador": "AM-0022:alice.cnptia.embrapa.br/handle/doc/971123",
+  "titulo": "Transferência de tecnologia agrícola: relato de algumas experiências da Empresa Brasileira de Pesquisa Agropecuária (Embrapa) com parceria público-privada.",
+  "ano": "2013",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…originada do programa de incubação da Embrapa para desenvolver e transferir uma tecnologia de corante natural usando caju. As conclusões indicam que parcerias público-privadas potencializam a transferência de tecnologia, geram economia de…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "EN-52146",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UNIFEI_7a6404d434b76dfb7c89103c238a11be",
+  "identificador": "AM-0022:UNIFEI_7a6404d434b76dfb7c89103c238a11be",
+  "titulo": "Characterization of edible mushroom production: a case study in the region of Londrina, Paraná",
+  "ano": "2020",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…bisporus or bitorquis), shiitake (Lentinula edodes), shimeji (Pleurotus ostreatus) and hiratake (Pleurotus sajor caju). Brazilian mushroom production is not able to attend the demand, and it is necessary to import the product from…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

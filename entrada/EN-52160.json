@@ -1,0 +1,37 @@
+{
+  "id": "EN-52160",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/INDEP-6_f1fd93fa388bf831003b113a67408cc9",
+  "identificador": "AM-0022:INDEP-6_f1fd93fa388bf831003b113a67408cc9",
+  "titulo": "A educação ambiental crítica como expressão político-pedagógica da racionalidade ambiental no contexto da pesca artesanal em comunidades tradicionais da Amazônia Marajoara",
+  "ano": "2026",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…socioambiental em comunidades tradicionais da Amazônia Marajoara, tomando como referência empírica as comunidades do Caju-Una e do Céu, localizadas no município de Soure, Ilha do Marajó (PA). O estudo constitui-se como continuidade de…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

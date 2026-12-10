@@ -3,7 +3,8 @@
   "canal": "monitoramento e escavação",
   "ambiente": "AM-0022",
   "recortes": [
-    "RC-50013"
+    "RC-50013",
+    "RC-50030"
   ],
   "data_entrada": "2026-12-04",
   "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UFMG-8_6892d52b6348590ee4fa9e089230cda8",

@@ -1,0 +1,37 @@
+{
+  "id": "EN-52082",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/IFRN-3_480b03f7d9b23e4a7dc116c00d965a2c",
+  "identificador": "AM-0022:IFRN-3_480b03f7d9b23e4a7dc116c00d965a2c",
+  "titulo": "FOLATE DETERMINATION IN CASHEW APPLE JUICE METHOD DEVELOPMENT AND VALIDATION",
+  "ano": "2012",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…detecção de ultravioleta (UV) é apresentado como uma ferramenta analítica, para a determinação de folatos em suco de caju. A ingestão de folatos é recomendada para mulheres grávidas, que necessitam de um maior consumo desta vitamina, para…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

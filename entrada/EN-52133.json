@@ -1,0 +1,37 @@
+{
+  "id": "EN-52133",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UEMS_586c514a564a971795e996f9872a8f6f",
+  "identificador": "AM-0022:UEMS_586c514a564a971795e996f9872a8f6f",
+  "titulo": "ESPÉCIES DE Partamona SCHWARZ, 1939 (HYMENOPTERA: APIDAE: MELIPONINAE) EM FRAGMENTO DE CERRADO NO MUNICÍPIO DE CASSILÂNDIA, MS, BRASIL",
+  "ano": "2015",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…de P. nhambiquara. Os dois ninhos de P. combinata estavam associados com cupinzeiros epígeos, em uma árvore de caju e em uma árvore de paineira.",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

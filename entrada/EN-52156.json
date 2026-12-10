@@ -1,0 +1,37 @@
+{
+  "id": "EN-52156",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/SLMC-1_550a45802bf30bdc12d33e80e02ef14b",
+  "identificador": "AM-0022:SLMC-1_550a45802bf30bdc12d33e80e02ef14b",
+  "titulo": "Gastronomia brasileira : da tradição à cozinha de fusão",
+  "ano": "2023",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…como prato principal; cocada de forno com sorbet de cajá. tapioca brûlée com manta de hibisco e tarte tatin de caju para a sobremesa; caipirinha de maracujá com pimenta dedo-de-moça. banzeiro e cacauaçu à Le Cordon Bleu para…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

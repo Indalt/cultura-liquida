@@ -1,0 +1,37 @@
+{
+  "id": "EN-52047",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UEL-11_e28059ccd3923375921c29a5852c8d4e",
+  "identificador": "AM-0022:UEL-11_e28059ccd3923375921c29a5852c8d4e",
+  "titulo": "Comparação da aceitabilidade de néctares mistos de frutas tropicais por teste de médias e análise estatística multivariada",
+  "ano": "2013",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…e bem aceita pelos consumidores. Este trabalho teve como objetivo desenvolver néctares mistos de frutas tropicais (caju, manga e acerola) e comparar os dados de aceitabilidade por teste de média e análises estatísticas multivariadas de…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

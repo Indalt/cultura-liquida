@@ -1,0 +1,37 @@
+{
+  "id": "EN-52078",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UECE-0_c5c0ea42ba3dc2f6259f1401c9faf0ac",
+  "identificador": "AM-0022:UECE-0_c5c0ea42ba3dc2f6259f1401c9faf0ac",
+  "titulo": "DETERMINAÇÃO QUANTITATIVA DO ÁCIDO ASCÓRBICO (VITAMINA C) E CAPACIDADE ANTIOXIDANTE EM POLPAS DE FRUTAS COMERCIALIZADAS NO MUNICÍPIO DE ITAITINGA - CE",
+  "ano": "2018",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…adequados, estando disponíveis em supermercados com uma grande variedade de sabores. Frutas como abacaxi, acerola, caju e goiaba são bastante utilizadas na fabricação de polpas, além de também serem fontes de compostos bioquímicos…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

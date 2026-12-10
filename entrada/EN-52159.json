@@ -1,0 +1,37 @@
+{
+  "id": "EN-52159",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "http://dspace.sti.ufcg.edu.br:8080/jspui/handle/riufcg/24893",
+  "identificador": "AM-0022:dspace.sti.ufcg.edu.br/handle/riufcg/24893",
+  "titulo": "Avaliação de compostos antioxidantes e flavonóides totais de diferentes formulações de paçocas acrescidas de farinha de ora-pro-nóbis (Pereskia aculeata miller).",
+  "ano": "2021",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…na Farinha de Ora-Pro-Nóbis e em quatro diferentes formulações de Paçocas de Amendoim e Paçocas de Castanha de Caju acrescidas ou não de farinha de Ora- Pro-Nóbis (Pereskia aculeata Miller): Paçoca à base de Amendoim (PA), Paçoca à…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

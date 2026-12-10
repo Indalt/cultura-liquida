@@ -83,3 +83,7 @@
 {"data": "2026-12-06", "entrada": "EN-0085", "url": "https://bdtd.ibict.br/vufind/Record/UECE-0_eeecd39a399fc666ffbf5a531d62fd74", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
 {"data": "2026-12-08", "entrada": "EN-0656", "url": "http://hdl.handle.net/11612/6789", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
 {"data": "2026-12-08", "entrada": "EN-0666", "url": "http://repositorio.ital.sp.gov.br/jspui/handle/123456789/519", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-09", "entrada": "EN-51056", "url": "https://app.uff.br/riuff/handle/1/7320", "detalhe": "BadStatusLine: \n", "versao": "links-0.1"}
+{"data": "2026-12-09", "entrada": "EN-51057", "url": "https://app.uff.br/riuff/handle/1/4504", "detalhe": "BadStatusLine: \n", "versao": "links-0.1"}
+{"data": "2026-12-09", "entrada": "EN-51064", "url": "https://doi.org/10.11606/D.11.2019.tde-20191218-144612", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-09", "entrada": "EN-51066", "url": "https://doi.org/10.11606/D.46.2017.tde-21062017-143454", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}

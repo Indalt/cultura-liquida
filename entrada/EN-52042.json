@@ -1,0 +1,38 @@
+{
+  "id": "EN-52042",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50025",
+    "RC-50029"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "http://www.repositorio.ufc.br/handle/riufc/67441",
+  "identificador": "AM-0022:repositorio.ufc.br/handle/riufc/67441",
+  "titulo": "Olhares sobre Santana do Acaraú",
+  "ano": "2002",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…capacidade produtiva, comprometendo, inclusive sua vocação para produtos agricolas como a , o algodão, a carnaúba, o caju, a criação de gado, de ovelhas, de cabras. Não bastasse essa série de contratempos, o município se ressente de…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

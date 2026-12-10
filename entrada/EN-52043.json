@@ -1,0 +1,37 @@
+{
+  "id": "EN-52043",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "http://www.alice.cnptia.embrapa.br/alice/handle/doc/1036096",
+  "identificador": "AM-0022:alice.cnptia.embrapa.br/handle/doc/1036096",
+  "titulo": "Celulose bacteriana obtida por diferentes fontes agroindustriais.",
+  "ano": "2015",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…de celulose bacteriana (CB) obtidas por cultivo de Gluconacetobacter hansenii ATCC 23769 utilizando suco de caju, extrato de algaroba e líquido de sisal como fontes alternativas. As películas obtidas não diferiram do meio padrão…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

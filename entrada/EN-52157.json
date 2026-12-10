@@ -1,0 +1,37 @@
+{
+  "id": "EN-52157",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/ABRASCO-2_58948da7d530bf7c82f07a7d40909807",
+  "identificador": "AM-0022:ABRASCO-2_58948da7d530bf7c82f07a7d40909807",
+  "titulo": "O Lazareto da Jurujuba na imprensa do Rio de Janeiro oitocentista: “logar mais proprio para estender redes de pescarias que para fundar-se um tal estabelecimento”",
+  "ano": "2022",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…presidente da Junta de Higiene Pública, um lazareto para cerca de 30 enfermos em uma casa alugada na península do Caju, no Saco da Jurujuba, em Niterói, na província do Rio de Janeiro, e então denominado Lazareto da Jurujuba. Buscamos…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "EN-52113",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/SBMAC-1_d80776141f840d5291dff849b8d87174",
+  "identificador": "AM-0022:SBMAC-1_d80776141f840d5291dff849b8d87174",
+  "titulo": "Avaliação da rotina inversa R2W na estimação de parâmetros de transferência de massa no processo de adsorção de glicose e frutose",
+  "ano": "2012",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…de transferência de massa envolvidos na cromatografia da separação da glicose e frutose a partir do suco de caju. O R2W é um método estocástico simples, que analisa a função custo a partir de estimativas aleatórias pertencentes a…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

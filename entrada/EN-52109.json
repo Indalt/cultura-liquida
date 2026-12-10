@@ -1,0 +1,37 @@
+{
+  "id": "EN-52109",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UFMG-14_529565d5d6f0bfc1d579c3f36c770943",
+  "identificador": "AM-0022:UFMG-14_529565d5d6f0bfc1d579c3f36c770943",
+  "titulo": "Introdução e aclimatação de seringueiras brasileiras na África colonial",
+  "ano": "2019",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…América Latina, Ásia e África foram recorrentes, ao menos, a partir do século XV. Alguns gêneros como a melancia, o caju e a banana transitaram nestes quadros. Com a ascensão de uma economia borracheira, no segundo quartel do século XIX,…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

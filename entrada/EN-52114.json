@@ -1,0 +1,37 @@
+{
+  "id": "EN-52114",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://repositorio.uepb.edu.br/handle/123456789/35248",
+  "identificador": "AM-0022:repositorio.uepb.edu.br/handle/123456789/35248",
+  "titulo": "Plantas medicinais para o controle da pinta-preta (Alternaria solani) em tomateiro orgânico",
+  "ano": "2016",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…do trabalho foi avaliar o efeito de extratos vegetais de melão-de-São-Caetano, goiabeira, manjericão e castanha-de-caju na inibição micelial de Alternaria solani e o efeito de extratos vegetais no manejo da doença no campo. Para tanto,…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

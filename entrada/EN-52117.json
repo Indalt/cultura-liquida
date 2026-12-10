@@ -1,0 +1,37 @@
+{
+  "id": "EN-52117",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UTFPR-3_a16f04ab8dab228eb28991aae8ba2723",
+  "identificador": "AM-0022:UTFPR-3_a16f04ab8dab228eb28991aae8ba2723",
+  "titulo": "QUALIDADE MICROBIOLÓGICA DE SUCOS IN NATURA COMERCIALIZADOS NA CIDADE DE JUAZEIRO DO NORTE-CE",
+  "ano": "2012",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…foi avaliar a qualidade higiênico-sanitária e microbiológica de sucos in natura sabores manga, acerola, goiaba e caju comercializados por vendedores ambulantes nas vias públicas da cidade de Juazeiro do Norte-CE. No segundo semestre…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "EN-52124",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50027"
+  ],
+  "data_entrada": "2026-12-09",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/RLAM-1_58e5e20ad814d26aefeae6bd223818a6",
+  "identificador": "AM-0022:RLAM-1_58e5e20ad814d26aefeae6bd223818a6",
+  "titulo": "Inibidores de corrosão naturais - Proposta de obtenção de produtos ecologicos de baixo custo a partir de resíduos industriais",
+  "ano": "2017",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…Labcorr/COPPE/UFRJ. Os extratos analisados foram casca de laranja, casca de manga, casca de maracujá, casca de caju, semente de mamão e bagaço de uva. Os extratos foram obtidos por três metodologias diferentes de extração: extração…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-09",
+    "execucao": "EX-50068",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}
