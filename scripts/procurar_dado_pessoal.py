@@ -41,6 +41,9 @@ PERMITIDOS = {
     # versão de uma ação do GitHub ("@v1", "@beta"), menção ao bot da ação ("@claude")
     # e escopo de pacote npm ("@anthropic"); não são perfis de pessoas:
     "@v1", "@beta", "@claude", "@anthropic",
+    # regras de CSS nas páginas HTML (o mockup do jogo em Jogo/, 10/12); são sintaxe, não perfis:
+    "@media", "@keyframes", "@import", "@font-face", "@supports", "@layer", "@page", "@charset",
+    "@tailwind", "@apply",
 }
 
 # Páginas institucionais das plataformas (termos, políticas, documentação), não perfis:
