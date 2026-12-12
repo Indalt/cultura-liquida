@@ -87,3 +87,9 @@
 {"data": "2026-12-09", "entrada": "EN-51057", "url": "https://app.uff.br/riuff/handle/1/4504", "detalhe": "BadStatusLine: \n", "versao": "links-0.1"}
 {"data": "2026-12-09", "entrada": "EN-51064", "url": "https://doi.org/10.11606/D.11.2019.tde-20191218-144612", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
 {"data": "2026-12-09", "entrada": "EN-51066", "url": "https://doi.org/10.11606/D.46.2017.tde-21062017-143454", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-11", "entrada": "EN-51088", "url": "http://hdl.handle.net/10183/72776", "detalhe": "RemoteDisconnected: Remote end closed connection without response", "versao": "links-0.1"}
+{"data": "2026-12-11", "entrada": "EN-51094", "url": "http://hdl.handle.net/10183/150292", "detalhe": "RemoteDisconnected: Remote end closed connection without response", "versao": "links-0.1"}
+{"data": "2026-12-11", "entrada": "EN-51095", "url": "http://hdl.handle.net/10183/85649", "detalhe": "RemoteDisconnected: Remote end closed connection without response", "versao": "links-0.1"}
+{"data": "2026-12-11", "entrada": "EN-51100", "url": "http://hdl.handle.net/10183/265534", "detalhe": "RemoteDisconnected: Remote end closed connection without response", "versao": "links-0.1"}
+{"data": "2026-12-11", "entrada": "EN-51101", "url": "http://hdl.handle.net/10773/15326", "detalhe": "URLError: <urlopen error [Errno 104] Connection reset by peer>", "versao": "links-0.1"}
+{"data": "2026-12-11", "entrada": "EN-51107", "url": "http://hdl.handle.net/10773/29054", "detalhe": "URLError: <urlopen error [Errno 104] Connection reset by peer>", "versao": "links-0.1"}
