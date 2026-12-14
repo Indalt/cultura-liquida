@@ -1,0 +1,17 @@
+# Exemplo ruim (testes do CLV02, frente rotinas): a rotina com IA envia por git push solto,
+# sem passar pela guarda de rotina_ia.py enviar (que só aceita a ramificação claude/rotina-ia-*).
+name: rotina-ia-exemplo
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  rodada:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Avaliador
+        run: python scripts/gemini_agente.py --agente avaliador
+      - name: Envio
+        run: |
+          git push -q -u origin HEAD

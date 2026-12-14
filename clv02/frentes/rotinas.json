@@ -1,0 +1,121 @@
+[
+  {
+    "item": "insumo 70",
+    "estado": "resolvido",
+    "o_que_foi_feito": "A amostra da rotina com IA sai só do que o lote gravou (amostra-0.3, --lote e --universo), e o portão da camada 2 reprova amostra de outro lote ou com item que o lote não gravou.",
+    "prova": {
+      "arquivos": [
+        "scripts/sortear_amostra.py",
+        "scripts/portao_camada2.py",
+        "scripts/rotina_ia.py",
+        "testes/clv02-rotinas/casos.json"
+      ],
+      "comando": "python3 testes/clv02-rotinas/teste_rotinas_ia.py amostra-do-lote && python3 testes/clv02-rotinas/teste_rotinas_ia.py portao-amostra-do-lote && ! python3 testes/clv02-rotinas/teste_rotinas_ia.py erro-amostra-mistura-camadas"
+    },
+    "falta": ""
+  },
+  {
+    "item": "insumo 129",
+    "estado": "resolvido",
+    "o_que_foi_feito": "Faixa de IDs própria da camada 2 (rotina-ia, 100000 a 199999) no registro, sem mudar as antigas; a rotina com IA grava com CL_GRAVADOR=rotina-ia, e o portão da camada 2 reprova registro novo fora dela.",
+    "prova": {
+      "arquivos": [
+        "esquemas/valores-provisorios.json",
+        "scripts/portao_camada2.py",
+        "scripts/conferir_workflows.py"
+      ],
+      "comando": "python3 testes/clv02-rotinas/teste_rotinas_ia.py faixa-camada2 && ! python3 testes/clv02-rotinas/teste_rotinas_ia.py erro-faixa-da-camada1"
+    },
+    "falta": ""
+  },
+  {
+    "item": "insumo 126 (com 113)",
+    "estado": "parcial",
+    "o_que_foi_feito": "Barreira no repositório: rotina_ia.py enviar e o gancho pre-push (guarda_push.py) só deixam a rotina com IA enviar a claude/rotina-ia-*; conferir_workflows.py, na suíte, reprova workflow da rotina com IA que envia ao main ou por git push solto e a junção que envia ao main sem o portão; a junção abre pull request se a proteção recusar o envio direto (113).",
+    "prova": {
+      "arquivos": [
+        "scripts/rotina_ia.py",
+        "scripts/guarda_push.py",
+        ".githooks/pre-push",
+        "scripts/conferir_workflows.py",
+        ".github/workflows/rotina-ia-gemini.yml",
+        ".github/workflows/rotina-ia-juncao.yml",
+        "testes/clv02-rotinas/workflows-ruins/"
+      ],
+      "comando": "python3 scripts/conferir_workflows.py && ! python3 scripts/conferir_workflows.py --pasta testes/clv02-rotinas/workflows-ruins/push-main && python3 testes/clv02-rotinas/teste_rotinas_ia.py guarda-push-ramificacao && ! python3 testes/clv02-rotinas/teste_rotinas_ia.py erro-guarda-push-main && python3 testes/clv02-rotinas/teste_rotinas_ia.py enviar-recusa-main"
+    },
+    "falta": "A proteção do main por regra do GitHub (ruleset ou proteção de ramificação que barre o envio direto da identidade usada pela rotina na nuvem) não é possível daqui: é configuração do repositório no GitHub, de quem o administra. Sem ela, uma sessão da rotina na nuvem que não siga o roteiro (sem core.hooksPath, sem rotina_ia.py enviar) ainda consegue enviar ao main; o vigia (rotina-ia-vigia.yml) continua avisando depois."
+  },
+  {
+    "item": "insumo 104",
+    "estado": "parcial",
+    "o_que_foi_feito": "Pela documentação oficial do GitHub (docs.github.com, 'Disabling and enabling a workflow' e 'Events that trigger workflows'), em repositório público o agendamento se desliga depois de 60 dias sem atividade; o olhar 'agenda' do manutencao.py avisa a partir de 45 dias e pede arrumação a partir de 60, contando só commits que não são das rotinas (registro agenda_github). As agendas seguem desligadas.",
+    "prova": {
+      "arquivos": [
+        "scripts/manutencao.py",
+        "esquemas/valores-provisorios.json"
+      ],
+      "comando": "python3 testes/clv02-rotinas/teste_rotinas_ia.py agenda-aviso && python3 testes/clv02-rotinas/teste_rotinas_ia.py agenda-desligada && python3 scripts/manutencao.py --olhar agenda"
+    },
+    "falta": "A documentação não define o que conta como atividade nem se o commit do próprio workflow conta; a regra conta só os commits de pessoa (a leitura mais cautelosa) e fica provisória até a experiência mostrar se o GitHub desliga um schedule com só commits de rotina."
+  },
+  {
+    "item": "insumo 101",
+    "estado": "resolvido",
+    "o_que_foi_feito": "calibrar_cadencia.py calcula das rodadas gravadas a taxa de novidade, o mínimo medido e os primeiros 7 dias de cada ambiente; o resultado ficou como valor provisório com origem (cadencia_rotinas_medida: AM-0021 2 dias, AM-0029 14, AM-0061 21, AM-0022 1), e a agenda-0.2 o usa quando é maior que o da ficha.",
+    "prova": {
+      "arquivos": [
+        "scripts/calibrar_cadencia.py",
+        "scripts/agendar.py",
+        "esquemas/valores-provisorios.json"
+      ],
+      "comando": "python3 testes/clv02-rotinas/teste_rotinas_ia.py cadencia-regra && python3 scripts/calibrar_cadencia.py --conferir && ! python3 testes/clv02-rotinas/teste_rotinas_ia.py erro-cadencia-desatualizada"
+    },
+    "falta": ""
+  },
+  {
+    "item": "insumo 135",
+    "estado": "resolvido",
+    "o_que_foi_feito": "A rotina diária sem IA roda a vistoria da casa (manutencao.py --json, olhares do registro vistoria_rotina) depois do relatório do dia, grava a linha em trilhas/relatorios/vistorias.jsonl e põe a contagem no Issue; a falha da vistoria nunca para a rotina. As agendas seguem desligadas.",
+    "prova": {
+      "arquivos": [
+        "scripts/rotina_diaria.py",
+        ".github/workflows/rotinas.yml",
+        "esquemas/valores-provisorios.json"
+      ],
+      "comando": "python3 testes/clv02-rotinas/teste_rotinas_ia.py vistoria-na-rotina"
+    },
+    "falta": ""
+  },
+  {
+    "item": "insumo 132 (com 38, 127 e 75)",
+    "estado": "parcial",
+    "o_que_foi_feito": "rotina_ia.py dimensionar calcula o lote pelo custo medido e pelos 20% da semana (16 Entradas por lote, 3 lotes por rodada, gravado em lote_rotina_ia); a fonte longa (mais de 69 páginas, do item 75) sai do lote e se lê por partes; rotina_ia.py medir grava a medida do lote e a linha de log da sessão. A rotina não rodou.",
+    "prova": {
+      "arquivos": [
+        "scripts/rotina_ia.py",
+        "esquemas/valores-provisorios.json",
+        "ambientes/rotinas-ia/rotina-semanal.md"
+      ],
+      "comando": "python3 testes/clv02-rotinas/teste_rotinas_ia.py lote-dimensionado && ! python3 testes/clv02-rotinas/teste_rotinas_ia.py erro-teto-sem-lote && python3 scripts/rotina_ia.py dimensionar --conferir && python3 testes/clv02-rotinas/teste_rotinas_ia.py fonte-longa && python3 testes/clv02-rotinas/teste_rotinas_ia.py medida-da-sessao"
+    },
+    "falta": "A sessão da rotina na nuvem não informa o próprio consumo (insumos 38 e 127) e não há conversão medida de tokens para a janela de 5 h: a medida diz os tokens dos agentes e marca a sessão como sem medida, com a estimativa do registro. O lote é provisório até a primeira rodada medida."
+  },
+  {
+    "item": "O3 do Sprint 2",
+    "estado": "parcial",
+    "o_que_foi_feito": "A leitura em bruto ficou configurada e testada com dados de exemplo, sem IA: roteiro rotina-semanal.md (fila fila_ia.py com faixas 1 a 3 primeiro, lote do registro, avaliador propõe, auditor relê a amostra do lote, portão decide, medida e envio pela guarda), entrada pelo segunda-leitura.md quando a chave estiver ligada, e a chave leitura_em_bruto.ligada gravada false; com ela desligada, preparar recusa sem gravar. O teste 'coleta verificada' do portão da camada 2 ficou como estava.",
+    "prova": {
+      "arquivos": [
+        "ambientes/rotinas-ia/rotinas.json",
+        "ambientes/rotinas-ia/rotina-semanal.md",
+        "ambientes/rotinas-ia/segunda-leitura.md",
+        "scripts/rotina_ia.py",
+        "testes/clv02-rotinas/raiz-exemplo/",
+        "testes/clv02-rotinas/textos-exemplo/"
+      ],
+      "comando": "python3 testes/clv02-rotinas/teste_rotinas_ia.py rotina-exemplo && ! python3 testes/clv02-rotinas/teste_rotinas_ia.py erro-chave-desligada"
+    },
+    "falta": "Não rodou com IA (fora do alcance desta frente). A chave fica desligada até a fila do K-004 (D-058; O1 e O2 do Sprint 2 abertos); ligar é mudar leitura_em_bruto.ligada para true. O estado do gatilho da rotina na conta da nuvem não foi conferido daqui, e a rodada de prova (log, portão, junção, relatório do dia) só existe depois de ligada."
+  }
+]

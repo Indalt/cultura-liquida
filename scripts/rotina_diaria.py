@@ -3,7 +3,7 @@ checagem de links e o relatório do dia. Roda no GitHub Actions (`.github/workfl
 à mão, numa conversa de trabalho; não depende de nada da máquina de Vicente (D-048).
 
 Passos:
-1. O plano do dia (`agendar.py`, agenda-0.1): que ambientes rodam, com que Consultas e teto; a porta
+1. O plano do dia (`agendar.py`, agenda-0.2): que ambientes rodam, com que Consultas e teto; a porta
    nova só abre com a fila de curadoria abaixo de uma semana (l. 472).
 2. Para cada ambiente do plano, `recorte.py` (busca ou colheita, deduplicação e pré-triagem por regra;
    D-045). Erro da fonte (anti-robô, robots.txt, HTTP 5xx) fica na linha da rodada e não para a rotina.
@@ -14,6 +14,9 @@ Passos:
 4. O feed de novidades por ID não visto (`feed.py`) e a checagem de uma amostra de links
    (`verificar_links.py`).
 5. O relatório do dia, gravado em `trilhas/relatorios/AAAA-MM-DD.md` (`relatorio_dia.py`), sempre.
+6. A vistoria da casa (`manutencao.py --json`, sem IA; insumo 135), com os olhares do registro de valores
+   (`vistoria_rotina`): uma linha em `trilhas/relatorios/vistorias.jsonl` e a contagem na saída. Só avisa:
+   falha da vistoria fica dita e nunca para a rotina.
 A consulta da captura no Wayback não está aqui (D-048): só o `ler_fonte.py` a usa, quando a fonte não abre.
 
 Uso:
@@ -32,11 +35,11 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _comum import RAIZ, carregar_json  # noqa: E402
+from _comum import RAIZ, carregar_json, carregar_valores  # noqa: E402
 import agendar  # noqa: E402
 import guarda  # noqa: E402
 
-VERSAO = "rotina-diaria-0.1"
+VERSAO = "rotina-diaria-0.2"
 PY = sys.executable
 CAMINHOS_DA_RODADA = ["ambientes/recortes", "ambientes/pegadas", "entrada", "acervo/faltas", "trilhas/logs"]
 
@@ -93,6 +96,27 @@ def rodar_ambiente(raiz: Path, it: dict, simular: bool, fixtures: Path | None = 
     erros = [x[5:] for x in saida.splitlines() if x.startswith("ERRO ")]
     pedidos = next((x for x in saida.splitlines() if x.startswith("recorte-")), "")
     return {"codigo": r.returncode, "erros": erros, "ultima_linha": pedidos.strip(), "saida": saida}
+
+
+def vistoria(raiz: Path, hoje: date) -> str:
+    """A vistoria da casa na rotina (insumo 135): grava a linha e devolve o resumo; nunca levanta erro."""
+    try:
+        olhares = carregar_valores()["valores"]["vistoria_rotina"]["valor"]["olhares"]
+        r = subprocess.run([PY, str(Path(__file__).resolve().parent / "manutencao.py"), "--raiz", str(raiz),
+                            "--olhar", ",".join(olhares), "--json"], capture_output=True, text=True, encoding="utf-8")
+        v = json.loads(r.stdout)
+        ach = [x for x in v["achados"] if x["grau"] != "nota"]
+        linha = {"data": hoje.isoformat(), "versao": v["versao"], "olhares": v["olhares"],
+                 "arrumar": sum(1 for x in ach if x["grau"] == "arrumar"), "olhar": sum(1 for x in ach if x["grau"] == "olhar"),
+                 "achados": [f"{x['olhar']} ({x['grau']}): {x['o_que']}" for x in ach][:20]}
+        arq = raiz / "trilhas" / "relatorios" / "vistorias.jsonl"
+        arq.parent.mkdir(parents=True, exist_ok=True)
+        with arq.open("a", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps(linha, ensure_ascii=False) + "\n")
+        return (f"vistoria da casa: {linha['arrumar']} a arrumar, {linha['olhar']} a olhar"
+                + "".join(f"\n- {x}" for x in linha["achados"]))
+    except Exception as e:  # a vistoria só avisa: não para a rotina
+        return f"vistoria da casa: não rodou ({type(e).__name__}: {e})"
 
 
 def main() -> int:
@@ -153,6 +177,7 @@ def main() -> int:
             if r.returncode != 0:
                 quebrou = True
                 print(f"FALHOU: {' '.join(Path(c).name for c in cmd[1:2])} (código {r.returncode})")
+        print(vistoria(raiz, hoje))
     print(f"{VERSAO}: {sum(1 for x in linhas)} ambiente(s) rodado(s), "
           f"{sum(1 for x in linhas if x['novidade'])} com novidade; fila {fila}")
     return 1 if quebrou else 0

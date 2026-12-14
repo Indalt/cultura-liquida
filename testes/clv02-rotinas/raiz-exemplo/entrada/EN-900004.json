@@ -1,0 +1,12 @@
+{
+ "id": "EN-900004",
+ "ambiente": "AM-0022",
+ "titulo": "Uma bebida fermentada",
+ "estado": "bruto",
+ "pretriagem": {
+  "estado": "segue",
+  "motivo": "forma 'bebida' no título (CO-900003)",
+  "versao_regra": "pretriagem-0.1"
+ },
+ "nota": "dado de exemplo (testes do CLV02, frente rotinas)"
+}

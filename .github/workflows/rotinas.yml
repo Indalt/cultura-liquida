@@ -139,6 +139,8 @@ jobs:
               echo
             fi
             if [ -f "$T/relatorio.md" ]; then cat "$T/relatorio.md"; else echo "(sem relatório do dia: a rotina quebrou antes; ver a execução)"; fi
+            # a vistoria da casa (manutencao.py, sem IA; insumo 135): a contagem e os achados, gravados em trilhas/relatorios/vistorias.jsonl
+            if [ -f "$T/rotina.out" ]; then echo; sed -n '/^vistoria da casa:/,/^rotina-diaria-/p' "$T/rotina.out" | grep -v '^rotina-diaria-' || true; fi
           } > "$T/comentario.md"
           head -c 60000 "$T/comentario.md" > "$T/c.md"
           gh issue comment "$N" --body-file "$T/c.md"

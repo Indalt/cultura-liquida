@@ -1,0 +1,12 @@
+{
+ "id": "EN-900003",
+ "ambiente": "AM-0021",
+ "titulo": "Tratamento de água",
+ "estado": "bruto",
+ "pretriagem": {
+  "estado": "segue",
+  "motivo": "descritor 'clarificação' no resumo (CO-900003)",
+  "versao_regra": "pretriagem-0.1"
+ },
+ "nota": "dado de exemplo (testes do CLV02, frente rotinas)"
+}

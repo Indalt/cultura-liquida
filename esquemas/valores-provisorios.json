@@ -417,16 +417,22 @@
           "exemplos de esquema": [
             900000,
             999999
+          ],
+          "rotina-ia": [
+            100000,
+            199999
           ]
         },
-        "nota": "A faixa 'exemplos de esquema' é dos exemplos de esquemas/exemplos/ e dos casos das habilidades: nenhum gravador a usa, e nenhum registro real aponta para ela."
+        "nota": "A faixa 'exemplos de esquema' é dos exemplos de esquemas/exemplos/ e dos casos das habilidades: nenhum gravador a usa, e nenhum registro real aponta para ela.",
+        "nota_rotina_ia": "Faixa rotina-ia (insumo 129; CLV02, frente rotinas, 14/12/2026): a camada 2 (rotina com IA: o avaliador propõe, o auditor relê) grava com CL_GRAVADOR=rotina-ia, numa faixa que não sobrepõe nenhuma outra; a camada 1 (rotina diária sem IA) segue na faixa rotina. A colisão entre as camadas deixa de depender do horário; o portão da camada 2 reprova registro novo fora da faixa rotina-ia. Faixa nova sem mudar as antigas, como a calibração deste valor pede."
       },
       "linha_fundacao": "l. 585",
       "base": "D-034 (padrão do brief, bloco 2)",
       "quem_usa": [
         "scripts/registrar_log.py",
         "rotinas (bloco 10)",
-        "validar_acervo.py (bloco 3)"
+        "validar_acervo.py (bloco 3)",
+        "scripts/portao_camada2.py (faixa rotina-ia, insumo 129)"
       ],
       "calibracao": "se uma faixa encher, faixa nova por decisão, sem mudar as antigas"
     },
@@ -477,7 +483,8 @@
       "base": "D-038 (padrão A-04), valor novo que a Fundação não fixa",
       "quem_usa": [
         "scripts/sortear_amostra.py (bloco 3)",
-        "auditor"
+        "auditor",
+        "scripts/rotina_ia.py amostra (amostra-0.3: o universo é o que o lote gravou; insumo 70)"
       ],
       "calibracao": "K-005, com o custo medido e o que as amostras acharem"
     },
@@ -662,6 +669,180 @@
         "scripts/manutencao.py"
       ],
       "calibracao": "pelo uso; o limite de contexto se revê quando Vicente encurtar a seção de decisões do AGENTS.md"
+    },
+    "lote_rotina_ia": {
+      "valor": {
+        "versao_regra": "dimensionar-0.1",
+        "lote": 16,
+        "lotes_por_rodada": 3,
+        "regra": "tokens disponíveis = (teto_semana_pp − conversa_principal_pp) ÷ pp_por_100mil_tokens × 100 mil (registro, orcamento); custo de um lote = n × (o maior gasto medido do avaliador ÷ Entradas medidas) + o gasto medido do auditor; n até o que o teto de chamadas do avaliador deixa pelas chamadas medidas por Entrada; escolhe-se o n com mais Entradas por rodada (n × lotes), no empate o maior. scripts/rotina_ia.py dimensionar --gravar refaz; --conferir confere (na suíte).",
+        "janela_5h": "sem conversão medida de tokens para pp da janela de 5 h (insumos 38 e 127): o teto de 50% da janela não entra na conta; a rotina para com o estado dito se o tempo apertar",
+        "entradas_por_rodada": 48,
+        "tokens_previstos": 1101592,
+        "tokens_disponiveis": 1125000
+      },
+      "medido": {
+        "teto_semana_pp": 20,
+        "avaliador_tokens": 260510,
+        "avaliador_chamadas": 35,
+        "entradas_medidas": 15,
+        "auditor_tokens": 89320,
+        "teto_chamadas_avaliador": 45,
+        "origem": "insumo 132 (rodadas de 13/11/2026, EX-50033 e EX-50034): avaliador de 181.491 a 260.510 tokens (26 a 35 chamadas) por lote de 15; auditor ao menos 89.320; usa-se o maior; teto de 20% da semana da D-050; teto de 45 chamadas do avaliador em ambientes/rotinas-ia/rotina-semanal.md"
+      },
+      "linha_fundacao": "não fixado pela Fundação (D-050: até 20% da semana e 50% da janela de 5 h)",
+      "base": "D-050; D-056; insumos 132, 38 e 127",
+      "quem_usa": [
+        "scripts/rotina_ia.py (preparar, dimensionar)",
+        "ambientes/rotinas-ia/rotina-semanal.md"
+      ],
+      "calibracao": "provisório: a cada rodada medida (rotina_ia.py medir grava trilhas/rotina-ia/<lote>/medida.json); com a leitura da conta em pp, a sessão da rotina e a janela de 5 h entram na conta"
+    },
+    "fonte_longa": {
+      "valor": {
+        "paginas_por_parte": 69,
+        "regra": "a fonte com mais páginas que paginas_por_parte sai do lote comum (a Entrada fica em bruto, na fila) e se lê num lote só dela, uma parte por vez (rotina_ia.py preparar --longa); texto sem marca de página não se divide"
+      },
+      "origem": "insumo 75: o dossiê de 207 páginas pediu três lotes do avaliador; 207 ÷ 3 = 69",
+      "linha_fundacao": "não fixado pela Fundação",
+      "base": "insumos 75 e 132",
+      "quem_usa": [
+        "scripts/rotina_ia.py (preparar)"
+      ],
+      "calibracao": "provisório: pela primeira fonte longa lida na rotina com IA (a medida da rodada diz quantos tokens custou cada parte)"
+    },
+    "agenda_github": {
+      "valor": {
+        "desliga_dias": 60,
+        "aviso_dias": 45,
+        "rotinas": [
+          "Rotina diária de",
+          "Rotina com IA",
+          "Junção da proposta da rotina com IA",
+          "Segunda leitura"
+        ],
+        "regra": "conta-se a atividade só pelos commits que não são das rotinas (assunto começado por um dos de 'rotinas'), porque a documentação do GitHub não diz se o commit do próprio workflow conta; com schedule ativo, aviso a partir de aviso_dias e arrumar a partir de desliga_dias",
+        "fonte": "docs.github.com, 'Disabling and enabling a workflow' e 'Events that trigger workflows' (schedule): 'In a public repository, scheduled workflows are automatically disabled when no repository activity has occurred in 60 days.'"
+      },
+      "linha_fundacao": "não fixado pela Fundação",
+      "base": "insumo 104; D-033",
+      "quem_usa": [
+        "scripts/manutencao.py (olhar agenda)"
+      ],
+      "calibracao": "provisório: se o GitHub desligar (ou não) um schedule com só commits de rotina, registra-se aqui e o aviso passa a contar os commits da rotina"
+    },
+    "vistoria_rotina": {
+      "valor": {
+        "olhares": [
+          "contexto",
+          "tamanho",
+          "agenda",
+          "retomar"
+        ],
+        "regra": "a rotina diária sem IA roda a vistoria (scripts/manutencao.py --json) com estes olhares depois do relatório do dia e grava uma linha em trilhas/relatorios/vistorias.jsonl; a vistoria só avisa e nunca para a rotina"
+      },
+      "linha_fundacao": "não fixado pela Fundação (princípios 11 e 16)",
+      "base": "insumo 135; manutencao-0.1",
+      "quem_usa": [
+        "scripts/rotina_diaria.py"
+      ],
+      "calibracao": "pelo uso; os olhares de git e de logs ficam fora porque dependem da cópia local (ramificações e logs não versionados)"
+    },
+    "cadencia_rotinas_medida": {
+      "valor": {
+        "versao_regra": "calibrar-cadencia-0.1",
+        "ate": "2026-12-13",
+        "ambientes": {
+          "AM-0001": {
+            "rodadas": 0,
+            "rodadas_validas": 0,
+            "taxa_novidade": null,
+            "min_ficha": 1,
+            "min_dias": 1,
+            "max_dias": 28,
+            "primeiros_7_dias": {
+              "rodadas": 0,
+              "entradas_novas": 0,
+              "pegadas_novas": 0
+            }
+          },
+          "AM-0021": {
+            "rodadas": 18,
+            "rodadas_validas": 11,
+            "taxa_novidade": 0.818,
+            "min_ficha": 1,
+            "min_dias": 2,
+            "max_dias": 28,
+            "primeiros_7_dias": {
+              "rodadas": 3,
+              "entradas_novas": 16,
+              "pegadas_novas": 114
+            }
+          },
+          "AM-0022": {
+            "rodadas": 17,
+            "rodadas_validas": 8,
+            "taxa_novidade": 1.0,
+            "min_ficha": 1,
+            "min_dias": 1,
+            "max_dias": 28,
+            "primeiros_7_dias": {
+              "rodadas": 3,
+              "entradas_novas": 1527,
+              "pegadas_novas": 12768
+            }
+          },
+          "AM-0026": {
+            "rodadas": 0,
+            "rodadas_validas": 0,
+            "taxa_novidade": null,
+            "min_ficha": 1,
+            "min_dias": 1,
+            "max_dias": 28,
+            "primeiros_7_dias": {
+              "rodadas": 0,
+              "entradas_novas": 0,
+              "pegadas_novas": 0
+            }
+          },
+          "AM-0029": {
+            "rodadas": 6,
+            "rodadas_validas": 4,
+            "taxa_novidade": 0.5,
+            "min_ficha": 7,
+            "min_dias": 14,
+            "max_dias": 28,
+            "primeiros_7_dias": {
+              "rodadas": 1,
+              "entradas_novas": 4,
+              "pegadas_novas": 8
+            }
+          },
+          "AM-0061": {
+            "rodadas": 3,
+            "rodadas_validas": 3,
+            "taxa_novidade": 0.333,
+            "min_ficha": 7,
+            "min_dias": 21,
+            "max_dias": 28,
+            "primeiros_7_dias": {
+              "rodadas": 1,
+              "entradas_novas": 0,
+              "pegadas_novas": 105
+            }
+          }
+        },
+        "regra": "por ambiente: taxa de novidade = fração das rodadas sem erro com Entrada nova ou pegada nova; mínimo medido = teto(mínimo da ficha ÷ taxa), limitado ao máximo da linha (taxa 0: o máximo; sem rodada válida: o da ficha); a agenda-0.2 usa o mínimo medido quando é maior que o da ficha",
+        "fora": "as rodadas reprovadas pelo portão da camada 1 (trilhas/relatorios/rodadas-reprovadas.jsonl) não têm linha por ambiente: o rendimento desses dias não entra"
+      },
+      "origem": "trilhas/relatorios/rodadas.jsonl (rotina_diaria.py), calculado por scripts/calibrar_cadencia.py --gravar",
+      "linha_fundacao": "não fixado pela Fundação (D-048: cada fonte no ritmo que aceita e que rende novidade)",
+      "base": "D-048; insumo 101; cadencia_rotinas",
+      "quem_usa": [
+        "scripts/agendar.py (agenda-0.2)",
+        "scripts/calibrar_cadencia.py (--conferir, na suíte)"
+      ],
+      "calibracao": "provisório: refazer com --gravar quando houver 4 rodadas válidas novas de um ambiente; a suíte confere que o registro bate com as rodadas até a data gravada"
     }
   }
 }

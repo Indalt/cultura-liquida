@@ -14,6 +14,9 @@ novidade, medido pela ferramenta**. A regra (agenda-0.1; os números são provis
 - O ambiente roda no dia em que `hoje − última rodada ≥ intervalo`. Ambiente sem rodada anterior é
   **porta nova**: só abre com a fila de curadoria abaixo de uma semana (l. 472; `fila_curadoria`).
 - Ambiente com `ligado: false` não roda (o motivo fica na linha e no relatório).
+- **agenda-0.2 (insumo 101):** o mínimo medido (`calibrar_cadencia.py`, registro `cadencia_rotinas_medida`)
+  substitui o da ficha quando é maior e a linha do ambiente é a mesma com que se mediu (mesmo mínimo e
+  máximo); linha mudada, vale a ficha até a próxima calibração.
 
 Uso:
     python scripts/agendar.py [--data AAAA-MM-DD] [--raiz <pasta>]    # mostra o plano do dia
@@ -31,8 +34,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comum import RAIZ, carregar_json, carregar_valores  # noqa: E402
 
 CADENCIA = carregar_valores()["valores"]["cadencia_rotinas"]["valor"]  # registro de valores (K-127; insumo 101)
+MEDIDA = carregar_valores()["valores"].get("cadencia_rotinas_medida", {}).get("valor", {}).get("ambientes", {})
 
-VERSAO = "agenda-0.1"
+VERSAO = "agenda-0.2"
 RODADAS = Path("trilhas") / "relatorios" / "rodadas.jsonl"
 
 
@@ -50,7 +54,7 @@ def rodadas(raiz: Path) -> list[dict]:
 
 
 def intervalo(linha: dict, hist: list[dict]) -> int:
-    """O intervalo em dias depois das rodadas dadas (em ordem de data), pela regra agenda-0.1."""
+    """O intervalo em dias depois das rodadas dadas (em ordem de data), pela regra agenda-0.1 (a mesma na 0.2)."""
     mini = int(linha.get("cadencia_min_dias", CADENCIA["min_dias_padrao"]))
     maxi = max(mini, int(linha.get("cadencia_max_dias", CADENCIA["max_dias_padrao"])))
     n = mini
@@ -61,6 +65,16 @@ def intervalo(linha: dict, hist: list[dict]) -> int:
     return n
 
 
+def com_medida(am: str, linha: dict) -> dict:
+    """A linha com o mínimo medido, se ele vale para ela (agenda-0.2; insumo 101)."""
+    m = MEDIDA.get(am)
+    mini = int(linha.get("cadencia_min_dias", CADENCIA["min_dias_padrao"]))
+    maxi = max(mini, int(linha.get("cadencia_max_dias", CADENCIA["max_dias_padrao"])))
+    if m and m["min_ficha"] == mini and m["max_dias"] == maxi and m["min_dias"] > mini:
+        return dict(linha, cadencia_min_dias=m["min_dias"], cadencia_medida=True)
+    return linha
+
+
 def plano(raiz: Path, hoje: date, fila: int | None = None, fila_max: int = 15) -> list[dict]:
     """Uma linha por ambiente: roda ou não, e por quê."""
     por_amb: dict[str, list[dict]] = {}
@@ -68,6 +82,7 @@ def plano(raiz: Path, hoje: date, fila: int | None = None, fila_max: int = 15) -
         por_amb.setdefault(r["ambiente"], []).append(r)
     saida = []
     for am, linha in sorted(linhas_rotinas(raiz).items()):
+        linha = com_medida(am, linha)
         hist = sorted(por_amb.get(am, []), key=lambda r: r["data"])
         item = {"ambiente": am, "consultas": linha.get("consultas", []), "teto_chamadas": linha.get("teto_chamadas", 50),
                 "roda": False}
@@ -90,6 +105,8 @@ def plano(raiz: Path, hoje: date, fila: int | None = None, fila_max: int = 15) -
                 item.update(roda=True, motivo=f"intervalo de {n} dia(s) cumprido (última rodada em {ultima})", intervalo=n)
             else:
                 item.update(motivo=f"intervalo de {n} dia(s); última rodada em {ultima}; volta em {n - dias} dia(s)", intervalo=n)
+            if linha.get("cadencia_medida"):
+                item["motivo"] += f"; mínimo medido de {linha['cadencia_min_dias']} dia(s) (calibrar-cadencia)"
         saida.append(item)
     return saida
 

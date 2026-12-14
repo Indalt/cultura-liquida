@@ -1,9 +1,10 @@
 {
-  "versao": "rotinas-ia-0.3",
+  "versao": "rotinas-ia-0.4",
   "nota": "Configuração versionada das rotinas com IA (bloco 10b, camada 2; K-113; D-050, D-053). Cada rotina existe na conta de Vicente (claude.ai/code/routines) e é criada ou mudada pela sessão de desenvolvimento pela API de rotinas, a partir deste arquivo; o texto que a rotina recebe aponta para o roteiro versionado aqui. O portão da camada 2 barra a proposta que muda esta pasta.",
   "rotinas": [
     {
       "nome": "CL segunda leitura semanal (Claude; D-055)",
+      "chave": "claude",
       "id_na_conta": "trig_01VTM4aiUKUFmwewkJTtuem1 (a rotina do K-113, ligada em 13/11, pausada pela D-054 e reconfigurada pela D-055 em 13/11 para a segunda leitura da proposta do Gemini)",
       "repositorio": "https://github.com/Indalt/cultura-liquida",
       "roteiro": "ambientes/rotinas-ia/segunda-leitura.md",
@@ -53,7 +54,15 @@
         ]
       },
       "teto": "D-055: o consumo do Claude medido em cada rodada; pela leitura do curador, o da D-050 (20% da semana e 50% de cada janela de 5 h), a conferir por Vicente",
-      "estado": "ligada pela D-055 (13/11), para a segunda leitura"
+      "estado": "ligada pela D-055 (13/11), para a segunda leitura",
+      "leitura_em_bruto": {
+        "ligada": false,
+        "porque": "D-058: a leitura em bruto (o avaliador propõe, o auditor relê, o portão decide; D-056) só se libera depois da fila do K-004, e o [ABERTO] da D-058 (fila montada ou resolvida) é o O1 do Sprint 2; até lá a rotina segue só com a segunda leitura (D-055). Ligar é mudar este campo para true numa conversa de desenvolvimento, sem outra mudança.",
+        "roteiro": "ambientes/rotinas-ia/rotina-semanal.md",
+        "lote": "o do registro de valores (lote_rotina_ia, pelo rotina_ia.py dimensionar; insumo 132)",
+        "fila": "scripts/fila_ia.py (fila-ia-0.1: faixas 1 a 3 primeiro; D-031)",
+        "testada_com": "testes/clv02-rotinas (casos rotina-exemplo e erro-chave-desligada, com dados de exemplo e sem IA)"
+      }
     },
     {
       "nome": "CL rotina com IA semanal pelo Gemini (K-125)",
@@ -90,7 +99,11 @@
       "autor_dos_commits": "Rotina IA Gemini <rotina-ia-gemini@users.noreply.github.com> (o vigia do main o reconhece)",
       "teto": "D-054: 1 milhão de tokens de entrada e 2 milhões de saída por semana (semana do projeto, de quarta 23h), contados por trilhas/rotina-ia/consumo-gemini.jsonl; o executor para antes de passar e o aviso vai ao Issue do relatório do dia",
       "estado": "não ligada: espera a rodada de teste no Actions e o segredo (K-125)",
-      "limites": "ambientes/rotinas-ia/limites-gemini.json (nível gratuito: 20 pedidos por dia e 5 por minuto no hydrogen); o executor para antes da cota do dia"
+      "limites": "ambientes/rotinas-ia/limites-gemini.json (nível gratuito: 20 pedidos por dia e 5 por minuto no hydrogen); o executor para antes da cota do dia",
+      "leitura_em_bruto": {
+        "ligada": true,
+        "porque": "a rotina do Gemini (K-125; D-054, D-055) já propunha antes desta chave e fica como estava; no culturaliquidav02 o agendamento está desligado e ela só roda à mão"
+      }
     }
   ]
 }

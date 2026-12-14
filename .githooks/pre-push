@@ -1,0 +1,12 @@
+#!/bin/sh
+# Gancho de pre-push do projeto Cultura Líquida (insumo 126, com o 113; D-038).
+# A rotina com IA (camada 2, CL_GRAVADOR=rotina-ia) só envia à ramificação claude/rotina-ia-*: quem junta
+# ao main é o portão da camada 2. Fora da rotina com IA, o gancho deixa passar.
+# Instalação (uma vez por cópia do repositório): git config core.hooksPath .githooks
+RAIZ="$(git rev-parse --show-toplevel)"
+if [ -x "$RAIZ/.venv/Scripts/python.exe" ]; then PY="$RAIZ/.venv/Scripts/python.exe"
+elif [ -x "$RAIZ/.venv/bin/python" ]; then PY="$RAIZ/.venv/bin/python"
+elif [ -x /tmp/cl-venv/bin/python ]; then PY=/tmp/cl-venv/bin/python
+elif command -v python3 >/dev/null 2>&1; then PY=python3
+else PY=python; fi
+PYTHONUTF8=1 "$PY" "$RAIZ/scripts/guarda_push.py" "$@"
