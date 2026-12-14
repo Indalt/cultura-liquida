@@ -1,0 +1,29 @@
+{
+  "id": "TR-0001",
+  "fonte": "FO-0001",
+  "grau_semelhanca": 1.0,
+  "localizador": "car. 30-66 do texto normalizado (normalizacao-0.2)",
+  "hash": "45f9139d527d306f96a18e194a3ff762ab736be9b394104cd25aa37df9d286a2",
+  "versao_normalizacao": "normalizacao-0.2",
+  "data_conferencia": "2026-12-14",
+  "estado": "localizado",
+  "texto_exato": "O pedœnculo entªo Ø consumido fresco",
+  "antes": "Estudo de teste sobre o caju. ",
+  "depois": " ou processado em mais diversos produtos como: suco, polpa, ",
+  "origem_texto": "fonte",
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "origem_registro": {
+    "criado_por": "scripts/localizar_trecho.py (teste)",
+    "data": "2026-12-14",
+    "execucao": "EX-900001",
+    "versao_regra": "normalizacao-0.2"
+  }
+}

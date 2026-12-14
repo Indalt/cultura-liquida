@@ -1,0 +1,11 @@
+{
+  "id": "EN-0001",
+  "retirado": true,
+  "identificador": "AM-0021:repositorio.ufc.br/handle/riufc/46923",
+  "origem_registro": {
+    "criado_por": "curador (teste, CLV02 coleta)",
+    "data": "2026-12-14",
+    "execucao": "EX-900001"
+  },
+  "nota": "registro de teste, sintético: havia um item retirado; a chave fica para o item não voltar pela coleta"
+}

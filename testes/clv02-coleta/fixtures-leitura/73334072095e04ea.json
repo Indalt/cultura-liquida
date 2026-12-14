@@ -1,0 +1,6 @@
+{
+  "url": "https://bloqueado.exemplo.br/robots.txt",
+  "status": 200,
+  "corpo": "User-agent: *\nDisallow: /\n",
+  "headers": {}
+}

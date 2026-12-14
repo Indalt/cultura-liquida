@@ -2,7 +2,13 @@
 
 - Cliente: identifica o robô, respeita o robots.txt de cada host e faz no máximo 1 pedido por
   segundo (brief, bloco 5; Fundação l. 430). Proteção anti-robô (403, captcha, verificação de
-  navegador) nunca se contorna: o pedido para e o erro vai ao Recorte e ao log.
+  navegador) nunca se contorna: o pedido para e o erro vai ao Recorte e ao log. A proibição expressa
+  dos termos de uso (D-042) também barra o pedido, como o robots.txt: o cliente a lê da ficha de acesso
+  de cada Ambiente (`ficha_de_acesso.proibicao_expressa`, com os hosts a que vale) e não pede nada ao
+  host vedado, sem leitura humana a cada rodada (insumo 52, CLV02).
+- A barreira registrada na ficha (`barreira_da_ficha`): a decisão da ficha é Falta ("falta...") e a
+  resposta literal do teste ou o acesso trazem um sinal de proteção contra robô do mesmo vocabulário
+  do cliente, ou os termos proíbem o acesso automatizado (insumo 49, S-07: um vocabulário só).
   Com `fixtures`, responde de arquivos gravados (testes, sem rede); com `gravar_fixtures`, grava as
   respostas reais para virar teste (o curador tira delas todo nome de pessoa antes de versionar).
 - Execucao: reserva o id da Execução (EX-nnnn, faixa da conversa; registrar_log.py) antes de gravar
@@ -13,6 +19,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -27,7 +34,11 @@ import registrar_log
 ROBO = "CulturaLiquida-coleta/0.1 (+https://github.com/Indalt/cultura-liquida)"
 INTERVALO_S = 1.0  # 1 pedido por segundo (brief, bloco 5)
 CABECALHOS_GRAVADOS = {"x-wp-total", "x-wp-totalpages", "content-type"}  # os que os adaptadores leem (K-112)
-SINAIS_ANTIROBO = ("captcha", "cf-chl", "challenge-platform", "just a moment", "verificação de navegador")
+SINAIS_ANTIROBO = ("captcha", "cf-chl", "challenge-platform", "just a moment", "verificação de navegador",
+                   "checking your browser", "verify you are human", "ddos-guard")  # no corpo da resposta
+# na ficha de acesso, além dos sinais do corpo: o código e os nomes que o rastreador anota (insumo 49, S-07)
+SINAIS_FICHA = SINAIS_ANTIROBO + ("cloudflare", "cf-mitigated", "desafio", "anti-robô", "antirrobô")
+PROIBE = "proíbe o acesso automatizado"
 
 
 class BloqueioRobos(Exception):
@@ -36,6 +47,64 @@ class BloqueioRobos(Exception):
 
 class BloqueioAntiRobo(Exception):
     """403, captcha ou verificação de navegador: não se contorna (l. 419)."""
+
+
+class BloqueioTermos(BloqueioRobos):
+    """Os termos de uso do host proíbem expressamente o acesso automatizado: barra agora (D-042)."""
+
+
+def _host(url: str) -> str:
+    return (urllib.parse.urlsplit(url).hostname or "").removeprefix("www.")
+
+
+def fichas(raiz: Path) -> dict[str, dict]:
+    """A ficha de acesso de cada Ambiente da raiz, por id."""
+    pasta = raiz / "ambientes"
+    saida = {}
+    for arq in sorted(pasta.glob("AM-*.json")) if pasta.exists() else []:
+        try:
+            saida[arq.stem] = carregar_json(arq).get("ficha_de_acesso") or {}
+        except (OSError, ValueError):
+            continue
+    return saida
+
+
+def hosts_proibidos(raiz: Path) -> dict[str, tuple[str, str]]:
+    """host → (Ambiente, trecho dos termos), para as fichas cujos termos proíbem o acesso automatizado."""
+    saida = {}
+    for am, ficha in fichas(raiz).items():
+        p = ficha.get("proibicao_expressa") or {}
+        if p.get("estado") == PROIBE:
+            for h in p.get("hosts", []):
+                saida[h.lower().removeprefix("www.")] = (am, p.get("trecho", ""))
+    return saida
+
+
+def termos_proibem(proibidos: dict[str, tuple[str, str]], url: str) -> str | None:
+    """O motivo, se o host do link (ou o domínio de que ele é subdomínio) tem a proibição na ficha."""
+    h = _host(url)
+    for alvo, (am, trecho) in proibidos.items():
+        if h == alvo or h.endswith("." + alvo):
+            return (f"os termos de uso de {h} proíbem o acesso automatizado (ficha de {am}: \"{trecho}\"); "
+                    "barra agora, não se contorna (D-042)")
+    return None
+
+
+def barreira_da_ficha(ficha: dict) -> str | None:
+    """O sinal, se a ficha registra barreira à via automática: a decisão é Falta e a resposta do teste
+    (ou o acesso) traz um sinal de proteção contra robô; ou os termos proíbem o acesso automatizado.
+    Lê a decisão da própria ficha, e não palavra solta: "sem desafio, captcha nem 403" numa ficha
+    aceita não é barreira (insumo 49, S-07)."""
+    p = ficha.get("proibicao_expressa") or {}
+    if p.get("estado") == PROIBE:
+        return "proibição expressa nos termos de uso"
+    if not str(ficha.get("decisao", "")).strip().lower().startswith("falta"):
+        return None
+    texto = " ".join([str((ficha.get("teste") or {}).get("resposta", "")), str(ficha.get("acesso", "")),
+                      str(ficha.get("decisao", ""))]).lower()
+    if re.search(r"\b403\b", texto):
+        return "403"
+    return next((s for s in SINAIS_FICHA if s in texto), None)
 
 
 class Resposta:
@@ -53,8 +122,10 @@ def _nome_fixture(metodo: str, url: str) -> str:
 
 class Cliente:
     def __init__(self, fixtures: Path | None = None, gravar_fixtures: Path | None = None,
-                 intervalo_s: float = INTERVALO_S):
+                 intervalo_s: float = INTERVALO_S, raiz: Path | None = RAIZ):
         self.fixtures, self.gravar_fixtures = fixtures, gravar_fixtures
+        self.raiz = raiz  # de onde vêm as fichas com a proibição expressa dos termos (insumo 52)
+        self._proibidos: dict[str, tuple[str, str]] | None = None
         self.intervalo_s = 0.0 if fixtures else intervalo_s
         self._ultimo = 0.0
         self._robots: dict[str, urllib.robotparser.RobotFileParser] = {}
@@ -111,15 +182,29 @@ class Cliente:
             self._robots[base] = rp
         return self._robots[base].can_fetch(ROBO, url)
 
+    # --- termos de uso (D-042; insumo 52) ---
+    def termos(self, url: str) -> str | None:
+        if self.raiz is None:
+            return None
+        if self._proibidos is None:
+            self._proibidos = hosts_proibidos(self.raiz)
+        return termos_proibem(self._proibidos, url)
+
     def pedir(self, url: str, metodo: str = "GET", dados: bytes | None = None) -> Resposta:
+        if m := self.termos(url):  # antes de qualquer pedido ao host, robots.txt incluído
+            raise BloqueioTermos(m)
         if not self.permitido(url):
             raise BloqueioRobos(f"robots.txt veda {url}")
         r = self._bruto(metodo, url, dados)
         baixo = r.corpo[:4000].lower()
-        if r.status == 403 or any(s in baixo for s in SINAIS_ANTIROBO):  # também o desafio entregue com 200 (A-001)
+        mitigado = any(k.lower() == "cf-mitigated" for k in r.headers)
+        if r.status == 403 or mitigado or any(s in baixo for s in SINAIS_ANTIROBO):  # também o desafio entregue com 200 (A-001)
             raise BloqueioAntiRobo(f"HTTP {r.status} em {url}: proteção anti-robô, não se contorna")
-        if r.url != url and not self.permitido(r.url):  # o destino do redirecionamento também passa pelo robots.txt
-            raise BloqueioRobos(f"robots.txt veda o destino do redirecionamento {r.url}")
+        if r.url != url:  # o destino do redirecionamento também passa pelos termos e pelo robots.txt
+            if m := self.termos(r.url):
+                raise BloqueioTermos(m)
+            if not self.permitido(r.url):
+                raise BloqueioRobos(f"robots.txt veda o destino do redirecionamento {r.url}")
         return r
 
 

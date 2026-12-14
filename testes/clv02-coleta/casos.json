@@ -1,0 +1,464 @@
+{
+  "habilidade": "clv02-coleta",
+  "rodada": "A",
+  "casos": [
+    {
+      "nome": "retirada: a Entrada retirada guarda o identificador (contrato)",
+      "espera": "passa",
+      "esquema": "entrada",
+      "entrada": "testes/clv02-coleta/entrada-retirada-com-identificador.json",
+      "criterio": "a retirada deixa o ID com a marca 'retirado', sem o conteúdo, e a chave do item, para ele não voltar pela coleta (insumo 49)"
+    },
+    {
+      "nome": "retirada: a Entrada retirada não guarda conteúdo",
+      "espera": "reprova",
+      "esquema": "entrada",
+      "entrada": "testes/clv02-coleta/erro-entrada-retirada-com-titulo.json",
+      "criterio": "o título é conteúdo: a Entrada retirada que o guarda reprova (l. 585)"
+    },
+    {
+      "nome": "retirada: o item retirado não volta pela coleta",
+      "espera": "passa",
+      "comando": [
+        "scripts/recorte.py",
+        "--ambiente",
+        "AM-0021",
+        "--consulta",
+        "CO-0005",
+        "--simular",
+        "--raiz",
+        "testes/clv02-coleta/raiz-retirada",
+        "--fixtures",
+        "testes/coleta/fixtures/bdtd"
+      ],
+      "saida_contem": "1 item(ns) retirado(s): fica(m) só como pegada, sem Entrada nova",
+      "criterio": "a BDTD traz de novo o item da Entrada retirada EN-0001: ele fica só como pegada e não vira Entrada nova (insumo 49)"
+    },
+    {
+      "nome": "retirada: a contagem das Entradas novas não inclui o item retirado",
+      "espera": "passa",
+      "comando": [
+        "scripts/recorte.py",
+        "--ambiente",
+        "AM-0021",
+        "--consulta",
+        "CO-0005",
+        "--simular",
+        "--raiz",
+        "testes/clv02-coleta/raiz-retirada",
+        "--fixtures",
+        "testes/coleta/fixtures/bdtd"
+      ],
+      "saida_contem": "7 Entrada(s) nova(s), 2 repetida(s)",
+      "criterio": "dos 10 itens, 8 eram novos; com o retirado fora, 7 viram Entrada (insumo 49)"
+    },
+    {
+      "nome": "retirada: Entrada ativa que recria o item retirado",
+      "espera": "reprova",
+      "comando": [
+        "scripts/deduplicar.py",
+        "--conferir",
+        "--raiz",
+        "testes/clv02-coleta/raiz-retirada-recriada"
+      ],
+      "saida_contem": "EN-0002 recria o item retirado EN-0001",
+      "criterio": "a conferência das Entradas reprova o item retirado que voltou com outro EN-nnnn (insumo 49)"
+    },
+    {
+      "nome": "barreira da ficha: desafio fora da lista antiga de palavras",
+      "espera": "passa",
+      "comando": [
+        "scripts/wayback.py",
+        "--triagem",
+        "testes/coleta/triagem-teste.json",
+        "--simular",
+        "--raiz",
+        "testes/clv02-coleta/raiz-barreira-ficha",
+        "--fixtures",
+        "testes/coleta/fixtures/wayback"
+      ],
+      "saida_contem": "EN-0001: não consulta: a ficha de AM-0002 registra",
+      "criterio": "a ficha com decisão 'falta' e desafio do DDoS-Guard na resposta do teste barra a cópia, embora não diga 403, captcha nem Cloudflare (insumo 49, S-07)"
+    },
+    {
+      "nome": "barreira da ficha: 'sem desafio, captcha nem 403' não é barreira",
+      "espera": "passa",
+      "comando": [
+        "scripts/wayback.py",
+        "--triagem",
+        "testes/coleta/triagem-teste.json",
+        "--simular",
+        "--raiz",
+        "testes/clv02-coleta/raiz-barreira-ficha",
+        "--fixtures",
+        "testes/coleta/fixtures/wayback"
+      ],
+      "saida_contem": "EN-0002: captura existente https://web.archive.org/web/20261023120000/",
+      "criterio": "a ficha aceita, que diz que não houve desafio, não barra a consulta: a barreira vem da decisão da ficha e da resposta do teste, não de palavra solta (insumo 49, S-07)"
+    },
+    {
+      "nome": "termos de uso: ficha com proibição expressa e trecho literal",
+      "espera": "passa",
+      "esquema": "ficha-acesso",
+      "entrada": "testes/clv02-coleta/ficha-proibicao-ok.json",
+      "criterio": "a proibição expressa fica na ficha com estado, hosts, trecho, link e data, lida por script (insumo 52)"
+    },
+    {
+      "nome": "termos de uso: proibição sem o trecho literal",
+      "espera": "reprova",
+      "esquema": "ficha-acesso",
+      "entrada": "testes/clv02-coleta/erro-ficha-proibicao-sem-trecho.json",
+      "criterio": "a proibição expressa só vale com o trecho dos termos que a diz (D-042; insumo 52)"
+    },
+    {
+      "nome": "termos de uso: a proibição expressa barra a coleta",
+      "espera": "passa",
+      "comando": [
+        "scripts/recorte.py",
+        "--ambiente",
+        "AM-0021",
+        "--consulta",
+        "CO-0005",
+        "--simular",
+        "--raiz",
+        "testes/clv02-coleta/raiz-termos",
+        "--fixtures",
+        "testes/coleta/fixtures/bdtd"
+      ],
+      "saida_contem": "os termos de uso de bdtd.ibict.br proíbem o acesso automatizado",
+      "criterio": "a coleta lê a proibição da ficha e não pede nada ao host, sem leitura humana a cada rodada; nasce a Falta 'fonte inacessível' (D-042; insumo 52)"
+    },
+    {
+      "nome": "termos de uso: o ler_fonte não lê host cujos termos proíbem",
+      "espera": "reprova",
+      "comando": [
+        "scripts/ler_fonte.py",
+        "--rotulo",
+        "TESTE-CLV02-T",
+        "--url",
+        "X1=https://proibido.exemplo.br/handle/1/2",
+        "--raiz-barreiras",
+        "testes/clv02-coleta/raiz-termos",
+        "--fixtures",
+        "testes/clv02-coleta/fixtures-leitura"
+      ],
+      "saida_contem": "os termos de uso de proibido.exemplo.br proíbem o acesso automatizado",
+      "criterio": "nenhum pedido ao host vedado pelos termos, nem à cópia arquivada; código 2, dito no manifesto (insumo 52)"
+    },
+    {
+      "nome": "Falta de busca: contrato com tipo e subtipo próprios e encerramento com trilha",
+      "espera": "passa",
+      "esquema": "falta",
+      "entrada": "testes/clv02-coleta/falta-busca-ok.json",
+      "criterio": "a Falta de busca tem tipo próprio e se encerra com data, motivo e quem encerrou (insumos 45 e 55)"
+    },
+    {
+      "nome": "Falta de busca: sem o subtipo",
+      "espera": "reprova",
+      "esquema": "falta",
+      "entrada": "testes/clv02-coleta/erro-falta-busca-sem-subtipo.json",
+      "criterio": "a Falta de busca diz qual é: 'busca interrompida por teto' ou 'total desconhecido' (insumo 45)"
+    },
+    {
+      "nome": "Falta de busca: encerramento sem motivo",
+      "espera": "reprova",
+      "esquema": "falta",
+      "entrada": "testes/clv02-coleta/erro-falta-encerramento-sem-motivo.json",
+      "criterio": "encerrar sem dizer por quê apagaria a trilha (insumo 55)"
+    },
+    {
+      "nome": "Falta de busca: o teto cria a Falta com tipo próprio",
+      "espera": "passa",
+      "comando": [
+        "scripts/recorte.py",
+        "--ambiente",
+        "AM-0021",
+        "--consulta",
+        "CO-0005",
+        "--teto-chamadas",
+        "1",
+        "--simular",
+        "--raiz",
+        "testes/coleta/raiz-teto",
+        "--fixtures",
+        "testes/coleta/fixtures/teto"
+      ],
+      "saida_contem": "[busca_incompleta: busca interrompida por teto]",
+      "criterio": "a Falta de busca nasce com o tipo, e o relatório a conta pelo tipo, sem ler o texto (insumo 45)"
+    },
+    {
+      "nome": "Falta de busca: o Recorte que se completa encerra a Falta aberta",
+      "espera": "passa",
+      "comando": [
+        "scripts/recorte.py",
+        "--ambiente",
+        "AM-0021",
+        "--consulta",
+        "CO-0005",
+        "--teto-chamadas",
+        "2",
+        "--simular",
+        "--raiz",
+        "testes/clv02-coleta/raiz-teto-falta",
+        "--fixtures",
+        "testes/coleta/fixtures/teto"
+      ],
+      "saida_contem": "F-0001: encerrada: o Recorte RC-0001 ficou 'percorrido pela busca'",
+      "criterio": "a Falta 'busca interrompida por teto' fica dita enquanto vale e se encerra, com trilha, quando o Recorte a resolve (insumo 55)"
+    },
+    {
+      "nome": "Falta de busca: o teto de novo não abre outra Falta para o mesmo Recorte",
+      "espera": "passa",
+      "comando": [
+        "scripts/recorte.py",
+        "--ambiente",
+        "AM-0021",
+        "--consulta",
+        "CO-0005",
+        "--teto-chamadas",
+        "1",
+        "--simular",
+        "--raiz",
+        "testes/clv02-coleta/raiz-teto-falta-reinicio",
+        "--fixtures",
+        "testes/coleta/fixtures/teto"
+      ],
+      "saida_contem": "F-0001: segue aberta: busca interrompida por teto: RC-0001",
+      "criterio": "enquanto o Recorte não se completa, a mesma Falta segue dita, uma só (insumo 55)"
+    },
+    {
+      "nome": "Falta de busca: aberta com o Recorte já percorrido",
+      "espera": "reprova",
+      "comando": [
+        "scripts/faltas_busca.py",
+        "--conferir",
+        "--raiz",
+        "testes/clv02-coleta/raiz-falta-aberta"
+      ],
+      "saida_contem": "F-0001 segue aberta, e o Recorte RC-0001 está 'percorrido pela busca'",
+      "criterio": "a conferência reprova a Falta de busca que o Recorte já resolveu e não se encerrou (insumo 55)"
+    },
+    {
+      "nome": "Falta de busca: encerrada com trilha passa na conferência",
+      "espera": "passa",
+      "comando": [
+        "scripts/faltas_busca.py",
+        "--conferir",
+        "--raiz",
+        "testes/clv02-coleta/raiz-falta-encerrada"
+      ],
+      "saida_contem": "0 problema(s)",
+      "criterio": "a Falta encerrada com data, motivo e quem encerrou fica no acervo e passa (princípio 10; insumo 55)"
+    },
+    {
+      "nome": "Falta de busca: a Falta antiga de tipo 'outro' passa ao tipo próprio",
+      "espera": "passa",
+      "comando": [
+        "scripts/faltas_busca.py",
+        "--migrar",
+        "--simular",
+        "--raiz",
+        "testes/clv02-coleta/raiz-falta-legada"
+      ],
+      "saida_contem": "F-0001: tipo 'outro' → busca_incompleta (busca interrompida por teto)",
+      "criterio": "as Faltas de busca gravadas antes do tipo próprio passam a ele, uma vez, sem mudar o texto (insumo 45)"
+    },
+    {
+      "nome": "Falta de busca: a Falta antiga de tipo 'outro' reprova a conferência",
+      "espera": "reprova",
+      "comando": [
+        "scripts/faltas_busca.py",
+        "--conferir",
+        "--raiz",
+        "testes/clv02-coleta/raiz-falta-legada"
+      ],
+      "saida_contem": "F-0001 é Falta de busca com tipo 'outro'",
+      "criterio": "nenhuma Falta de busca fica reconhecível só pelo texto (insumo 45)"
+    },
+    {
+      "nome": "caracteres trocados: o trecho exato contra texto com troca não localiza",
+      "espera": "reprova",
+      "comando": [
+        "scripts/localizar_trecho.py",
+        "localizar",
+        "--fonte",
+        "testes/clv02-coleta/fonte-trocada.txt",
+        "--trecho",
+        "O pedœnculo entªo Ø consumido fresco"
+      ],
+      "saida_contem": "caracteres trocados no texto extraído",
+      "criterio": "a troca de caracteres do PDF (œ por ú, ª por ã, Ø por é) é detectada por regra e dita como Falta, sem corrigir o texto (insumo 69)"
+    },
+    {
+      "nome": "caracteres trocados: ordinais e palavras estrangeiras não são troca",
+      "espera": "passa",
+      "comando": [
+        "scripts/localizar_trecho.py",
+        "localizar",
+        "--fonte",
+        "testes/clv02-coleta/fonte-ordinais.txt",
+        "--trecho",
+        "Na 1ª edição do boletim nº 3, a cajuína é descrita"
+      ],
+      "saida_contem": "estado: localizado",
+      "criterio": "'1ª', 'nº' e 'Æsthetica' não são troca: a regra olha o sinal no meio da palavra portuguesa (insumo 69)"
+    },
+    {
+      "nome": "caracteres trocados: reconferência do Trecho localizado com troca",
+      "espera": "reprova",
+      "comando": [
+        "scripts/localizar_trecho.py",
+        "conferir",
+        "testes/clv02-coleta/trecho-trocado.json",
+        "--fonte",
+        "testes/clv02-coleta/fonte-trocada.txt"
+      ],
+      "saida_contem": "NÃO SE SUSTENTA: caracteres trocados",
+      "criterio": "o Trecho que entrou literal ao texto trocado não se sustenta na reconferência (insumo 69)"
+    },
+    {
+      "nome": "caracteres trocados: varredura dos Trechos do acervo",
+      "espera": "reprova",
+      "comando": [
+        "scripts/localizar_trecho.py",
+        "varrer",
+        "--raiz",
+        "testes/clv02-coleta/raiz-trechos"
+      ],
+      "saida_contem": "TR-0001: caracteres trocados",
+      "criterio": "os Trechos já gravados com troca são ditos, sem mudar o acervo (insumo 69)"
+    },
+    {
+      "nome": "caracteres trocados: varredura sem troca passa",
+      "espera": "passa",
+      "comando": [
+        "scripts/localizar_trecho.py",
+        "varrer",
+        "--raiz",
+        "testes/clv02-coleta/raiz-trechos-ok"
+      ],
+      "saida_contem": "0 Trecho(s) com caracteres trocados",
+      "criterio": "a varredura não acusa o Trecho limpo (insumo 69)"
+    },
+    {
+      "nome": "leitura: DSpace 7 em Angular lido pela API REST do repositório",
+      "espera": "passa",
+      "comando": [
+        "scripts/ler_fonte.py",
+        "--rotulo",
+        "TESTE-CLV02-D7",
+        "--url",
+        "D7=https://dspace7.exemplo.br/handle/123456789/77",
+        "--fixtures",
+        "testes/clv02-coleta/fixtures-leitura"
+      ],
+      "saida_contem": "via API REST do DSpace 7",
+      "criterio": "a página em Angular não traz o PDF; o handle leva ao item pela /server/api, e o PDF do pacote ORIGINAL é lido (insumo 68)"
+    },
+    {
+      "nome": "leitura: DSpace 7 sem PDF no pacote ORIGINAL",
+      "espera": "reprova",
+      "comando": [
+        "scripts/ler_fonte.py",
+        "--rotulo",
+        "TESTE-CLV02-D7B",
+        "--url",
+        "D8=https://dspace7.exemplo.br/handle/123456789/78",
+        "--fixtures",
+        "testes/clv02-coleta/fixtures-leitura"
+      ],
+      "saida_contem": "sem PDF no pacote ORIGINAL",
+      "criterio": "o que a API não dá fica dito, nunca a casca 'DSpace' gravada como texto (insumo 68)"
+    },
+    {
+      "nome": "leitura: página de verificação não vira texto da fonte",
+      "espera": "reprova",
+      "comando": [
+        "scripts/ler_fonte.py",
+        "--rotulo",
+        "TESTE-CLV02-V",
+        "--url",
+        "V1=https://agregador.exemplo.br/Record/ABC123",
+        "--fixtures",
+        "testes/clv02-coleta/fixtures-leitura"
+      ],
+      "saida_contem": "página sem o texto nem os metadados da obra",
+      "criterio": "a página que pede verificação ou só traz a casca não é gravada como texto da fonte (insumos 68 e 130)"
+    },
+    {
+      "nome": "leitura: PDF em imagem dito sem texto legível",
+      "espera": "reprova",
+      "comando": [
+        "scripts/ler_fonte.py",
+        "--rotulo",
+        "TESTE-CLV02-I",
+        "--url",
+        "I1=https://pdfimagem.exemplo.br/bitstream/1/digitalizado.pdf",
+        "--fixtures",
+        "testes/clv02-coleta/fixtures-leitura"
+      ],
+      "saida_contem": "PDF sem texto legível por máquina",
+      "criterio": "o PDF que é imagem fica dito, com o caminho da transcrição marcada, e não vai à cópia arquivada (insumo 68)"
+    },
+    {
+      "nome": "leitura: página com metadados da obra segue como texto da página",
+      "espera": "passa",
+      "comando": [
+        "scripts/ler_fonte.py",
+        "--rotulo",
+        "TESTE-CLV02-P",
+        "--url",
+        "P1=https://repositorio.exemplo.br/handle/123/1",
+        "--fixtures",
+        "testes/clv02-coleta/fixtures-leitura"
+      ],
+      "saida_contem": "P1\thtml",
+      "criterio": "a regra da casca não pega a página curta que traz os metadados da obra (insumo 68)"
+    },
+    {
+      "nome": "leitura: Entrada não lida vira Falta com o caminho; a lida encerra a Falta antiga",
+      "espera": "reprova",
+      "comando": [
+        "scripts/ler_fonte.py",
+        "--rotulo",
+        "TESTE-CLV02-F",
+        "--entrada",
+        "EN-0001,EN-0002",
+        "--raiz",
+        "testes/clv02-coleta/raiz-leitura",
+        "--fixtures",
+        "testes/clv02-coleta/fixtures-leitura"
+      ],
+      "saida_contem": "F-0002 (simulada): texto da fonte não lido: EN-0001",
+      "criterio": "toda fonte não lida vira Falta 'fonte inacessível' com o caminho; código 2 (insumo 68)"
+    },
+    {
+      "nome": "leitura: a Falta tem o caminho e a lida encerra a antiga",
+      "espera": "reprova",
+      "comando": [
+        "scripts/ler_fonte.py",
+        "--rotulo",
+        "TESTE-CLV02-F",
+        "--entrada",
+        "EN-0001,EN-0002",
+        "--raiz",
+        "testes/clv02-coleta/raiz-leitura",
+        "--fixtures",
+        "testes/clv02-coleta/fixtures-leitura"
+      ],
+      "saida_contem": "F-0001: encerrada (simulada): a fonte foi lida",
+      "criterio": "a Falta de leitura vale enquanto a fonte não se lê e se encerra com trilha quando se lê (insumo 68)"
+    },
+    {
+      "nome": "leitura: apaga os arquivos dos lotes de teste",
+      "espera": "passa",
+      "comando": [
+        "scripts/ler_fonte.py",
+        "--apagar",
+        "TESTE-CLV02-D7"
+      ],
+      "saida_contem": "apagado(s) da pasta temporária",
+      "criterio": "o texto integral não fica na pasta temporária depois do lote"
+    }
+  ]
+}

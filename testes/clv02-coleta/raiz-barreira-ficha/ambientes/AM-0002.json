@@ -1,0 +1,38 @@
+{
+  "id": "AM-0002",
+  "nome": "Repositório de teste com desafio (sintético)",
+  "tipo": "hemeroteca",
+  "tipo_detalhe": "hemeroteca nacional: jornais e revistas digitalizados",
+  "via_protocolo": "via humana: o leitor automático recebeu 403 com desafio do Cloudflare em 15/10 e em 23/10/2026; nunca se contorna",
+  "estado_escavacao": "proposto",
+  "estado_monitoramento": "não iniciado",
+  "linha_anexo_e": 1,
+  "origem_registro": {
+    "criado_por": "scripts/semear_ambientes.py",
+    "data": "2026-10-22",
+    "execucao": "EX-0006"
+  },
+  "nota": "Anexo E, linha 1 (frentes FH, PA e MO): uso escavação; nível oficial; link DocReader.aspx?bib=<acervo_parte>&pagfis=<página física> (secundária; a BN não declara que é permanente).; termos de uso A BN não licencia imagens. Domínio público por tipo de obra (fascículo: 70 anos após a publicação; artigo assinado: 70 anos após a morte do autor; foto: 70 anos após a divulgação). Download só para uso privativo. Não contornar a proteção anti-robô.; como buscar Abas Periódico, Período e Local, mais um termo. Aspas para frase; + (e), - (não), / (ou) com parênteses; * no início ou no fim; acento indiferente. Mostra contador de ocorrências e as páginas com ocorrência em cada edição.. Dados do catálogo de 15/10, a conferir na ficha de acesso (bloco 4). Ficha de acesso testada em 2026-10-23 pelo rastreador (EX-0016, K-106); trilha em trilhas/2026-10-23_K-106/.",
+  "ficha_de_acesso": {
+    "nome": "Hemeroteca Digital Brasileira (Biblioteca Nacional)",
+    "tipo": "hemeroteca nacional: jornais e revistas digitalizados",
+    "acesso": "Só por pessoa: o leitor automático recebeu a página de desafio do DDoS-Guard em 14/12/2026. Nunca contornado.",
+    "como_buscar": "Via humana. Pelo Anexo E (catálogo de 15/10; não retestado): abas Periódico, Período e Local, mais um termo; aspas para frase; + (e), - (não), / (ou) com parênteses; * no início ou no fim; acento indiferente; contador de ocorrências por edição.",
+    "endpoint": "https://desafio.exemplo.br/",
+    "link_permanente": "https://desafio.exemplo.br/handle/<id>",
+    "texto_integral": "não conferido (o leitor foi recusado). Pelo Anexo E: alguns títulos só nos terminais da BN; PDF só para os títulos sem restrição autoral.",
+    "termos": "não conferido",
+    "robots": "não conferido: a página de desafio veio antes",
+    "cobertura": "não conferido (imprensa histórica, pelo mapa de 17/10; sem total).",
+    "uso": "escavação",
+    "nivel": "não conferido",
+    "teste": {
+      "data": "2026-12-14",
+      "pedido": "GET https://desafio.exemplo.br/ (um único pedido, robô identificado)",
+      "resposta": "HTTP 200; página do DDoS-Guard: 'Checking your browser before accessing desafio.exemplo.br'",
+      "observacao": "registro de teste, sintético"
+    },
+    "decisao": "falta: o repositório pede ao robô um desafio do DDoS-Guard. Via humana: Vicente abre o item no navegador."
+  },
+  "ultima_visita": "2026-10-23"
+}

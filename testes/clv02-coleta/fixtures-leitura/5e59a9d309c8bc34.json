@@ -1,0 +1,6 @@
+{
+  "url": "https://dspace7.exemplo.br/server/api/core/bundles/1c1d1e1f-2222-4333-8444-a55566667777/bitstreams",
+  "status": 200,
+  "corpo": "{\"_embedded\": {\"bitstreams\": [{\"name\": \"licenca.txt\", \"uuid\": \"y\", \"_links\": {\"content\": {\"href\": \"https://dspace7.exemplo.br/server/api/core/bitstreams/y/content\"}}}, {\"name\": \"tese.pdf\", \"uuid\": \"2d2e2f30-3333-4444-8555-b66677778888\", \"_links\": {\"content\": {\"href\": \"https://dspace7.exemplo.br/server/api/core/bitstreams/2d2e2f30-3333-4444-8555-b66677778888/content\"}}}]}}",
+  "headers": {}
+}

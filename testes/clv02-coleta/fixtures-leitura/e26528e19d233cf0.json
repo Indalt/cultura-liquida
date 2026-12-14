@@ -1,0 +1,8 @@
+{
+  "url": "https://dspace7.exemplo.br/server/api/core/bitstreams/2d2e2f30-3333-4444-8555-b66677778888/content",
+  "status": 200,
+  "corpo": "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>\nendobj\n4 0 obj\n<< /Length 194 >>\nstream\nBT /F1 12 Tf 72 760 Td (Resumo: a cajuina e uma bebida de caju clarificada e cozida em banho-maria,) Tj 0 -16 Td (descrita nesta tese de teste (documento sintetico, sem autoria).) Tj 0 -16 Td ET\nendstream\nendobj\n5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\nxref\n0 6\n0000000000 65535 f \n0000000009 00000 n \n0000000058 00000 n \n0000000115 00000 n \n0000000241 00000 n \n0000000486 00000 n \ntrailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n556\n%%EOF\n",
+  "headers": {
+    "content-type": "application/pdf"
+  }
+}

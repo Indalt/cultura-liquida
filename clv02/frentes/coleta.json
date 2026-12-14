@@ -1,0 +1,82 @@
+[
+  {
+    "item": "insumo 49",
+    "estado": "resolvido",
+    "o_que_foi_feito": "A Entrada retirada guarda o identificador (sem o conteúdo); o deduplicar.py indexa retiradas e fusões e reprova em --conferir a Entrada que recria item retirado; o recorte.py deixa só a pegada para item retirado. A barreira da ficha de acesso passou a uma função única com o vocabulário das fichas (DDoS-Guard, desafio, cf-mitigated) e exige decisão 'falta'.",
+    "prova": {
+      "arquivos": [
+        "esquemas/entrada.schema.json",
+        "scripts/deduplicar.py",
+        "scripts/recorte.py",
+        "scripts/_coleta.py",
+        "scripts/wayback.py",
+        "testes/clv02-coleta/casos.json"
+      ],
+      "comando": "python3 scripts/rodar_testes.py | grep 'clv02-coleta: retirad'; python3 scripts/rodar_testes.py | grep 'clv02-coleta: barreira'; python3 scripts/deduplicar.py --conferir"
+    },
+    "falta": ""
+  },
+  {
+    "item": "insumo 55 (com 45)",
+    "estado": "resolvido",
+    "o_que_foi_feito": "Tipo próprio busca_incompleta com subtipo_busca, caminho e encerramento no contrato da Falta; uma Falta de busca por Recorte e subtipo enquanto vale; encerramento com trilha quando o Recorte se completa ou o total passa a ser informado (scripts/faltas_busca.py e recorte.py). No acervo, 52 Faltas antigas migradas ao tipo próprio e 11 encerradas, com log.",
+    "prova": {
+      "arquivos": [
+        "esquemas/falta.schema.json",
+        "scripts/faltas_busca.py",
+        "scripts/recorte.py",
+        "acervo/faltas/",
+        "trilhas/logs/2026-12-14_script.jsonl"
+      ],
+      "comando": "python3 scripts/rodar_testes.py | grep 'clv02-coleta: Falta de busca'; python3 scripts/faltas_busca.py --conferir; python3 scripts/validar_acervo.py"
+    },
+    "falta": ""
+  },
+  {
+    "item": "insumo 69",
+    "estado": "parcial",
+    "o_que_foi_feito": "Valor provisório troca_caracteres_pdf; o localizar_trecho.py não dá 'localizado' onde o texto tem troca de caracteres (fica 'não verificável por máquina' com o caminho da transcrição marcada), a reconferência reprova o Trecho com troca e o subcomando varrer lista os do acervo; o ler_fonte.py avisa no manifesto.",
+    "prova": {
+      "arquivos": [
+        "esquemas/valores-provisorios.json",
+        "scripts/localizar_trecho.py",
+        "scripts/ler_fonte.py",
+        "testes/clv02-coleta/casos.json"
+      ],
+      "comando": "python3 scripts/rodar_testes.py | grep 'clv02-coleta: caracteres trocados'; python3 scripts/localizar_trecho.py varrer"
+    },
+    "falta": "TR-0070 e TR-0071 (já no acervo, achados pelo varrer) seguem 'localizado' contra texto trocado: pedem a transcrição marcada com o link da imagem da página e uma Falta nova, que ficam para a rotina com leitura de imagem."
+  },
+  {
+    "item": "insumo 68 (com 130)",
+    "estado": "resolvido",
+    "o_que_foi_feito": "ler_fonte.py (ler-fonte-0.3): DSpace 7 lido pela API REST do repositório (handle, pacote ORIGINAL, PDF); casca de aplicação ou página de verificação nunca gravada como texto; PDF em imagem dito; toda Entrada não lida vira Falta 'fonte inacessível' com caminho, uma por Entrada, encerrada quando a fonte é lida. Testes só com respostas gravadas.",
+    "prova": {
+      "arquivos": [
+        "scripts/ler_fonte.py",
+        "esquemas/valores-provisorios.json",
+        "esquemas/falta.schema.json",
+        "testes/clv02-coleta/fixtures-leitura/",
+        "testes/clv02-coleta/raiz-leitura/"
+      ],
+      "comando": "python3 scripts/rodar_testes.py | grep 'clv02-coleta: leitura'"
+    },
+    "falta": "Agregador que só traz o link de origem e servidor fora do ar não ganham via própria: viram Falta com caminho (via humana ou repetir)."
+  },
+  {
+    "item": "insumo 52",
+    "estado": "resolvido",
+    "o_que_foi_feito": "Campo estruturado proibicao_expressa na ficha de acesso; o cliente da coleta barra o host vedado antes do robots.txt (também no redirecionamento); wayback.py e ler_fonte.py não consultam fonte nem cópia desse host.",
+    "prova": {
+      "arquivos": [
+        "esquemas/ficha-acesso.schema.json",
+        "scripts/_coleta.py",
+        "scripts/wayback.py",
+        "scripts/ler_fonte.py",
+        "testes/clv02-coleta/raiz-termos/"
+      ],
+      "comando": "python3 scripts/rodar_testes.py | grep 'clv02-coleta: termos de uso'"
+    },
+    "falta": "As fichas atuais ainda não têm o campo; preenchê-lo é da revisão de cada ficha."
+  }
+]

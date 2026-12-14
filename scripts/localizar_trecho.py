@@ -12,6 +12,12 @@ tolera só OCR e grafia: se uma palavra de negação ou de sentido contrário (p
 registro) não bate entre o trecho e a janela achada, o trecho nunca passa por semelhança e sai
 a mesma Falta, com o motivo. PDF sem texto legível vira essa Falta;
 a transcrição por IA entra marcada (--transcricao-ia, com --link-imagem).
+**Troca de caracteres do PDF** (troca-caracteres-0.1, valor troca_caracteres_pdf; insumo 69): o PDF com o
+mapa de fonte errado dá texto com sinais no lugar das letras acentuadas ('pedœnculo', 'entªo', 'Ø'). O
+texto não se corrige: o trecho cuja janela tem troca nunca fica localizado, nem exato; sai a Falta "trecho
+não verificável por máquina" com o motivo, e o caminho é a transcrição marcada com o link da imagem da
+página. A reconferência (`conferir`) reprova o Trecho localizado com troca, e `varrer` lista os Trechos do
+acervo que entraram assim, sem mudá-los.
 Nunca grava o texto integral no repositório (l. 100): a pasta temporária precisa ficar fora dele.
 
 Uso:
@@ -19,6 +25,7 @@ Uso:
         [--wayback AAAAMMDDhhmmss] [--id TR-nnnn --id-fonte FO-nnnn --execucao EX-nnnn] \\
         [--id-falta F-nnnn] [--saida trecho.json]
     python scripts/localizar_trecho.py conferir <trecho.json> --fonte <arquivo|URL> [--wayback ...]
+    python scripts/localizar_trecho.py varrer [--raiz <pasta>]   # código 1 se algum Trecho tem troca
 "localizar": código 0 = localizado (exato ou por semelhança); 2 = abaixo do limiar (Falta emitida).
 "conferir": relê a mesma captura, compara o hash e relocaliza; código 0 = o Trecho se sustenta (o texto
 exato gravado é o literal da fonte; achado por semelhança, ele relê 1.0 e o grau gravado, o da leitura do
@@ -51,6 +58,11 @@ REGRA = carregar_valores()["valores"]["normalizacao_e_limiar"]["valor"]
 VERSAO = REGRA["versao_regra"]
 LIMIAR = REGRA["limiar_semelhanca"]
 EXATAS = {p for k in ("negacao", "sentido_contrario") for p in REGRA["palavras_exatas"][k]}
+TROCA = carregar_valores()["valores"]["troca_caracteres_pdf"]["valor"]
+VERSAO_TROCA = TROCA["versao_regra"]
+_SINAIS = "".join(re.escape(c) for c in TROCA["sinais"])
+_SOZINHOS = "".join(re.escape(c) for c in TROCA["sozinhos"])
+RE_TROCA = re.compile(rf"(?<=[^\W\d_])[{_SINAIS}]+(?=[^\W\d_])|(?<![^\W\d_])[{_SOZINHOS}](?![^\W\d_])")
 CONTEXTO = 60  # caracteres de "antes" e "depois" no seletor
 MIN_TEXTO_LEGIVEL = 20  # menos que isso de texto extraído = PDF sem texto legível
 USER_AGENT = "cultura-liquida/0.1 (+https://github.com/Indalt/cultura-liquida)"
@@ -192,6 +204,24 @@ def palavras_exatas_diferentes(alvo: str, janela: str) -> list[str]:
     return sorted(w for w in set(a) | set(j) if a.get(w, 0) != j.get(w, 0))
 
 
+def trocas(texto: str) -> list[str]:
+    """As palavras com troca de caracteres do PDF (regra troca_caracteres_pdf; insumo 69), sem repetição."""
+    saida = []
+    for m in RE_TROCA.finditer(texto):
+        a = max(texto.rfind(" ", 0, m.start()) + 1, 0)
+        b = texto.find(" ", m.end())
+        w = texto[a:b if b >= 0 else len(texto)]
+        if w not in saida:
+            saida.append(w)
+    return saida
+
+
+def motivo_troca(ws: list[str]) -> str:
+    return (f"caracteres trocados no texto extraído ({', '.join(repr(w) for w in ws[:5])}): o mapa de fonte do PDF põe "
+            f"sinais no lugar das letras; o texto não se corrige por inferência ({VERSAO_TROCA}); caminho: transcrição "
+            f"marcada, com o link da imagem da página (l. 598)")
+
+
 def localizar(texto: str, inicios: list[int], trecho: str) -> dict:
     alvo = normalizar(trecho)
     if not alvo:
@@ -207,7 +237,10 @@ def localizar(texto: str, inicios: list[int], trecho: str) -> dict:
     difere = palavras_exatas_diferentes(alvo, texto[ini:fim]) if grau < 1.0 else []
     if difere:
         r["palavras_exatas_diferentes"] = difere
-    if grau >= LIMIAR and not difere:
+    trocadas = trocas(texto[ini:fim]) if grau >= LIMIAR else []
+    if trocadas:
+        r["caracteres_trocados"] = trocadas
+    if grau >= LIMIAR and not difere and not trocadas:
         r.update(estado="localizado", texto_exato=texto[ini:fim],
                  antes=texto[max(0, ini - CONTEXTO):ini], depois=texto[fim:fim + CONTEXTO])
     else:
@@ -237,7 +270,10 @@ def cmd_localizar(a) -> int:
     else:
         r = localizar(texto, inicios, a.trecho)
         difere = r.pop("palavras_exatas_diferentes", [])
-        if difere:
+        trocadas = r.pop("caracteres_trocados", [])
+        if trocadas:
+            motivo = motivo_troca(trocadas)
+        elif difere:
             motivo = (f"palavra de negação ou de sentido contrário diferente da fonte ({', '.join(difere)}): "
                       f"não passa por semelhança, grau {r['grau_semelhanca']} ({VERSAO}; D-041)")
         else:
@@ -283,7 +319,9 @@ def cmd_conferir(a) -> int:
         problemas.append("hash do texto lido diferente: não é a mesma captura")
     novo = localizar(texto, inicios, reg.get("texto_exato", ""))
     if reg.get("estado") == "localizado":
-        if novo.get("palavras_exatas_diferentes"):
+        if novo.get("caracteres_trocados"):
+            problemas.append(motivo_troca(novo["caracteres_trocados"]) + " (insumo 69)")
+        elif novo.get("palavras_exatas_diferentes"):
             problemas.append("marcado como localizado, mas palavra de negação ou de sentido contrário difere da fonte: "
                              + ", ".join(novo["palavras_exatas_diferentes"]) + " (D-041)")
         elif novo["estado"] != "localizado":
@@ -300,6 +338,23 @@ def cmd_conferir(a) -> int:
     if not problemas:
         print(f"o Trecho se sustenta: {novo['estado']}, grau {novo['grau_semelhanca']}, hash igual")
     return 1 if problemas else 0
+
+
+def cmd_varrer(a) -> int:
+    """Os Trechos localizados do acervo cujo texto (exato, antes ou depois) tem troca de caracteres."""
+    raiz = a.raiz if a.raiz.is_absolute() else RAIZ / a.raiz
+    pasta = raiz / "acervo" / "trechos"
+    achados = 0
+    for arq in sorted(pasta.glob("TR-*.json")) if pasta.exists() else []:
+        t = json.loads(arq.read_text(encoding="utf-8"))
+        if t.get("retirado") or t.get("estado") != "localizado":
+            continue
+        ws = trocas(" ".join(t.get(k, "") for k in ("antes", "texto_exato", "depois")))
+        if ws:
+            achados += 1
+            print(f"{t['id']}: {motivo_troca(ws)}")
+    print(f"{VERSAO_TROCA}: {achados} Trecho(s) com caracteres trocados em {pasta.relative_to(raiz) if pasta.is_relative_to(raiz) else pasta}")
+    return 1 if achados else 0
 
 
 def main() -> int:
@@ -321,8 +376,10 @@ def main() -> int:
     c.add_argument("arquivo")
     c.add_argument("--fonte", required=True)
     c.add_argument("--wayback")
+    v = sub.add_parser("varrer")
+    v.add_argument("--raiz", type=Path, default=RAIZ)
     a = ap.parse_args()
-    return cmd_localizar(a) if a.cmd == "localizar" else cmd_conferir(a)
+    return {"localizar": cmd_localizar, "conferir": cmd_conferir, "varrer": cmd_varrer}[a.cmd](a)
 
 
 if __name__ == "__main__":

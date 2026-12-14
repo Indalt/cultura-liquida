@@ -1,0 +1,8 @@
+{
+  "url": "https://dspace7.exemplo.br/handle/123456789/77",
+  "status": 200,
+  "corpo": "<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><title>DSpace</title><base href=\"/\"></head><body><ds-app></ds-app><script src=\"main.js\" type=\"module\"></script></body></html>",
+  "headers": {
+    "content-type": "text/html; charset=utf-8"
+  }
+}

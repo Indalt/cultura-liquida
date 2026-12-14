@@ -1,0 +1,6 @@
+{
+  "url": "https://dspace7.exemplo.br/server/api/core/items/0b0e0c1a-1111-4222-8333-944455556666/bundles",
+  "status": 200,
+  "corpo": "{\"_embedded\": {\"bundles\": [{\"name\": \"THUMBNAIL\", \"uuid\": \"x\", \"_links\": {\"bitstreams\": {\"href\": \"https://dspace7.exemplo.br/server/api/core/bundles/x/bitstreams\"}}}, {\"name\": \"ORIGINAL\", \"uuid\": \"1c1d1e1f-2222-4333-8444-a55566667777\", \"_links\": {\"bitstreams\": {\"href\": \"https://dspace7.exemplo.br/server/api/core/bundles/1c1d1e1f-2222-4333-8444-a55566667777/bitstreams\"}}}]}}",
+  "headers": {}
+}

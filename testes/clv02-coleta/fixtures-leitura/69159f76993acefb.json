@@ -1,0 +1,6 @@
+{
+  "url": "https://dspace7.exemplo.br/server/api/core/items/0b0e0c1a-1111-4222-8333-944455556666",
+  "status": 200,
+  "corpo": "{\"id\": \"0b0e0c1a-1111-4222-8333-944455556666\", \"uuid\": \"0b0e0c1a-1111-4222-8333-944455556666\", \"handle\": \"123456789/77\", \"type\": \"item\", \"_links\": {\"bundles\": {\"href\": \"https://dspace7.exemplo.br/server/api/core/items/0b0e0c1a-1111-4222-8333-944455556666/bundles\"}, \"self\": {\"href\": \"https://dspace7.exemplo.br/server/api/core/items/0b0e0c1a-1111-4222-8333-944455556666\"}}}",
+  "headers": {}
+}

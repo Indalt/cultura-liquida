@@ -1,0 +1,8 @@
+{
+  "url": "https://agregador.exemplo.br/Record/ABC123",
+  "status": 200,
+  "corpo": "<html><head><title>Verificação</title></head><body><p>Confirme que você não é um robô para continuar.</p><script src=\"/verifica.js\"></script></body></html>",
+  "headers": {
+    "content-type": "text/html"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "F-0001",
+  "tipo": "fonte_inacessivel",
+  "o_que_falta": "texto da fonte não lido: EN-0002",
+  "por_que": "página sem o texto nem os metadados da obra (6 caracteres)",
+  "onde_aparece": [
+    "entrada/EN-0002.json"
+  ],
+  "criada_por": "scripts/ler_fonte.py (EX-900001)",
+  "data": "2026-12-01",
+  "caminho": "leitura pela via que a ficha de acesso do repositório mostra (API), ou via humana"
+}

@@ -1,11 +1,18 @@
 {
   "id": "F-0008",
-  "tipo": "outro",
+  "tipo": "busca_incompleta",
   "o_que_falta": "busca interrompida por teto: RC-0005 (AM-0029 × CO-0003, todo)",
   "por_que": "teto de 3 chamadas da colheita",
   "onde_aparece": [
     "RC-0005"
   ],
   "criada_por": "scripts/recorte.py (EX-0023)",
-  "data": "2026-10-23"
+  "data": "2026-10-23",
+  "subtipo_busca": "busca interrompida por teto",
+  "encerramento": {
+    "data": "2026-12-14",
+    "motivo": "o Recorte RC-0005 ficou 'percorrido pela busca': visto 59744 de 59744",
+    "por": "scripts/faltas_busca.py (EX-0177)",
+    "versao_regra": "faltas-busca-0.1"
+  }
 }

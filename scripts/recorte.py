@@ -20,6 +20,14 @@ estado a cada página (cursor, total informado e visto, saturação, erros, pró
   segunda, o que a primeira não usou), nunca o teto inteiro.
 - **Total desconhecido** (a fonte não informa): a Falta "total desconhecido", e o Recorte nunca
   fica "percorrido pela busca" (contrato do Recorte).
+- **Falta de busca com tipo próprio** (insumos 45 e 55; `faltas_busca.py`): as duas Faltas acima nascem com
+  o tipo `busca_incompleta` e o subtipo, e o caminho (a próxima ação do Recorte). Enquanto valem, são
+  uma só por Recorte e subtipo: a rodada que bate no teto de novo mantém a aberta. Quando o Recorte se
+  completa (ou a fonte passa a informar o total), a rodada encerra a Falta, com a trilha, sem apagá-la.
+- **Item retirado** (insumo 49; `deduplicar.py`): o item cuja Entrada foi retirada fica só como pegada e
+  não volta a ser Entrada.
+- **Termos de uso** (D-042; insumo 52): o host cuja ficha registra a proibição expressa do acesso
+  automatizado não recebe pedido nenhum; o Recorte guarda o erro, e nasce a Falta "fonte inacessível".
 - **robots.txt ou proteção anti-robô:** nunca se contorna; o Recorte guarda o erro, a próxima ação
   é a via humana (modo assistido) e nasce a Falta "fonte inacessível" (l. 419).
 - Um Recorte já percorrido roda de novo do começo (monitoramento): só o não visto vira Entrada nova.
@@ -49,10 +57,11 @@ import adaptador_oai  # noqa: E402
 import adaptador_tainacan  # noqa: E402
 import adaptador_vufind  # noqa: E402
 import deduplicar  # noqa: E402
+import faltas_busca  # noqa: E402
 import pretriagem  # noqa: E402
 from gerar_termo import formas  # noqa: E402
 
-VERSAO = "recorte-0.3"
+VERSAO = "recorte-0.4"
 ADAPTADORES = {m.PROTOCOLO: m for m in (adaptador_vufind, adaptador_oai, adaptador_tainacan, adaptador_cursor)}
 INICIO_PERIODO = 1900  # desde 1900 (propósito; §0)
 FINAIS = ("percorrido pela busca", "lido por inteiro")
@@ -91,6 +100,8 @@ class Registro:
         self.faltas_ids = ids_usados(raiz, "F")
         self.indice = deduplicar.Indice(raiz)
         self.fora = 0  # itens que ficaram só como pegada, fora do escopo pela regra (D-045)
+        self.retirados = 0  # itens de Entrada retirada, que ficaram só como pegada (insumo 49)
+        self.faltas = faltas_busca.carregar(raiz)  # as Faltas do acervo, para achar a Falta de busca aberta
 
     def salvar(self, r: dict) -> None:
         erros = validar_objeto(r, carregar_esquema("recorte"))
@@ -103,19 +114,49 @@ class Registro:
         if saida not in self.ex.saidas:
             self.ex.saidas.append(saida)
 
-    def falta(self, tipo: str, o_que: str, por_que: str, onde: list[str]) -> str:
+    def falta(self, tipo: str, o_que: str, por_que: str, onde: list[str], subtipo: str | None = None,
+              caminho: str | None = None) -> str:
+        if subtipo:  # a Falta de busca é uma só por Recorte e subtipo enquanto vale (insumo 55)
+            for fid, (_, f) in self.faltas.items():
+                if (f.get("tipo") == faltas_busca.TIPO and f.get("subtipo_busca") == subtipo and faltas_busca.aberta(f)
+                        and faltas_busca.recorte_de(f) == onde[0]):
+                    self.ex.resultados.append(f"{fid}: segue aberta: {f['o_que_falta']} [{tipo}: {subtipo}]")
+                    return fid
         f = {"id": proximo_id("F", self.faltas_ids), "tipo": tipo, "o_que_falta": o_que, "por_que": por_que,
              "onde_aparece": onde, "criada_por": f"scripts/recorte.py ({self.ex.id})",
              "data": date.today().isoformat()}
+        if subtipo:
+            f["subtipo_busca"] = subtipo
+        if caminho:
+            f["caminho"] = caminho
         erros = validar_objeto(f, carregar_esquema("falta"))
         if erros:
             raise SystemExit(f"Falta inválida: {'; '.join(erros)}")
         self.faltas_ids.add(f["id"])
+        arq = self.raiz / "acervo" / "faltas" / f"{f['id']}.json"
+        self.faltas[f["id"]] = (arq, f)
         if self.gravar:
-            gravar_json(self.raiz / "acervo" / "faltas" / f"{f['id']}.json", f)
+            gravar_json(arq, f)
         self.ex.saidas.append(f"acervo/faltas/{f['id']}.json")
-        self.ex.resultados.append(f"{f['id']}: {o_que}")
+        self.ex.resultados.append(f"{f['id']}: {o_que}" + (f" [{tipo}: {subtipo}]" if subtipo else ""))
         return f["id"]
+
+    def encerrar_buscas(self, r: dict) -> None:
+        """Encerra, com a trilha, as Faltas de busca abertas que o estado do Recorte resolve (insumo 55)."""
+        for fid, (arq, f) in list(self.faltas.items()):
+            if f.get("tipo") != faltas_busca.TIPO or not faltas_busca.aberta(f) or faltas_busca.recorte_de(f) != r["id"]:
+                continue
+            if m := faltas_busca.resolve(f.get("subtipo_busca", ""), r):
+                novo = faltas_busca.encerrar(f, m, f"scripts/recorte.py ({self.ex.id})")
+                erros = validar_objeto(novo, carregar_esquema("falta"))
+                if erros:
+                    raise SystemExit(f"Falta inválida: {'; '.join(erros)}")
+                self.faltas[fid] = (arq, novo)
+                if self.gravar:
+                    gravar_json(arq, novo)
+                self.ex.saidas.append(f"acervo/faltas/{fid}.json")
+                self.ex.decisoes.append({"item": fid, "decisao": "falta", "motivo": f"Falta de busca encerrada: {m} ({faltas_busca.VERSAO})"})
+                self.ex.resultados.append(f"{fid}: encerrada: {m}")
 
     def recorte(self, ambiente: str, consulta: str, periodo: str, modo: str, teto: dict) -> dict:
         """O Recorte de ambiente × Consulta × período × modo: o que existe, ou um novo (sob demanda)."""
@@ -193,20 +234,21 @@ def fechar(reg: Registro, r: dict, *, acabou: bool, teto_estourado: str | None, 
         if r["estado"] == "em curso" and r["cursor"] is None:
             r["estado"] = "aberto"
         faltas.append(reg.falta("fonte_inacessivel", f"fonte inacessível pela via automática: {r['ambiente']} × {r['consulta']}",
-                                erro, [r["id"], r["ambiente"]]))
+                                erro, [r["id"], r["ambiente"]], caminho=r["proxima_acao"]))
     elif teto_estourado:
         r["estado"] = "interrompido por teto"
         r["saturacao"] = f"não exaurido: {r['total_visto']} de {r['total_informado'] if r['total_informado'] is not None else '?'} visto(s)"
         r["proxima_acao"] = f"retomar do cursor {r['cursor']!r} com teto novo" if r["cursor"] else "dividir a janela com teto novo"
-        faltas.append(reg.falta("outro", f"busca interrompida por teto: {r['id']} ({r['ambiente']} × {r['consulta']}, {r.get('periodo', 'todo')})",
-                                teto_estourado, [r["id"]]))
+        faltas.append(reg.falta(faltas_busca.TIPO, f"{faltas_busca.TETO}: {r['id']} ({r['ambiente']} × {r['consulta']}, {r.get('periodo', 'todo')})",
+                                teto_estourado, [r["id"]], subtipo=faltas_busca.TETO, caminho=r["proxima_acao"]))
     elif acabou:
         if r["total_informado"] is None:
             r["estado"] = "em curso"
             r["saturacao"] = f"total desconhecido: {r['total_visto']} visto(s) até o fim da lista"
             r["proxima_acao"] = "repetir no monitoramento; o total não se conhece"
-            faltas.append(reg.falta("outro", f"total desconhecido: {r['id']} ({r['ambiente']} × {r['consulta']})",
-                                    "a fonte não informou o total da consulta", [r["id"]]))
+            faltas.append(reg.falta(faltas_busca.TIPO, f"{faltas_busca.TOTAL}: {r['id']} ({r['ambiente']} × {r['consulta']})",
+                                    "a fonte não informou o total da consulta", [r["id"]], subtipo=faltas_busca.TOTAL,
+                                    caminho=r["proxima_acao"]))
         elif r["total_visto"] < r["total_informado"]:  # a lista acabou antes do total: não é pegada (A-003)
             r["estado"] = "em curso"
             r["saturacao"] = f"não exaurido: a lista acabou com {r['total_visto']} de {r['total_informado']} visto(s)"
@@ -218,8 +260,10 @@ def fechar(reg: Registro, r: dict, *, acabou: bool, teto_estourado: str | None, 
     if faltas:
         r["faltas"] = list(dict.fromkeys(faltas))
     if r["total_informado"] is None and not r.get("faltas"):
-        r["faltas"] = [reg.falta("outro", f"total desconhecido: {r['id']} ({r['ambiente']} × {r['consulta']})",
-                                 "a fonte ainda não informou o total", [r["id"]])]
+        r["faltas"] = [reg.falta(faltas_busca.TIPO, f"{faltas_busca.TOTAL}: {r['id']} ({r['ambiente']} × {r['consulta']})",
+                                 "a fonte ainda não informou o total", [r["id"]], subtipo=faltas_busca.TOTAL,
+                                 caminho=r["proxima_acao"])]
+    reg.encerrar_buscas(r)
     reg.salvar(r)
 
 
@@ -230,6 +274,15 @@ def entradas(reg: Registro, r: dict, itens: list[dict]) -> tuple[int, int]:
     novas = repetidas = 0
     peg = reg.indice.pegadas
     for it in itens:
+        if en_ret := reg.indice.retirado(it["identificador"]):  # o item retirado não volta pela coleta (insumo 49)
+            linha = {"id_fonte": str(it.get("id_fonte") or it["identificador"]).replace(" ", "_"),
+                     "identificador": it["identificador"], "link": it["url"], "data": date.today().isoformat(),
+                     "hash": it.get("hash"), "triagem": pretriagem.FORA,
+                     "motivo": f"Entrada retirada ({en_ret}): o item não volta pela coleta (l. 585; insumo 49)",
+                     "versao_regra": pretriagem.VERSAO, "entrada": en_ret}
+            if peg.acrescentar(r["id"], linha, gravar=reg.gravar):
+                reg.retirados += 1
+            continue
         ja = reg.indice.achar(it["identificador"], it["url"])
         if ja:
             tri = {"estado": pretriagem.SEGUE, "motivo": f"já é Entrada ({ja[1]['id']})", "versao_regra": pretriagem.VERSAO}
@@ -399,7 +452,7 @@ def main() -> int:
         return 1
     ex = Execucao("recorte", a.entrada_ref, id_=a.execucao, simular=a.simular)
     reg = Registro(raiz, ex, gravar=not a.simular)
-    cli = Cliente(fixtures=fx, gravar_fixtures=a.gravar_fixtures)
+    cli = Cliente(fixtures=fx, gravar_fixtures=a.gravar_fixtures, raiz=raiz)
     teto = {"chamadas": a.teto_chamadas, "divisoes_janela": a.teto_divisoes}
     cos = [x.strip() for x in a.consulta.split(",") if x.strip()]
     ex.ambientes.add(a.ambiente)
@@ -417,6 +470,8 @@ def main() -> int:
     ex.resultados = resumo + ex.resultados
     if reg.fora:
         ex.resultados.append(f"{reg.fora} item(ns) só como pegada: {pretriagem.FORA} ({pretriagem.VERSAO})")
+    if reg.retirados:
+        ex.resultados.append(f"{reg.retirados} item(ns) retirado(s): fica(m) só como pegada, sem Entrada nova (insumo 49)")
     ex.olhado.append(f"{cli.pedidos} pedido(s) HTTP, robots.txt incluído, robô identificado, 1 por segundo")
     for d in reg.indice.duplicatas:
         ex.erros.append(f"duplicata em entrada/: {d}")
