@@ -1,0 +1,200 @@
+{
+ "nota": "Mapa de cada item da lista da próxima versão (trilhas/planejamento/proxima-versao.md, V-01 a V-39) para o trecho literal da Fundação v0.3 que o aplica, dentro da seção que ele muda. Conferido por scripts/checar_fundacao.py --mapa. Os itens V-34 a V-36 são fora do texto: a âncora fica no 'O que mudou da v0.2 para a v0.3' (item 9), que diz o que foi feito (V-35: o verificador e o arquivo complementar de essências) e o que fica para quem pode editar AGENTS.md e CLAUDE.md (V-34) ou para a verificação por um harness diferente (V-36). Uma âncora achada prova que o item tem texto no lugar certo; não prova que o texto está certo, e isso fica para a leitura de Vicente.",
+ "itens": [
+  {
+   "v": "V-01",
+   "secao": "# ",
+   "ancora": "**O que mudou da v0.2 para a v0.3:**"
+  },
+  {
+   "v": "V-02",
+   "secao": "## 0.",
+   "ancora": "**As três frentes e o quadro [VIGENTE]** (D-036)"
+  },
+  {
+   "v": "V-03",
+   "secao": "## 0.",
+   "ancora": "**Precedência [VIGENTE]:** com a v0.3, acaba a exceção"
+  },
+  {
+   "v": "V-04",
+   "secao": "## 0.",
+   "ancora": "**[PROPOSTA] não é plano [VIGENTE]:**"
+  },
+  {
+   "v": "V-05",
+   "secao": "## 1.",
+   "ancora": "**Três movimentos, feitos pelas três frentes** (D-036)"
+  },
+  {
+   "v": "V-06",
+   "secao": "## 2.",
+   "ancora": "o trecho fica Falta \"não verificável por máquina\", dita e nunca completada, sem ir à revisão de ninguém"
+  },
+  {
+   "v": "V-07",
+   "secao": "## 2.",
+   "ancora": "e sai dela pela regra versionada, passando pelo portão e com uma Execução"
+  },
+  {
+   "v": "V-08",
+   "secao": "## 4.",
+   "ancora": "o orçamento do sistema já não está em aberto: há um teto por frente"
+  },
+  {
+   "v": "V-09",
+   "secao": "### 3.4",
+   "ancora": "a cota humana serve a conflitos, a Faltas jurídicas a liberar e à auditoria da ferramenta (D-037)"
+  },
+  {
+   "v": "V-10",
+   "secao": "## 4.",
+   "ancora": "A consolidação ganha forma na habilidade registrar-melhoria (K-103)"
+  },
+  {
+   "v": "V-11",
+   "secao": "## 5.",
+   "ancora": "(`.github/workflows/rotinas.yml`)"
+  },
+  {
+   "v": "V-12",
+   "secao": "### 5.1",
+   "ancora": "**Saída de reserva [VIGENTE]** (D-033)"
+  },
+  {
+   "v": "V-13",
+   "secao": "### 5.2",
+   "ancora": "O sentido de \"local (ambiente)\" se lê pelo uso que o piloto fez"
+  },
+  {
+   "v": "V-14",
+   "secao": "### 5.4",
+   "ancora": "**Portão único** [VIGENTE] (D-037, D-038)"
+  },
+  {
+   "v": "V-15",
+   "secao": "### 5.4",
+   "ancora": "**Só para publicar [VIGENTE]** (D-032)"
+  },
+  {
+   "v": "V-16",
+   "secao": "### 5.5",
+   "ancora": "**Cadência [VIGENTE]** (D-012, D-048)"
+  },
+  {
+   "v": "V-17",
+   "secao": "### 5.5",
+   "ancora": "a rotina segue em excedente medido ao bater o limite da assinatura"
+  },
+  {
+   "v": "V-18",
+   "secao": "### 5.7",
+   "ancora": "**Wiki local, antes do Passo 6 [VIGENTE desde o piloto]** (D-032)"
+  },
+  {
+   "v": "V-19",
+   "secao": "### 5.9",
+   "ancora": "**O kit como teste [VIGENTE]** (D-032, D-056)"
+  },
+  {
+   "v": "V-20",
+   "secao": "## 6.",
+   "ancora": "estrutura fixada pela D-038; números provisórios"
+  },
+  {
+   "v": "V-21",
+   "secao": "## 7.",
+   "ancora": "**A ordem no piloto [VIGENTE]** (D-031, D-032)"
+  },
+  {
+   "v": "V-22",
+   "secao": "### Fase 1",
+   "ancora": "a rotina do Claude, com IA, já na fase 1, depois do teste e da aprovação de cada habilidade"
+  },
+  {
+   "v": "V-23",
+   "secao": "### Passo 1",
+   "ancora": "**Lições de harness [VIGENTE]** (aprendidas no piloto)"
+  },
+  {
+   "v": "V-24",
+   "secao": "### 5.1",
+   "ancora": "A amostra sorteada audita a ferramenta, fora do portão e fora da cota de Vicente (D-037, D-038)"
+  },
+  {
+   "v": "V-25",
+   "secao": "### Passo 4",
+   "ancora": "o boletim do que entrou, escrito uma vez pelo Redator no bloco 10a (K-112)"
+  },
+  {
+   "v": "V-26",
+   "secao": "### Passo 10",
+   "ancora": "**A governança é a frente de planejamento [VIGENTE]** (D-036)"
+  },
+  {
+   "v": "V-27",
+   "secao": "## 8.",
+   "ancora": "**Só para publicar** (não trava a fase 1; D-032, D-042):"
+  },
+  {
+   "v": "V-28",
+   "secao": "## 9.",
+   "ancora": "A segunda leitura da D-026 se lê pela D-037 e pela D-038"
+  },
+  {
+   "v": "V-29",
+   "secao": "## 10.",
+   "ancora": "cada uma é um insumo para reavaliar o plano e diz aonde quer chegar"
+  },
+  {
+   "v": "V-30",
+   "secao": "## 11.",
+   "ancora": "**Um teto por frente [VIGENTE] (D-023, D-036, D-040, D-050):**"
+  },
+  {
+   "v": "V-31",
+   "secao": "## Anexo C",
+   "ancora": "Os fatos de 17/10 fecham duas das quatro linhas que a F-08 tinha neste quadro na v0.2"
+  },
+  {
+   "v": "V-32",
+   "secao": "## Anexo D",
+   "ancora": "### D.2 Da v0.2 à v0.3"
+  },
+  {
+   "v": "V-33",
+   "secao": "## Anexo E",
+   "ancora": "`python3 scripts/gerar_anexo_e.py --de-ambientes` lê `ambientes/`"
+  },
+  {
+   "v": "V-34",
+   "secao": "# ",
+   "ancora": "A configuração por frente e o passo corrente no `AGENTS.md` e no `CLAUDE.md` ficam para a sessão que pode editá-los"
+  },
+  {
+   "v": "V-35",
+   "secao": "# ",
+   "ancora": "o `scripts/checar_fundacao.py` volta a cobrar as D-015 a D-064 pela essência"
+  },
+  {
+   "v": "V-36",
+   "secao": "# ",
+   "ancora": "esta versão foi escrita com a lista da próxima versão como entrada e conferida por script"
+  },
+  {
+   "v": "V-37",
+   "secao": "## 2.",
+   "ancora": "**A regra-mãe: a ferramenta decide os itens pela regra; Vicente decide as regras [VIGENTE]** (D-038)"
+  },
+  {
+   "v": "V-38",
+   "secao": "## 6.",
+   "ancora": "**CLB situada:** a bebida identificada pelo termo, enquanto ele não for ambíguo"
+  },
+  {
+   "v": "V-39",
+   "secao": "### 5.5",
+   "ancora": "**A cópia arquivada [VIGENTE]** (D-043, D-048)"
+  }
+ ]
+}

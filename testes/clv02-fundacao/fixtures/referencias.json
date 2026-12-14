@@ -1,0 +1,5 @@
+{"nota": "Fixture: duas referências, uma conferida e uma não conferida (esta não pode ser usada como apoio fora do Anexo C).",
+ "referencias": [
+  {"chave": "teste-a", "rotulo": "Autora Teste (2000)", "nivel": "oficial", "usar_como_apoio": true},
+  {"chave": "teste-b", "rotulo": "Autor Fantasma (1999)", "nivel": "não conferida", "usar_como_apoio": false}
+ ]}
