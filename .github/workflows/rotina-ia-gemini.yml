@@ -10,8 +10,10 @@
 # Configuração: ambientes/rotinas-ia/rotinas.json (a rotina "gemini"). A chave: segredo GEMINI_API_KEY.
 name: rotina-ia-gemini
 on:
-  schedule:
-    - cron: "0 23 * * 4"   # quinta, 20h em Brasília (D-050), depois da rotina diária sem IA
+  # Agenda desligada no culturaliquidav02 (CLV02, 14/12/2026): a rotina agendada roda só no
+  # repositório original (cultura-liquida), para não ler e gastar duas vezes. Fica só o disparo à mão.
+  # schedule:
+  #   - cron: "0 23 * * 4"   # quinta, 20h em Brasília (D-050), depois da rotina diária sem IA
   workflow_dispatch: {}
 permissions:
   contents: write   # só a ramificação claude/...: o main é protegido contra o token do workflow
