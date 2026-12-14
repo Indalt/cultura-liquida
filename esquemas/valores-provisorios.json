@@ -662,6 +662,51 @@
         "scripts/manutencao.py"
       ],
       "calibracao": "pelo uso; o limite de contexto se revê quando Vicente encurtar a seção de decisões do AGENTS.md"
+    },
+    "troca_caracteres_pdf": {
+      "valor": {
+        "versao_regra": "troca-caracteres-0.1",
+        "sinais": [
+          "œ",
+          "ª",
+          "Ø",
+          "Æ",
+          "Œ",
+          "ı",
+          "�"
+        ],
+        "sozinhos": [
+          "Ø"
+        ],
+        "regra": "Há troca de caracteres no texto extraído quando um dos sinais aparece no meio de uma palavra, entre duas letras ('pedœnculo', 'entªo'), ou um sinal de 'sozinhos' aparece como palavra ('Ø'). São os sinais que o PDF com o mapa de fonte errado põe no lugar das letras acentuadas do português (a tabela da fonte lida por outra codificação), e o sinal de caractere ilegível. O texto não se corrige por inferência (D-018): o trecho cuja janela tem troca fica 'não verificável por máquina', com a Falta 'trecho não verificável por máquina' e o motivo; o caminho é a transcrição marcada, com o link da imagem da página (l. 598). '1ª', 'nº' e a palavra estrangeira que começa por 'Æ' não são troca.",
+        "nota": "lista provisória (D-017: exemplos não limitam); vista no PDF da EN-0013 (insumo 69). Amplia-se por versão nova, com caso que passa e caso que reprova."
+      },
+      "linha_fundacao": "l. 598 (origem do texto lido, transcrição marcada)",
+      "base": "D-018; D-034; D-038; D-041; insumo 69 (CLV02)",
+      "quem_usa": [
+        "scripts/localizar_trecho.py (localizar, conferir, varrer)",
+        "scripts/ler_fonte.py (aviso no manifesto)"
+      ],
+      "calibracao": "a 3ª passada do K-005, com os textos extraídos dos lotes reais (sinal achado em obra sem troca reprova a lista)"
+    },
+    "leitura_fonte": {
+      "valor": {
+        "versao_regra": "ler-fonte-0.3",
+        "min_caracteres_pagina_sem_metadados": 200,
+        "metadados_da_obra": [
+          "citation_title",
+          "citation_pdf_url",
+          "dc.title",
+          "dcterms.title"
+        ],
+        "regra": "A página HTML sem PDF, sem nenhuma meta de metadados_da_obra e com menos de min_caracteres_pagina_sem_metadados caracteres de texto não é o texto da fonte (casca de aplicação, página de verificação): fica dita, sem texto, e vira Falta 'fonte inacessível' com o caminho. Na cópia arquivada, que é a captura da própria página do item (às vezes curta), só a casca do DSpace 7 ou a página de verificação barram. O PDF com menos texto que o mínimo legível do localizar_trecho.py (20 caracteres) é imagem: fica dito, com o caminho da transcrição marcada. O repositório DSpace 7 (página com <ds-app>) se lê pela API REST do próprio repositório (/server/api/pid/find pelo handle, pacote ORIGINAL, primeiro PDF), passando pelos mesmos termos e robots.txt."
+      },
+      "linha_fundacao": "l. 100 (texto lido fora do Git), l. 418 (ficha de acesso), l. 419 (bloqueio nunca se contorna)",
+      "base": "D-018; D-042; D-044; D-048; insumos 68 e 130 (CLV02)",
+      "quem_usa": [
+        "scripts/ler_fonte.py"
+      ],
+      "calibracao": "com as páginas reais dos lotes do K-109 e do K-113 (o número de caracteres da casca e as metas que cada repositório usa)"
     }
   }
 }

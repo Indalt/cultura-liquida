@@ -15,6 +15,11 @@ Depois do K-108b (D-045), o item que não segue na pré-triagem fica só como pe
 reaproveita), e o item que reabre volta com o mesmo EN-nnnn. `--conferir` reprova também a pegada que
 aponta para uma Entrada de outro identificador e a Entrada de trabalho sem a pegada do seu Recorte.
 
+**Retirada (l. 585; insumo 49, deduplicacao-0.3):** a Entrada retirada guarda o identificador (a chave do
+item), sem o conteúdo. A coleta seguinte não recria o item: o `Indice` guarda as chaves retiradas, e
+`registrar()` devolve o EN-nnnn retirado, sem Entrada nova; a Entrada fundida (`fundido_em`) leva a chave
+à Entrada em que foi fundida. `--conferir` reprova a Entrada ativa que recria um item retirado.
+
 Uso como biblioteca (recorte.py, assistido.py, entrada_link.py): chave(), Indice, registrar().
 Uso como script:
     python scripts/deduplicar.py --conferir [--raiz <pasta>]   # reprova (código 1) se houver duplicata
@@ -35,7 +40,7 @@ from _acervo import proximo_id  # noqa: E402
 from _coleta import gravar_json  # noqa: E402
 from guarda import Pegadas  # noqa: E402
 
-VERSAO = "deduplicacao-0.2"
+VERSAO = "deduplicacao-0.3"
 PROTECAO_PADRAO = {
     "licenca": "não conferido", "consentimento": "não se aplica", "restricao_comunitaria": "nenhuma conhecida",
     "precisao_lugar": "não se aplica", "dado_sensivel": False, "crianca_ou_adolescente": False,
@@ -81,6 +86,8 @@ class Indice:
         self.por_url: dict[str, tuple[Path, dict]] = {}
         self.ids: set[str] = set()
         self.duplicatas: list[str] = []
+        self.retirados: dict[str, str] = {}  # identificador → EN-nnnn da Entrada retirada (insumo 49)
+        self.fundidos: dict[str, str] = {}  # identificador → EN-nnnn em que a Entrada foi fundida
         if self.pasta.exists():
             for arq in sorted(self.pasta.glob("*.json")):
                 self._por(arq, carregar_json(arq))
@@ -90,6 +97,11 @@ class Indice:
     def _por(self, arq: Path, e: dict) -> None:
         self.ids.add(e["id"])
         if e.get("retirado"):
+            if k := e.get("identificador"):
+                if e.get("fundido_em"):
+                    self.fundidos[k] = e["fundido_em"]
+                else:
+                    self.retirados[k] = e["id"]
             return
         k = e.get("identificador")
         if k:
@@ -102,7 +114,14 @@ class Indice:
     def achar(self, identificador: str | None, url: str) -> tuple[Path, dict] | None:
         if identificador and identificador in self.por_chave:
             return self.por_chave[identificador]
+        if identificador and (alvo := self.fundidos.get(identificador)):  # a Entrada fundida leva à outra
+            if achada := next(((a, x) for a, x in [*self.por_chave.values(), *self.por_url.values()] if x["id"] == alvo), None):
+                return achada
         return self.por_url.get(normalizar_url(url))  # o mesmo link é o mesmo item, com ou sem chave (A-007)
+
+    def retirado(self, identificador: str | None) -> str | None:
+        """O EN-nnnn da Entrada retirada com esta chave, se houver: o item não volta pela coleta (insumo 49)."""
+        return self.retirados.get(identificador) if identificador else None
 
 
 def registrar(ind: Indice, *, identificador: str | None, url: str, canal: str, origem: dict,
@@ -112,7 +131,10 @@ def registrar(ind: Indice, *, identificador: str | None, url: str, canal: str, o
     """Grava a Entrada do item ou acrescenta o Recorte à que já existe. Devolve (id, nova?).
     Sem identificador (link trazido sem DOI, handle nem ambiente), a chave é o próprio link.
     `id_` reabre um item com o EN-nnnn que a pegada guardava; `extra` traz o título, o ano, a
-    pré-triagem e a citação curta do resumo (D-045)."""
+    pré-triagem e a citação curta do resumo (D-045). O item retirado não volta: devolve o EN-nnnn
+    retirado, sem Entrada nova nem Recorte acrescentado (insumo 49)."""
+    if en_retirado := ind.retirado(identificador):
+        return en_retirado, False
     if achada := ind.achar(identificador, url):
         arq, e = achada
         if identificador and identificador not in ind.por_chave:
@@ -183,6 +205,12 @@ def rendimento(raiz: Path) -> dict[str, dict[str, int]]:
     return saida
 
 
+def conferir_retirados(ind: Indice) -> list[str]:
+    """A Entrada ativa com a chave de um item retirado é o item que voltou pela coleta (insumo 49)."""
+    return [f"{e['id']} recria o item retirado {ind.retirados[k]} ({k})"
+            for k, (_, e) in sorted(ind.por_chave.items()) if k in ind.retirados]
+
+
 def conferir_pegadas(ind: Indice) -> list[str]:
     """A pegada e a Entrada contam a mesma história: o EN-nnnn de um identificador é sempre o mesmo, e
     a Entrada de trabalho com Recortes tem a pegada de cada um deles (quando o Recorte já tem pegadas)."""
@@ -228,10 +256,14 @@ def main() -> int:
             print(f"{c}: {d['itens']} itens, {d['descobertas']} descobertas")
     for d in ind.duplicatas + conferir_pegadas(ind):
         print("DUPLICATA", d)
+    for d in conferir_retirados(ind):
+        print("RETIRADO", d)
     print(f"{VERSAO}: {len(ind.por_chave)} Entradas com identificador; "
           f"{'sem duplicata' if not ind.duplicatas else f'{len(ind.duplicatas)} duplicata(s)'}")
     print(f"{VERSAO}: {ind.pegadas.total()} pegada(s) em {len(ind.pegadas.por_recorte)} Recorte(s)")
-    return 1 if a.conferir and (ind.duplicatas or conferir_pegadas(ind)) else 0
+    if ind.retirados or ind.fundidos:
+        print(f"{VERSAO}: {len(ind.retirados)} item(ns) retirado(s) e {len(ind.fundidos)} fundido(s) guardam a chave")
+    return 1 if a.conferir and (ind.duplicatas or conferir_pegadas(ind) or conferir_retirados(ind)) else 0
 
 
 if __name__ == "__main__":

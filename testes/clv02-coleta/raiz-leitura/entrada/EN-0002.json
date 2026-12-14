@@ -1,0 +1,25 @@
+{
+  "id": "EN-0002",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0021",
+  "data_entrada": "2026-12-14",
+  "url_ou_arquivo": "https://dspace7.exemplo.br/handle/123456789/77",
+  "identificador": "AM-0021:teste-EN-0002",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "registro de teste, sintético",
+  "origem_registro": {
+    "criado_por": "curador (teste, CLV02 coleta)",
+    "data": "2026-12-14",
+    "execucao": "EX-900001"
+  }
+}

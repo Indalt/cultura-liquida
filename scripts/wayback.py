@@ -10,8 +10,9 @@ o Wayback só é lido pelo `ler_fonte.py`, quando a fonte não abre (as funçõe
   Trecho do §6 (hash e data_conferencia). Com `--simular`, nada se grava.
 - Antes de consultar, olha a proteção da Entrada (insumo 49): restrição comunitária conhecida, dado
   sensível, criança ou adolescente, pedido de retirada ou Entrada retirada → pula, sem consulta.
-- Não consulta Entrada de ambiente cuja ficha registra 403, captcha ou verificação de navegador (l. 419;
-  ler a cópia de quem barra robôs seria contornar a barreira por outro caminho).
+- Não consulta Entrada de ambiente cuja ficha registra barreira contra robô (decisão "falta" com 403,
+  captcha, desafio ou verificação de navegador no teste; l. 419; ler a cópia de quem barra robôs seria
+  contornar a barreira por outro caminho) ou proibição expressa nos termos de uso (D-042; insumos 49 e 52).
 - Nunca roda sem a triagem do juridico sobre a política de cópias arquivadas (Lei 9.610; l. 740): o
   `--triagem` aponta o arquivo dela. Com uma Falta `impedimento_juridico` aberta (caminho não liberado)
   que aponte `scripts/wayback.py` e não valha só para publicar ("agora", ou "captura", o nome antigo),
@@ -37,11 +38,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _acervo import carregar_acervo, proximo_id  # noqa: E402
 from _comum import RAIZ, carregar_esquema, carregar_json, validar_objeto  # noqa: E402
-from _coleta import BloqueioAntiRobo, BloqueioRobos, Cliente, Execucao, gravar_json  # noqa: E402
+from _coleta import (BloqueioAntiRobo, BloqueioRobos, Cliente, Execucao, barreira_da_ficha,  # noqa: E402
+                     fichas, gravar_json)
 
-VERSAO = "wayback-0.2"
+VERSAO = "wayback-0.3"
 DISPONIVEL = "https://archive.org/wayback/available?url="
-BARREIRAS = re.compile(r"\b403\b|captcha|cloudflare|verificação de navegador", re.I)
 RE_COPIA = re.compile(r"/web/(\d{14})/")
 SEM_COPIA = "sem cópia arquivada"
 
@@ -63,26 +64,29 @@ def _ficha(raiz: Path, ambiente: str) -> dict:
 
 
 def _motivo(ficha: dict) -> str | None:
-    texto = " ".join(str(ficha.get(k, "")) for k in ("acesso", "robots", "como_buscar", "decisao"))
-    m = BARREIRAS.search(texto)
-    return m.group(0) if m else None
+    """A barreira que a ficha registra, pela regra comum da coleta (`_coleta.barreira_da_ficha`): a decisão
+    da ficha é Falta e o teste traz sinal de proteção contra robô, ou os termos proíbem (insumos 49 e 52)."""
+    return barreira_da_ficha(ficha)
 
 
 def barrado(raiz: Path, ambiente: str | None, url: str = "") -> str | None:
-    """O motivo, se a ficha do ambiente registra 403, captcha ou verificação de navegador; sem ambiente,
+    """O motivo, se a ficha do ambiente registra barreira contra robô ou proibição nos termos; sem ambiente,
     pelo host do link, contra os hosts das fichas com barreira (A-012)."""
     if ambiente and (m := _motivo(_ficha(raiz, ambiente))):
         return f"a ficha de {ambiente} registra {m!r}"
     host = (urllib.parse.urlsplit(url).hostname or "").removeprefix("www.")
     if not host:
         return None
-    for arq in sorted((raiz / "ambientes").glob("AM-*.json")) if (raiz / "ambientes").exists() else []:
-        ficha = carregar_json(arq).get("ficha_de_acesso", {})
-        if (m := _motivo(ficha)) and host in {(urllib.parse.urlsplit(u).hostname or "").removeprefix("www.")
-                                              for u in re.findall(r"https?://[^\s)<>\"']+", json.dumps(
-                                                  [ficha.get(k, "") for k in ("endpoint", "link_permanente", "acesso", "como_buscar")],
-                                                  ensure_ascii=False))}:  # só os campos de via, não o robô nem as notas
-            return f"o link é do host de {arq.stem}, cuja ficha registra {m!r}"
+    for am, ficha in fichas(raiz).items():
+        if not (m := _motivo(ficha)):
+            continue
+        hosts = {(urllib.parse.urlsplit(u).hostname or "").removeprefix("www.")
+                 for u in re.findall(r"https?://[^\s)<>\"']+", json.dumps(
+                     [ficha.get(k, "") for k in ("endpoint", "link_permanente", "acesso", "como_buscar")],
+                     ensure_ascii=False))}  # só os campos de via, não o robô nem as notas
+        hosts |= set((ficha.get("proibicao_expressa") or {}).get("hosts", []))
+        if host in hosts or any(host.endswith("." + h) for h in hosts if h):
+            return f"o link é do host de {am}, cuja ficha registra {m!r}"
     return None
 
 

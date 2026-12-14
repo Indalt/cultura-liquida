@@ -1,11 +1,18 @@
 {
   "id": "F-50021",
-  "tipo": "outro",
+  "tipo": "busca_incompleta",
   "o_que_falta": "busca interrompida por teto: RC-50029 (AM-0022 × CO-0002, 1996-2003)",
   "por_que": "teto de 120 chamadas da rodada (cota desta janela: 1)",
   "onde_aparece": [
     "RC-50029"
   ],
   "criada_por": "scripts/recorte.py (EX-50057)",
-  "data": "2026-12-03"
+  "data": "2026-12-03",
+  "subtipo_busca": "busca interrompida por teto",
+  "encerramento": {
+    "data": "2026-12-14",
+    "motivo": "o Recorte RC-50029 ficou 'percorrido pela busca': visto 244 de 244",
+    "por": "scripts/faltas_busca.py (EX-0177)",
+    "versao_regra": "faltas-busca-0.1"
+  }
 }

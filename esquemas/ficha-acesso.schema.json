@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "ficha-acesso.schema.json",
   "title": "Ficha de acesso de um Ambiente",
-  "description": "A ficha de acesso (§5.2, l. 418; §6, l. 590), no formato da habilidade ficha-de-acesso: todo campo preenchido ou 'não conferido'; o teste com data, pedido e resposta literal. Bloqueio anti-robô (403, captcha, verificação de navegador) nunca se contorna: a decisão é Falta com via humana, nunca 'aceito'. Versão 0.1.0 (22/10/2026, K-104).",
+  "description": "A ficha de acesso (§5.2, l. 418; §6, l. 590), no formato da habilidade ficha-de-acesso: todo campo preenchido ou 'não conferido'; o teste com data, pedido e resposta literal. Bloqueio anti-robô (403, captcha, verificação de navegador) nunca se contorna: a decisão é Falta com via humana, nunca 'aceito'. Versão 0.1.0 (22/10/2026, K-104). A proibição expressa dos termos de uso (D-042: barra agora) fica no campo proibicao_expressa, com o trecho literal, o link, a data e os hosts a que vale; a coleta (scripts/_coleta.py) a cumpre em cada pedido, como o robots.txt, sem leitura humana a cada rodada (insumo 52, CLV02). Sem o campo, nada se registrou.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -103,6 +103,46 @@
     "decisao": {
       "type": "string",
       "minLength": 1
+    },
+    "proibicao_expressa": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "estado"
+      ],
+      "description": "o que os termos de uso dizem sobre o acesso automatizado (D-042; insumo 52)",
+      "properties": {
+        "estado": {
+          "enum": [
+            "proíbe o acesso automatizado",
+            "não proíbe o acesso automatizado",
+            "não conferido"
+          ]
+        },
+        "hosts": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9.-]+\\.[a-z]{2,}$"
+          },
+          "description": "os hosts a que a proibição vale, sem www. nem porta"
+        },
+        "trecho": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400,
+          "description": "a frase dos termos que proíbe, literal e curta"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://\\S+"
+        },
+        "data": {
+          "$ref": "comum.schema.json#/$defs/data"
+        }
+      }
     }
   },
   "allOf": [
@@ -125,6 +165,34 @@
         "properties": {
           "decisao": {
             "pattern": "^falta"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "proibicao_expressa": {
+            "properties": {
+              "estado": {
+                "const": "proíbe o acesso automatizado"
+              }
+            }
+          }
+        },
+        "required": [
+          "proibicao_expressa"
+        ]
+      },
+      "then": {
+        "properties": {
+          "proibicao_expressa": {
+            "required": [
+              "hosts",
+              "trecho",
+              "url",
+              "data"
+            ]
           }
         }
       }
