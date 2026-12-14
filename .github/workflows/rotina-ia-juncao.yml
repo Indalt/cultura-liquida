@@ -49,6 +49,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r main/requirements.txt
+      - name: Lean 4.36.0 para o contrato da coleta verificada (versão e sha256 fixados)
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/lean.zip" https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.zip
+          echo "92a996be487b48e1c2f2985be6b150490475c94d02f5a5e26665a9dab780902a  $RUNNER_TEMP/lean.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/lean.zip" -d "$RUNNER_TEMP/lean"
+          echo "LEAN_BIN=$RUNNER_TEMP/lean/lean-4.36.0-linux/bin/lean" >> "$GITHUB_ENV"
       - name: A proposta juntada ao main (a árvore que entraria)
         id: juntar
         working-directory: proposta

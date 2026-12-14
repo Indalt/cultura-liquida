@@ -20,7 +20,11 @@ Checagens (todas sem IA, com a versão gravada):
   6. **segunda leitura** (D-026): `trilhas/rotina-ia/<lote>/segunda-leitura.json` com o auditor
      (a Execução dele em `trilhas/logs/`), a semente da amostra gravada (`trilhas/amostras/`) e
      `sortear_amostra.py --conferir` batendo; o veredito do auditor "serve" ou "serve com ressalvas"
-     (com ressalvas, os achados vão ao insumo; "não serve" reprova).
+     (com ressalvas, os achados vão ao insumo; "não serve" reprova);
+  7. **coleta verificada**: `conferir_coleta.py --veredito --raiz <proposta>` (contrato
+     `contratos/ColetaVerificada.lean`): toda Proposição da árvore juntada chega à Evidência, ao Trecho
+     localizado no limiar, à Fonte com link e à Entrada de origem, e pessoa só por código. O lote que
+     quebra a cadeia não se junta. Precisa do Lean 4.36.0 no runner (`LEAN_BIN`), instalado pelo workflow.
 
 Uso:
     python scripts/portao_camada2.py --proposta <pasta da ramificação> --base <commit do main>
@@ -39,7 +43,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comum import RAIZ, carregar_valores  # noqa: E402
 
-VERSAO = "portao-camada2-0.1"
+VERSAO = "portao-camada2-0.2"
 PY = sys.executable
 S = Path(__file__).resolve().parent
 PODE = (re.compile(r"^acervo/(?!lugares/)"), re.compile(r"^entrada/EN-\d+\.json$"),
@@ -133,6 +137,8 @@ def main() -> int:
         "procurar_dado_pessoal": rodar("procurar_dado_pessoal", [PY, str(S / "procurar_dado_pessoal.py"),
                                        *[str(prop / c) for e, c in ms if e != "D" and (prop / c).is_file()]]) if ms else [],
         "segunda leitura": checar_segunda_leitura(prop, ms),
+        "coleta verificada": rodar("coleta verificada", [PY, str(S / "conferir_coleta.py"), "--veredito",
+                                   "--raiz", str(prop)]),
     }
     if not ms:
         checagens["alcance"].append("proposta vazia")

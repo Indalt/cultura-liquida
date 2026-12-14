@@ -1,0 +1,379 @@
+{
+ "status": "parcial",
+ "entregues": [
+  {
+   "caminho": "DIAGNOSTICO.md",
+   "sha256": "bd8d2480f86c1808f0da9d8f9a6a376f55bf7a35b6e8630b3f39c894cf3f4499"
+  },
+  {
+   "caminho": "trilhas/planejamento/rodadas/2026-11-27_K-004/d-058-em-linguagem-simples.md",
+   "sha256": "7dbb2360a1b347432fca3aa19e87c5fe5229fb6c76fded22fd12253325ae22a6"
+  },
+  {
+   "caminho": "contratos/ColetaVerificada.lean",
+   "sha256": "fff6b512bcb0a134704114d109c6c5d02c07c25cec0663e02b798e4e2a77c595"
+  },
+  {
+   "caminho": "scripts/conferir_coleta.py",
+   "sha256": "062d77c8d1381b004b3f43d16fee8cb5326bf5e46a81162a25165e55885ca956"
+  },
+  {
+   "caminho": "scripts/portao_camada2.py",
+   "sha256": "c4fe7b89c28871216a22bda231c74cd473aa650ed5b899df96c8f05a7945fb6e"
+  },
+  {
+   "caminho": ".github/workflows/rotina-ia-juncao.yml",
+   "sha256": "6411887c272265cc998defad19a3d801a6171cfed93782fd1743dbb138fb9f21"
+  },
+  {
+   "caminho": "testes_clv02/teste_coleta_verificada.py",
+   "sha256": "be16643f3f681058f83951fa3708a6db4e7288c325cc1dc49104b868a5435f3a"
+  }
+ ],
+ "alegacoes": [
+  {
+   "texto": "Medido em 14/12: rodar_testes.py dá 278 OK, 0 FALHA, 3 PENDENTE",
+   "status": "conferida",
+   "evidencia": {
+    "tipo": "texto_contem",
+    "alvo": "saida:DIAGNOSTICO.md",
+    "valor": "278 OK, 0 FALHA, 3 PENDENTE"
+   }
+  },
+  {
+   "texto": "O Sprint 2 está aprovado por Vicente e cada prompt só abre com o pedido dele",
+   "status": "conferida",
+   "evidencia": {
+    "tipo": "texto_contem",
+    "alvo": "trilhas/planejamento/rodadas/2026-11-27_K-004/sprint-2.md",
+    "valor": "Estado: aprovado por Vicente em 10/12 (\"aprovo\")"
+   }
+  },
+  {
+   "texto": "Vicente pediu a D-058 em linguagem simples antes do Prompt 1",
+   "status": "conferida",
+   "evidencia": {
+    "tipo": "texto_contem",
+    "alvo": "RETOMAR.md",
+    "valor": "Ele pediu a D-058 em linguagem simples antes do Prompt 1."
+   }
+  },
+  {
+   "texto": "A D-058 deixou em aberto se a liberação espera a fila montada ou resolvida",
+   "status": "conferida",
+   "evidencia": {
+    "tipo": "texto_contem",
+    "alvo": "trilhas/decisoes/D-058.json",
+    "valor": "[ABERTO]: se a liberação espera a fila montada ou a fila resolvida"
+   }
+  },
+  {
+   "texto": "Em 29/11 havia 2.544 Entradas em bruto",
+   "status": "conferida",
+   "evidencia": {
+    "tipo": "texto_contem",
+    "alvo": "trilhas/planejamento/rodadas/2026-11-27_K-004/sprint-2.md",
+    "valor": "**2.544 estão em bruto**"
+   }
+  },
+  {
+   "texto": "Vicente deseja a ferramenta quase independente de IA, essência não confirmada",
+   "status": "conferida",
+   "evidencia": {
+    "tipo": "texto_contem",
+    "alvo": "trilhas/insumos-planejamento.md",
+    "valor": "Vicente estranhou o gasto e disse que deseja a ferramenta quase independente de IA; a essência dessa fala ainda não foi confirmada."
+   }
+  },
+  {
+   "texto": "Último log do avaliador é de 14/11",
+   "status": "conferida",
+   "evidencia": {
+    "tipo": "arquivo_existe",
+    "alvo": "trilhas/logs/2026-11-14_avaliador.jsonl"
+   }
+  },
+  {
+   "texto": "O portão da rotina reprovou em 10/12 e 12/12",
+   "status": "conferida",
+   "evidencia": {
+    "tipo": "texto_contem",
+    "alvo": "trilhas/relatorios/rodadas-reprovadas.jsonl",
+    "valor": "{\"data\": \"2026-12-12\""
+   }
+  },
+  {
+   "texto": "RETOMAR diz que a rotina ficou verde em 10/12, mas não confere com o commit 5cda8b29 (portão: reprova)",
+   "status": "conferida",
+   "evidencia": {
+    "tipo": "texto_contem",
+    "alvo": "RETOMAR.md",
+    "valor": "verde em 07, 08 e 10/12"
+   }
+  },
+  {
+   "texto": "Medido em 14/12: 3.173 Entradas em bruto, 28 extraídas e 6 em quarentena (relatorio_dia.py)",
+   "status": "conferida",
+   "evidencia": {
+    "tipo": "texto_contem",
+    "alvo": "saida:DIAGNOSTICO.md",
+    "valor": "| em bruto (nunca lidas) | **3.173** |"
+   }
+  },
+  {
+   "texto": "Custo medido de um lote de 15 Entradas e rotina com 1 lote por rodada",
+   "status": "conferida",
+   "evidencia": {
+    "tipo": "texto_contem",
+    "alvo": "trilhas/insumos-planejamento.md",
+    "valor": "a rotina semanal ficou ligada com 1 lote por rodada, às quintas 20h (Brasília)"
+   }
+  },
+  {
+   "texto": "O contrato da coleta verificada aprova o acervo de 14/12 sem nenhuma violação",
+   "status": "conferida",
+   "evidencia": {
+    "tipo": "texto_contem",
+    "alvo": "saida:DIAGNOSTICO.md",
+    "valor": "**COLETA VERIFICADA**, 427 Proposições, 520 Evidências, 520 Trechos, 34 Fontes, 0 violação"
+   }
+  },
+  {
+   "texto": "O contrato tem testemunha positiva e testemunhas negativas provadas pelo kernel",
+   "status": "conferida",
+   "evidencia": {
+    "tipo": "texto_contem",
+    "alvo": "saida:contratos/ColetaVerificada.lean",
+    "valor": "theorem testemunha_negativa_trecho"
+   }
+  },
+  {
+   "texto": "Decisão só entra em trilhas/decisoes/ confirmada por Vicente",
+   "status": "conferida",
+   "evidencia": {
+    "tipo": "texto_contem",
+    "alvo": "esquemas/decisao.schema.json",
+    "valor": "\"confirmada_por_vicente\": {\"const\": true}"
+   }
+  },
+  {
+   "texto": "A fila por regra põe 1.717 Entradas em bruto na faixa do insumo (caju no título)",
+   "status": "conferida",
+   "evidencia": {
+    "tipo": "texto_contem",
+    "alvo": "saida:DIAGNOSTICO.md",
+    "valor": "| 3 | o insumo (caju) no título | 1.717 |"
+   }
+  },
+  {
+   "texto": "O trabalho do projeto começa pelo caju (D-031), base da faixa do insumo",
+   "status": "conferida",
+   "evidencia": {
+    "tipo": "texto_contem",
+    "alvo": "scripts/fila_ia.py",
+    "valor": "(D-031: o trabalho começa pelo caju)"
+   }
+  },
+  {
+   "texto": "O portão da camada 2 ganhou a checagem da coleta verificada",
+   "status": "conferida",
+   "evidencia": {
+    "tipo": "texto_contem",
+    "alvo": "saida:scripts/portao_camada2.py",
+    "valor": "\"coleta verificada\": rodar(\"coleta verificada\""
+   }
+  },
+  {
+   "texto": "O workflow instala o Lean 4.36.0 com sha256 fixado",
+   "status": "conferida",
+   "evidencia": {
+    "tipo": "texto_contem",
+    "alvo": "saida:.github/workflows/rotina-ia-juncao.yml",
+    "valor": "92a996be487b48e1c2f2985be6b150490475c94d02f5a5e26665a9dab780902a"
+   }
+  }
+ ],
+ "achados": [
+  {
+   "tipo": "estado_declarado",
+   "texto": "RETOMAR.md (bastão de 10/12): Sprint 2 aprovado; próximo é o Prompt 1 do sprint-2.md com o pedido de Vicente, que pediu antes a D-058 em linguagem simples. K-121 espera a leitura das aulas por Vicente; Jogo/ espera decisão dele.",
+   "arquivos": [
+    "RETOMAR.md",
+    "trilhas/planejamento/rodadas/2026-11-27_K-004/sprint-2.md"
+   ]
+  },
+  {
+   "tipo": "causa_do_travamento",
+   "texto": "A coleta verificada está parada: 3.173 Entradas em bruto, 28 extraídas, último log do avaliador em 14/11. Camada 1: o [ABERTO] da D-058 (fila montada ou resolvida) segura a leitura com IA e depende de Vicente. Camada 2: o custo medido (insumo 132: 270 a 350 mil tokens por lote de 15, 1 lote por rodada) não alcança a fila; só as faixas 1 a 3 do fila_ia.py (bebida nomeada e caju como insumo no título) somam 1.824 Entradas, uns 122 lotes. Camada 3: o portão da camada 2 não conferia a cadeia até a fonte; um trecho abaixo do limiar passava no validar_acervo.py.",
+   "arquivos": [
+    "trilhas/decisoes/D-058.json",
+    "trilhas/insumos-planejamento.md",
+    "trilhas/planejamento/rodadas/2026-11-27_K-004/sprint-2.md"
+   ],
+   "valores": [
+    "3173",
+    "2544",
+    "629",
+    "269",
+    "1717",
+    "1824"
+   ]
+  },
+  {
+   "tipo": "divergencia",
+   "texto": "RETOMAR.md diz 'verde em 07, 08 e 10/12' e sprint-2.md diz que o portão passa desde 27/11; os commits 5cda8b29 (10/12) e 7da0be61 (12/12) dizem 'portão: reprova' e rodadas-reprovadas.jsonl registra 2026-12-10 e 2026-12-12. No main de 14/12 portao.py --testes PASSA; a causa das reprovações está no Issue #1, não vista.",
+   "arquivos": [
+    "RETOMAR.md",
+    "trilhas/planejamento/rodadas/2026-11-27_K-004/sprint-2.md",
+    "trilhas/relatorios/rodadas-reprovadas.jsonl"
+   ],
+   "valores": [
+    "2026-12-10",
+    "2026-12-12"
+   ]
+  },
+  {
+   "tipo": "divergencia",
+   "texto": "Contagem de testes: bastão de 27/11 no RETOMAR.md registra 272 OK, 0 FALHA, 3 PENDENTE; medido em 14/12: 278 OK, 0 FALHA, 3 PENDENTE (casos novos entraram; trava de 275 para 281).",
+   "arquivos": [
+    "RETOMAR.md"
+   ],
+   "valores": [
+    "272",
+    "278"
+   ]
+  },
+  {
+   "tipo": "divergencia",
+   "texto": "Entradas em bruto: sprint-2.md cita 2.544 (relatório de 29/11); relatorio_dia.py em 14/12 dá 3.173 em bruto. A diferença, 629, entrou de 30/11 a 09/12 por data_entrada.",
+   "arquivos": [
+    "trilhas/planejamento/rodadas/2026-11-27_K-004/sprint-2.md"
+   ],
+   "valores": [
+    "2544",
+    "3173"
+   ]
+  },
+  {
+   "tipo": "fora_de_escopo",
+   "texto": "A versão nova reorganizada (01_catalogo, 02_contratos, 03_fabrica, 04_produtos) e as tarefas T1 a T6 do Colab vivem fora do GitHub; o repositório não as cita. Também fora: Jogo/ e a leitura das aulas do K-121, ambas de Vicente.",
+   "arquivos": [
+    "RETOMAR.md"
+   ]
+  },
+  {
+   "tipo": "falha_teste",
+   "texto": "Na conferência de fechamento da habilidade, que copia o projeto sem a pasta .git, dois casos falham: 'verificar-fundacao: v0.1: as 38 ausências conhecidas' e 'verificar-fundacao: Anexos A e B intactos (commit e868a98)', ambos por 'git show e868a98' sem repositório. Com o histórico do Git e as entregas por cima, rodar_testes.py dá 278 OK, 0 FALHA, 3 PENDENTE. A falha é do ambiente da conferência, não do projeto nem das entregas.",
+   "arquivos": [
+    "scripts/rodar_testes.py"
+   ],
+   "valores": [
+    "276",
+    "2",
+    "278"
+   ]
+  },
+  {
+   "tipo": "divergencia",
+   "texto": "O limiar de 0,9 do valores-provisorios.json não é conferido pelo portão da camada 2: numa proposta com um trecho rebaixado para 0,5, validar_acervo.py passa; só a checagem nova da coleta verificada reprova.",
+   "arquivos": [
+    "scripts/portao_camada2.py",
+    "esquemas/valores-provisorios.json"
+   ],
+   "valores": [
+    "0.9",
+    "0.5"
+   ]
+  }
+ ],
+ "escopo": [
+  {
+   "item": "usar a habilidade neste repositório",
+   "situacao": "entregue"
+  },
+  {
+   "item": "achar o que trava o sistema cultura-liquida",
+   "situacao": "entregue"
+  },
+  {
+   "item": "intervir construindo o que destrava (contrato da coleta verificada, medidor, checagem no portão da leitura automática, casos)",
+   "situacao": "entregue"
+  },
+  {
+   "item": "destravar o sistema cultura-liquida",
+   "situacao": "pendente",
+   "motivo": "a leitura automática volta quando Vicente decidir o [ABERTO] da D-058 e o CLV02 entrar no repositório; nenhum lote foi lido, a pedido dele"
+  },
+  {
+   "item": "será a prova do clv02",
+   "situacao": "pendente",
+   "motivo": "a pasta CLV02 conferida existe fora do repositório; entrar no GitHub espera o sim de Vicente e a escolha de onde"
+  }
+ ],
+ "perguntas": [
+  {
+   "texto": "O CLV02 é este repositório do GitHub destravado ou a versão nova reorganizada em quatro pastas, montada fora do GitHub?",
+   "categoria": "escopo"
+  },
+  {
+   "texto": "Em qual repositório e pasta o CLV02 deve entrar no GitHub, quando você disser sim?",
+   "categoria": "publicacao"
+  }
+ ],
+ "decisoes": [
+  {
+   "decisao": "escrever a D-058 em linguagem simples antes do Prompt 1, só explicando, sem escolher entre montada e resolvida",
+   "precedente": {
+    "arquivo": "RETOMAR.md",
+    "trecho": "Ele pediu a D-058 em linguagem simples antes do Prompt 1."
+   }
+  },
+  {
+   "decisao": "a reprovação do portão de 10 e 12/12 fica registrada como divergência, sem conserto, porque não interrompe a coleta e o backlog do sprint manda esperar a repetição",
+   "precedente": {
+    "arquivo": "trilhas/planejamento/rodadas/2026-11-27_K-004/sprint-2.md",
+    "trecho": "voltarem a repetir a ponto de a coleta não gravar (o portão reprovar)"
+   }
+  },
+  {
+   "decisao": "a regra do contrato é a rastreabilidade de ponta a ponta (Proposição, Evidência, Trecho, Fonte, Entrada), tirada do princípio de transparência e rastreabilidade da Fundação",
+   "precedente": {
+    "arquivo": "00_Fundacao_Cultura_Liquida.md",
+    "trecho": "Cada informação mostra de onde veio: o link ou, se não houver, o caminho percorrido (P97)."
+   }
+  },
+  {
+   "decisao": "trecho em uso só passa localizado com grau a partir do limiar do projeto, lido do arquivo de valores e não fixado no código",
+   "precedente": {
+    "arquivo": "esquemas/valores-provisorios.json",
+    "trecho": "\"limiar_semelhanca\": 0.9"
+   }
+  },
+  {
+   "decisao": "o contrato entra como checagem do portão da camada 2, que já decide sem IA se o lote da rotina se junta ao main",
+   "precedente": {
+    "arquivo": "scripts/portao_camada2.py",
+    "trecho": "Quem propõe não aprova (D-038): a rotina propõe; este script, rodado pelo GitHub Actions a partir do"
+   }
+  },
+  {
+   "decisao": "os casos do contrato ficam fora da suíte testes/ até Vicente confirmar, porque caso novo de teste é ele quem confirma",
+   "precedente": {
+    "arquivo": "RETOMAR.md",
+    "trecho": "quem confirma mudança de teste é ele"
+   }
+  },
+  {
+   "decisao": "a faixa do caju como insumo conta como escopo da leitura, não só a bebida nomeada",
+   "precedente": {
+    "arquivo": "scripts/fila_ia.py",
+    "trecho": "(D-031: o trabalho começa pelo caju)"
+   }
+  }
+ ],
+ "proximo_passo": {
+  "tipo": "decisao_do_dono",
+  "descricao": "Vicente decide o [ABERTO] da D-058 pelo Prompt 1 do sprint-2.md; com isso a rotina com IA volta a ler, e cada lote passa pela checagem da coleta verificada",
+  "definicao_de_pronto": "a decisão gravada em trilhas/decisoes/ e passando em scripts/validar.py decisao"
+ }
+}

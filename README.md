@@ -4,6 +4,8 @@ Este repositório é a casa do projeto **Cultura Líquida Brasileira (CLB)**: um
 
 Responsável: Vicente (fase 1: só ele e os agentes de IA, com registro de tudo). O repositório é **público**: o que entra aqui é publicação aberta.
 
+**CLV02:** esta é a versão com a coleta verificada conferida por contrato em Lean; o que mudou e como conferir está em `CLV02.md`.
+
 ## O que a ferramenta faz
 
 A ferramenta trabalha em três movimentos:

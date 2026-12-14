@@ -1,5 +1,10 @@
 # RETOMAR — reunião do K-004 (D-046, D-061)
 
+**Bastão (D-060, 14/12/2026, Claude Code, CLV02):** cartões em `Fazendo`: **K-121** e **K-004**.
+- **Feito (Claude Code em Opus 5.5; sem leitura de Entradas):** o CLV02 (ver `CLV02.md`): o contrato da coleta verificada em `contratos/ColetaVerificada.lean`, o medidor `scripts/conferir_coleta.py` (acervo de 14/12: COLETA VERIFICADA, 0 violação), a checagem 7 do `scripts/portao_camada2.py` (0.2) e o Lean no workflow `rotina-ia-juncao.yml`. Diagnóstico em `clv02/DIAGNOSTICO.md`. Achado: antes da checagem 7, um trecho abaixo do limiar passava no `validar_acervo.py`.
+- **Estado:** 278 OK, 0 FALHA, 3 PENDENTE. Os 5 casos de `testes_clv02/` esperam a confirmação de Vicente para entrar em `testes/` (D-059). Vicente dispensou o lote de prova (14/12): o sistema pronto coleta sozinho; a inclusão por insumo (caju) também é critério.
+- **Próximo:** o mesmo do bastão de 10/12: com o pedido de Vicente, o Prompt 1 do `sprint-2.md` (o [ABERTO] da D-058).
+
 **Bastão (D-060, 10/12/2026, Claude Code, Sprint 2 preparado):** cartões em `Fazendo`: **K-121** e **K-004**.
 - **Feito (Claude Code em Opus 5.5, médio; sem agentes, só leitura):** `trilhas/planejamento/rodadas/2026-11-27_K-004/sprint-2.md`, a coleta verificada (D-062, item 2): O1 o [ABERTO] da D-058 decidido; O2 a fila pronta para liberar a leitura; O3 a leitura das 2.544 Entradas em bruto na rotina do Claude (o avaliador propõe, o auditor relê, o portão decide; D-056, nos tetos da D-050). Backlog isolado na seção 5; prompts na seção 10.
 - **Estado:** aprovado por Vicente (10/12, "aprovo"); o prazo depende do tamanho em tokens. Ele pediu a D-058 em linguagem simples antes do Prompt 1.
