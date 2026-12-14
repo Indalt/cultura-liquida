@@ -50,6 +50,7 @@ def arquivos_de_casos(raiz: Path) -> list[Path]:
              "testes/rodada-b", "testes/rotinas", "testes/manutencao", "testes/trava", "testes/cabecalhos"]
     arqs = sorted((raiz / ".claude" / "skills").glob("*/exemplos/casos*.json"))
     arqs += [raiz / p / "casos.json" for p in fixos]
+    arqs += sorted(raiz.glob("testes/clv02-*/casos.json"))  # casos do CLV02, um arquivo por frente (acrescentam; não mudam os de antes)
     return [a for a in arqs if a.exists()]
 
 
