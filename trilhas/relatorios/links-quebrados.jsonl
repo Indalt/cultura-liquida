@@ -93,3 +93,8 @@
 {"data": "2026-12-11", "entrada": "EN-51100", "url": "http://hdl.handle.net/10183/265534", "detalhe": "RemoteDisconnected: Remote end closed connection without response", "versao": "links-0.1"}
 {"data": "2026-12-11", "entrada": "EN-51101", "url": "http://hdl.handle.net/10773/15326", "detalhe": "URLError: <urlopen error [Errno 104] Connection reset by peer>", "versao": "links-0.1"}
 {"data": "2026-12-11", "entrada": "EN-51107", "url": "http://hdl.handle.net/10773/29054", "detalhe": "URLError: <urlopen error [Errno 104] Connection reset by peer>", "versao": "links-0.1"}
+{"data": "2026-12-13", "entrada": "EN-51133", "url": "http://dspace.sti.ufcg.edu.br:8080/jspui/handle/riufcg/31646", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-13", "entrada": "EN-51135", "url": "http://dspace.sti.ufcg.edu.br:8080/jspui/handle/riufcg/32943", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-13", "entrada": "EN-51136", "url": "http://hdl.handle.net/10183/163628", "detalhe": "RemoteDisconnected: Remote end closed connection without response", "versao": "links-0.1"}
+{"data": "2026-12-13", "entrada": "EN-51139", "url": "http://hdl.handle.net/10183/188006", "detalhe": "RemoteDisconnected: Remote end closed connection without response", "versao": "links-0.1"}
+{"data": "2026-12-13", "entrada": "EN-51140", "url": "http://hdl.handle.net/10183/311656", "detalhe": "RemoteDisconnected: Remote end closed connection without response", "versao": "links-0.1"}
