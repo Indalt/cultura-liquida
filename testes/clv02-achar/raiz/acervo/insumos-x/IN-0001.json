@@ -1,0 +1,6 @@
+{
+  "id": "IN-0001",
+  "nome": "caju (fixture)",
+  "tipo": "fruto",
+  "proposicoes": ["PR-0001"]
+}

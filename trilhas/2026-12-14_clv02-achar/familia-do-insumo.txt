@@ -1,0 +1,27 @@
+pretriagem-0.2: raízes da família: caju (TE-0001), acá-iu (TE-0001), cajú (TE-0001), ca-ju (TE-0001)
+  cajuína: 67 Entrada(s), 232 Trecho(s) do acervo
+  cajueiro: 130 Entrada(s), 5 Trecho(s) do acervo
+  cajucultura: 36 Entrada(s), 1 Trecho(s) do acervo
+  cajueiros: 8 Entrada(s), 2 Trecho(s) do acervo
+  cajuí: 9 Entrada(s), 0 Trecho(s) do acervo
+  cajus: 2 Entrada(s), 6 Trecho(s) do acervo
+  cajuínas: 0 Entrada(s), 8 Trecho(s) do acervo
+  cajuina: 5 Entrada(s), 0 Trecho(s) do acervo
+  cajuais: 0 Entrada(s), 3 Trecho(s) do acervo
+  cajuaça: 0 Entrada(s), 2 Trecho(s) do acervo
+  cajual: 0 Entrada(s), 1 Trecho(s) do acervo
+  cajuaçu: 1 Entrada(s), 0 Trecho(s) do acervo
+  cajubúrguer: 1 Entrada(s), 0 Trecho(s) do acervo
+  cajucomponents: 1 Entrada(s), 0 Trecho(s) do acervo
+  cajueira: 1 Entrada(s), 0 Trecho(s) do acervo
+  cajueirais: 0 Entrada(s), 1 Trecho(s) do acervo
+  cajuespi: 1 Entrada(s), 0 Trecho(s) do acervo
+  cajui: 1 Entrada(s), 0 Trecho(s) do acervo
+  cajuineira: 0 Entrada(s), 1 Trecho(s) do acervo
+  cajulino: 1 Entrada(s), 0 Trecho(s) do acervo
+  cajunutrimeat: 1 Entrada(s), 0 Trecho(s) do acervo
+  cajupinga: 0 Entrada(s), 1 Trecho(s) do acervo
+  cajuzinho: 1 Entrada(s), 0 Trecho(s) do acervo
+  cajuís: 1 Entrada(s), 0 Trecho(s) do acervo
+Entradas com palavra da família e sem a forma do insumo (hoje seguem por outra forma ou descritor): 67
+alcance: olhado título e citação do resumo das Entradas; texto exato dos Trechos do acervo; fora as pegadas 'fora do escopo' (o título e o resumo delas não se guardam: a medida delas exige o cache de metadados, fora do Git, com reavaliar_pegadas.py)

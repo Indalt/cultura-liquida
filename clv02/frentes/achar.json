@@ -1,0 +1,85 @@
+[
+  {
+    "item": "insumo 58",
+    "estado": "parcial",
+    "o_que_foi_feito": "Regra pretriagem-0.2 em scripts/pretriagem.py (avaliar_com_familia): numa Consulta de Termo de insumo, a palavra que começa por forma de uma só palavra do Termo (cajueiro, cajucultura) faz o item seguir, com motivo; Termo de bebida não ganha família; sem lista de palavras. Medida real: 67 Entradas com palavra da família e sem forma do insumo.",
+    "prova": {
+      "arquivos": [
+        "scripts/pretriagem.py",
+        "testes/clv02-achar/casos.json",
+        "trilhas/2026-12-14_clv02-achar/familia-do-insumo.txt"
+      ],
+      "comando": "python3 scripts/pretriagem.py --raiz testes/clv02-achar/raiz --avaliar --consulta CO-0001 --titulo 'O cajueiro do quintal' --resumo '' --regra 0.2"
+    },
+    "falta": "Ligar a 0.2 no recorte (scripts/recorte.py, fora desta frente) e reavaliar as pegadas: o caso travado de testes/coleta/casos.json espera '(pretriagem-0.1)' e não se muda sem a confirmação de Vicente. LCC e cardanol entram quando forem forma de um Termo registrado."
+  },
+  {
+    "item": "insumo 140 (com 21, 57 e 103)",
+    "estado": "resolvido",
+    "o_que_foi_feito": "(a) scripts/alcance_consultas.py mede o alcance de cada Consulta por Ambiente (vistos, seguiram, fora, Entradas, com e sem a forma no texto, sobreposição); achado: CO-0002 na BDTD traz 812 Entradas, só 15 com a forma, 809 iguais às de CO-0001. (b) scripts/detectar_clb.py acha nomes de bebida no texto das Entradas por padrões de nomeação, sem lista de exceções, como candidatas para leitura; alimenta clb-candidatas.md num bloco marcado (24 nomes novos), que fila_curadoria.py passa a manter.",
+    "prova": {
+      "arquivos": [
+        "scripts/alcance_consultas.py",
+        "scripts/detectar_clb.py",
+        "scripts/fila_curadoria.py",
+        "trilhas/planejamento/clb-candidatas.md",
+        "trilhas/2026-12-14_clv02-achar/alcance-consultas.md",
+        "trilhas/2026-12-14_clv02-achar/detectar-clb.json",
+        "testes/clv02-achar/casos.json"
+      ],
+      "comando": "python3 scripts/alcance_consultas.py --consulta CO-0002 && python3 scripts/detectar_clb.py --raiz testes/clv02-achar/raiz --conferir crivichaça"
+    },
+    "falta": "A leitura das 24 candidatas (há ruído, como 'Esta' e 'envase'); a medida das pegadas 'fora' exige o cache de metadados, fora do Git."
+  },
+  {
+    "item": "insumo 141 (com 93)",
+    "estado": "parcial",
+    "o_que_foi_feito": "scripts/montar_grafo.py monta por script os Elementos (Y, W, X, Z) e o esqueleto da ficha a partir das Proposições e Evidências, e compara com a cajuína: os 34 pares Processo·W do acervo saem do script (mais 3 novos); X bate em 2 de 34; a ficha cita 169 Proposições da CLB e 1 de outra. scripts/custo_por_parte.py separa o custo dos logs em agente, escrita e leitura e dá o custo por Evidência (1.424 a 6.342 tokens).",
+    "prova": {
+      "arquivos": [
+        "scripts/montar_grafo.py",
+        "scripts/custo_por_parte.py",
+        "esquemas/valores-provisorios.json",
+        "trilhas/2026-12-14_clv02-achar/grafo-comparacao.txt",
+        "trilhas/2026-12-14_clv02-achar/ficha-CL-0001-esqueleto.md",
+        "trilhas/2026-12-14_clv02-achar/custo-por-parte.txt",
+        "testes/clv02-achar/casos.json"
+      ],
+      "comando": "python3 scripts/montar_grafo.py --clb CL-0001 --comparar && python3 scripts/custo_por_parte.py --por habilidade"
+    },
+    "falta": "A ordem do gesto (arestas) e a redação da ficha ficam com a leitura; o X diverge porque as listas de Proposições dos Insumos estão incompletas; bytes por token é valor provisório sem medida (calibrar quando a rotina com IA rodar); o custo ainda não aparece junto de cada resultado nem por CLB."
+  },
+  {
+    "item": "insumos 143 e 144",
+    "estado": "resolvido",
+    "o_que_foi_feito": "scripts/tensoes_formais.py marca, sem apagar nem mudar μ e λ: a mesma afirmação a favor e contra no mesmo contexto, afirmações opostas no mesmo contexto, termo ambíguo ao situar a busca, conflito entre regras e a âncora formal da compreensão local; afirmações opostas em contextos diferentes ficam situadas. A parte de sentido fica como lacuna dita na saída. Rodada real: 6 tensões.",
+    "prova": {
+      "arquivos": [
+        "scripts/tensoes_formais.py",
+        "trilhas/2026-12-14_clv02-achar/tensoes-formais.md",
+        "testes/clv02-achar/casos.json",
+        "testes/clv02-achar/raiz-situada"
+      ],
+      "comando": "python3 scripts/tensoes_formais.py --raiz testes/clv02-achar/raiz --falhar; python3 scripts/tensoes_formais.py --raiz testes/clv02-achar/raiz-situada --falhar"
+    },
+    "falta": "A leitura de sentido (se a tradução trai a compreensão local; inconsistência ou erro de leitura) fica como lacuna, por contrato."
+  },
+  {
+    "item": "insumo 148",
+    "estado": "resolvido",
+    "o_que_foi_feito": "scripts/levantar_habilidades.py levanta cada passo de cada habilidade (tem script, cita script ausente, comando no texto, pede leitura) com o custo nos logs. Scripts dos passos determinísticos: scripts/preparar_extracao.py (extrair-evidencia: lastro, formas de Termos, Proposições para reuso; lastro bate com o gravado em 28 Entradas e as 6 outras são link lido como estável) e scripts/abonar_termo.py (registrar-termo, passos 1, 2, 4 e 6). Os dois SKILL.md citam os scripts.",
+    "prova": {
+      "arquivos": [
+        "scripts/levantar_habilidades.py",
+        "scripts/preparar_extracao.py",
+        "scripts/abonar_termo.py",
+        ".claude/skills/extrair-evidencia/SKILL.md",
+        ".claude/skills/registrar-termo/SKILL.md",
+        "trilhas/2026-12-14_clv02-achar/passos-das-habilidades.md",
+        "testes/clv02-achar/casos.json"
+      ],
+      "comando": "python3 scripts/levantar_habilidades.py && python3 scripts/preparar_extracao.py --conferir-valencias && python3 scripts/abonar_termo.py --forma mocororó --falhar"
+    },
+    "falta": "A economia por habilidade só se mede quando a rotina com IA rodar com os scripts; as outras habilidades têm o levantamento, não os scripts."
+  }
+]

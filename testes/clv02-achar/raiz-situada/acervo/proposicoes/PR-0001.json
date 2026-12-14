@@ -1,0 +1,12 @@
+{
+  "id": "PR-0001",
+  "clb": "CL-0001",
+  "atributo": "recipiente",
+  "valor": "a cajuína é guardada em garrafas",
+  "periodo": {
+    "referido": "década de 1940"
+  },
+  "evidencias": [
+    "EV-0001"
+  ]
+}

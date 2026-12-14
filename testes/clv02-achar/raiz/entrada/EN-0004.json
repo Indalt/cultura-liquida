@@ -1,0 +1,12 @@
+{
+  "id": "EN-0004",
+  "titulo": "Bebida alcoólica fermentada de criviri – “crivichaça”",
+  "estado": "bruto",
+  "valencias": {
+    "lastro": 2,
+    "trecho_localizado": 2,
+    "voz": 1,
+    "versao_regra": "valencias-0.1",
+    "criterio_em_falta": []
+  }
+}

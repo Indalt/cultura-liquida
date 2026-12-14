@@ -1,0 +1,14 @@
+{
+  "id": "EN-0001",
+  "titulo": "A cajuína do Piauí e o caju",
+  "estado": "bruto",
+  "url_ou_arquivo": "https://exemplo.org/item/1",
+  "wayback": "https://web.archive.org/web/20260101000000/https://exemplo.org/item/1",
+  "valencias": {
+    "lastro": 2,
+    "trecho_localizado": 2,
+    "voz": 1,
+    "versao_regra": "valencias-0.1",
+    "criterio_em_falta": []
+  }
+}

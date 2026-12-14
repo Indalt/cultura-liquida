@@ -1,0 +1,1293 @@
+{
+  "versao_regra": "detectar-clb-0.1",
+  "data": "2026-12-14",
+  "classe": "bebida",
+  "cabecas_do_registro": [
+    "vinho"
+  ],
+  "entradas_lidas": 3207,
+  "candidatas_novas": [
+    {
+      "nome": "cerveja",
+      "padroes": [
+        "aposto"
+      ],
+      "entradas": [
+        "EN-51091",
+        "EN-51092",
+        "EN-51103",
+        "EN-51108",
+        "EN-51114",
+        "EN-51118",
+        "EN-51122",
+        "EN-51125",
+        "EN-51126",
+        "EN-51179",
+        "EN-51190",
+        "EN-51198",
+        "EN-51344"
+      ],
+      "onde": [
+        "resumo",
+        "resumo",
+        "resumo",
+        "resumo",
+        "resumo",
+        "resumo",
+        "resumo",
+        "resumo",
+        "resumo",
+        "resumo",
+        "resumo",
+        "resumo",
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "cachaça",
+      "padroes": [
+        "aposto"
+      ],
+      "entradas": [
+        "EN-50845",
+        "EN-50895",
+        "EN-50970",
+        "EN-51132",
+        "EN-51230"
+      ],
+      "onde": [
+        "resumo",
+        "resumo",
+        "resumo",
+        "resumo",
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "água de coco",
+      "padroes": [
+        "aposto"
+      ],
+      "entradas": [
+        "EN-51089",
+        "EN-51097",
+        "EN-51102",
+        "EN-51358"
+      ],
+      "onde": [
+        "resumo",
+        "resumo",
+        "resumo",
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "caldo de cana",
+      "padroes": [
+        "aposto"
+      ],
+      "entradas": [
+        "EN-50987",
+        "EN-50991",
+        "EN-50996"
+      ],
+      "onde": [
+        "resumo",
+        "resumo",
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "hidromel",
+      "padroes": [
+        "nomeação",
+        "aposto"
+      ],
+      "entradas": [
+        "EN-51111",
+        "EN-51233",
+        "EN-51353"
+      ],
+      "onde": [
+        "resumo",
+        "resumo",
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "Refrigerante",
+      "padroes": [
+        "aposto"
+      ],
+      "entradas": [
+        "EN-50893",
+        "EN-50894",
+        "EN-50896"
+      ],
+      "onde": [
+        "resumo",
+        "resumo",
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "Crivichaça",
+      "padroes": [
+        "aspas"
+      ],
+      "entradas": [
+        "EN-50890",
+        "EN-50923"
+      ],
+      "onde": [
+        "título",
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "Vinho",
+      "padroes": [
+        "nomeação",
+        "aposto"
+      ],
+      "entradas": [
+        "EN-50913",
+        "EN-51096"
+      ],
+      "onde": [
+        "resumo",
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida dos deuses",
+      "padroes": [
+        "aspas"
+      ],
+      "entradas": [
+        "EN-51133"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "buttermilk",
+      "padroes": [
+        "nomeação"
+      ],
+      "entradas": [
+        "EN-51104"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "café",
+      "padroes": [
+        "aposto"
+      ],
+      "entradas": [
+        "EN-51123"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "chill",
+      "padroes": [
+        "nomeação"
+      ],
+      "entradas": [
+        "EN-51129"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "chill haze",
+      "padroes": [
+        "aspas"
+      ],
+      "entradas": [
+        "EN-51129"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "chá",
+      "padroes": [
+        "aposto"
+      ],
+      "entradas": [
+        "EN-51099"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "cocoa honey",
+      "padroes": [
+        "aspas"
+      ],
+      "entradas": [
+        "EN-50959"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "envase",
+      "padroes": [
+        "aposto"
+      ],
+      "entradas": [
+        "EN-50951"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "Esta",
+      "padroes": [
+        "aposto"
+      ],
+      "entradas": [
+        "EN-51365"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "Fermentado de fruta",
+      "padroes": [
+        "aposto"
+      ],
+      "entradas": [
+        "EN-51224"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "leite de soja",
+      "padroes": [
+        "aspas"
+      ],
+      "entradas": [
+        "EN-51113"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "língua eletrônica",
+      "padroes": [
+        "aspas"
+      ],
+      "entradas": [
+        "EN-50819"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "mel de cacau",
+      "padroes": [
+        "aspas"
+      ],
+      "entradas": [
+        "EN-50959"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "Shochu",
+      "padroes": [
+        "aposto"
+      ],
+      "entradas": [
+        "EN-51014"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "Suco de laranja",
+      "padroes": [
+        "aposto"
+      ],
+      "entradas": [
+        "EN-51146"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "vinho de CAJUINA",
+      "padroes": [
+        "molde de Termo"
+      ],
+      "entradas": [
+        "EN-50683"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    }
+  ],
+  "ja_registradas": [
+    {
+      "nome": "vinho de caju",
+      "padroes": [
+        "molde de Termo"
+      ],
+      "entradas": [
+        "EN-0112",
+        "EN-0184",
+        "EN-50204",
+        "EN-50256"
+      ],
+      "onde": [
+        "título",
+        "título",
+        "título",
+        "título"
+      ],
+      "ja_registrada": "TE-0003"
+    },
+    {
+      "nome": "cajuína",
+      "padroes": [
+        "aposto"
+      ],
+      "entradas": [
+        "EN-0957"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": "TE-0002"
+    }
+  ],
+  "descricoes_sem_nome": [
+    {
+      "nome": "bebida de caju",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-0022",
+        "EN-0250",
+        "EN-0592",
+        "EN-1404",
+        "EN-50172",
+        "EN-50187",
+        "EN-50395",
+        "EN-50602",
+        "EN-50668",
+        "EN-50957",
+        "EN-51448",
+        "EN-51539",
+        "EN-51861",
+        "EN-51901"
+      ],
+      "onde": [
+        "título",
+        "título",
+        "título",
+        "título",
+        "título",
+        "título",
+        "título",
+        "título",
+        "título",
+        "título",
+        "título",
+        "título",
+        "título",
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de amêndoa",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-0353",
+        "EN-0396",
+        "EN-0472",
+        "EN-0501",
+        "EN-0524",
+        "EN-1493",
+        "EN-1526",
+        "EN-51834"
+      ],
+      "onde": [
+        "título",
+        "título",
+        "título",
+        "título",
+        "título",
+        "título",
+        "resumo",
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de leite",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50766",
+        "EN-50768",
+        "EN-50804",
+        "EN-50809",
+        "EN-50933",
+        "EN-50958",
+        "EN-51079",
+        "EN-51154"
+      ],
+      "onde": [
+        "título",
+        "título",
+        "título",
+        "título",
+        "título",
+        "título",
+        "resumo",
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de café",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-0257",
+        "EN-50828",
+        "EN-50990",
+        "EN-50994"
+      ],
+      "onde": [
+        "título",
+        "resumo",
+        "resumo",
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de frutas",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50852",
+        "EN-50976",
+        "EN-51085",
+        "EN-51256"
+      ],
+      "onde": [
+        "resumo",
+        "título",
+        "resumo",
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de cajuína",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-0438",
+        "EN-50685",
+        "EN-50688"
+      ],
+      "onde": [
+        "título",
+        "título",
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de extrato",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-0558",
+        "EN-50915",
+        "EN-51735"
+      ],
+      "onde": [
+        "título",
+        "título",
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de soja",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50778",
+        "EN-50925",
+        "EN-51174"
+      ],
+      "onde": [
+        "título",
+        "título",
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de ÁGUA",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50294",
+        "EN-50916",
+        "EN-51929"
+      ],
+      "onde": [
+        "título",
+        "título",
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de chá",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51107",
+        "EN-51279"
+      ],
+      "onde": [
+        "resumo",
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de Criviri",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50890",
+        "EN-50923"
+      ],
+      "onde": [
+        "título",
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de frutos",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50952",
+        "EN-50956"
+      ],
+      "onde": [
+        "título",
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de mel",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50871",
+        "EN-51111"
+      ],
+      "onde": [
+        "título",
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de modo",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51123",
+        "EN-51198"
+      ],
+      "onde": [
+        "resumo",
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de uva",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-0886",
+        "EN-51150"
+      ],
+      "onde": [
+        "resumo",
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de abacaxi",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50874"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de albúmen",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51909"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de amendoim",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51018"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de amêndoas",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51140"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de arroz",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50872"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de aveia",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51010"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de açaí",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50819"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de CACHAÇA",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50808"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de cajú",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51750"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de carvalho",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51172"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de castanha",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51991"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de cor",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51002"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de diatomita",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51194"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de duas",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50960"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de etanol",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51116"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de folhas",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50794"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de Fortaleza",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50806"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de framboesa",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50881"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de garapa",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50977"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de goiaba",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-0529"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de grande",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50895"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de juçara",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50764"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de kefir",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50930"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de laranja",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51359"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de luteína",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50797"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de maior",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51198"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de malte",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51120"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de morango",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50813"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de origem",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51365"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de pequeno",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50891"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de pitaia",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50769"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de pupunha",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50922"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de quatro",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51224"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de queijo",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50984"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de quirera",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51000"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de RICOTA",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50929"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de seiva",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50796"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de ser",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51100"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de seus",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51181"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de soro",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50979"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de vasto",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51222"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de vinagre",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-51101"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de vinagreira",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50765"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de vinho",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-50971"
+      ],
+      "onde": [
+        "resumo"
+      ],
+      "ja_registrada": null
+    },
+    {
+      "nome": "bebida de xerém",
+      "padroes": [
+        "descrição"
+      ],
+      "entradas": [
+        "EN-0274"
+      ],
+      "onde": [
+        "título"
+      ],
+      "ja_registrada": null
+    }
+  ],
+  "alcance": {
+    "olhado": "título e citação do resumo de 3207 Entrada(s); 14 forma(s) de Termo do registro",
+    "fora": "o resumo inteiro e o texto completo (fora do Git); o nome que não aparece junto da palavra da classe, entre aspas nem no molde de um Termo registrado; a leitura de sentido (se é bebida, se é prática cultural), que é de quem lê a candidata"
+  }
+}

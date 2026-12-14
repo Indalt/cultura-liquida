@@ -1,0 +1,1201 @@
+{
+  "versao_regra": "alcance-consultas-0.1",
+  "data": "2026-12-14",
+  "consultas": [
+    {
+      "consulta": "CO-0001",
+      "nome": "caju (TE-0001)",
+      "tipo": "termo",
+      "formas": [
+        "caju",
+        "acá-iu",
+        "cajú",
+        "ca-ju"
+      ],
+      "fontes": [
+        {
+          "ambiente": "AM-0021",
+          "nome": "BDTD — Biblioteca Digital Brasileira de Teses e Dissertações (IBICT)",
+          "recortes": [
+            {
+              "id": "RC-0008",
+              "periodo": "todo",
+              "total_informado": 1312,
+              "total_visto": 1200,
+              "estado": "aberto",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-0009",
+              "periodo": "1900-1963",
+              "total_informado": 1,
+              "total_visto": 1,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-0010",
+              "periodo": "1964-2026",
+              "total_informado": 1311,
+              "total_visto": 1000,
+              "estado": "aberto",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-0011",
+              "periodo": "1964-1995",
+              "total_informado": 44,
+              "total_visto": 44,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-0012",
+              "periodo": "1996-2026",
+              "total_informado": 1267,
+              "total_visto": 1300,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-0013",
+              "periodo": "1996-2011",
+              "total_informado": 339,
+              "total_visto": 339,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-05"
+            },
+            {
+              "id": "RC-0014",
+              "periodo": "2012-2026",
+              "total_informado": 928,
+              "total_visto": 900,
+              "estado": "interrompido por teto",
+              "data": "2026-12-05"
+            }
+          ],
+          "itens_vistos": 1275,
+          "seguiram": 809,
+          "fora_pela_regra": 466,
+          "entradas": 809,
+          "entradas_com_forma_no_texto": 799,
+          "entradas_sem_forma_no_texto": 10,
+          "entradas_sem_texto": 0,
+          "exemplos_sem_forma": [
+            "EN-0011",
+            "EN-0019",
+            "EN-0042",
+            "EN-0043",
+            "EN-0044"
+          ],
+          "sobreposicao": {
+            "CO-0002": 809,
+            "CO-0003": 53,
+            "CO-0004": 53,
+            "CO-0005": 8
+          },
+          "traducao": {
+            "sintaxe": "VuFind AllFields: (\"caju\" OR \"cajú\" OR \"ca-ju\")",
+            "perda": "nenhuma de sintaxe (aspas, OR, parênteses aceitos)",
+            "estado": "testada"
+          }
+        },
+        {
+          "ambiente": "AM-0022",
+          "nome": "Oasisbr (IBICT)",
+          "recortes": [
+            {
+              "id": "RC-50001",
+              "periodo": "todo",
+              "total_informado": 3685,
+              "total_visto": 2000,
+              "estado": "aberto",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-50002",
+              "periodo": "1900-1963",
+              "total_informado": 6,
+              "total_visto": 6,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-50003",
+              "periodo": "1964-2026",
+              "total_informado": 3679,
+              "total_visto": 1900,
+              "estado": "aberto",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-50011",
+              "periodo": "1964-1995",
+              "total_informado": 116,
+              "total_visto": 116,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-50012",
+              "periodo": "1996-2026",
+              "total_informado": 3563,
+              "total_visto": 1800,
+              "estado": "aberto",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-50013",
+              "periodo": "1996-2011",
+              "total_informado": 1076,
+              "total_visto": 1000,
+              "estado": "aberto",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-50014",
+              "periodo": "2012-2026",
+              "total_informado": 2487,
+              "total_visto": 1500,
+              "estado": "aberto",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-50025",
+              "periodo": "1996-2003",
+              "total_informado": 228,
+              "total_visto": 228,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-50026",
+              "periodo": "2004-2011",
+              "total_informado": 848,
+              "total_visto": 100,
+              "estado": "interrompido por teto",
+              "data": "2026-11-30"
+            },
+            {
+              "id": "RC-50027",
+              "periodo": "2012-2019",
+              "total_informado": 1425,
+              "total_visto": 1000,
+              "estado": "interrompido por teto",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-50028",
+              "periodo": "2020-2026",
+              "total_informado": 1062,
+              "total_visto": 700,
+              "estado": "interrompido por teto",
+              "data": "2026-12-09"
+            }
+          ],
+          "itens_vistos": 2754,
+          "seguiram": 2113,
+          "fora_pela_regra": 641,
+          "entradas": 2113,
+          "entradas_com_forma_no_texto": 2093,
+          "entradas_sem_forma_no_texto": 19,
+          "entradas_sem_texto": 1,
+          "exemplos_sem_forma": [
+            "EN-0011",
+            "EN-0019",
+            "EN-0694",
+            "EN-1535",
+            "EN-50677"
+          ],
+          "sobreposicao": {
+            "CO-0002": 1602,
+            "CO-0003": 120,
+            "CO-0004": 120,
+            "CO-0005": 16,
+            "CO-0008": 15
+          },
+          "traducao": {
+            "sintaxe": "VuFind AllFields: (\"caju\" OR \"cajú\" OR \"ca-ju\")",
+            "perda": "nenhuma de sintaxe; o 1º teste do rastreador (08/11) mandou os acentos em Latin-1 e devolveu o índice inteiro (6.582.278) nos 6 pedidos, descartados como inválidos; retestado em UTF-8 pelo curador com o cliente da coleta",
+            "estado": "testada"
+          }
+        },
+        {
+          "ambiente": "AM-0029",
+          "nome": "Embrapa — Infoteca-e (Informação Tecnológica em Agricultura)",
+          "recortes": [
+            {
+              "id": "RC-0003",
+              "periodo": "todo",
+              "total_informado": 59744,
+              "total_visto": 59744,
+              "estado": "percorrido pela busca",
+              "data": "2026-11-12"
+            }
+          ],
+          "itens_vistos": 349,
+          "seguiram": 215,
+          "fora_pela_regra": 134,
+          "entradas": 215,
+          "entradas_com_forma_no_texto": 202,
+          "entradas_sem_forma_no_texto": 10,
+          "entradas_sem_texto": 3,
+          "exemplos_sem_forma": [
+            "EN-1296",
+            "EN-1297",
+            "EN-1311",
+            "EN-1314",
+            "EN-1355"
+          ],
+          "sobreposicao": {
+            "CO-0002": 15,
+            "CO-0003": 38,
+            "CO-0004": 5,
+            "CO-0005": 8,
+            "CO-0008": 1
+          },
+          "traducao": {
+            "sintaxe": "busca humana: caju OR cajú OR \"ca-ju\"",
+            "perda": "a consulta inteira na via automática: colher o OAI-PMH (59.357 registros em 23/10) e filtrar localmente; a sintaxe dada é a da busca humana",
+            "estado": "não testada: via humana para a busca por texto"
+          }
+        },
+        {
+          "ambiente": "AM-0061",
+          "nome": "IPHAN: Banco de Bens Culturais Registrados (BCR)",
+          "recortes": [
+            {
+              "id": "RC-50010",
+              "periodo": "todo",
+              "total_informado": 105,
+              "total_visto": 105,
+              "estado": "percorrido pela busca",
+              "data": "2026-11-08"
+            }
+          ],
+          "itens_vistos": 105,
+          "seguiram": 21,
+          "fora_pela_regra": 84,
+          "entradas": 21,
+          "entradas_com_forma_no_texto": 0,
+          "entradas_sem_forma_no_texto": 20,
+          "entradas_sem_texto": 1,
+          "exemplos_sem_forma": [
+            "EN-1729",
+            "EN-1730",
+            "EN-1731",
+            "EN-1732",
+            "EN-1733"
+          ],
+          "sobreposicao": {
+            "CO-0002": 21
+          },
+          "traducao": {
+            "sintaxe": "LISTA DE BUSCAS, uma por forma do TE-0001: caju | cajú | ca-ju",
+            "perda": "sem OU nem aspas: a busca soma as palavras com E; cada forma ou par é uma busca à parte, e a união não sai dos totais (as buscas se sobrepõem; deduplicar por ID do item); acento indiferente nos dois pares testados; na lista entram só as buscas testadas que trazem itens (as formas que diferem só no acento deram o mesmo total e ficam de fora); as não testadas ficam fora até o teste",
+            "estado": "testada em parte (2 de 3 formas)"
+          }
+        }
+      ],
+      "itens_vistos": 4483,
+      "entradas": 2599
+    },
+    {
+      "consulta": "CO-0002",
+      "nome": "cajuína (TE-0002)",
+      "tipo": "termo",
+      "formas": [
+        "cajuína",
+        "suco de caju clarificado",
+        "mocororó",
+        "cajuina",
+        "caju-ína",
+        "cajuí-na",
+        "ca-juína",
+        "cajuyna"
+      ],
+      "fontes": [
+        {
+          "ambiente": "AM-0021",
+          "nome": "BDTD — Biblioteca Digital Brasileira de Teses e Dissertações (IBICT)",
+          "recortes": [
+            {
+              "id": "RC-0015",
+              "periodo": "todo",
+              "total_informado": 1450,
+              "total_visto": 1500,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-0016",
+              "periodo": "1900-1963",
+              "total_informado": 1,
+              "total_visto": 1,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-07"
+            },
+            {
+              "id": "RC-0017",
+              "periodo": "1964-2026",
+              "total_informado": 1449,
+              "total_visto": 1300,
+              "estado": "aberto",
+              "data": "2026-12-07"
+            },
+            {
+              "id": "RC-0018",
+              "periodo": "1964-1995",
+              "total_informado": 48,
+              "total_visto": 48,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-07"
+            },
+            {
+              "id": "RC-0019",
+              "periodo": "1996-2026",
+              "total_informado": 1401,
+              "total_visto": 1300,
+              "estado": "aberto",
+              "data": "2026-12-07"
+            },
+            {
+              "id": "RC-0020",
+              "periodo": "1996-2011",
+              "total_informado": 367,
+              "total_visto": 367,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-07"
+            },
+            {
+              "id": "RC-0021",
+              "periodo": "2012-2026",
+              "total_informado": 1034,
+              "total_visto": 1100,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-07"
+            },
+            {
+              "id": "RC-0022",
+              "periodo": "2012-2019",
+              "total_informado": 628,
+              "total_visto": 200,
+              "estado": "em curso",
+              "data": "2026-12-03"
+            },
+            {
+              "id": "RC-0023",
+              "periodo": "2020-2026",
+              "total_informado": 391,
+              "total_visto": 100,
+              "estado": "interrompido por teto",
+              "data": "2026-11-06"
+            }
+          ],
+          "itens_vistos": 1413,
+          "seguiram": 812,
+          "fora_pela_regra": 601,
+          "entradas": 812,
+          "entradas_com_forma_no_texto": 15,
+          "entradas_sem_forma_no_texto": 797,
+          "entradas_sem_texto": 0,
+          "exemplos_sem_forma": [
+            "EN-0001",
+            "EN-0002",
+            "EN-0003",
+            "EN-0004",
+            "EN-0005"
+          ],
+          "sobreposicao": {
+            "CO-0001": 809,
+            "CO-0003": 53,
+            "CO-0004": 53,
+            "CO-0005": 8
+          },
+          "traducao": {
+            "sintaxe": "VuFind AllFields: (\"cajuína\" OR \"cajuina\" OR \"caju-ína\" OR \"cajuí-na\" OR \"ca-juína\" OR \"cajuyna\")",
+            "perda": "nenhuma de sintaxe; o total sobe pelas formas de hífen (ver variantes)",
+            "estado": "testada"
+          }
+        },
+        {
+          "ambiente": "AM-0022",
+          "nome": "Oasisbr (IBICT)",
+          "recortes": [
+            {
+              "id": "RC-50004",
+              "periodo": "todo",
+              "total_informado": 7396,
+              "total_visto": 1700,
+              "estado": "aberto",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-50005",
+              "periodo": "1900-1963",
+              "total_informado": 14,
+              "total_visto": 14,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-50006",
+              "periodo": "1964-2026",
+              "total_informado": 7380,
+              "total_visto": 1600,
+              "estado": "aberto",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-50015",
+              "periodo": "1964-1995",
+              "total_informado": 125,
+              "total_visto": 125,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-50016",
+              "periodo": "1996-2026",
+              "total_informado": 7255,
+              "total_visto": 1600,
+              "estado": "aberto",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-50017",
+              "periodo": "1996-2011",
+              "total_informado": 1401,
+              "total_visto": 1300,
+              "estado": "aberto",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-50018",
+              "periodo": "2012-2026",
+              "total_informado": 5854,
+              "total_visto": 1300,
+              "estado": "aberto",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-50029",
+              "periodo": "1996-2003",
+              "total_informado": 244,
+              "total_visto": 244,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-50030",
+              "periodo": "2004-2011",
+              "total_informado": 1157,
+              "total_visto": 800,
+              "estado": "interrompido por teto",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-50031",
+              "periodo": "2012-2019",
+              "total_informado": 1695,
+              "total_visto": 600,
+              "estado": "interrompido por teto",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-50032",
+              "periodo": "2020-2026",
+              "total_informado": 4159,
+              "total_visto": 300,
+              "estado": "interrompido por teto",
+              "data": "2026-12-09"
+            }
+          ],
+          "itens_vistos": 2134,
+          "seguiram": 1626,
+          "fora_pela_regra": 508,
+          "entradas": 1626,
+          "entradas_com_forma_no_texto": 52,
+          "entradas_sem_forma_no_texto": 1573,
+          "entradas_sem_texto": 1,
+          "exemplos_sem_forma": [
+            "EN-0001",
+            "EN-0002",
+            "EN-0004",
+            "EN-0005",
+            "EN-0006"
+          ],
+          "sobreposicao": {
+            "CO-0001": 1602,
+            "CO-0003": 95,
+            "CO-0004": 96,
+            "CO-0005": 13,
+            "CO-0008": 15
+          },
+          "traducao": {
+            "sintaxe": "VuFind AllFields: (\"cajuína\" OR \"cajuina\" OR \"caju-ína\" OR \"cajuí-na\" OR \"ca-juína\" OR \"cajuyna\")",
+            "perda": "nenhuma de sintaxe; o 1º teste do rastreador (08/11) mandou os acentos em Latin-1 e devolveu o índice inteiro (6.582.278) nos 6 pedidos, descartados como inválidos; retestado em UTF-8 pelo curador com o cliente da coleta",
+            "estado": "testada"
+          }
+        },
+        {
+          "ambiente": "AM-0026",
+          "nome": "OpenAlex",
+          "recortes": [
+            {
+              "id": "RC-0026",
+              "periodo": "todo",
+              "total_informado": null,
+              "total_visto": 0,
+              "estado": "aberto",
+              "data": "2026-11-08"
+            }
+          ],
+          "itens_vistos": 0,
+          "seguiram": 0,
+          "fora_pela_regra": 0,
+          "entradas": 0,
+          "entradas_com_forma_no_texto": 0,
+          "entradas_sem_forma_no_texto": 0,
+          "entradas_sem_texto": 0,
+          "exemplos_sem_forma": [],
+          "sobreposicao": {},
+          "traducao": {
+            "sintaxe": "search=(\"cajuína\" OR \"cajuina\" OR \"caju-ína\" OR \"cajuí-na\" OR \"ca-juína\" OR \"cajuyna\")",
+            "perda": "aspas, OR, AND e parênteses aceitos; o parâmetro search= busca em título, resumo e texto integral (o x_query da resposta diz \"stemmed ... in the title, abstract, or full text\"), com radicalização: por isso os totais são muito maiores que os de BDTD e BCR; um filtro só de título e resumo (title_and_abstract.search) não foi testado O search= busca também no texto integral, com radicalização (x_query da resposta): o total é muito maior que o da BDTD.",
+            "estado": "testada"
+          }
+        },
+        {
+          "ambiente": "AM-0029",
+          "nome": "Embrapa — Infoteca-e (Informação Tecnológica em Agricultura)",
+          "recortes": [
+            {
+              "id": "RC-0004",
+              "periodo": "todo",
+              "total_informado": 59744,
+              "total_visto": 59744,
+              "estado": "percorrido pela busca",
+              "data": "2026-11-12"
+            }
+          ],
+          "itens_vistos": 15,
+          "seguiram": 15,
+          "fora_pela_regra": 0,
+          "entradas": 15,
+          "entradas_com_forma_no_texto": 10,
+          "entradas_sem_forma_no_texto": 4,
+          "entradas_sem_texto": 1,
+          "exemplos_sem_forma": [
+            "EN-1265",
+            "EN-1370",
+            "EN-1442",
+            "EN-1518"
+          ],
+          "sobreposicao": {
+            "CO-0001": 15,
+            "CO-0003": 5,
+            "CO-0004": 5,
+            "CO-0005": 3
+          },
+          "traducao": {
+            "sintaxe": "busca humana: cajuína OR cajuina OR \"caju-ína\" OR \"cajuí-na\" OR \"ca-juína\" OR cajuyna",
+            "perda": "a consulta inteira na via automática: colher o OAI-PMH (59.357 registros em 23/10) e filtrar localmente; a sintaxe dada é a da busca humana",
+            "estado": "não testada: via humana para a busca por texto"
+          }
+        },
+        {
+          "ambiente": "AM-0061",
+          "nome": "IPHAN: Banco de Bens Culturais Registrados (BCR)",
+          "recortes": [
+            {
+              "id": "RC-0025",
+              "periodo": "todo",
+              "total_informado": 48,
+              "total_visto": 48,
+              "estado": "percorrido pela busca",
+              "data": "2026-11-08"
+            }
+          ],
+          "itens_vistos": 51,
+          "seguiram": 24,
+          "fora_pela_regra": 27,
+          "entradas": 24,
+          "entradas_com_forma_no_texto": 20,
+          "entradas_sem_forma_no_texto": 3,
+          "entradas_sem_texto": 1,
+          "exemplos_sem_forma": [
+            "EN-0001",
+            "EN-0002",
+            "EN-1728"
+          ],
+          "sobreposicao": {
+            "CO-0001": 21
+          },
+          "traducao": {
+            "sintaxe": "LISTA DE BUSCAS, uma por forma do TE-0002: cajuína | cajuina | caju-ína | cajuí-na | ca-juína | cajuyna",
+            "perda": "sem OU nem aspas: a busca soma as palavras com E; cada forma ou par é uma busca à parte, e a união não sai dos totais (as buscas se sobrepõem; deduplicar por ID do item); acento indiferente nos dois pares testados; na lista entram só as buscas testadas que trazem itens (as formas que diferem só no acento deram o mesmo total e ficam de fora); as não testadas ficam fora até o teste",
+            "estado": "testada em parte (2 de 6 formas)"
+          }
+        }
+      ],
+      "itens_vistos": 3613,
+      "entradas": 2117
+    },
+    {
+      "consulta": "CO-0003",
+      "nome": "caju + descritores (TE-0001)",
+      "tipo": "mista",
+      "formas": [
+        "caju",
+        "acá-iu",
+        "cajú",
+        "ca-ju",
+        "processamento do pedúnculo",
+        "etapas de produção",
+        "colheita",
+        "descastanhamento"
+      ],
+      "fontes": [
+        {
+          "ambiente": "AM-0021",
+          "nome": "BDTD — Biblioteca Digital Brasileira de Teses e Dissertações (IBICT)",
+          "recortes": [
+            {
+              "id": "RC-0002",
+              "periodo": "todo",
+              "total_informado": 80,
+              "total_visto": 80,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-09"
+            }
+          ],
+          "itens_vistos": 78,
+          "seguiram": 53,
+          "fora_pela_regra": 25,
+          "entradas": 53,
+          "entradas_com_forma_no_texto": 53,
+          "entradas_sem_forma_no_texto": 0,
+          "entradas_sem_texto": 0,
+          "exemplos_sem_forma": [],
+          "sobreposicao": {
+            "CO-0001": 53,
+            "CO-0002": 53,
+            "CO-0004": 53,
+            "CO-0005": 8
+          },
+          "traducao": {
+            "sintaxe": "VuFind AllFields: (\"caju\" OR \"cajú\" OR \"ca-ju\") AND (\"processamento do pedúnculo\" OR \"etapas de produção\" OR colheita OR descastanhamento)",
+            "perda": "nenhuma de sintaxe (AND aceito)",
+            "estado": "testada"
+          }
+        },
+        {
+          "ambiente": "AM-0022",
+          "nome": "Oasisbr (IBICT)",
+          "recortes": [
+            {
+              "id": "RC-50007",
+              "periodo": "todo",
+              "total_informado": 179,
+              "total_visto": 179,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-09"
+            }
+          ],
+          "itens_vistos": 170,
+          "seguiram": 132,
+          "fora_pela_regra": 38,
+          "entradas": 132,
+          "entradas_com_forma_no_texto": 132,
+          "entradas_sem_forma_no_texto": 0,
+          "entradas_sem_texto": 0,
+          "exemplos_sem_forma": [],
+          "sobreposicao": {
+            "CO-0001": 120,
+            "CO-0002": 95,
+            "CO-0004": 132,
+            "CO-0005": 16,
+            "CO-0008": 5
+          },
+          "traducao": {
+            "sintaxe": "VuFind AllFields: (\"caju\" OR \"cajú\" OR \"ca-ju\") AND (\"processamento do pedúnculo\" OR \"etapas de produção\" OR colheita OR descastanhamento)",
+            "perda": "nenhuma de sintaxe; o 1º teste do rastreador (08/11) mandou os acentos em Latin-1 e devolveu o índice inteiro (6.582.278) nos 6 pedidos, descartados como inválidos; retestado em UTF-8 pelo curador com o cliente da coleta",
+            "estado": "testada"
+          }
+        },
+        {
+          "ambiente": "AM-0029",
+          "nome": "Embrapa — Infoteca-e (Informação Tecnológica em Agricultura)",
+          "recortes": [
+            {
+              "id": "RC-0005",
+              "periodo": "todo",
+              "total_informado": 59744,
+              "total_visto": 59744,
+              "estado": "percorrido pela busca",
+              "data": "2026-11-12"
+            }
+          ],
+          "itens_vistos": 39,
+          "seguiram": 38,
+          "fora_pela_regra": 1,
+          "entradas": 38,
+          "entradas_com_forma_no_texto": 37,
+          "entradas_sem_forma_no_texto": 1,
+          "entradas_sem_texto": 0,
+          "exemplos_sem_forma": [
+            "EN-1314"
+          ],
+          "sobreposicao": {
+            "CO-0001": 38,
+            "CO-0002": 5,
+            "CO-0004": 5,
+            "CO-0005": 8
+          },
+          "traducao": {
+            "sintaxe": "busca humana: (caju OR \"ca-ju\") AND (\"processamento do pedúnculo\" OR \"etapas de produção\" OR colheita OR descastanhamento)",
+            "perda": "a consulta inteira na via automática: colher o OAI-PMH (59.357 registros em 23/10) e filtrar localmente; a sintaxe dada é a da busca humana",
+            "estado": "não testada: via humana para a busca por texto"
+          }
+        }
+      ],
+      "itens_vistos": 287,
+      "entradas": 171
+    },
+    {
+      "consulta": "CO-0004",
+      "nome": "cajuína + descritores (TE-0002)",
+      "tipo": "mista",
+      "formas": [
+        "cajuína",
+        "suco de caju clarificado",
+        "mocororó",
+        "cajuina",
+        "caju-ína",
+        "cajuí-na",
+        "ca-juína",
+        "cajuyna",
+        "processamento do pedúnculo",
+        "etapas de produção",
+        "colheita",
+        "descastanhamento"
+      ],
+      "fontes": [
+        {
+          "ambiente": "AM-0021",
+          "nome": "BDTD — Biblioteca Digital Brasileira de Teses e Dissertações (IBICT)",
+          "recortes": [
+            {
+              "id": "RC-0024",
+              "periodo": "todo",
+              "total_informado": 83,
+              "total_visto": 83,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-09"
+            }
+          ],
+          "itens_vistos": 81,
+          "seguiram": 53,
+          "fora_pela_regra": 28,
+          "entradas": 53,
+          "entradas_com_forma_no_texto": 24,
+          "entradas_sem_forma_no_texto": 29,
+          "entradas_sem_texto": 0,
+          "exemplos_sem_forma": [
+            "EN-0004",
+            "EN-0005",
+            "EN-0006",
+            "EN-0007",
+            "EN-0018"
+          ],
+          "sobreposicao": {
+            "CO-0001": 53,
+            "CO-0002": 53,
+            "CO-0003": 53,
+            "CO-0005": 8
+          },
+          "traducao": {
+            "sintaxe": "VuFind AllFields: (\"cajuína\" OR \"cajuina\" OR \"caju-ína\" OR \"cajuí-na\" OR \"ca-juína\" OR \"cajuyna\") AND (\"processamento do pedúnculo\" OR \"etapas de produção\" OR colheita OR descastanhamento)",
+            "perda": "nenhuma de sintaxe (AND aceito); as formas de hífen pesam como em CO-0002",
+            "estado": "testada"
+          }
+        },
+        {
+          "ambiente": "AM-0022",
+          "nome": "Oasisbr (IBICT)",
+          "recortes": [
+            {
+              "id": "RC-50008",
+              "periodo": "todo",
+              "total_informado": 193,
+              "total_visto": 193,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-09"
+            }
+          ],
+          "itens_vistos": 184,
+          "seguiram": 140,
+          "fora_pela_regra": 44,
+          "entradas": 140,
+          "entradas_com_forma_no_texto": 65,
+          "entradas_sem_forma_no_texto": 75,
+          "entradas_sem_texto": 0,
+          "exemplos_sem_forma": [
+            "EN-0004",
+            "EN-0005",
+            "EN-0006",
+            "EN-0007",
+            "EN-0018"
+          ],
+          "sobreposicao": {
+            "CO-0001": 120,
+            "CO-0002": 96,
+            "CO-0003": 132,
+            "CO-0005": 16,
+            "CO-0008": 5
+          },
+          "traducao": {
+            "sintaxe": "VuFind AllFields: (\"cajuína\" OR \"cajuina\" OR \"caju-ína\" OR \"cajuí-na\" OR \"ca-juína\" OR \"cajuyna\") AND (\"processamento do pedúnculo\" OR \"etapas de produção\" OR colheita OR descastanhamento)",
+            "perda": "nenhuma de sintaxe; o 1º teste do rastreador (08/11) mandou os acentos em Latin-1 e devolveu o índice inteiro (6.582.278) nos 6 pedidos, descartados como inválidos; retestado em UTF-8 pelo curador com o cliente da coleta",
+            "estado": "testada"
+          }
+        },
+        {
+          "ambiente": "AM-0029",
+          "nome": "Embrapa — Infoteca-e (Informação Tecnológica em Agricultura)",
+          "recortes": [
+            {
+              "id": "RC-0006",
+              "periodo": "todo",
+              "total_informado": 59744,
+              "total_visto": 59744,
+              "estado": "percorrido pela busca",
+              "data": "2026-11-12"
+            }
+          ],
+          "itens_vistos": 5,
+          "seguiram": 5,
+          "fora_pela_regra": 0,
+          "entradas": 5,
+          "entradas_com_forma_no_texto": 5,
+          "entradas_sem_forma_no_texto": 0,
+          "entradas_sem_texto": 0,
+          "exemplos_sem_forma": [],
+          "sobreposicao": {
+            "CO-0001": 5,
+            "CO-0002": 5,
+            "CO-0003": 5,
+            "CO-0005": 3
+          },
+          "traducao": {
+            "sintaxe": "busca humana: (\"cajuína\" OR \"cajuina\" OR \"caju-ína\" OR \"cajuí-na\" OR \"ca-juína\" OR \"cajuyna\") AND (\"processamento do pedúnculo\" OR \"etapas de produção\" OR colheita OR descastanhamento)",
+            "perda": "a consulta inteira na via automática: colher o OAI-PMH (59.357 registros em 23/10) e filtrar localmente; a sintaxe dada é a da busca humana",
+            "estado": "não testada: via humana para a busca por texto"
+          }
+        }
+      ],
+      "itens_vistos": 270,
+      "entradas": 155
+    },
+    {
+      "consulta": "CO-0005",
+      "nome": "só descritores do processamento do pedúnculo (de TE-0001 e TE-0002)",
+      "tipo": "só descritores",
+      "formas": [
+        "caju",
+        "acá-iu",
+        "cajú",
+        "ca-ju",
+        "cajuína",
+        "suco de caju clarificado",
+        "mocororó",
+        "cajuina",
+        "caju-ína",
+        "cajuí-na",
+        "ca-juína",
+        "cajuyna",
+        "processamento do pedúnculo",
+        "descastanhamento"
+      ],
+      "fontes": [
+        {
+          "ambiente": "AM-0021",
+          "nome": "BDTD — Biblioteca Digital Brasileira de Teses e Dissertações (IBICT)",
+          "recortes": [
+            {
+              "id": "RC-0001",
+              "periodo": "todo",
+              "total_informado": 11,
+              "total_visto": 11,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-09"
+            }
+          ],
+          "itens_vistos": 9,
+          "seguiram": 8,
+          "fora_pela_regra": 1,
+          "entradas": 8,
+          "entradas_com_forma_no_texto": 8,
+          "entradas_sem_forma_no_texto": 0,
+          "entradas_sem_texto": 0,
+          "exemplos_sem_forma": [],
+          "sobreposicao": {
+            "CO-0001": 8,
+            "CO-0002": 8,
+            "CO-0003": 8,
+            "CO-0004": 8
+          },
+          "traducao": {
+            "sintaxe": "VuFind AllFields: (\"processamento do pedúnculo\" OR descastanhamento)",
+            "perda": "nenhuma de sintaxe",
+            "estado": "testada"
+          }
+        },
+        {
+          "ambiente": "AM-0022",
+          "nome": "Oasisbr (IBICT)",
+          "recortes": [
+            {
+              "id": "RC-0027",
+              "periodo": "todo",
+              "total_informado": 20,
+              "total_visto": 20,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-09"
+            }
+          ],
+          "itens_vistos": 18,
+          "seguiram": 16,
+          "fora_pela_regra": 2,
+          "entradas": 16,
+          "entradas_com_forma_no_texto": 16,
+          "entradas_sem_forma_no_texto": 0,
+          "entradas_sem_texto": 0,
+          "exemplos_sem_forma": [],
+          "sobreposicao": {
+            "CO-0001": 16,
+            "CO-0002": 13,
+            "CO-0003": 16,
+            "CO-0004": 16
+          },
+          "traducao": {
+            "sintaxe": "VuFind AllFields: (\"processamento do pedúnculo\" OR descastanhamento)",
+            "perda": "nenhuma de sintaxe; o 1º teste do rastreador (08/11) mandou os acentos em Latin-1 e devolveu o índice inteiro (6.582.278) nos 6 pedidos, descartados como inválidos; retestado em UTF-8 pelo curador com o cliente da coleta",
+            "estado": "testada"
+          }
+        },
+        {
+          "ambiente": "AM-0029",
+          "nome": "Embrapa — Infoteca-e (Informação Tecnológica em Agricultura)",
+          "recortes": [
+            {
+              "id": "RC-0007",
+              "periodo": "todo",
+              "total_informado": 59744,
+              "total_visto": 59744,
+              "estado": "percorrido pela busca",
+              "data": "2026-11-12"
+            }
+          ],
+          "itens_vistos": 9,
+          "seguiram": 9,
+          "fora_pela_regra": 0,
+          "entradas": 9,
+          "entradas_com_forma_no_texto": 9,
+          "entradas_sem_forma_no_texto": 0,
+          "entradas_sem_texto": 0,
+          "exemplos_sem_forma": [],
+          "sobreposicao": {
+            "CO-0001": 8,
+            "CO-0002": 3,
+            "CO-0003": 8,
+            "CO-0004": 3
+          },
+          "traducao": {
+            "sintaxe": "busca humana: \"processamento do pedúnculo\" OR descastanhamento (caso de controle: o item 748513, 'Processamento do pedúnculo do caju: cajuína')",
+            "perda": "a consulta inteira na via automática: colher o OAI-PMH (59.357 registros em 23/10) e filtrar localmente; a sintaxe dada é a da busca humana",
+            "estado": "não testada: via humana para a busca por texto"
+          }
+        }
+      ],
+      "itens_vistos": 36,
+      "entradas": 23
+    },
+    {
+      "consulta": "CO-0006",
+      "nome": "caju + descritores (TE-0001)",
+      "tipo": "mista",
+      "formas": [
+        "caju",
+        "acá-iu",
+        "cajú",
+        "ca-ju",
+        "clarificação",
+        "banho-maria",
+        "filtragem",
+        "esterilização"
+      ],
+      "fontes": [],
+      "itens_vistos": 0,
+      "entradas": 0
+    },
+    {
+      "consulta": "CO-0007",
+      "nome": "cajuína + descritores (TE-0002)",
+      "tipo": "mista",
+      "formas": [
+        "cajuína",
+        "suco de caju clarificado",
+        "mocororó",
+        "cajuina",
+        "caju-ína",
+        "cajuí-na",
+        "ca-juína",
+        "cajuyna",
+        "clarificação",
+        "banho-maria",
+        "filtragem",
+        "esterilização"
+      ],
+      "fontes": [],
+      "itens_vistos": 0,
+      "entradas": 0
+    },
+    {
+      "consulta": "CO-0008",
+      "nome": "bebida + descritores processuais do piloto (só descritores)",
+      "tipo": "só descritores",
+      "formas": [
+        "bebida",
+        "extração do suco",
+        "clarificação",
+        "filtração",
+        "envase",
+        "tratamento térmico",
+        "higienização"
+      ],
+      "fontes": [
+        {
+          "ambiente": "AM-0022",
+          "nome": "Oasisbr (IBICT)",
+          "recortes": [
+            {
+              "id": "RC-50009",
+              "periodo": "todo",
+              "total_informado": 1028,
+              "total_visto": 1100,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-09"
+            },
+            {
+              "id": "RC-50019",
+              "periodo": "1900-1963",
+              "total_informado": 0,
+              "total_visto": 0,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-08"
+            },
+            {
+              "id": "RC-50020",
+              "periodo": "1964-2026",
+              "total_informado": 1028,
+              "total_visto": 1000,
+              "estado": "aberto",
+              "data": "2026-12-08"
+            },
+            {
+              "id": "RC-50021",
+              "periodo": "1964-1995",
+              "total_informado": 7,
+              "total_visto": 7,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-08"
+            },
+            {
+              "id": "RC-50022",
+              "periodo": "1996-2026",
+              "total_informado": 1021,
+              "total_visto": 1100,
+              "estado": "percorrido pela busca",
+              "data": "2026-12-08"
+            },
+            {
+              "id": "RC-50023",
+              "periodo": "1996-2011",
+              "total_informado": 163,
+              "total_visto": 163,
+              "estado": "percorrido pela busca",
+              "data": "2026-11-12"
+            },
+            {
+              "id": "RC-50024",
+              "periodo": "2012-2026",
+              "total_informado": 850,
+              "total_visto": 850,
+              "estado": "percorrido pela busca",
+              "data": "2026-11-12"
+            }
+          ],
+          "itens_vistos": 1013,
+          "seguiram": 579,
+          "fora_pela_regra": 434,
+          "entradas": 580,
+          "entradas_com_forma_no_texto": 567,
+          "entradas_sem_forma_no_texto": 13,
+          "entradas_sem_texto": 0,
+          "exemplos_sem_forma": [
+            "EN-0012",
+            "EN-0015",
+            "EN-0058",
+            "EN-0194",
+            "EN-0543"
+          ],
+          "sobreposicao": {
+            "CO-0001": 15,
+            "CO-0002": 15,
+            "CO-0003": 5,
+            "CO-0004": 5
+          },
+          "traducao": {
+            "sintaxe": "VuFind AllFields: (\"bebida\") AND (\"extração do suco\" OR \"clarificação\" OR \"filtração\" OR \"envase\" OR \"tratamento térmico\" OR \"higienização\")",
+            "perda": "nenhuma de sintaxe; o 1º teste do rastreador (08/11) mandou os acentos em Latin-1 e devolveu o índice inteiro (6.582.278) nos 6 pedidos, descartados como inválidos; retestado em UTF-8 pelo curador com o cliente da coleta",
+            "estado": "testada"
+          }
+        },
+        {
+          "ambiente": "AM-0029",
+          "nome": "Embrapa — Infoteca-e (Informação Tecnológica em Agricultura)",
+          "recortes": [
+            {
+              "id": "RC-50000",
+              "periodo": "todo",
+              "total_informado": 59744,
+              "total_visto": 59744,
+              "estado": "percorrido pela busca",
+              "data": "2026-11-12"
+            }
+          ],
+          "itens_vistos": 6,
+          "seguiram": 5,
+          "fora_pela_regra": 1,
+          "entradas": 5,
+          "entradas_com_forma_no_texto": 5,
+          "entradas_sem_forma_no_texto": 0,
+          "entradas_sem_texto": 0,
+          "exemplos_sem_forma": [],
+          "sobreposicao": {
+            "CO-0001": 1
+          },
+          "traducao": {}
+        }
+      ],
+      "itens_vistos": 1019,
+      "entradas": 585
+    }
+  ],
+  "alcance": {
+    "olhado": "8 Consulta(s), 60 Recorte(s) e as pegadas deles, 3207 Entrada(s) (título e citação do resumo), a tradução de cada Consulta",
+    "fora": "o texto das pegadas 'fora' (não se guarda), o resumo inteiro e o texto completo das Entradas (fora do Git), o que cada fonte faz internamente com a busca além do que o resultado mostra"
+  }
+}

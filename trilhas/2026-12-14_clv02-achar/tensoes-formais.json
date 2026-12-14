@@ -1,0 +1,92 @@
+{
+  "versao_regra": "tensoes-formais-0.1",
+  "data": "2026-12-14",
+  "por_tipo": [
+    "mesma afirmação a favor e contra no mesmo contexto",
+    "a mesma afirmação dita de modos opostos no mesmo contexto",
+    "termo ambíguo ao situar a busca",
+    "conflito entre regras",
+    "compreensão local sem Evidência em comum com a tradução"
+  ],
+  "tensoes": [
+    {
+      "tipo": "mesma afirmação a favor e contra no mesmo contexto",
+      "proposicao": "PR-0065",
+      "contexto": {
+        "lugar_pratica": "LU-0023",
+        "periodo": "hoje (pesquisa 2008-2010)"
+      },
+      "a_favor": [
+        "EV-0088",
+        "EV-0345"
+      ],
+      "divergente": [
+        "EV-0169",
+        "EV-0355"
+      ],
+      "marca": "tensão marcada: as duas ficam, lado a lado; reler (gatilho), sem veredito"
+    },
+    {
+      "tipo": "mesma afirmação a favor e contra no mesmo contexto",
+      "proposicao": "PR-0401",
+      "contexto": {
+        "lugar_pratica": "LU-0023",
+        "periodo": "não datado"
+      },
+      "a_favor": [
+        "EV-0491",
+        "EV-0492"
+      ],
+      "divergente": [
+        "EV-0493"
+      ],
+      "marca": "tensão marcada: as duas ficam, lado a lado; reler (gatilho), sem veredito"
+    },
+    {
+      "tipo": "termo ambíguo ao situar a busca",
+      "consulta": "CO-0002",
+      "forma": "mocororó",
+      "termos": [
+        "TE-0002",
+        "TE-0004"
+      ],
+      "marca": "tensão marcada: o que a Consulta traz por esta forma não se situa numa CLB só (D-039)"
+    },
+    {
+      "tipo": "termo ambíguo ao situar a busca",
+      "consulta": "CO-0004",
+      "forma": "mocororó",
+      "termos": [
+        "TE-0002",
+        "TE-0004"
+      ],
+      "marca": "tensão marcada: o que a Consulta traz por esta forma não se situa numa CLB só (D-039)"
+    },
+    {
+      "tipo": "termo ambíguo ao situar a busca",
+      "consulta": "CO-0005",
+      "forma": "mocororó",
+      "termos": [
+        "TE-0002",
+        "TE-0004"
+      ],
+      "marca": "tensão marcada: o que a Consulta traz por esta forma não se situa numa CLB só (D-039)"
+    },
+    {
+      "tipo": "termo ambíguo ao situar a busca",
+      "consulta": "CO-0007",
+      "forma": "mocororó",
+      "termos": [
+        "TE-0002",
+        "TE-0004"
+      ],
+      "marca": "tensão marcada: o que a Consulta traz por esta forma não se situa numa CLB só (D-039)"
+    }
+  ],
+  "contexto_nao_captado": 0,
+  "lacuna": "se a tradução curta (X, Y) trai a compreensão local (W), e se uma diferença é inconsistência ou erro de leitura, pede leitura de sentido; o script só marca a âncora formal e não decide",
+  "alcance": {
+    "olhado": "427 Proposição(ões), as Evidências, os Elementos e as Compreensões locais do acervo; as Consultas e o registro de Termos; as decisões automáticas dos logs",
+    "fora": "0 Proposição(ões) com a favor e divergente em que um dos lugares é Falta (contexto não comparável); a leitura de sentido; o que os logs não gravaram como decisão automática"
+  }
+}

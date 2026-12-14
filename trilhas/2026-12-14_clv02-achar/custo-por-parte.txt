@@ -1,0 +1,40 @@
+custo-por-parte-0.1 (estimativa; bytes_por_token=4.0, valor provisório): 118 execução(ões) com tokens, 18389342 tokens; agente 1087836, escrita 316582, leitura (resíduo) 16984924
+em 109 de 118 execução(ões), o contexto fixo vezes as chamadas passaria do total: o total do log é o contexto acumulado, e o contexto fixo conta uma vez
+- curador: 20 execução(ões), 1212 chamada(s), 8058244 tokens; agente 2%, escrita 1%, leitura 97%
+- auditor: 32 execução(ões), 440 chamada(s), 2751555 tokens; agente 10%, escrita 1%, leitura 89%
+- avaliador: 13 execução(ões), 288 chamada(s), 2175214 tokens; agente 6%, escrita 6%, leitura 89%
+- juridico: 17 execução(ões), 271 chamada(s), 1579699 tokens; agente 11%, escrita 1%, leitura 88%
+- arquivista: 12 execução(ões), 194 chamada(s), 1234174 tokens; agente 8%, escrita 2%, leitura 90%
+- redator: 13 execução(ões), 210 chamada(s), 1131264 tokens; agente 9%, escrita 2%, leitura 89%
+- campo-de-acao: 6 execução(ões), 126 chamada(s), 587790 tokens; agente 9%, escrita 5%, leitura 86%
+- workflow-subagent: 1 execução(ões), 83 chamada(s), 545614 tokens; agente 1%, escrita 4%, leitura 95%
+- rastreador: 4 execução(ões), 44 chamada(s), 325788 tokens; agente 11%, escrita 3%, leitura 86%
+por Evidência: 7 execução(ões) que criaram Evidências; de 1424 a 6342 tokens por Evidência
+custo-por-parte-0.1 (estimativa; bytes_por_token=4.0, valor provisório): 118 execução(ões) com tokens, 18389342 tokens; agente 1087836, escrita 316582, leitura (resíduo) 16984924
+em 109 de 118 execução(ões), o contexto fixo vezes as chamadas passaria do total: o total do log é o contexto acumulado, e o contexto fixo conta uma vez
+- executar-brief: 14 execução(ões), 1011 chamada(s), 6859879 tokens; agente 2%, escrita 1%, leitura 97%
+- extrair-evidencia: 13 execução(ões), 288 chamada(s), 2175214 tokens; agente 6%, escrita 6%, leitura 89%
+- conferir-fato: 23 execução(ões), 304 chamada(s), 1706290 tokens; agente 12%, escrita 1%, leitura 87%
+- verificar-fundacao: 10 execução(ões), 158 chamada(s), 1080247 tokens; agente 8%, escrita 1%, leitura 91%
+- escrever-secao-fundacao: 11 execução(ões), 182 chamada(s), 895134 tokens; agente 10%, escrita 0%, leitura 89%
+- registrar-decisao: 4 execução(ões), 130 chamada(s), 716661 tokens; agente 5%, escrita 0%, leitura 95%
+- triagem-juridica: 8 execução(ões), 104 chamada(s), 661817 tokens; agente 14%, escrita 1%, leitura 85%
+- gerar-grafo: 5 execução(ões), 91 chamada(s), 630020 tokens; agente 7%, escrita 0%, leitura 93%
+- releitura da limpeza dos insumos (K-004, etapa 1, D-058): 1 execução(ões), 83 chamada(s), 545614 tokens; agente 1%, escrita 4%, leitura 95%
+- planejamento de melhorias (estado-planejamento.md): 2 execução(ões), 71 chamada(s), 481704 tokens; agente 3%, escrita 0%, leitura 97%
+- registrar-termo: 5 execução(ões), 67 chamada(s), 353289 tokens; agente 12%, escrita 2%, leitura 86%
+- planejar-aulas: 3 execução(ões), 52 chamada(s), 283851 tokens; agente 11%, escrita 8%, leitura 81%
+- guia-de-liberacao: 3 execução(ões), 47 chamada(s), 278283 tokens; agente 10%, escrita 0%, leitura 90%
+- ficha-de-acesso: 3 execução(ões), 36 chamada(s), 273890 tokens; agente 10%, escrita 3%, leitura 87%
+- montar-ficha: 2 execução(ões), 36 chamada(s), 250865 tokens; agente 7%, escrita 5%, leitura 88%
+- planejador de aulas (K-121): 2 execução(ões), 60 chamada(s), 199979 tokens; agente 8%, escrita 0%, leitura 92%
+- conferir-fato + triagem-juridica: 1 execução(ões), 15 chamada(s), 145933 tokens; agente 5%, escrita 0%, leitura 95%
+- escrever-relatorio-piloto (correção pelo auditor): 1 execução(ões), 10 chamada(s), 132575 tokens; agente 5%, escrita 6%, leitura 89%
+- triagem-juridica e guia-de-liberacao: 1 execução(ões), 21 chamada(s), 132441 tokens; agente 6%, escrita 0%, leitura 94%
+- conferir-fato e triagem-juridica: 1 execução(ões), 20 chamada(s), 130428 tokens; agente 6%, escrita 0%, leitura 94%
+- verificar-fundacao + conferir-fato: 1 execução(ões), 18 chamada(s), 112866 tokens; agente 7%, escrita 0%, leitura 93%
+- kit-fonte-primaria: 1 execução(ões), 14 chamada(s), 103960 tokens; agente 8%, escrita 5%, leitura 87%
+- escrever-relatorio-piloto (fora da lista de habilidades; com as regras de escrever-secao-fundacao): 1 execução(ões), 18 chamada(s), 103555 tokens; agente 7%, escrita 7%, leitura 86%
+- n/a: 1 execução(ões), 24 chamada(s), 82949 tokens; agente 10%, escrita 0%, leitura 90%
+- consulta: 1 execução(ões), 8 chamada(s), 51898 tokens; agente 17%, escrita 0%, leitura 83%
+por Evidência: 7 execução(ões) que criaram Evidências; de 1424 a 6342 tokens por Evidência

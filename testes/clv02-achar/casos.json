@@ -1,0 +1,365 @@
+{
+  "habilidade": "CLV02, frente achar: pré-triagem pela família do insumo, alcance das Consultas, detector de CLB, tensões formais, passos por script das habilidades, grafo e ficha por script, custo por parte",
+  "rodada": "A",
+  "casos": [
+    {
+      "nome": "pré-triagem 0.2: palavra da família do insumo no título segue",
+      "espera": "passa",
+      "comando": [
+        "scripts/pretriagem.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--avaliar",
+        "--consulta",
+        "CO-0001",
+        "--titulo",
+        "O cajueiro do quintal",
+        "--resumo",
+        "",
+        "--regra",
+        "0.2"
+      ],
+      "saida_contem": "família do insumo 'cajueiro' (de 'caju', TE-0001) no título (CO-0001)",
+      "criterio": "cajueiro não é forma de Termo nenhum, mas começa pela forma 'caju' do Termo de insumo TE-0001: pela regra 0.2 o item segue, com o motivo dito"
+    },
+    {
+      "nome": "pré-triagem 0.1 (a ligada no recorte) deixa o mesmo título fora",
+      "espera": "reprova",
+      "comando": [
+        "scripts/pretriagem.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--avaliar",
+        "--consulta",
+        "CO-0001",
+        "--titulo",
+        "O cajueiro do quintal",
+        "--resumo",
+        "",
+        "--regra",
+        "0.1"
+      ],
+      "saida_contem": "nenhuma forma nem descritor de CO-0001",
+      "criterio": "a regra em uso só lê as formas da Consulta: cajueiro fica fora; é a lacuna do insumo 58"
+    },
+    {
+      "nome": "pré-triagem 0.2: Consulta de Termo de bebida não ganha família",
+      "espera": "reprova",
+      "comando": [
+        "scripts/pretriagem.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--avaliar",
+        "--consulta",
+        "CO-0002",
+        "--titulo",
+        "O cajueiro do quintal",
+        "--resumo",
+        "",
+        "--regra",
+        "0.2"
+      ],
+      "saida_contem": "nenhuma forma, descritor nem palavra da família do insumo de CO-0002",
+      "criterio": "CO-0002 busca a cajuína (Termo que identifica uma CLB, de bebida): a família do insumo não se aplica a ela, e o item fica fora"
+    },
+    {
+      "nome": "pré-triagem 0.2: medida da família nas Entradas e nos Trechos",
+      "espera": "passa",
+      "comando": [
+        "scripts/pretriagem.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--medir"
+      ],
+      "saida_contem": "cajueiro: 1 Entrada(s), 1 Trecho(s) do acervo",
+      "criterio": "conta, por palavra da família, as Entradas (título e resumo) e os Trechos que a trazem"
+    },
+    {
+      "nome": "alcance de cada Consulta, medido",
+      "espera": "passa",
+      "comando": [
+        "scripts/alcance_consultas.py",
+        "--raiz",
+        "testes/clv02-achar/raiz"
+      ],
+      "saida_contem": "CO-0002 em AM-0001: 3 item(ns) visto(s), 2 seguiram e 1 ficaram fora pela pré-triagem; 2 Entrada(s); 1 mostram forma da Consulta no título ou no resumo e 1 não mostram",
+      "criterio": "por Consulta e Ambiente: vistos, seguiram, fora, Entradas, quantas mostram a forma e quantas a fonte achou por outro campo, e a sobreposição com outra Consulta"
+    },
+    {
+      "nome": "alcance: Consulta sem registro reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/alcance_consultas.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--consulta",
+        "CO-0099"
+      ],
+      "saida_contem": "Consulta sem registro: CO-0099",
+      "criterio": "pedir a medida de Consulta que não existe não devolve zero calado"
+    },
+    {
+      "nome": "detector de CLB: nome entre aspas numa frase sobre bebida vira candidata",
+      "espera": "passa",
+      "comando": [
+        "scripts/detectar_clb.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--conferir",
+        "crivichaça"
+      ],
+      "saida_contem": "conferir \"crivichaça\": candidata nova",
+      "criterio": "o nome entre aspas, na frase que fala de bebida, é candidata para leitura, não conclusão"
+    },
+    {
+      "nome": "detector de CLB: palavra comum da frase não vira candidata",
+      "espera": "reprova",
+      "comando": [
+        "scripts/detectar_clb.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--conferir",
+        "entanto"
+      ],
+      "saida_contem": "não é candidata nova",
+      "criterio": "o padrão de aposto exige artigo antes do nome; 'No entanto' não é nome de bebida"
+    },
+    {
+      "nome": "detector de CLB: molde de Termo e nome já registrado",
+      "espera": "passa",
+      "comando": [
+        "scripts/detectar_clb.py",
+        "--raiz",
+        "testes/clv02-achar/raiz"
+      ],
+      "saida_contem": "já registrada: \"vinho de caju\" (TE-0003; 1 Entrada(s))",
+      "criterio": "'vinho de jenipapo' segue o molde de 'vinho de caju' e é candidata; 'vinho de caju' já tem Termo (TE-0003) e não vira candidata"
+    },
+    {
+      "nome": "detector de CLB: bloco para clb-candidatas.md no formato da lista",
+      "espera": "passa",
+      "comando": [
+        "scripts/detectar_clb.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--lista",
+        "testes/clv02-achar/raiz/trilhas/planejamento/clb-candidatas.md",
+        "--simular"
+      ],
+      "saida_contem": "- sem CL: nome \"crivichaça\" (sem Termo)",
+      "criterio": "o bloco gerado segue o formato da lista (sem CL, nome, origem, o que pede) e não grava com --simular"
+    },
+    {
+      "nome": "tensões formais: a favor e contra no mesmo contexto ficam marcadas",
+      "espera": "reprova",
+      "comando": [
+        "scripts/tensoes_formais.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--falhar"
+      ],
+      "saida_contem": "a mesma afirmação dita de modos opostos no mesmo contexto: PR-0001 e PR-0002",
+      "criterio": "PR-0001 tem Evidência a favor e divergente no mesmo lugar de prática: tensão marcada, nada apagado; com --falhar, sai 1"
+    },
+    {
+      "nome": "tensões formais: afirmações opostas em contextos diferentes não são tensão",
+      "espera": "passa",
+      "comando": [
+        "scripts/tensoes_formais.py",
+        "--raiz",
+        "testes/clv02-achar/raiz-situada",
+        "--falhar"
+      ],
+      "saida_contem": "0 tensão(ões) marcada(s)",
+      "criterio": "a mesma afirmação e a oposta, em períodos e lugares diferentes, ficam situadas, sem tensão"
+    },
+    {
+      "nome": "levantamento das habilidades: cada passo com seu estado",
+      "espera": "passa",
+      "comando": [
+        "scripts/levantar_habilidades.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--scripts",
+        "scripts"
+      ],
+      "saida_contem": "extrair-evidencia: 4 passo(s); cita script ausente 1; comando no texto 1; pede leitura 1; tem script 1; nos logs 1 execução(ões), 20000 tokens",
+      "criterio": "o passo que cita script existente, o que cita script ausente, o que traz comando e o que pede leitura, com o custo dos logs"
+    },
+    {
+      "nome": "levantamento das habilidades: habilidade inexistente reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/levantar_habilidades.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--scripts",
+        "scripts",
+        "--habilidade",
+        "nada"
+      ],
+      "saida_contem": "habilidade sem SKILL.md: nada",
+      "criterio": "não devolve lista vazia calada"
+    },
+    {
+      "nome": "registrar-termo: forma nova com abonação em Trecho localizado",
+      "espera": "passa",
+      "comando": [
+        "scripts/abonar_termo.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--forma",
+        "cajueiro"
+      ],
+      "saida_contem": "- passo 4: 1 abonação(ões) candidata(s) em Trecho localizado (EV-0001); pode ir a atestado",
+      "criterio": "passo 1 sem Termo; passo 4 acha a Evidência cujo Trecho localizado traz a forma"
+    },
+    {
+      "nome": "registrar-termo: diferença só de grafia é forma de busca",
+      "espera": "passa",
+      "comando": [
+        "scripts/abonar_termo.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--forma",
+        "caju-ina"
+      ],
+      "saida_contem": "- passo 2: forma de busca (só grafia) de TE-0002",
+      "criterio": "passo 2: a forma difere de 'cajuína' só por acento e hífen"
+    },
+    {
+      "nome": "registrar-termo: forma em dois Termos sem a marca de ambíguo reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/abonar_termo.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--forma",
+        "mocororó",
+        "--falhar"
+      ],
+      "saida_contem": "sem a marca 'termo ambíguo': TE-0004",
+      "criterio": "passo 6: mocororó está em TE-0002 (marcado ambíguo) e em TE-0004 (sem marca)"
+    },
+    {
+      "nome": "extrair-evidencia: lastro por script e material do lote",
+      "espera": "passa",
+      "comando": [
+        "scripts/preparar_extracao.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--entradas",
+        "EN-0001",
+        "EN-0002",
+        "EN-0003",
+        "EN-0004",
+        "--clb",
+        "CL-0001"
+      ],
+      "saida_contem": "EN-0003: lastro 1 (link sem DOI, handle nem Wayback; se for URL estável, vale 2)",
+      "criterio": "Wayback e handle dão 2; link sem eles dá 1 e pede leitura; sem referência, 0; as formas de Termos e as Proposições para reuso vêm juntas"
+    },
+    {
+      "nome": "extrair-evidencia: lastro gravado diferente do script reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/preparar_extracao.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--conferir-valencias"
+      ],
+      "saida_contem": "- EN-0004: gravado 2, script 0",
+      "criterio": "EN-0004 tem lastro 2 gravado e nenhuma referência: a diferença aparece"
+    },
+    {
+      "nome": "extrair-evidencia: Entrada pedida que não existe reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/preparar_extracao.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--entradas",
+        "EN-0099"
+      ],
+      "saida_contem": "Entrada não encontrada: EN-0099",
+      "criterio": "não prepara lote com Entrada ausente"
+    },
+    {
+      "nome": "grafo por script: Elemento por Processo e W, com Falta",
+      "espera": "passa",
+      "comando": [
+        "scripts/montar_grafo.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--clb",
+        "CL-0001"
+      ],
+      "saida_contem": "- Y PC-0001 · W Falta · X IN-0001 · Z 2008 · 2 Proposição(ões)",
+      "criterio": "Y do Processo que lista a Proposição; W sem Compreensão local com Evidência em comum vira Falta; X do Insumo que lista a Proposição"
+    },
+    {
+      "nome": "grafo e ficha: marca de Proposição fora do acervo reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/montar_grafo.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--clb",
+        "CL-0001",
+        "--comparar",
+        "--falhar"
+      ],
+      "saida_contem": "- marcas fora do acervo: PR-0099",
+      "criterio": "a ficha cita PR-0099, que não está no acervo; o par Processo·W do acervo (CP-0001) não bate com o do script (Falta)"
+    },
+    {
+      "nome": "ficha por script: esqueleto com cabeçalho e Faltas",
+      "espera": "passa",
+      "comando": [
+        "scripts/montar_grafo.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--clb",
+        "CL-0001",
+        "--ficha"
+      ],
+      "saida_contem": "- PC-0001 com W=Falta, X=IN-0001, Z=2008",
+      "criterio": "o esqueleto traz Termos, X, Y, W, Proposições por atributo e as Faltas do grafo; a redação fica com a leitura"
+    },
+    {
+      "nome": "grafo: CLB inexistente reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/montar_grafo.py",
+        "--raiz",
+        "testes/clv02-achar/raiz",
+        "--clb",
+        "CL-0009"
+      ],
+      "saida_contem": "CLB não encontrada: CL-0009",
+      "criterio": "não monta grafo vazio calado"
+    },
+    {
+      "nome": "custo por parte a partir dos logs",
+      "espera": "passa",
+      "comando": [
+        "scripts/custo_por_parte.py",
+        "--raiz",
+        "testes/clv02-achar/raiz"
+      ],
+      "saida_contem": "20000 tokens; agente 189, escrita 50, leitura (resíduo) 19761",
+      "criterio": "o contexto fixo (arquivo do agente, 400 bytes, e SKILL.md, 357 bytes) e a escrita (a ficha listada em saidas) saem do total; a leitura é o resíduo; por Evidência, o total da execução dividido pelas Evidências que ela criou"
+    },
+    {
+      "nome": "custo por parte: sem execução com tokens reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/custo_por_parte.py",
+        "--raiz",
+        "testes/clv02-achar/raiz-situada"
+      ],
+      "saida_contem": "nenhuma execução com tokens nos logs",
+      "criterio": "não devolve zero calado"
+    }
+  ]
+}

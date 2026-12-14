@@ -1,0 +1,19 @@
+{
+  "id": "TE-0002",
+  "conceito": "a cajuína (fixture)",
+  "designacoes": [
+    {
+      "forma": "cajuína"
+    }
+  ],
+  "variantes": [
+    {
+      "forma": "mocororó",
+      "tipo_variacao": "designação local, termo ambíguo (fixture)"
+    }
+  ],
+  "formas_de_busca": [
+    "cajuina"
+  ],
+  "estado": "atestado"
+}

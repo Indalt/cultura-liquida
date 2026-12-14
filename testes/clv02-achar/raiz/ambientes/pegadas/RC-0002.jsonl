@@ -1,0 +1,3 @@
+{"id_fonte": "a", "identificador": "AM-0001:a", "link": "https://exemplo.org/a", "data": "2026-12-01", "hash": "0", "triagem": "segue", "motivo": "fixture", "versao_regra": "pretriagem-0.1", "entrada": "EN-0001"}
+{"id_fonte": "b", "identificador": "AM-0001:b", "link": "https://exemplo.org/b", "data": "2026-12-01", "hash": "0", "triagem": "segue", "motivo": "fixture", "versao_regra": "pretriagem-0.1", "entrada": "EN-0002"}
+{"id_fonte": "e", "identificador": "AM-0001:e", "link": "https://exemplo.org/e", "data": "2026-12-01", "hash": "0", "triagem": "fora do escopo pela regra", "motivo": "fixture", "versao_regra": "pretriagem-0.1"}

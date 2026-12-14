@@ -1,0 +1,12 @@
+{
+  "id": "PR-0002",
+  "clb": "CL-0001",
+  "atributo": "recipiente",
+  "valor": "a cajuína não é guardada em garrafas",
+  "periodo": {
+    "referido": "2022"
+  },
+  "evidencias": [
+    "EV-0002"
+  ]
+}
