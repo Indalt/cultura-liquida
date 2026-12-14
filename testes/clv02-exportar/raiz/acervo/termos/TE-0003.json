@@ -1,0 +1,10 @@
+{
+  "id": "TE-0003",
+  "retirado": true,
+  "fundido_em": "TE-0001",
+  "origem_registro": {
+    "criado_por": "arquivista (registrar-termo 0.1.1)",
+    "data": "2026-12-14",
+    "execucao": "EX-0001"
+  }
+}

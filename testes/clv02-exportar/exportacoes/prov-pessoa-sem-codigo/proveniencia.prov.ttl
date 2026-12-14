@@ -1,0 +1,85 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0001.json>
+    a prov:Entity ;
+    rdfs:label "FO-0001" ;
+    rdfs:seeAlso <https://exemplo.org/doc/1> ;
+    prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-0001.json> ;
+    dct:created "2026-12-14"^^xsd:date ;
+    prov:wasGeneratedBy <https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0002> .
+
+<https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-0001.json>
+    a prov:Entity ;
+    rdfs:label "EN-0001" .
+
+<https://github.com/Indalt/cultura-liquida/blob/main/acervo/trechos/TR-0001.json>
+    a prov:Entity ;
+    rdfs:label "TR-0001" ;
+    prov:wasQuotedFrom <https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0001.json> ;
+    dct:created "2026-12-14"^^xsd:date ;
+    prov:wasGeneratedBy <https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0002> .
+
+<https://github.com/Indalt/cultura-liquida/blob/main/acervo/trechos/TR-0002.json>
+    a prov:Entity ;
+    rdfs:label "TR-0002" ;
+    prov:wasQuotedFrom <https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0001.json> ;
+    dct:created "2026-12-14"^^xsd:date ;
+    prov:wasGeneratedBy <https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0002> .
+
+<https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0001.json>
+    a prov:Entity ;
+    rdfs:label "EV-0001" ;
+    prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/acervo/trechos/TR-0001.json> ;
+    dct:created "2026-12-14"^^xsd:date ;
+    prov:wasGeneratedBy <https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0002> .
+
+<https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0002.json>
+    a prov:Entity ;
+    rdfs:label "EV-0002" ;
+    prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/acervo/trechos/TR-0002.json> ;
+    prov:wasAttributedTo <https://github.com/Indalt/cultura-liquida/blob/main/acervo/pessoas/P-0001.json> ;
+    dct:created "2026-12-14"^^xsd:date ;
+    prov:wasGeneratedBy <https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0002> .
+
+<https://github.com/Indalt/cultura-liquida/blob/main/acervo/proposicoes/PR-0001.json>
+    a prov:Entity ;
+    rdfs:label "PR-0001" ;
+    prov:wasInfluencedBy <https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0001.json> ;
+    prov:qualifiedInfluence <https://github.com/Indalt/cultura-liquida/blob/main/acervo/proposicoes/PR-0001.json#influencia-EV-0001> ;
+    prov:wasInfluencedBy <https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0002.json> ;
+    prov:qualifiedInfluence <https://github.com/Indalt/cultura-liquida/blob/main/acervo/proposicoes/PR-0001.json#influencia-EV-0002> ;
+    dct:created "2026-12-14"^^xsd:date ;
+    prov:wasGeneratedBy <https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0002> .
+
+<https://github.com/Indalt/cultura-liquida/blob/main/acervo/proposicoes/PR-0001.json#influencia-EV-0001>
+    a prov:Influence ;
+    prov:influencer <https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0001.json> ;
+    rdfs:comment "sentido da Evidência: a favor"@pt-BR .
+
+<https://github.com/Indalt/cultura-liquida/blob/main/acervo/proposicoes/PR-0001.json#influencia-EV-0002>
+    a prov:Influence ;
+    prov:influencer <https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0002.json> ;
+    rdfs:comment "sentido da Evidência: divergente"@pt-BR .
+
+<https://github.com/Indalt/cultura-liquida/blob/main/acervo/pessoas/P-0001.json>
+    a prov:Person ;
+    rdfs:label "pessoa citada sem código" .
+
+<https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0002>
+    a prov:Activity ;
+    rdfs:label "EX-0002" ;
+    prov:wasAssociatedWith <https://github.com/Indalt/cultura-liquida/blob/main/scripts/gravar_extracao.py> ;
+    prov:wasAssociatedWith <https://github.com/Indalt/cultura-liquida/blob/main/scripts/localizar_trecho.py> .
+
+<https://github.com/Indalt/cultura-liquida/blob/main/scripts/gravar_extracao.py>
+    a prov:SoftwareAgent ;
+    rdfs:label "scripts/gravar_extracao.py" .
+
+<https://github.com/Indalt/cultura-liquida/blob/main/scripts/localizar_trecho.py>
+    a prov:SoftwareAgent ;
+    rdfs:label "scripts/localizar_trecho.py" .

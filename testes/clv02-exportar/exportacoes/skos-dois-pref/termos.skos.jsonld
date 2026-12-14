@@ -1,0 +1,153 @@
+[
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/",
+  "@type": [
+   "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+  ],
+  "http://purl.org/dc/terms/title": [
+   {
+    "@value": "Termos do Cultura Líquida",
+    "@language": "pt-BR"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote": [
+   {
+    "@value": "gerado por scripts/exportar.py (exportar-0.1) a partir de acervo/termos/",
+    "@language": "pt-BR"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#hasTopConcept": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0001.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0002.json"
+   }
+  ]
+ },
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0001.json",
+  "@type": [
+   "http://www.w3.org/2004/02/skos/core#Concept"
+  ],
+  "http://www.w3.org/2004/02/skos/core#inScheme": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#notation": [
+   {
+    "@value": "TE-0001"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel": [
+   {
+    "@value": "bebida exemplo",
+    "@language": "pt"
+   },
+   {
+    "@value": "example drink",
+    "@language": "en"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#altLabel": [
+   {
+    "@value": "bebida de teste",
+    "@language": "pt"
+   },
+   {
+    "@value": "bebida-exemplo",
+    "@language": "und"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#hiddenLabel": [
+   {
+    "@value": "bebida exenplo",
+    "@language": "und"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#note": [
+   {
+    "@value": "Bebida de exemplo para o teste das exportações (conceito montado das abonações).",
+    "@language": "pt-BR"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote": [
+   {
+    "@value": "estado: atestado",
+    "@language": "pt-BR"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#related": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0002.json"
+   }
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0001.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0002.json"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/"
+   }
+  ]
+ },
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0002.json",
+  "@type": [
+   "http://www.w3.org/2004/02/skos/core#Concept"
+  ],
+  "http://www.w3.org/2004/02/skos/core#inScheme": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#notation": [
+   {
+    "@value": "TE-0002"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel": [
+   {
+    "@value": "fruto exemplo",
+    "@language": "und"
+   },
+   {
+    "@value": "fruto de exemplo",
+    "@language": "und"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#note": [
+   {
+    "@value": "Insumo de exemplo.",
+    "@language": "pt-BR"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote": [
+   {
+    "@value": "estado: candidato",
+    "@language": "pt-BR"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#related": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0001.json"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#closeMatch": [
+   {
+    "@id": "http://www.wikidata.org/entity/Q999999991"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/"
+   }
+  ]
+ }
+]

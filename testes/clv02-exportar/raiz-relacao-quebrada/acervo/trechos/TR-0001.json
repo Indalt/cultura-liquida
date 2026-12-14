@@ -1,0 +1,28 @@
+{
+  "id": "TR-0001",
+  "fonte": "FO-0001",
+  "grau_semelhanca": 1.0,
+  "localizador": "p. 1",
+  "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "versao_normalizacao": "normalizacao-0.2",
+  "data_conferencia": "2026-12-14",
+  "estado": "localizado",
+  "texto_exato": "texto de exemplo",
+  "antes": "",
+  "depois": "",
+  "origem_texto": "fonte",
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "origem_registro": {
+    "criado_por": "scripts/localizar_trecho.py (pelo avaliador)",
+    "data": "2026-12-14",
+    "execucao": "EX-0002"
+  }
+}

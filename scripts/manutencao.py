@@ -71,6 +71,7 @@ ESPERADOS_RAIZ = {
     "CLV02.md", "clv02", "contratos", "testes_clv02",
     "Jogo",  # o protótipo do jogo, no Git a pedido de Vicente (commit 6f18058e)
     ".saida-testes",  # saída da suíte, no .gitignore
+    "legado-etapa-a",  # inventário e textos do legado (K-117, scripts/legado.py), no .gitignore
 }
 RAMIFICACOES_FIXAS = {"origin/main", "origin/HEAD", "origin/rotinas"}
 # Caminhos citados de propósito como coisa que não existe ou que fica fora da pasta

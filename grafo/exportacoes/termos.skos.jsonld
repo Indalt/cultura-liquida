@@ -1,0 +1,350 @@
+[
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/",
+  "@type": [
+   "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+  ],
+  "http://purl.org/dc/terms/title": [
+   {
+    "@value": "Termos do Cultura Líquida",
+    "@language": "pt-BR"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote": [
+   {
+    "@value": "gerado por scripts/exportar.py (exportar-0.1) a partir de acervo/termos/",
+    "@language": "pt-BR"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#hasTopConcept": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0001.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0002.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0003.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0004.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0005.json"
+   }
+  ]
+ },
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0001.json",
+  "@type": [
+   "http://www.w3.org/2004/02/skos/core#Concept"
+  ],
+  "http://www.w3.org/2004/02/skos/core#inScheme": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#notation": [
+   {
+    "@value": "TE-0001"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel": [
+   {
+    "@value": "caju",
+    "@language": "und"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#altLabel": [
+   {
+    "@value": "acá-iu",
+    "@language": "und"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#hiddenLabel": [
+   {
+    "@value": "cajú",
+    "@language": "und"
+   },
+   {
+    "@value": "ca-ju",
+    "@language": "und"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#note": [
+   {
+    "@value": "O caju (Anacardium occidentale): do pedúnculo, pseudofruto carnoso e suculento (EV-0066), fazem-se sucos, doces, geleias, cajuína e refrigerante (EV-0050); a cajuína é dita forma consagrada de aproveitar o pedúnculo (EV-0036); o mesmo fruto dá a castanha, beneficiada em amêndoas (EV-0045). O nome vem do tupi acá-iu, conhecido desde o tempo dos indígenas (EV-0035). Nas fontes do Piauí, o caju ideal para a cajuína é o mais doce, evitando-se o 'caju clonado' (EV-0171), e as produtoras contam que passaram a plantar pé de caju nos quintais quando viram que a cajuína era boa (EV-0318). Conceito montado só das abonações; o termo é amplo e cobre insumo de várias bebidas e produtos.",
+    "@language": "pt-BR"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote": [
+   {
+    "@value": "estado: atestado",
+    "@language": "pt-BR"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#related": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0002.json"
+   }
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0035.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0066.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0050.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0036.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0171.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0318.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0045.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0028.json"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/"
+   }
+  ]
+ },
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0002.json",
+  "@type": [
+   "http://www.w3.org/2004/02/skos/core#Concept"
+  ],
+  "http://www.w3.org/2004/02/skos/core#inScheme": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#notation": [
+   {
+    "@value": "TE-0002"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel": [
+   {
+    "@value": "cajuína",
+    "@language": "und"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#altLabel": [
+   {
+    "@value": "suco de caju clarificado",
+    "@language": "und"
+   },
+   {
+    "@value": "mocororó",
+    "@language": "und"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#hiddenLabel": [
+   {
+    "@value": "cajuina",
+    "@language": "und"
+   },
+   {
+    "@value": "caju-ína",
+    "@language": "und"
+   },
+   {
+    "@value": "cajuí-na",
+    "@language": "und"
+   },
+   {
+    "@value": "ca-juína",
+    "@language": "und"
+   },
+   {
+    "@value": "cajuyna",
+    "@language": "und"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#note": [
+   {
+    "@value": "Bebida obtida do suco clarificado do pedúnculo (a 'maçã' ou pseudofruto) do caju, esterilizada no interior do recipiente: as fontes a descrevem como não fermentada e não diluída (EV-0028), engarrafada e cozida em banho-maria até tomar cor âmbar, sem açúcar adicionado nem conservantes (EV-0034; EV-0001). É dita muito tradicional no Nordeste (EV-0036) e, no Piauí, aparece ligada aos rituais de hospitalidade das famílias proprietárias de terras (EV-0084), e quem a faz a diz 'própria do Piauí' e que 'nos representa' (EV-0192). Conceito montado só das abonações; a descrição varia entre as fontes (por exemplo, a fonte técnica dá 'sem adição de açúcar', outras falam em 'açúcares do próprio suco'): as variações ficam como dado.",
+    "@language": "pt-BR"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote": [
+   {
+    "@value": "estado: atestado",
+    "@language": "pt-BR"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#related": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0001.json"
+   }
+  ],
+  "http://purl.org/dc/terms/source": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0001.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0034.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0028.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0036.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0084.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0409.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0192.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0051.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0158.json"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/"
+   }
+  ]
+ },
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0003.json",
+  "@type": [
+   "http://www.w3.org/2004/02/skos/core#Concept"
+  ],
+  "http://www.w3.org/2004/02/skos/core#inScheme": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#notation": [
+   {
+    "@value": "TE-0003"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel": [
+   {
+    "@value": "vinho de caju",
+    "@language": "und"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#note": [
+   {
+    "@value": "bebida fermentada do caju que as fontes chamam vinho de caju",
+    "@language": "pt-BR"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote": [
+   {
+    "@value": "estado: candidato",
+    "@language": "pt-BR"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/"
+   }
+  ]
+ },
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0004.json",
+  "@type": [
+   "http://www.w3.org/2004/02/skos/core#Concept"
+  ],
+  "http://www.w3.org/2004/02/skos/core#inScheme": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#notation": [
+   {
+    "@value": "TE-0004"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel": [
+   {
+    "@value": "mocororó",
+    "@language": "und"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#note": [
+   {
+    "@value": "bebida fermentada de caju que o registro do Iphan atribui ao povo Tremembé; o detalhe fica na pasta local (D-043, 3; F-0033)",
+    "@language": "pt-BR"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote": [
+   {
+    "@value": "estado: candidato",
+    "@language": "pt-BR"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#related": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0002.json"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/"
+   }
+  ]
+ },
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0005.json",
+  "@type": [
+   "http://www.w3.org/2004/02/skos/core#Concept"
+  ],
+  "http://www.w3.org/2004/02/skos/core#inScheme": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#notation": [
+   {
+    "@value": "TE-0005"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#prefLabel": [
+   {
+    "@value": "caoi",
+    "@language": "und"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#note": [
+   {
+    "@value": "bebida fermentada de caju que a fonte atribui aos nativos, usada em comemorações e ocasiões especiais (a fonte também a chama caoim)",
+    "@language": "pt-BR"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#editorialNote": [
+   {
+    "@value": "estado: candidato",
+    "@language": "pt-BR"
+   }
+  ],
+  "http://www.w3.org/2004/02/skos/core#topConceptOf": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/"
+   }
+  ]
+ }
+]

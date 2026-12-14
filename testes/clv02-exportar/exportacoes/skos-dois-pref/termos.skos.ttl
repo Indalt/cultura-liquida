@@ -1,0 +1,41 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/>
+    a skos:ConceptScheme ;
+    dct:title "Termos do Cultura Líquida"@pt-BR ;
+    skos:editorialNote "gerado por scripts/exportar.py (exportar-0.1) a partir de acervo/termos/"@pt-BR ;
+    skos:hasTopConcept <https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0001.json> ;
+    skos:hasTopConcept <https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0002.json> .
+
+<https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0001.json>
+    a skos:Concept ;
+    skos:inScheme <https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/> ;
+    skos:notation "TE-0001" ;
+    skos:prefLabel "bebida exemplo"@pt ;
+    skos:altLabel "bebida de teste"@pt ;
+    skos:prefLabel "example drink"@en ;
+    skos:altLabel "bebida-exemplo"@und ;
+    skos:hiddenLabel "bebida exenplo"@und ;
+    skos:note "Bebida de exemplo para o teste das exportações (conceito montado das abonações)."@pt-BR ;
+    skos:editorialNote "estado: atestado"@pt-BR ;
+    skos:related <https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0002.json> ;
+    dct:source <https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0001.json> ;
+    dct:source <https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0002.json> ;
+    skos:topConceptOf <https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/> .
+
+<https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0002.json>
+    a skos:Concept ;
+    skos:inScheme <https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/> ;
+    skos:notation "TE-0002" ;
+    skos:prefLabel "fruto exemplo"@und ;
+    skos:note "Insumo de exemplo."@pt-BR ;
+    skos:editorialNote "estado: candidato"@pt-BR ;
+    skos:related <https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0001.json> ;
+    skos:closeMatch <http://www.wikidata.org/entity/Q999999991> ;
+    skos:topConceptOf <https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/> ;
+    skos:prefLabel "fruto de exemplo"@und .

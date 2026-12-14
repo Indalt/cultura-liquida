@@ -991,6 +991,65 @@
         "scripts/custo_por_parte.py"
       ],
       "calibracao": "quando a rotina com IA rodar, pelo contador de tokens de entrada de cada chamada dividido pelos bytes enviados"
+    },
+    "exportacoes": {
+      "valor": {
+        "regra": "exportar-0.1",
+        "base_iri": "https://github.com/Indalt/cultura-liquida/blob/main/",
+        "nota_base_iri": "cada registro exportado é nomeado pelo endereço do seu arquivo no repositório público (D-021), que abre o registro de onde veio (princípio 1); muda se o repositório mudar de lugar (D-033)",
+        "lingua_sem_fonte": "und",
+        "wikidata": {
+          "versao_regra": "wikidata-ponte-0.1",
+          "namespace_entidade": "http://www.wikidata.org/entity/",
+          "nivel_namespace": "secundária: a página Wikidata:Data_access diz que cada item tem um URI persistente feito do espaço de conceitos da Wikidata e do ID; o endereço do espaço não apareceu no texto lido (14/12/2026)",
+          "propriedade_classe": "P31",
+          "classes_recusadas": [
+            "Q4167410"
+          ],
+          "nivel_classes": "não conferido nesta frente (busca na Wikidata fica para o pipeline): Q4167410 como a classe das páginas de desambiguação",
+          "regra": "o QID entra no Termo só por script, com o JSON da entidade lido pelo pipeline: forma Q + número; a entidade não é página de desambiguação; um rótulo ou nome alternativo igual (sem diferença de caixa) a uma designação ou variante do Termo, na mesma língua quando o Termo dá a língua; a ligação é sempre skos:closeMatch; nunca é abonação nem muda o estado do Termo"
+        }
+      },
+      "linha_fundacao": "l. 103 (TBX e SKOS), l. 438 (Wikidata como semente de termos candidatos, nunca de abonações), l. 674 (fase 2)",
+      "base": "K-122, CLV02 frente exportar (14/12/2026); a primeira designação de cada língua vai ao prefLabel pela descrição de esquemas/termo.schema.json (insumo 42); sem número da Fundação",
+      "quem_usa": [
+        "scripts/exportar.py"
+      ],
+      "calibracao": "quando o pipeline fizer a primeira leitura da Wikidata: conferir o espaço de nomes e a classe de desambiguação na fonte oficial e quantos QIDs a regra aceita e recusa"
+    },
+    "legado_ambiente": {
+      "valor": {
+        "regra": "legado-0.1",
+        "pasta": "legado/",
+        "saida_fora_do_git": "legado-etapa-a/",
+        "nao_abrir": [
+          "Controle_Usuarios_e_Tiers*",
+          "Respostas_Coleta_Cidada_Tier1*"
+        ],
+        "selo_fora_da_amostra": "NAO_VERIFICADO",
+        "hosts_do_proprio_legado": [
+          "drive.google.com",
+          "docs.google.com",
+          "sites.google.com",
+          "script.google.com"
+        ],
+        "nota": "os nomes que não se abrem são os do .gitignore (planilhas com dados pessoais, que ficam no Drive; §3.5); os hosts do próprio legado são links internos do sistema anterior, não fontes citadas, e não viram ambiente; verbetes_em e feed_bebidas são os nomes da Fundação (§3.2: Wiki_Glossario, 45 verbetes; Feed_Mestre_Rastreabilidade_Completa_69, 69 bebidas)",
+        "verbetes_em": "Wiki_Glossario",
+        "feed_bebidas": "Feed_Mestre_Rastreabilidade_Completa_69",
+        "declarados_fundacao": {
+          "verbetes": 45,
+          "bebidas_feed": 69
+        },
+        "ambiente_nome": "Legado do projeto (sistema anterior no Google Drive, cópia em legado/)",
+        "ambiente_tipo_detalhe": "legado do projeto: Docs do Drive exportados em .docx em 16/10/2026",
+        "ambiente_via": "arquivo local, só leitura: legado/ fora do Git; conversão a texto e inventário por scripts/legado.py (Etapa A, sem IA)"
+      },
+      "linha_fundacao": "l. 153, l. 417 e l. 728-737 (Passo 3)",
+      "base": "K-117, CLV02 frente exportar (14/12/2026); D-024; D-034 (o [PROPOSTA] do §5 vira valor provisório usado)",
+      "quem_usa": [
+        "scripts/legado.py"
+      ],
+      "calibracao": "na primeira passada real da Etapa A, com o legado/ na máquina de Vicente: conferir se os nomes que não se abrem cobrem todas as planilhas com dado pessoal e quais hosts internos aparecem"
     }
   }
 }

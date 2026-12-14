@@ -76,12 +76,17 @@ def conferir(pasta: Path) -> int:
     esq = carregar_esquema("ambiente")
     arqs = sorted(pasta.glob("AM-*.json"))
     erros = [f"{p.name}: {e}" for p in arqs for e in validar_objeto(carregar_json(p), esq)]
+    # só os semeados do Anexo E contam contra ele: o legado e as fontes que ele cita entram no Registro no
+    # Passo 3 (l. 733; K-117, scripts/legado.py), sem linha do Anexo E
+    do_anexo = [p for p in arqs if "linha_anexo_e" in carregar_json(p)]
     esperado = linhas_anexo_e_fundacao()
-    if len(arqs) != esperado:
-        erros.append(f"{len(arqs)} ambientes em {pasta}, e o Anexo E da Fundação tem {esperado}")
+    if len(do_anexo) != esperado:
+        erros.append(f"{len(do_anexo)} ambientes do Anexo E em {pasta}, e o Anexo E da Fundação tem {esperado}")
     for e in erros:
         print("ERRO", e)
-    print(f"{len(arqs)} ambientes; Anexo E: {esperado}; {'bate e valida' if not erros else f'{len(erros)} erro(s)'}")
+    fora = len(arqs) - len(do_anexo)
+    print(f"{len(do_anexo)} ambientes do Anexo E" + (f" e {fora} fora dele (Passo 3)" if fora else "")
+          + f"; Anexo E: {esperado}; {'bate e valida' if not erros else f'{len(erros)} erro(s)'}")
     return 1 if erros else 0
 
 

@@ -1,0 +1,15 @@
+{
+  "entities": {
+    "X12": {
+      "id": "X12",
+      "labels": {
+        "pt": {
+          "language": "pt",
+          "value": "fruto exemplo"
+        }
+      },
+      "aliases": {},
+      "claims": {}
+    }
+  }
+}

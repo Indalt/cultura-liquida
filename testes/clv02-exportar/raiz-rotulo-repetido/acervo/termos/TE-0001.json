@@ -1,0 +1,48 @@
+{
+  "id": "TE-0001",
+  "conceito": "Bebida de exemplo para o teste das exportações (conceito montado das abonações).",
+  "designacoes": [
+    {
+      "forma": "bebida exemplo",
+      "lingua": "pt",
+      "lingua_fonte": "EV-0001"
+    },
+    {
+      "forma": "bebida de teste",
+      "lingua": "pt",
+      "lingua_fonte": "EV-0001"
+    },
+    {
+      "forma": "example drink",
+      "lingua": "en",
+      "lingua_fonte": "EV-0002"
+    }
+  ],
+  "variantes": [
+    {
+      "forma": "bebida exemplo",
+      "tipo_variacao": "repetida",
+      "lingua": "pt",
+      "lingua_fonte": "EV-0001"
+    }
+  ],
+  "formas_de_busca": [
+    "bebida exenplo"
+  ],
+  "abonacoes": [
+    "EV-0001",
+    "EV-0002"
+  ],
+  "estado": "atestado",
+  "relacoes": [
+    {
+      "tipo": "relacionado",
+      "termo": "TE-0002"
+    }
+  ],
+  "origem_registro": {
+    "criado_por": "arquivista (registrar-termo 0.1.1)",
+    "data": "2026-12-14",
+    "execucao": "EX-0001"
+  }
+}

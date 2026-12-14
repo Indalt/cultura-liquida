@@ -1,0 +1,282 @@
+[
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0001.json",
+  "@type": [
+   "http://www.w3.org/ns/prov#Entity"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "FO-0001"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+   {
+    "@id": "https://exemplo.org/doc/1"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasDerivedFrom": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-0001.json"
+   }
+  ],
+  "http://purl.org/dc/terms/created": [
+   {
+    "@value": "2026-12-14",
+    "@type": "http://www.w3.org/2001/XMLSchema#date"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasGeneratedBy": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0002"
+   }
+  ]
+ },
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-0001.json",
+  "@type": [
+   "http://www.w3.org/ns/prov#Entity"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "EN-0001"
+   }
+  ]
+ },
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/trechos/TR-0001.json",
+  "@type": [
+   "http://www.w3.org/ns/prov#Entity"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "TR-0001"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasQuotedFrom": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0001.json"
+   }
+  ],
+  "http://purl.org/dc/terms/created": [
+   {
+    "@value": "2026-12-14",
+    "@type": "http://www.w3.org/2001/XMLSchema#date"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasGeneratedBy": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0002"
+   }
+  ]
+ },
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/trechos/TR-0002.json",
+  "@type": [
+   "http://www.w3.org/ns/prov#Entity"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "TR-0002"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasQuotedFrom": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0001.json"
+   }
+  ],
+  "http://purl.org/dc/terms/created": [
+   {
+    "@value": "2026-12-14",
+    "@type": "http://www.w3.org/2001/XMLSchema#date"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasGeneratedBy": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0002"
+   }
+  ]
+ },
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0001.json",
+  "@type": [
+   "http://www.w3.org/ns/prov#Entity"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "EV-0001"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasDerivedFrom": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/trechos/TR-0001.json"
+   }
+  ],
+  "http://purl.org/dc/terms/created": [
+   {
+    "@value": "2026-12-14",
+    "@type": "http://www.w3.org/2001/XMLSchema#date"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasGeneratedBy": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0002"
+   }
+  ]
+ },
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0002.json",
+  "@type": [
+   "http://www.w3.org/ns/prov#Entity"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "EV-0002"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasDerivedFrom": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/trechos/TR-0002.json"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAttributedTo": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/pessoas/P-0001.json"
+   }
+  ],
+  "http://purl.org/dc/terms/created": [
+   {
+    "@value": "2026-12-14",
+    "@type": "http://www.w3.org/2001/XMLSchema#date"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasGeneratedBy": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0002"
+   }
+  ]
+ },
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/proposicoes/PR-0001.json",
+  "@type": [
+   "http://www.w3.org/ns/prov#Entity"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "PR-0001"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasInfluencedBy": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0001.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0002.json"
+   }
+  ],
+  "http://www.w3.org/ns/prov#qualifiedInfluence": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/proposicoes/PR-0001.json#influencia-EV-0001"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/proposicoes/PR-0001.json#influencia-EV-0002"
+   }
+  ],
+  "http://purl.org/dc/terms/created": [
+   {
+    "@value": "2026-12-14",
+    "@type": "http://www.w3.org/2001/XMLSchema#date"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasGeneratedBy": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0002"
+   }
+  ]
+ },
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/proposicoes/PR-0001.json#influencia-EV-0001",
+  "@type": [
+   "http://www.w3.org/ns/prov#Influence"
+  ],
+  "http://www.w3.org/ns/prov#influencer": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0001.json"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "sentido da Evidência: a favor",
+    "@language": "pt-BR"
+   }
+  ]
+ },
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/proposicoes/PR-0001.json#influencia-EV-0002",
+  "@type": [
+   "http://www.w3.org/ns/prov#Influence"
+  ],
+  "http://www.w3.org/ns/prov#influencer": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0002.json"
+   }
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#comment": [
+   {
+    "@value": "sentido da Evidência: divergente",
+    "@language": "pt-BR"
+   }
+  ]
+ },
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/pessoas/P-0001.json",
+  "@type": [
+   "http://www.w3.org/ns/prov#Person"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "P-0001"
+   }
+  ]
+ },
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0002",
+  "@type": [
+   "http://www.w3.org/ns/prov#Activity"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "EX-0002"
+   }
+  ],
+  "http://www.w3.org/ns/prov#wasAssociatedWith": [
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/scripts/gravar_extracao.py"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/scripts/localizar_trecho.py"
+   }
+  ]
+ },
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/scripts/gravar_extracao.py",
+  "@type": [
+   "http://www.w3.org/ns/prov#SoftwareAgent"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "scripts/gravar_extracao.py"
+   }
+  ]
+ },
+ {
+  "@id": "https://github.com/Indalt/cultura-liquida/blob/main/scripts/localizar_trecho.py",
+  "@type": [
+   "http://www.w3.org/ns/prov#SoftwareAgent"
+  ],
+  "http://www.w3.org/2000/01/rdf-schema#label": [
+   {
+    "@value": "scripts/localizar_trecho.py"
+   }
+  ]
+ }
+]

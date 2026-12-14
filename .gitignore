@@ -1,5 +1,7 @@
 # Fora do Git: legado e dados pessoais
 legado/
+# Etapa A do legado (K-117): o inventário e os textos convertidos por scripts/legado.py
+legado-etapa-a/
 .venv/
 .claude/settings.local.json
 Controle_Usuarios_e_Tiers*

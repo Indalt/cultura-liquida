@@ -1,0 +1,29 @@
+{
+  "id": "TE-0002",
+  "conceito": "Insumo de exemplo.",
+  "designacoes": [
+    {
+      "forma": "fruto exemplo"
+    }
+  ],
+  "estado": "candidato",
+  "relacoes": [
+    {
+      "tipo": "relacionado",
+      "termo": "TE-0001"
+    }
+  ],
+  "wikidata": {
+    "qid": "Q999999991",
+    "relacao": "closeMatch",
+    "forma_que_bateu": "fruto exemplo",
+    "lingua_wikidata": "pt",
+    "data_conferencia": "2026-12-14",
+    "versao_regra": "wikidata-ponte-0.1"
+  },
+  "origem_registro": {
+    "criado_por": "arquivista (registrar-termo 0.1.1)",
+    "data": "2026-12-14",
+    "execucao": "EX-0001"
+  }
+}

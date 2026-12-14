@@ -1,0 +1,24 @@
+{
+ "versao_regra": "legado-0.1",
+ "semente": 7,
+ "tamanho_regra": 15,
+ "universo": [
+  "02_Acervo_e_Conhecimento/Feed_Mestre_Rastreabilidade_Completa_69.docx",
+  "02_Acervo_e_Conhecimento/Wiki_Glossario/Verbete A.docx",
+  "02_Acervo_e_Conhecimento/Wiki_Glossario/Verbete B.docx",
+  "02_Acervo_e_Conhecimento/Wiki_Glossario/Verbete C.docx",
+  "03_Campo_de_Acao/notas.md"
+ ],
+ "itens": [
+  "02_Acervo_e_Conhecimento/Feed_Mestre_Rastreabilidade_Completa_69.docx",
+  "02_Acervo_e_Conhecimento/Wiki_Glossario/Verbete A.docx",
+  "02_Acervo_e_Conhecimento/Wiki_Glossario/Verbete B.docx",
+  "02_Acervo_e_Conhecimento/Wiki_Glossario/Verbete C.docx",
+  "outro/arquivo.docx"
+ ],
+ "fora_da_amostra": {
+  "selo": "NAO_VERIFICADO",
+  "itens": []
+ },
+ "nota": "itens = verbetes e arquivos com links; a leitura (Etapa B, com IA) confere se o texto é sustentado pela fonte e grava os veredictos; fica para o pipeline do projeto"
+}

@@ -1,0 +1,15 @@
+{
+  "entities": {
+    "Q999999995": {
+      "id": "Q999999995",
+      "labels": {
+        "pt": {
+          "language": "pt",
+          "value": "example drink"
+        }
+      },
+      "aliases": {},
+      "claims": {}
+    }
+  }
+}
