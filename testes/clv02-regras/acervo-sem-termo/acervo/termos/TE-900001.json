@@ -1,0 +1,14 @@
+{
+ "id": "TE-900001",
+ "designacoes": [
+  {
+   "forma": "caju"
+  }
+ ],
+ "relacoes": [
+  {
+   "tipo": "relacionado",
+   "termo": "TE-900002"
+  }
+ ]
+}

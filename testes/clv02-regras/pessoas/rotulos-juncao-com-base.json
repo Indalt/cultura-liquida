@@ -1,0 +1,15 @@
+{
+ "V01": {
+  "nome": "Fulana de Teste",
+  "outras_formas": [
+   "Dona Fulana",
+   "Fulana Sousa"
+  ],
+  "papeis": [
+   "detentor ou mestre"
+  ],
+  "juncao_fonte": {
+   "Fulana Sousa": "Fulana de Teste, que nos documentos assina Fulana Sousa, conta como corta o caju"
+  }
+ }
+}

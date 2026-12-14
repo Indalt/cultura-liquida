@@ -5,7 +5,7 @@ description: Triagem por valências, quarentena e extração de Evidências com 
 
 # extrair-evidencia
 
-**Versão do harness:** 0.2.1 · **Quem usa:** avaliador · **Rodada:** B · **Estado:** exemplos reais do piloto (rodada B, K-111).
+**Versão do harness:** 0.2.2 · **Quem usa:** avaliador · **Rodada:** B · **Estado:** exemplos reais do piloto (rodada B, K-111).
 
 ## Objetivo
 De uma Entrada, tirar Evidências verificáveis — cada uma um trecho da fonte — e ligá-las a Proposições (CLB situada × atributo × valor × período), sem julgar a prática (D-019).
@@ -28,6 +28,8 @@ De uma Entrada, tirar Evidências verificáveis — cada uma um trecho da fonte 
 7. **Leitura fiel** (insumo 72): a Proposição diz só o que o trecho diz, sem palavra de outro trecho e sem perder qualificativo; a voz é a de quem fala no trecho (a frase do autor com a referência a outra obra entre parênteses, como "(IPHAN, 2014)", é voz do autor, que cita: entra como Evidência, e a obra citada vai em `fonte.deriva_de`; nunca fica de fora por isso); a marca de aviso, saúde ou política vale igual para todas e vai à Proposição.
 8. **Outra CLB no ato** (insumos 88 e 89): o trecho que nomeia outra bebida sai separado, com a forma no texto exato (o rótulo só com a palavra que o trecho traz); sem o termo no trecho, sai "sem termo". O curador grava com `mencoes_incidentais.py --separadas` e `gravar_extracao.py --clb`; o que uma Falta de conhecimento tradicional marca fica na pasta local (D-043, 3).
 9. **Nomes** (insumo 76): `scripts/nomes_provaveis.py` sobre os Trechos do lote antes de devolver.
+10. **Contexto que aponta outra CLB** (R-SEMTERMO de `clv02/regras/REGRAS.md`, insumo 97): quando o trecho não nomeia termo e o que diz a bebida está só no contexto (fora do trecho, às vezes na pasta local), não infira o nome: declare, por Proposição, a CLB que o contexto aponta e onde leu (`base`), no formato de `clv02/regras/declaracao-contexto-outra-clb.json`; a decisão é do `scripts/clb_sem_termo.py`, pelo trecho (fica, vai à outra CLB ou sai "sem termo").
+11. **Formas do nome de uma pessoa** (R-PES-JUNCAO, insumo 77; regra pessoas-0.1): no arquivo de rótulos (fora do Git), ponha em `outras_formas` só a forma que é parte do nome ("Dona Fulana" de "Fulana de Teste") ou a que a fonte liga ao nome num trecho que traz as duas (em `juncao_fonte`, forma → trecho). Idade, data e município iguais não juntam pessoas: sem o trecho, faça dois rótulos. O `gravar_extracao.py` reprova a junção sem base.
 10. Grave a saída item a item e valide por arquivo (agente, seção "Gravar a saída").
 11. Termine com o bloco LOG.
 
@@ -50,6 +52,7 @@ Não julga a prática, não confere trecho por IA, não descarta, não ancora W 
 **Rodada B (K-111):** pares reais do piloto em [exemplos/casos-rodada-b.json](exemplos/casos-rodada-b.json), rodados pelo `testes/rodada-b/caso_real.py` sobre uma cópia do acervo do momento; o que o piloto não deu está no [exemplos/LEIA-ME.md](exemplos/LEIA-ME.md). Relatório: `testes/relatorio-rodada-B.md`.
 
 ## Histórico
+- 0.2.2 (14/12/2026, CLV02, frente regras): passo 10, o contexto que aponta outra CLB vira declaração com base e a decisão é do `clb_sem_termo.py` (insumo 97); passo 11, a junção de formas do nome só com trecho da fonte (insumo 77).
 - 0.2.1 (12/11/2026, K-115a): passo 7 com a voz do autor que cita outra obra entre parênteses (a rodada 2 do Haiku deixou três frases assim de fora); passo 4 com a **cobertura** (cada afirmação sobre a CLB vira Evidência, conferida contra a saída), reforço do harness pela regra da l. 698 depois que a prova `ee-en1369-en1544` reprovou no Haiku 5.5 por cobrir 6 dos 10 Trechos reais (`testes/relatorio-modelos.md`).
 - 0.2.0 (30/10/2026, K-111): exemplos reais da rodada B (TR-0001, TR-0034, TR-0101, PR-0001, PR-0002, TR-0505); leitura fiel com os achados A1 a A5 do K-109 (insumo 72); rótulo só com a palavra do trecho (insumo 88); outra CLB separada no ato e gravada com `gravar_extracao.py --clb` (insumos 89 e 92); nomes prováveis (insumo 76); saída item a item (insumos 29, 71, 74); custo medido.
 - 0.1.1 (22/10/2026, K-101): abaixo do limiar, Falta "não verificável por máquina" dita e nunca completada, sem cota humana (leitura A-06, D-038); quarentena e saída pela regra versionada, registrada com a versão da regra (padrão A-05, D-038); escala de valências do registro do bloco 2, sem peso institucional (D-039); marca do item que sustenta aviso, saúde ou política, que vai ao auditor fora da amostra (D-038; l. 473).

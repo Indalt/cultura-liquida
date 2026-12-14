@@ -1,8 +1,8 @@
 {
   "$schema": "valores-provisorios.schema.json",
-  "versao": "0.4.0",
+  "versao": "0.5.0",
   "data": "2026-10-23",
-  "cartao": "K-104 (bloco 2 do brief de execuções); 0.2.0: K-005, D-040 (orcamento e parada_conversa_principal); 0.3.0: K-123, D-041 (normalizacao-0.2 e mu-lambda-0.2) e D-040 no orcamento.py (teto_semanal fora); 0.4.0: K-127, D-059 (cadencia_rotinas, ritmo_internet_archive e vistoria_casa saem dos scripts para cá, sem mudar valor; insumos 101, 102 e 135)",
+  "cartao": "K-104 (bloco 2 do brief de execuções); 0.2.0: K-005, D-040 (orcamento e parada_conversa_principal); 0.3.0: K-123, D-041 (normalizacao-0.2 e mu-lambda-0.2) e D-040 no orcamento.py (teto_semanal fora); 0.4.0: K-127, D-059 (cadencia_rotinas, ritmo_internet_archive e vistoria_casa saem dos scripts para cá, sem mudar valor; insumos 101, 102 e 135) 0.5.0: CLV02, frente regras (listas_triagem_fixa, pessoas_juncao, pessoas_codigo_provisorio, intervencao_humana; clv02/regras/REGRAS.md).",
   "descricao": "Registro único dos valores provisórios ([PROPOSTA]) que a execução usa (brief, bloco 2; Fundação l. 696). Esquemas e scripts leem daqui, sem cópia: os esquemas por $ref (resolvido por scripts/_comum.py), os scripts por carregar_valores(). Pela D-038, a 'estrutura' é fixada e não muda com a calibração; os 'valores' são provisórios e cada um diz a linha da Fundação que o permite, a decisão que o cobre, quem o usa e quando se calibra. Mudar um valor é versão nova deste arquivo e, quando o valor é uma regra, versão nova da regra (o campo versao_regra), que toda decisão automática grava na Execução.",
   "estrutura": {
     "base": "D-038 (estrutura fixada); Fundação §6, l. 620-641",
@@ -662,6 +662,77 @@
         "scripts/manutencao.py"
       ],
       "calibracao": "pelo uso; o limite de contexto se revê quando Vicente encurtar a seção de decisões do AGENTS.md"
+    },
+    "listas_triagem_fixa": {
+      "valor": {
+        "arquivo": "esquemas/triagem-fixa.json",
+        "versao_regra": "triagem-fixa-0.3.1",
+        "medida": "clv02/regras/medida-triagem-fixa.json: 947 registros lidos (texto_exato dos Trechos e valor das Proposições do acervo), 31 de 97 palavras casaram ao menos uma vez; as que nunca casaram estão listadas na medida",
+        "regra": "as listas são as das normas conferidas na fonte oficial (conferência em clv02/regras/conferencia-normas-2026-12-14.json); a medida diz quanto cada palavra pega e não muda a lista sozinha; palavra nova entra pela norma (Lista E da RDC 985/2025) ou por falta medida (índio, indígenas)"
+      },
+      "linha_fundacao": "l. 695 (triagem fixa do juridico para os casos óbvios)",
+      "base": "R-TF de clv02/regras/REGRAS.md (insumos 53 e 67); D-042",
+      "quem_usa": [
+        "scripts/triagem_fixa.py",
+        "scripts/medir_triagem_fixa.py",
+        "scripts/conferir_normas_triagem.py"
+      ],
+      "calibracao": "refazer a medida (medir_triagem_fixa.py --gravar) a cada lote novo de Trechos; rever a Lista E a cada atualização do Anexo I da Portaria 344 na Anvisa"
+    },
+    "pessoas_juncao": {
+      "valor": {
+        "regra": "pessoas-0.1",
+        "junta": "a forma que é parte do nome (as palavras da forma, fora os tratamentos, estão todas no nome) ou a forma que a fonte liga ao nome num trecho que traz as duas",
+        "nao_junta": "idade, data, município ou papel iguais",
+        "quem_confere": "scripts/gravar_extracao.py e scripts/ligar_pessoas.py (reprovam e nada gravam); o trecho de base fica no arquivo de rótulos e na tabela local, fora do Git"
+      },
+      "linha_fundacao": "l. 406 e §5.1 (pessoa por código; tabela fora do repositório)",
+      "base": "R-PES-JUNCAO de clv02/regras/REGRAS.md (insumo 77)",
+      "quem_usa": [
+        "scripts/gravar_extracao.py",
+        "scripts/ligar_pessoas.py",
+        "avaliador (habilidade extrair-evidencia)"
+      ],
+      "calibracao": "pelo uso: a primeira junção que a regra recusar e que Vicente souber ser a mesma pessoa volta como insumo"
+    },
+    "pessoas_codigo_provisorio": {
+      "valor": {
+        "regra": "pessoas-0.1",
+        "o_que_e": "código P-nnnn por Entrada e rótulo, gravado sem a tabela (gravar_extracao.py --sem-tabela), com a nota 'código provisório por Entrada'; nenhum nome",
+        "ligacao": "na máquina local, scripts/ligar_pessoas.py com o arquivo de ligação fora do Git",
+        "relacao_com_tabela_codigo_nome": "não é código da tabela: a tabela só ganha o código na ligação local; o valor tabela_codigo_nome ('Rotinas não criam código de pessoa') segue para o código da tabela"
+      },
+      "linha_fundacao": "l. 406 e §5.1",
+      "base": "R-PES-PROVISORIO de clv02/regras/REGRAS.md (insumo 128)",
+      "quem_usa": [
+        "scripts/gravar_extracao.py",
+        "scripts/ligar_pessoas.py"
+      ],
+      "calibracao": "quando a rotina passar a gravar com --sem-tabela (lacuna L-PES-2), contar quantos provisórios esperam ligação"
+    },
+    "intervencao_humana": {
+      "valor": {
+        "arquivo": "esquemas/intervencao-humana.json",
+        "versao_regra": "intervencao-humana-0.1",
+        "criterio": "o que a fonte pede para abrir o acesso",
+        "segue_o_plano": [
+          "busca_a_mao",
+          "entrada_por_link",
+          "termos_no_navegador"
+        ],
+        "espera_financiamento": [
+          "pedido_de_acesso_a_instituicao",
+          "alertas_por_email",
+          "conta_login_ou_chave"
+        ]
+      },
+      "linha_fundacao": "não fixado pela Fundação (D-049)",
+      "base": "R-IH e R-TERMOS de clv02/regras/REGRAS.md (insumos 109 e 112); D-042, D-044, D-049",
+      "quem_usa": [
+        "scripts/via_de_acesso.py",
+        "juridico (habilidade triagem-juridica)"
+      ],
+      "calibracao": "muda quando houver financiamento (D-049, (4))"
     }
   }
 }

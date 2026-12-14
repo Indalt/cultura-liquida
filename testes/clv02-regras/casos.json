@@ -1,0 +1,433 @@
+{
+  "habilidade": "regras de Vicente decididas pelos precedentes (CLV02, frente regras: insumos 53, 67, 77, 87, 97, 112, 123, 128)",
+  "rodada": "A",
+  "casos": [
+    {
+      "nome": "regras: triagem fixa: 'índios' entra na lista de conhecimento tradicional, com o aviso da lei em cada uso",
+      "espera": "passa",
+      "comando": [
+        "scripts/triagem_fixa.py",
+        "testes/clv02-regras/triagem/registro-ct-indios.json"
+      ],
+      "criterio": "insumos 53 e 124 (a lista não pegava 'índios' nem 'indígenas'); R-CT: o aviso acompanha a Falta",
+      "saida_contem": "AVISO conhecimento_tradicional"
+    },
+    {
+      "nome": "regras: triagem fixa: modo de preparar bebida alcoólica dá aviso, não Falta, e não barra a leitura",
+      "espera": "passa",
+      "comando": [
+        "scripts/triagem_fixa.py",
+        "testes/clv02-regras/triagem/registro-alcool-modo.json",
+        "--portao"
+      ],
+      "criterio": "insumo 67 e R-ALC: a pergunta da bebida alcoólica, com a norma conferida; D-042 não a põe entre as barreiras",
+      "saida_contem": "AVISO bebida_alcoolica"
+    },
+    {
+      "nome": "regras: triagem fixa: bebida alcoólica sem modo de preparar não dá aviso",
+      "espera": "passa",
+      "comando": [
+        "scripts/triagem_fixa.py",
+        "testes/clv02-regras/triagem/registro-alcool-sem-modo.json"
+      ],
+      "criterio": "R-ALC: o aviso só com o modo de preparar",
+      "saida_contem": "0 aviso(s)"
+    },
+    {
+      "nome": "regras: triagem fixa: planta da Lista E atual (RDC 985/2025) com modo de preparar barra agora",
+      "espera": "reprova",
+      "comando": [
+        "scripts/triagem_fixa.py",
+        "testes/clv02-regras/triagem/registro-lista-e-nova.json",
+        "--portao"
+      ],
+      "criterio": "insumo 53: a lista conferida na fonte oficial e atual; Lei 11.343, art. 33",
+      "saida_contem": "BARRA"
+    },
+    {
+      "nome": "regras: triagem fixa: aviso com norma sem trecho é recusado",
+      "espera": "reprova",
+      "comando": [
+        "scripts/triagem_fixa.py",
+        "testes/clv02-regras/triagem/registro-alcool-modo.json",
+        "--normas",
+        "testes/clv02-regras/triagem/normas-aviso-sem-trecho.json"
+      ],
+      "criterio": "o aviso diz a lei com trecho, URL e nível, como a Falta",
+      "saida_contem": "RECUSADO: o aviso"
+    },
+    {
+      "nome": "regras: conferência das normas: toda norma da triagem fixa tem conferência e os fragmentos lidos batem",
+      "espera": "passa",
+      "comando": [
+        "scripts/conferir_normas_triagem.py"
+      ],
+      "criterio": "insumo 53: normas conferidas na fonte oficial, registradas e conferidas por script",
+      "saida_contem": "bate com a conferência"
+    },
+    {
+      "nome": "regras: conferência das normas: fragmento lido que não bate com o trecho guardado reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/conferir_normas_triagem.py",
+        "--conferencia",
+        "testes/clv02-regras/triagem/conferencia-fragmento-errado.json"
+      ],
+      "criterio": "o trecho guardado tem de conter o que a fonte oficial mostrou",
+      "saida_contem": "não está no trecho"
+    },
+    {
+      "nome": "regras: medida das listas: a contagem no acervo de teste bate com a gravada",
+      "espera": "passa",
+      "comando": [
+        "scripts/medir_triagem_fixa.py",
+        "--raiz",
+        "testes/nucleo/acervo-ok",
+        "--conferir",
+        "testes/clv02-regras/triagem/medida-acervo-ok.json"
+      ],
+      "criterio": "insumo 53: as listas medidas no acervo, de modo reprodutível",
+      "saida_contem": "medida confere"
+    },
+    {
+      "nome": "regras: medida das listas: contagem gravada que não bate reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/medir_triagem_fixa.py",
+        "--raiz",
+        "testes/nucleo/acervo-ok",
+        "--conferir",
+        "testes/clv02-regras/triagem/medida-errada.json"
+      ],
+      "criterio": "a medida registrada tem de ser a que o script dá",
+      "saida_contem": "não confere"
+    },
+    {
+      "nome": "regras: guias: toda Falta do acervo aponta guia que existe ou 'a preparar'",
+      "espera": "passa",
+      "comando": [
+        "scripts/conferir_guias.py",
+        "acervo/faltas"
+      ],
+      "criterio": "insumo 124: Faltas e exemplos coerentes com os guias",
+      "saida_contem": "guia existe"
+    },
+    {
+      "nome": "regras: guias: exemplo antigo da triagem-juridica cita guia que só existe como exemplo",
+      "espera": "reprova",
+      "comando": [
+        "scripts/conferir_guias.py",
+        ".claude/skills/triagem-juridica/exemplos/falta-conhecimento-tradicional.json"
+      ],
+      "criterio": "insumo 124: G-sisgen-cadastro-de-acesso não é guia real",
+      "saida_contem": "só existe como guia de exemplo"
+    },
+    {
+      "nome": "regras: guias: o exemplo novo da triagem-juridica aponta o guia real do SisGen",
+      "espera": "passa",
+      "comando": [
+        "scripts/conferir_guias.py",
+        ".claude/skills/triagem-juridica/exemplos/falta-ct-guia-real.json"
+      ],
+      "criterio": "insumo 124: o exemplo coerente com o guia G-sisgen-lei-13123",
+      "saida_contem": "guia existe"
+    },
+    {
+      "nome": "regras: pessoas: forma de outro nome sem trecho da fonte que a ligue não se junta",
+      "espera": "reprova",
+      "comando": [
+        "scripts/gravar_extracao.py",
+        "testes/extracao/saida-pessoa.json",
+        "--execucao",
+        "EX-0046",
+        "--simular",
+        "--raiz",
+        "testes/extracao/raiz",
+        "--manifestos",
+        "testes/extracao/manifesto-ok",
+        "--privado",
+        "testes/extracao/privado-vazio",
+        "--pessoas",
+        "testes/clv02-regras/pessoas/rotulos-juncao-sem-base.json"
+      ],
+      "criterio": "insumo 77 (pessoas-0.1): idade, data e município não juntam gente",
+      "saida_contem": "junção sem trecho da fonte"
+    },
+    {
+      "nome": "regras: pessoas: forma de outro nome se junta quando a fonte as liga no trecho",
+      "espera": "passa",
+      "comando": [
+        "scripts/gravar_extracao.py",
+        "testes/extracao/saida-pessoa.json",
+        "--execucao",
+        "EX-0046",
+        "--simular",
+        "--raiz",
+        "testes/extracao/raiz",
+        "--manifestos",
+        "testes/extracao/manifesto-ok",
+        "--privado",
+        "testes/extracao/privado-vazio",
+        "--pessoas",
+        "testes/clv02-regras/pessoas/rotulos-juncao-com-base.json"
+      ],
+      "criterio": "insumo 77 (pessoas-0.1): a fonte diz que é a mesma pessoa",
+      "saida_contem": "P 1"
+    },
+    {
+      "nome": "regras: pessoas: trecho da junção que não traz as duas formas reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/gravar_extracao.py",
+        "testes/extracao/saida-pessoa.json",
+        "--execucao",
+        "EX-0046",
+        "--simular",
+        "--raiz",
+        "testes/extracao/raiz",
+        "--manifestos",
+        "testes/extracao/manifesto-ok",
+        "--privado",
+        "testes/extracao/privado-vazio",
+        "--pessoas",
+        "testes/clv02-regras/pessoas/rotulos-juncao-base-falsa.json"
+      ],
+      "criterio": "insumo 77: o trecho dado como base tem de trazer as duas formas",
+      "saida_contem": "não traz"
+    },
+    {
+      "nome": "regras: pessoas: sem a tabela local, a Entrada com fala de pessoa segue com código provisório",
+      "espera": "passa",
+      "comando": [
+        "scripts/gravar_extracao.py",
+        "testes/extracao/saida-pessoa.json",
+        "--execucao",
+        "EX-0046",
+        "--simular",
+        "--raiz",
+        "testes/extracao/raiz",
+        "--manifestos",
+        "testes/extracao/manifesto-ok",
+        "--sem-tabela",
+        "--pessoas",
+        "testes/extracao/pessoas-ficticias.json"
+      ],
+      "criterio": "insumo 128: a Entrada não fica em bruto; nenhum nome se grava",
+      "saida_contem": "código provisório"
+    },
+    {
+      "nome": "regras: pessoas: a ligação local liga o código provisório à tabela",
+      "espera": "passa",
+      "comando": [
+        "scripts/ligar_pessoas.py",
+        "testes/clv02-regras/pessoas/ligacao-local.json",
+        "--raiz",
+        "testes/clv02-regras/raiz-ligar",
+        "--privado",
+        "testes/clv02-regras/pessoas/privado-vazio",
+        "--simular"
+      ],
+      "criterio": "insumo 128: a tabela fica na máquina de Vicente; o Git só perde a marca de provisório",
+      "saida_contem": "P-0001 ligado"
+    },
+    {
+      "nome": "regras: pessoas: ligar código que não é provisório reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/ligar_pessoas.py",
+        "testes/clv02-regras/pessoas/ligacao-nao-provisoria.json",
+        "--raiz",
+        "testes/clv02-regras/raiz-ligar",
+        "--privado",
+        "testes/clv02-regras/pessoas/privado-vazio",
+        "--simular"
+      ],
+      "criterio": "insumo 128: só o código provisório se liga por este caminho",
+      "saida_contem": "não é código provisório"
+    },
+    {
+      "nome": "regras: pessoas: arquivo de ligação dentro do repositório reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/ligar_pessoas.py",
+        "README.md",
+        "--raiz",
+        "testes/clv02-regras/raiz-ligar",
+        "--privado",
+        "testes/clv02-regras/pessoas/privado-vazio",
+        "--simular"
+      ],
+      "criterio": "o nome nunca fica na pasta versionada",
+      "saida_contem": "dentro do repositório"
+    },
+    {
+      "nome": "regras: termos: Evidência de leitura divergente não abona o Termo",
+      "espera": "reprova",
+      "comando": [
+        "scripts/validar_acervo.py",
+        "--raiz",
+        "testes/clv02-regras/acervo-divergente"
+      ],
+      "criterio": "insumo 123: como na conta de μ e λ (D-041), a divergente fica visível e fora",
+      "saida_contem": "leitura divergente"
+    },
+    {
+      "nome": "regras: sem termo: o trecho que nomeia a CLB fica nela, mesmo com o contexto apontando outra",
+      "espera": "passa",
+      "comando": [
+        "scripts/clb_sem_termo.py",
+        "testes/clv02-regras/sem-termo/declaracao-fixture.json",
+        "--raiz",
+        "testes/clv02-regras/acervo-sem-termo"
+      ],
+      "criterio": "insumo 97: o trecho vale sobre o contexto",
+      "saida_contem": "PR-900001: fica na CL-900001"
+    },
+    {
+      "nome": "regras: sem termo: o trecho que nomeia o termo de outra CLB vai a ela",
+      "espera": "passa",
+      "comando": [
+        "scripts/clb_sem_termo.py",
+        "testes/clv02-regras/sem-termo/declaracao-fixture.json",
+        "--raiz",
+        "testes/clv02-regras/acervo-sem-termo"
+      ],
+      "criterio": "insumo 97 e D-039",
+      "saida_contem": "PR-900002: vai à CL-900003"
+    },
+    {
+      "nome": "regras: sem termo: trecho sem termo e contexto de outra CLB sai da conta sem ir à outra",
+      "espera": "passa",
+      "comando": [
+        "scripts/clb_sem_termo.py",
+        "testes/clv02-regras/sem-termo/declaracao-fixture.json",
+        "--raiz",
+        "testes/clv02-regras/acervo-sem-termo"
+      ],
+      "criterio": "insumo 97: igual às Evidências separadas 'sem termo' (a5-31 a a5-34); o nome não se infere",
+      "saida_contem": "PR-900003: sem termo"
+    },
+    {
+      "nome": "regras: sem termo: o trecho que nomeia o insumo da CLB fica nela",
+      "espera": "passa",
+      "comando": [
+        "scripts/clb_sem_termo.py",
+        "testes/clv02-regras/sem-termo/declaracao-fixture.json",
+        "--raiz",
+        "testes/clv02-regras/acervo-sem-termo"
+      ],
+      "criterio": "insumo 97: como a PR-0411 (o caju, insumo da cajuína)",
+      "saida_contem": "PR-900004: fica na CL-900001"
+    },
+    {
+      "nome": "regras: sem termo: declaração sem a base do contexto reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/clb_sem_termo.py",
+        "testes/clv02-regras/sem-termo/declaracao-sem-base.json",
+        "--raiz",
+        "testes/clv02-regras/acervo-sem-termo"
+      ],
+      "criterio": "quem lê o contexto diz onde leu (rastreabilidade)",
+      "saida_contem": "sem base"
+    },
+    {
+      "nome": "regras: sem termo: a PR-0412 do acervo, pela regra",
+      "espera": "passa",
+      "comando": [
+        "scripts/clb_sem_termo.py",
+        "clv02/regras/declaracao-contexto-outra-clb.json"
+      ],
+      "criterio": "insumo 97: o caso que abriu o insumo",
+      "saida_contem": "PR-0412: sem termo"
+    },
+    {
+      "nome": "regras: acesso: a caixa dos Alertas pede conta, espera financiamento",
+      "espera": "passa",
+      "comando": [
+        "scripts/via_de_acesso.py",
+        "--caso",
+        "alertas_por_email"
+      ],
+      "criterio": "insumo 112: D-049, nenhuma conta nem login",
+      "saida_contem": "espera financiamento"
+    },
+    {
+      "nome": "regras: acesso: a busca à mão numa página pública não é a intervenção da D-049",
+      "espera": "passa",
+      "comando": [
+        "scripts/via_de_acesso.py",
+        "--caso",
+        "busca_a_mao"
+      ],
+      "criterio": "insumo 112: a fonte não pede nada; segue a via humana da D-044",
+      "saida_contem": "segue o plano"
+    },
+    {
+      "nome": "regras: acesso: o pedido de acesso a instituição espera financiamento",
+      "espera": "passa",
+      "comando": [
+        "scripts/via_de_acesso.py",
+        "--caso",
+        "pedido_de_acesso_a_instituicao"
+      ],
+      "criterio": "insumo 112: a fonte pede uma pessoa para abrir o acesso",
+      "saida_contem": "espera financiamento"
+    },
+    {
+      "nome": "regras: acesso: termos que o robô não lê, sem página oficial de acesso automatizado, barram a rotina",
+      "espera": "reprova",
+      "comando": [
+        "scripts/via_de_acesso.py",
+        "--termos",
+        "nao-abrem",
+        "--portao"
+      ],
+      "criterio": "insumo 109: sem ler, não se descarta a proibição expressa (D-042, D-044)",
+      "saida_contem": "Falta que barra agora"
+    },
+    {
+      "nome": "regras: acesso: termos que o robô não lê, com página oficial de acesso automatizado que permite, vão à rotina",
+      "espera": "passa",
+      "comando": [
+        "scripts/via_de_acesso.py",
+        "--termos",
+        "nao-abrem",
+        "--pagina-automacao",
+        "permite",
+        "--url-pagina-automacao",
+        "https://example.org/developers",
+        "--portao"
+      ],
+      "criterio": "insumo 109: como a OpenAlex no K-112",
+      "saida_contem": "rotina"
+    },
+    {
+      "nome": "regras: acesso: página de acesso automatizado sem endereço não vale",
+      "espera": "reprova",
+      "comando": [
+        "scripts/via_de_acesso.py",
+        "--termos",
+        "nao-abrem",
+        "--pagina-automacao",
+        "permite"
+      ],
+      "criterio": "o que se leu tem endereço (fato com URL e nível)",
+      "saida_contem": "sem o endereço"
+    },
+    {
+      "nome": "regras: acesso: fonte que pede cadastro espera financiamento mesmo com termos lidos",
+      "espera": "reprova",
+      "comando": [
+        "scripts/via_de_acesso.py",
+        "--pede",
+        "cadastro",
+        "--termos",
+        "lidos-sem-proibicao",
+        "--portao"
+      ],
+      "criterio": "D-049",
+      "saida_contem": "espera financiamento"
+    }
+  ]
+}

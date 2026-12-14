@@ -1,0 +1,25 @@
+{
+ "regra": "clb-sem-termo-0.1",
+ "declaracoes": [
+  {
+   "proposicao": "PR-900001",
+   "contexto_aponta": "CL-900003",
+   "base": "fixture: o contexto (fora do trecho) fala da outra bebida"
+  },
+  {
+   "proposicao": "PR-900002",
+   "contexto_aponta": "CL-900003",
+   "base": "fixture: o contexto (fora do trecho) fala da outra bebida"
+  },
+  {
+   "proposicao": "PR-900003",
+   "contexto_aponta": "CL-900003",
+   "base": "fixture: o contexto (fora do trecho) fala da outra bebida"
+  },
+  {
+   "proposicao": "PR-900004",
+   "contexto_aponta": "CL-900003",
+   "base": "fixture: o contexto (fora do trecho) fala da outra bebida"
+  }
+ ]
+}

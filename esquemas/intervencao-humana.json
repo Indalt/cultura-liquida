@@ -1,0 +1,51 @@
+{
+  "versao_regra": "intervencao-humana-0.1",
+  "data": "2026-12-14",
+  "descricao": "Alcance de 'intervenção humana' na D-049 (insumo 112) e a fonte cujos termos o robô não lê (insumo 109). Regras R-IH e R-TERMOS de clv02/regras/REGRAS.md. Critério único: o que a FONTE pede para abrir o acesso. Pede conta, login, chave (mesmo grátis) ou que uma pessoa da instituição conceda o acesso: é intervenção humana, espera financiamento e vira passo para melhoria (D-049, (1) e (3)). A fonte não pede nada (página pública, lida por pessoa ou por robô): não é a intervenção da D-049 e segue o plano. Lido por scripts/via_de_acesso.py.",
+  "criterio": "o que a fonte pede para abrir o acesso (sentido literal da D-049: 'as fontes que pedem intervenção humana para o acesso, como o cadastro')",
+  "casos": {
+    "busca_a_mao": {
+      "o_que_e": "pessoa do projeto lê e busca à mão numa página pública que barra o robô (via humana da D-044)",
+      "a_fonte_pede": "nada",
+      "decisao": "segue o plano",
+      "por_que": "a fonte não pede conta nem pedido; a via humana da D-044 não muda (a D-049 'Não muda a D-044')"
+    },
+    "entrada_por_link": {
+      "o_que_e": "Vicente traz o link de uma página pública (canal da fase 1)",
+      "a_fonte_pede": "nada",
+      "decisao": "segue o plano",
+      "por_que": "o link aponta página pública; precedente do K-110: o registro da cajuína no IPHAN entra por link de Vicente"
+    },
+    "termos_no_navegador": {
+      "o_que_e": "pessoa do projeto lê no navegador a página de termos de uso que o robô não abre (cartão K-208)",
+      "a_fonte_pede": "nada",
+      "decisao": "segue o plano",
+      "por_que": "ler a página pública de termos não abre conta nem pede nada à fonte"
+    },
+    "pedido_de_acesso_a_instituicao": {
+      "o_que_e": "pedir a uma instituição que abra o acesso a acervo fechado (D-048, item 4)",
+      "a_fonte_pede": "pessoa da instituição concede o acesso",
+      "decisao": "espera financiamento",
+      "por_que": "o acesso depende de uma pessoa da fonte o conceder: é intervenção humana para o acesso; fica como passo para melhoria (D-049, (3))"
+    },
+    "alertas_por_email": {
+      "o_que_e": "caixa de e-mail que receberia os Alertas do Google",
+      "a_fonte_pede": "conta",
+      "decisao": "espera financiamento",
+      "por_que": "o alerta por e-mail pede conta do serviço: 'nenhuma conta se abre em fonte' (D-049, (1)); passo para melhoria"
+    },
+    "conta_login_ou_chave": {
+      "o_que_e": "fonte que pede cadastro, login ou chave de API, mesmo grátis",
+      "a_fonte_pede": "conta",
+      "decisao": "espera financiamento",
+      "por_que": "D-049, (1), literal"
+    }
+  },
+  "termos_que_o_robo_nao_le": {
+    "o_que_e": "a página de termos de uso não abre para o robô (casca de JavaScript; insumo 109)",
+    "sem_pagina_oficial_de_acesso_automatizado": "Falta que barra agora o acesso automatizado: sem ler os termos, não se descarta proibição expressa (D-042, diretriz (1)); a fonte segue pela via humana (D-044) e a pessoa lê os termos no navegador (K-208); lidos sem proibição, a Falta se libera",
+    "com_pagina_oficial_que_permite": "vai à rotina pelas regras da página oficial de acesso automatizado do mesmo serviço (documentação para desenvolvedores, API ou página de bots), com o endereço registrado; precedente: a OpenAlex no K-112",
+    "com_pagina_oficial_que_proibe": "via humana (D-044)",
+    "nota": "a página oficial de acesso automatizado só vale com o endereço dela registrado; a F-0034 (Internet Archive) segue até a leitura dos termos no navegador (K-208)"
+  }
+}

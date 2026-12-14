@@ -1,0 +1,9 @@
+{
+ "regra": "clb-sem-termo-0.1",
+ "declaracoes": [
+  {
+   "proposicao": "PR-900003",
+   "contexto_aponta": "CL-900003"
+  }
+ ]
+}

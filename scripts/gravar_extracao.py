@@ -26,10 +26,22 @@ texto exato traz um nome da tabela reprova; no "antes" e no "depois", o contexto
 e também num tratamento seguido de nome próprio ("Dona", "D.", "seu", "tia"...), que pega a pessoa
 que a fonte nomeia sem falar (sem rótulo). `--recortar-contextos` aplica o corte aos Trechos já
 gravados (o contexto é só seletor de citação: o hash e o localizador não mudam).
+Junção de formas do nome (pessoas-0.1, regra R-PES-JUNCAO de clv02/regras/REGRAS.md, insumo 77): uma
+forma em `outras_formas` só se junta ao nome quando é parte dele (as palavras da forma, fora os
+tratamentos, estão todas no nome: "Dona Fulana" de "Fulana de Teste") ou quando o rótulo traz em
+`juncao_fonte` o trecho da fonte que diz as duas formas juntas. Idade, data e município iguais não
+juntam pessoas: sem o trecho, o script reprova e nada grava; o trecho fica no arquivo de rótulos,
+fora do Git, e só se copia para a tabela local.
+Sem a tabela (`--sem-tabela`; pessoas-0.1, regra R-PES-PROVISORIO, insumo 128): a tabela código → nome
+fica na máquina de Vicente e a rotina não a alcança. Com `--sem-tabela`, o script não lê nem grava a
+tabela: dá um código P-nnnn provisório por Entrada e rótulo, com a nota "código provisório por Entrada",
+e nunca grava nome; os rótulos, se dados, só servem para cortar o contexto e recusar o trecho com nome.
+A ligação ao código da tabela se faz depois, na máquina local (scripts/ligar_pessoas.py).
 
 Uso:
     python scripts/gravar_extracao.py <saida-do-avaliador.json> --execucao EX-nnnn [--simular]
         [--raiz <pasta>] [--manifestos <pasta>] [--pessoas <rótulos fora do Git> ...] [--privado <pasta>] [--clb CL-nnnn]
+`--sem-tabela`: grava sem a tabela local, com código provisório por Entrada (não vai com `--privado`).
 `--execucao` é a Execução do avaliador (o log dele, gravado antes pelo curador).
 `--clb CL-nnnn` (0.3, K-111, insumo 92): as Evidências que um lote separou como de outra CLB (D-039) vão
 à CLB candidata dada, que já existe (nasce pela regra das menções); a Fonte já gravada fica como está, e a
@@ -55,7 +67,7 @@ from _comum import RAIZ, carregar_esquema, carregar_json, validar_objeto  # noqa
 from localizar_trecho import pasta_temporaria  # noqa: E402
 from nomes_provaveis import lugares as lugares_ibge, provaveis  # noqa: E402
 
-VERSAO = "gravar-extracao-0.3"
+VERSAO = "gravar-extracao-0.4"
 PASTA = {"FO": "fontes", "TR": "trechos", "EV": "evidencias", "PR": "proposicoes", "LU": "lugares",
          "CL": "clb", "F": "faltas", "P": "pessoas"}
 ESQ = {"FO": "fonte", "TR": "trecho", "EV": "evidencia", "PR": "proposicao", "LU": "lugar", "CL": "clb",
@@ -98,11 +110,38 @@ def formas_do_nome(info: dict) -> list[str]:
     return [f for f in [info.get("nome"), *info.get("outras_formas", [])] if f and len(f.strip()) >= 4]
 
 
+TRATAMENTOS = ("Dona", "D.", "Seu", "seu", "Sr.", "Sr", "Sra.", "Sra", "Dr.", "Dr", "Dra.", "Dra", "Mestre", "Tia", "tia",
+               "Tio", "tio", "Vó", "vó", "Vovó", "Padre", "Frei")
 RE_TRATAMENTO = re.compile(r"(?<!\w)(Dona|D\.|Seu|seu|Sr\.?|Sra\.?|Dr\.?|Dra\.?|Mestre|Tia|tia|Tio|tio|Vó|vó|Vovó|Padre|Frei)"
                            r"\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÀ-ÿ]+")
 
 
 _LUGS: set[str] = set()
+REGRA_PESSOAS = "pessoas-0.1"
+NOTA_PROVISORIO = "código provisório por Entrada (pessoas-0.1)"
+
+
+def palavras_do_nome(t: str) -> set[str]:
+    trat = {chave(x).rstrip(".") for x in TRATAMENTOS}
+    return {w for w in re.findall(r"[\w]+", chave(t)) if w not in trat and len(w) > 1}
+
+
+def juncao_sem_base(rotulo: str, info: dict) -> list[str]:
+    """Formas de `outras_formas` que não podem se juntar ao nome (regra pessoas-0.1, insumo 77)."""
+    nome = info.get("nome") or ""
+    base = info.get("juncao_fonte") or {}
+    erros = []
+    for f in info.get("outras_formas", []):
+        if palavras_do_nome(f) and palavras_do_nome(f) <= palavras_do_nome(nome):
+            continue
+        trecho = base.get(f)
+        if not trecho:
+            erros.append(f"{rotulo}: a forma {f!r} não é parte do nome e vem sem trecho da fonte que diga que é a mesma "
+                         f"pessoa (junção sem trecho da fonte; idade, data e município não juntam pessoas, {REGRA_PESSOAS})")
+        elif chave(f) not in chave(trecho) or chave(nome) not in chave(trecho):
+            erros.append(f"{rotulo}: o trecho de juncao_fonte da forma {f!r} não traz as duas formas do nome "
+                         f"({REGRA_PESSOAS})")
+    return erros
 
 
 def cortar_nome(contexto: str, formas: list[str], lado: str) -> str:
@@ -141,7 +180,8 @@ def recortar_contextos(raiz: Path, formas: list[str], simular: bool) -> list[str
 
 
 class Gravador:
-    def __init__(self, execucao: str, raiz: Path = RAIZ, rotulos: dict | None = None, privado: Path | None = None):
+    def __init__(self, execucao: str, raiz: Path = RAIZ, rotulos: dict | None = None, privado: Path | None = None,
+                 sem_tabela: bool = False):
         self.raiz = raiz
         self.indice, _, erros = carregar_acervo(raiz)
         if erros:
@@ -152,21 +192,31 @@ class Gravador:
         self.hoje = date.today().isoformat()
         self.ibge = tabela_ibge()
         self.rotulos = rotulos or {}
+        self.sem_tabela = sem_tabela
+        self.entrada_atual = ""
+        self.provisorios: dict[tuple[str, str], str] = {}
         self.privado = privado or pasta_privada()
         arq_tab = self.privado / "tabela.json"
-        self.tabela: dict[str, dict] = json.loads(arq_tab.read_text(encoding="utf-8")) if arq_tab.exists() else {}
+        self.tabela: dict[str, dict] = ({} if sem_tabela or not arq_tab.exists()
+                                        else json.loads(arq_tab.read_text(encoding="utf-8")))
         self.formas = sorted({f for info in [*self.tabela.values(), *self.rotulos.values()] for f in formas_do_nome(info)},
                              key=len, reverse=True)
 
     def pessoa(self, rotulo: str, onde: str) -> str:
         """O código opaco da pessoa do rótulo local; o nome só na tabela privada."""
+        if self.sem_tabela:
+            return self.pessoa_provisoria(rotulo, onde)
         info = self.rotulos.get(rotulo)
         if not info or not info.get("nome"):
             raise SystemExit(f"{onde}: rótulo de pessoa {rotulo} sem nome no arquivo de rótulos (--pessoas)")
+        if erros := juncao_sem_base(rotulo, info):
+            raise SystemExit("REPROVA (nada gravado): " + "; ".join(erros))
         cod = next((c for c, t in self.tabela.items() if chave(t["nome"]) == chave(info["nome"])), None)
         if not cod:
             cod = self.novo_id("P")
             self.tabela[cod] = {"nome": info["nome"], "outras_formas": info.get("outras_formas", []), "onde": []}
+            if info.get("juncao_fonte"):
+                self.tabela[cod]["juncao_fonte"] = info["juncao_fonte"]
         if onde not in self.tabela[cod]["onde"]:
             self.tabela[cod]["onde"].append(onde)
         reg = self.novos.get(cod) or (dict(self.indice[cod]) if cod in self.indice else {
@@ -179,6 +229,28 @@ class Gravador:
             "origem_registro": self.origem()})
         reg["papeis"] = list(dict.fromkeys([*reg.get("papeis", []), *info.get("papeis", ["quem fala no trecho"])]))
         self.novos[cod] = reg
+        return cod
+
+    def pessoa_provisoria(self, rotulo: str, onde: str) -> str:
+        """Sem a tabela: um código provisório por Entrada e rótulo; nenhum nome se grava (insumo 128)."""
+        k = (self.entrada_atual, rotulo)
+        cod = self.provisorios.get(k)
+        if not cod:
+            cod = self.novo_id("P")
+            self.provisorios[k] = cod
+            self.novos[cod] = {
+                "codigo": cod, "papeis": [], "forma_atribuicao": "nome", "nivel_colaborador": "identificado",
+                "nota": f"{NOTA_PROVISORIO}: gravado sem a tabela local, na Entrada {self.entrada_atual}, rótulo {rotulo}; "
+                        "a ligação ao código da tabela (o mesmo nome reaproveita o código) se faz na máquina local "
+                        "(scripts/ligar_pessoas.py); no Git, só o código e os papéis",
+                "consentimento": "não se aplica (fala publicada em fonte de terceiro; o projeto não colheu a fala)",
+                "protecao": {"licenca": "não conferido", "consentimento": "não se aplica",
+                             "restricao_comunitaria": "nenhuma conhecida", "precisao_lugar": "não se aplica",
+                             "dado_sensivel": False, "crianca_ou_adolescente": False, "pedido_de_retirada": "nenhum"},
+                "origem_registro": self.origem()}
+        info = self.rotulos.get(rotulo) or {}
+        reg = self.novos[cod]
+        reg["papeis"] = list(dict.fromkeys([*reg["papeis"], *info.get("papeis", ["quem fala no trecho"])]))
         return cod
 
     def origem(self, criado_por: str = f"scripts/gravar_extracao.py ({VERSAO})") -> dict:
@@ -259,6 +331,7 @@ class Gravador:
         props: dict[str, str] = {}
         for item in saida["entradas"]:
             en_id = item["entrada"]
+            self.entrada_atual = en_id
             en = dict(carregar_json(self.raiz / "entrada" / f"{en_id}.json"))
             prot = en["protecao"]
             man = manifestos.get(en_id, {})
@@ -375,7 +448,7 @@ class Gravador:
             arq.parent.mkdir(parents=True, exist_ok=True)
             arq.write_text(json.dumps(reg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             feitos.append(arq.relative_to(self.raiz).as_posix())
-        if any(i.startswith("P-") for i in self.novos):
+        if any(i.startswith("P-") for i in self.novos) and not self.sem_tabela:
             self.privado.mkdir(parents=True, exist_ok=True)
             (self.privado / "tabela.json").write_text(json.dumps(self.tabela, ensure_ascii=False, indent=2), encoding="utf-8")
         return feitos
@@ -393,6 +466,8 @@ def main() -> int:
     ap.add_argument("--pessoas", type=Path, nargs="+", default=[],
                     help="rótulos locais → nome, gravados pelo avaliador fora do Git (vários lotes: os rótulos se somam)")
     ap.add_argument("--privado", type=Path, help="pasta da tabela código → nome (padrão: CL_PRIVADO ou o caminho do registro)")
+    ap.add_argument("--sem-tabela", action="store_true",
+                    help="grava sem a tabela local: código provisório por Entrada, nenhum nome (pessoas-0.1, insumo 128)")
     ap.add_argument("--clb", help="CLB candidata de destino das Evidências separadas como outra CLB (insumo 92; K-111)")
     a = ap.parse_args()
     rotulos = {}
@@ -401,6 +476,9 @@ def main() -> int:
             print("REPROVA: o arquivo de rótulos de pessoas está dentro do repositório; nada gravado.")
             return 1
         rotulos.update(json.loads(arq.read_text(encoding="utf-8")))
+    if a.sem_tabela and a.privado:
+        print("REPROVA: --sem-tabela não lê nem grava a tabela; não vai com --privado.")
+        return 1
     if a.privado and not fora_do_repositorio(a.privado):
         print("REPROVA: a pasta privada está dentro do repositório; nada gravado.")
         return 1
@@ -417,7 +495,7 @@ def main() -> int:
         for it in json.loads(m.read_text(encoding="utf-8"))["itens"]:
             if it.get("caracteres") or it["id"] not in manifestos:
                 manifestos[it["id"]] = it
-    g = Gravador(a.execucao, a.raiz, rotulos, a.privado)
+    g = Gravador(a.execucao, a.raiz, rotulos, a.privado, a.sem_tabela)
     erros = g.gravar_lote(saida, manifestos, a.clb)
     if erros:
         print("REPROVA (nada gravado):", *erros, sep="\n  ")
@@ -426,6 +504,9 @@ def main() -> int:
     for i in g.novos:
         conta[i.split("-")[0]] = conta.get(i.split("-")[0], 0) + 1
     print("registros:", ", ".join(f"{k} {v}" for k, v in sorted(conta.items())))
+    if g.provisorios:
+        print(f"pessoas: {len(g.provisorios)} código provisório por Entrada ({', '.join(sorted(g.provisorios.values()))}), "
+              "sem a tabela local; nenhum nome gravado; a ligação se faz na máquina local (scripts/ligar_pessoas.py)")
     if a.simular:
         print("simulado: nada gravado")
         return 0
