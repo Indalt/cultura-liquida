@@ -1,0 +1,127 @@
+[
+  {
+    "item": "insumo 61",
+    "estado": "resolvido",
+    "o_que_foi_feito": "Porta sem terminal: formulário de Issue (rótulo entrada-link, marca obrigatória de link público), workflow sem IA nem agenda que só aceita a Issue do dono e leva o resultado à ramificação rotinas, ao portão da camada 1 e à junção do main como a rotina diária; scripts/issue_link.py traduz a Issue na chamada do entrada_link.py e recusa outro autor, rótulo ausente, link inválido, sem localizador, sem a marca e ambiente fora do formato; confere também que o formulário e o leitor usam os mesmos campos.",
+    "prova": {
+      "arquivos": [
+        "scripts/issue_link.py",
+        ".github/ISSUE_TEMPLATE/link-trazido.yml",
+        ".github/workflows/entrada-link.yml",
+        "testes/clv02-casa/issue/",
+        "testes/clv02-casa/casos.json"
+      ],
+      "comando": "python3 scripts/issue_link.py --evento testes/clv02-casa/issue/evento-ok.json --executar --simular --raiz testes/coleta/raiz"
+    },
+    "falta": "O workflow em si só roda no GitHub, com Actions ligado e o dono abrindo uma Issue; neste repositório a junção ao main precisa do segredo ROTINAS_TOKEN, que não veio com o código (CLV02.md) e só Vicente cadastra. Sem ele, a Entrada fica na ramificação rotinas."
+  },
+  {
+    "item": "insumo 62",
+    "estado": "resolvido",
+    "o_que_foi_feito": "scripts/transcricao_oral.py: 'ligar' recebe transcrição com marca de tempo (WebVTT, SRT ou texto com [hh:mm:ss], de qualquer ferramenta ou à mão), acha o trecho pela regra do localizar_trecho.py e devolve o Trecho com t=início,fim e o link da mídia no tempo, falante só por código P-nnnn (outro nome reprova); transcrição do acervo vira origem 'fonte', por IA vira 'transcrição por IA'; transcrição feita por pessoa sai localizada, mas como Falta 'não verificável por máquina' com caminho. 'falta' dá a Falta com caminho quando não há transcrição. Nenhum serviço de transcrição é chamado.",
+    "prova": {
+      "arquivos": [
+        "scripts/transcricao_oral.py",
+        "testes/clv02-casa/oral/",
+        "testes/clv02-casa/casos.json"
+      ],
+      "comando": "python3 scripts/transcricao_oral.py ligar --transcricao testes/clv02-casa/oral/fala-exemplo.vtt --link https://acervo.exemplo.org/depoimento/123 --trecho \"punha a garrafa no banho-maria até a cor ficar de âmbar\" --feita-por ia --ferramenta \"ferramenta de exemplo\""
+    },
+    "falta": "Lacuna formal: a transcrição feita por pessoa não está entre as origens do texto do Trecho (fonte, Wayback, transcrição por IA); incluí-la é mudança de esquema que depende de decisão de Vicente."
+  },
+  {
+    "item": "insumo 94 (K-127, lote 6)",
+    "estado": "resolvido",
+    "o_que_foi_feito": "Inventário refeito e comparado com a lista de 20/11: a única peça sem uso vivo é scripts/relatorio_piloto.py, já decidida 'fica' (o relatório se refaz no K-007); sem código comentado, TODO/FIXME ou temporário versionado; nada mais sai e nenhum dado foi apagado. inventario.py ganhou --conferir (reprova item sem uso vivo sem decisão, sem gravar) e --saida, porque rodá-lo sem opções sobrescrevia a lista e apagava as decisões. Lote 6 registrado na lista.md.",
+    "prova": {
+      "arquivos": [
+        "trilhas/2026-11-20_K-127/inventario.py",
+        "trilhas/2026-11-20_K-127/lista.md",
+        "testes/clv02-casa/fixtures/k127/lista-sem-decisoes.md"
+      ],
+      "comando": "python3 trilhas/2026-11-20_K-127/inventario.py --conferir"
+    },
+    "falta": "O lote 5 e a releitura independente do K-127 ficam fora desta frente. A vistoria (scripts/manutencao.py) ainda acusa itens soltos na raiz vindos do CLV02 e o tamanho de AGENTS.md + CLAUDE.md, que esta frente não pode editar."
+  },
+  {
+    "item": "insumo 145",
+    "estado": "resolvido",
+    "o_que_foi_feito": "GLOSSARIO.md na raiz com 59 nomes da casa: o que é em palavras simples, o termo comum de programação e onde aparece (caminhos conferidos). A ambiguidade de 'insumo' resolvida no glossário (item do backlog × insumo do eixo X), sem renomear arquivo nem mexer em código conferido por teste; a vistoria passa a esperar o GLOSSARIO.md na raiz.",
+    "prova": {
+      "arquivos": [
+        "GLOSSARIO.md",
+        "scripts/manutencao.py",
+        "testes/clv02-casa/conferir_glossario.py",
+        "testes/clv02-casa/fixtures/glossario/GLOSSARIO-ruim.md"
+      ],
+      "comando": "python3 testes/clv02-casa/conferir_glossario.py GLOSSARIO.md"
+    },
+    "falta": ""
+  },
+  {
+    "item": "insumo 146",
+    "estado": "parcial",
+    "o_que_foi_feito": "Cada ponto da crítica conferido na página oficial (planalto.gov.br) ou em guia de biblioteca, com link e trecho em clv02/decisoes/casa.md. Corrigido só o que a fonte confirmou: LGPD art. 5º, VI (controlador) no lugar do V; Lei 9.610 art. 49 para a licença, com a cessão do art. 50 dita como outra coisa; canal do YouTube de pessoa nunca, de instituição pelo nome (LGPD art. 5º, I); primária ou secundária depende da pergunta, e o kit pede a fonte direta; LDB art. 26-A e Lei 13.123 conferem com o kit. Kit na versão 0.2.1.",
+    "prova": {
+      "arquivos": [
+        "campo_de_acao/kit-fonte-primaria-cajuina.md",
+        "clv02/decisoes/casa.md",
+        "testes/clv02-casa/conferir_texto.py"
+      ],
+      "comando": "python3 testes/clv02-casa/conferir_texto.py campo_de_acao/kit-fonte-primaria-cajuina.md --contem \"LGPD, art. 5º, VI\" --contem \"art. 49 da Lei 9.610\" --contem \"depende da pergunta\" --nao-contem \"LGPD, art. 5º, V,\" --nao-contem \"arts. 49 e 50 da Lei 9.610\""
+    },
+    "falta": "Pontos da crítica que nenhuma fonte oficial confere ficaram sem mudança: o vocabulário interno pesado para o educador, a sugestão de modelo de termo de consentimento e o tempo de 7 minutos; pedem a reescrita do kit para o educador, outro trabalho."
+  },
+  {
+    "item": "insumo 147",
+    "estado": "resolvido",
+    "o_que_foi_feito": "A aula final do kit do professor (ao grande público) ganhou a Escolha 6, a ferramenta e a inteligência artificial usada como instrumento, e o momento correspondente, no formato das outras escolhas, em tom humilde e só com o que a Fundação sustenta (regra fixa para o que tem resposta exata, quem propõe não aprova, segunda leitura, o que falta fica dito, material fechado). Kits de 1, 3 e 5 aulas refeitos por scripts/montar_programa.py.",
+    "prova": {
+      "arquivos": [
+        "campo_de_acao/aulas-cajuina/blocos/kit.md",
+        "campo_de_acao/aulas-cajuina/1-aula/kit-do-professor.md",
+        "campo_de_acao/aulas-cajuina/3-aulas/kit-do-professor.md",
+        "campo_de_acao/aulas-cajuina/5-aulas/kit-do-professor.md"
+      ],
+      "comando": "python3 scripts/montar_programa.py conferir campo_de_acao/aulas-cajuina/programa.json && python3 testes/clv02-casa/conferir_texto.py campo_de_acao/aulas-cajuina/5-aulas/kit-do-professor.md --contem \"Escolha 6: uma ferramenta, e a inteligência artificial usada como instrumento\""
+    },
+    "falta": "A prática pedagógica geral sobre o sistema, para qualquer CLB e fora de um programa, não foi feita: Vicente disse que ela talvez entre no backlog."
+  },
+  {
+    "item": "K-125",
+    "estado": "aberto",
+    "o_que_foi_feito": "Só levantamento do estado salvo (trilhas/2026-11-14_manutencao/retomar-K-125.md; quadro). Nada construído.",
+    "prova": {
+      "arquivos": [
+        "trilhas/2026-11-14_manutencao/retomar-K-125.md"
+      ],
+      "comando": "grep -n \"K-125\" trilhas/planejamento/quadro.md"
+    },
+    "falta": "Ensaios do modelo hydrogen nas habilidades pendentes, espalhados em dias (limite diário de requisições); teste manual do workflow numa ramificação local; o dono cadastrar o segredo GEMINI_API_KEY e ligar rotina-ia-gemini.yml; uma rodada no Actions com a rotina, portão e junção, com consumo medido. Estacionado pela D-056 até haver financiamento, porque gasta dinheiro."
+  },
+  {
+    "item": "K-115b",
+    "estado": "aberto",
+    "o_que_foi_feito": "Só levantamento do estado salvo (quadro; testes/relatorio-modelos.md, parte 1 do bloco 12 feita no K-115a). Nada construído.",
+    "prova": {
+      "arquivos": [
+        "testes/relatorio-modelos.md",
+        "testes/modelos/"
+      ],
+      "comando": "grep -n \"K-115b\" trilhas/planejamento/quadro.md"
+    },
+    "falta": "Parte 2 do bloco 12: testes de modelo de guia-de-liberacao e conferir-fato (jurídico) e de ficha-de-acesso e consulta (rastreador) com ensaios por testes/modelos/banco.py, as quatro na tabela e os frontmatters do jurídico e do rastreador trocados com histórico. Estacionado pela D-056; pede rodadas de modelo pagas."
+  },
+  {
+    "item": "K-115c",
+    "estado": "aberto",
+    "o_que_foi_feito": "Só levantamento do estado salvo (quadro). Nada construído.",
+    "prova": {
+      "arquivos": [
+        "testes/relatorio-modelos.md"
+      ],
+      "comando": "grep -n \"K-115c\" trilhas/planejamento/quadro.md"
+    },
+    "falta": "Parte 3 do bloco 12: conferir-fato e verificar-fundacao (auditor), escrever-secao-fundacao (redator) e o fechamento do bloco: tabela inteira, frontmatters do auditor e do redator e as tabelas de modelos do CLAUDE.md e do AGENTS.md (arquivos que esta frente não edita). Vem depois do K-114 e antes do K-116. Estacionado pela D-056; pede rodadas de modelo pagas."
+  }
+]

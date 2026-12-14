@@ -408,6 +408,125 @@
       ],
       "saida_contem": "sem decisão na lista",
       "criterio": "item sem uso vivo e sem decisão aparece, em vez de passar calado"
+    },
+    {
+      "nome": "glossário (insumo 145): cada nome com o que é e onde aparece, e 'insumo' sem ambiguidade",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-casa/conferir_glossario.py",
+        "GLOSSARIO.md"
+      ],
+      "saida_contem": "em ordem",
+      "criterio": "um glossário único na raiz; os caminhos citados existem; os dois sentidos de 'insumo' separados (D-062)"
+    },
+    {
+      "nome": "glossário (insumo 145): glossário com caminho que não existe e 'insumo' de um sentido só",
+      "espera": "reprova",
+      "comando": [
+        "testes/clv02-casa/conferir_glossario.py",
+        "testes/clv02-casa/fixtures/glossario/GLOSSARIO-ruim.md"
+      ],
+      "saida_contem": "não separa o eixo X",
+      "criterio": "o conferidor pega o glossário que diria o que não está na casa"
+    },
+    {
+      "nome": "kit de fonte primária (insumo 146): LGPD com o inciso do controlador (art. 5º, VI)",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-casa/conferir_texto.py",
+        "campo_de_acao/kit-fonte-primaria-cajuina.md",
+        "--contem",
+        "LGPD, art. 5º, VI",
+        "--nao-contem",
+        "LGPD, art. 5º, V,"
+      ],
+      "saida_contem": "em ordem",
+      "criterio": "conferido em planalto.gov.br: o inciso V define titular; o VI, controlador"
+    },
+    {
+      "nome": "kit de fonte primária (insumo 146): a licença pelo art. 49, sem misturar a cessão do art. 50",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-casa/conferir_texto.py",
+        "campo_de_acao/kit-fonte-primaria-cajuina.md",
+        "--contem",
+        "art. 49 da Lei 9.610",
+        "--nao-contem",
+        "arts. 49 e 50 da Lei 9.610"
+      ],
+      "saida_contem": "em ordem",
+      "criterio": "conferido em planalto.gov.br: o art. 49 trata da transferência, inclusive por licenciamento; o art. 50, da cessão, sempre por escrito e presumida onerosa"
+    },
+    {
+      "nome": "kit de fonte primária (insumo 146): primária ou secundária depende da pergunta",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-casa/conferir_texto.py",
+        "campo_de_acao/kit-fonte-primaria-cajuina.md",
+        "--contem",
+        "depende da pergunta",
+        "--contem",
+        "fonte direta"
+      ],
+      "saida_contem": "em ordem",
+      "criterio": "conferido num guia de biblioteca universitária: a mesma fonte pode ser primária num contexto e secundária noutro"
+    },
+    {
+      "nome": "kit de fonte primária (insumo 146): o texto da crítica ainda traz o inciso errado",
+      "espera": "reprova",
+      "comando": [
+        "testes/clv02-casa/conferir_texto.py",
+        "trilhas/planejamento/rodadas/2026-11-27_K-004/revisao-aulas/critica-llm-2-kit.md",
+        "--nao-contem",
+        "LGPD, art. 5º, V"
+      ],
+      "saida_contem": "sobra",
+      "criterio": "o conferidor pega o inciso que a crítica apontou (a trilha não se corrige; só o kit)"
+    },
+    {
+      "nome": "aula ao grande público (insumo 147): a ferramenta e a IA usadas como a ciência usaria, em tom humilde",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-casa/conferir_texto.py",
+        "campo_de_acao/aulas-cajuina/blocos/kit.md",
+        "--contem",
+        "Escolha 6: uma ferramenta, e a inteligência artificial usada como instrumento",
+        "--contem",
+        "Momento: A ferramenta e a inteligência artificial",
+        "--contem",
+        "Para cada uma das seis escolhas",
+        "--nao-contem",
+        "D-0",
+        "--nao-contem",
+        "K-1",
+        "--nao-contem",
+        "μ"
+      ],
+      "saida_contem": "em ordem",
+      "criterio": "a aula final do kit do professor fala de como a ferramenta age e de como a IA foi usada, sem códigos nem graus numéricos (D-063)"
+    },
+    {
+      "nome": "aula ao grande público (insumo 147): o kit montado das 5 aulas traz a aula nova",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-casa/conferir_texto.py",
+        "campo_de_acao/aulas-cajuina/5-aulas/kit-do-professor.md",
+        "--contem",
+        "Escolha 6: uma ferramenta, e a inteligência artificial usada como instrumento"
+      ],
+      "saida_contem": "em ordem",
+      "criterio": "o kit sai do scripts/montar_programa.py (o que um script faz, a IA não faz; D-063)"
+    },
+    {
+      "nome": "aula ao grande público (insumo 147): o programa da cajuína passa na conferência do montar_programa",
+      "espera": "passa",
+      "comando": [
+        "scripts/montar_programa.py",
+        "conferir",
+        "campo_de_acao/aulas-cajuina/programa.json"
+      ],
+      "saida_contem": "PASSA",
+      "criterio": "nenhuma marca fora do programa e nenhum dado pessoal no kit e nos blocos"
     }
   ]
 }

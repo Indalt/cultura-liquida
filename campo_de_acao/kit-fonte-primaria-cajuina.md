@@ -1,4 +1,4 @@
-<!-- kit-fonte-primaria 0.2.0 · campo-de-acao · K-114 · 14/11/2026 · RASCUNHO DE TESTE DO PILOTO, sem publicar (D-032; princípio 15). Toda frase sobre a cajuína traz [PR-nnnn] de acervo/proposicoes/ (ficha acervo/fichas/CL-0001.md). Sem parecer jurídico ou sanitário; passa pela triagem do juridico antes de qualquer publicação. -->
+<!-- kit-fonte-primaria 0.2.1 · campo-de-acao · K-114 · 14/11/2026; correções conferidas em 14/12/2026 (insumo 146; registro em clv02/decisoes/casa.md) · RASCUNHO DE TESTE DO PILOTO, sem publicar (D-032; princípio 15). Toda frase sobre a cajuína traz [PR-nnnn] de acervo/proposicoes/ (ficha acervo/fichas/CL-0001.md). Sem parecer jurídico ou sanitário; passa pela triagem do juridico antes de qualquer publicação. -->
 # Kit de fonte primária para educadores: como registrar uma fonte com trilha (exemplo guiado: a cajuína, CL-0001)
 
 > **Estado: rascunho de teste do piloto, não publicado.** A fase 1 do projeto **não recebe contribuições externas**: não há formulário, e-mail ou pasta para mandar fontes (a caixa de e-mail só recebe os Alertas do projeto). Este kit ensina o **registro** (o que anotar e como), para ensaiar em sala e para quando uma porta se abrir (formulário público é da fase 2, proposta da Fundação, §5.4). **Nada do que você preencher aqui é enviado ao projeto.** O kit não é parecer jurídico nem sanitário e não substitui orientação de profissional habilitado.
@@ -7,10 +7,11 @@
 Educadores, inclusive de escolas indígenas e quilombolas, que querem ensinar com fontes primárias e mostrar aos estudantes como uma informação se rastreia até a origem. O kit usa um caso real do piloto, a **cajuína**, só com o que o acervo já tem.
 
 - **Falta à vista (escuta da comunidade):** este kit **não foi feito com a escuta de comunidades**, e a Fundação (l. 576) pede registrar isso como Falta antes de qualquer material para escolas indígenas e quilombolas. A Falta já está aberta na camada Educação da cajuína (`acervo/fichas/educacao/CL-0001.md`, l. 76, do K-110): nenhuma comunidade foi ouvida, e ela vale também para este kit.
-- **Não é currículo:** não alinha à BNCC nem à LDB (art. 26-A, a conferir).
+- **Não é currículo:** não alinha à BNCC nem à LDB (art. 26-A, conferido na página oficial: torna obrigatório, no ensino fundamental e médio, o estudo da história e cultura afro-brasileira e indígena).
 
 ## 2. O que é fonte primária aqui
-É o **documento, o depoimento ou o objeto de onde a informação vem**, não o resumo de alguém sobre ele. O projeto guarda cada fonte com **tipo de evidência**, e cada tipo tem uma porta (Fundação, §5.4, [PROPOSTA]):
+Ser fonte primária ou secundária **depende da pergunta**: a mesma fonte pode ser primária para uma pergunta e secundária para outra. Uma tese sobre a cajuína é secundária para a pergunta "como se fazia cajuína no século XIX", e primária para a pergunta "o que se pesquisava sobre a cajuína em 2021". Por isso, ao registrar, anote também a pergunta da aula.
+O que este kit pede sempre é a **fonte direta**: ir ao **documento, ao depoimento ou ao objeto de onde a informação vem**, e não ao resumo de alguém sobre ele (não citar de segunda mão). O projeto guarda cada fonte com **tipo de evidência**, e cada tipo tem uma porta (Fundação, §5.4, [PROPOSTA]):
 
 | Tipo de evidência | Porta hoje | Localizador | Cuidado principal |
 |---|---|---|---|
@@ -41,13 +42,13 @@ Preencha uma ficha por fonte e **uma afirmação por linha**. Se um campo não s
 
 ### O que muda em cada tipo
 - **Documento:** além dos passos, anote a página e confira que o link **abre**. Se a página pede **cadastro, login ou chave**, não use: o projeto não acessa fonte assim até haver financiamento (D-049). **Não peça captura nova ao Internet Archive nem crie conta nele**: o projeto só consulta cópias que já existem (D-043, D-048). Proteção contra robô (captcha, erro 403) nunca se contorna.
-- **Depoimento já gravado:** só o que **já é público** num acervo ou publicação, nunca uma gravação sua. Anote o link e a marca de tempo (`t=120,185`), e **transcreva só o trecho**, não o áudio inteiro. No YouTube, guarde só o ID público do vídeo, **nunca o canal nem o @**. Voz de criança ou adolescente: nunca.
+- **Depoimento já gravado:** só o que **já é público** num acervo ou publicação, nunca uma gravação sua. Anote o link e a marca de tempo (`t=120,185`), e **transcreva só o trecho**, não o áudio inteiro. No YouTube, guarde o ID público do vídeo. **Canal ou @ de pessoa: nunca** (é dado pessoal). Canal de instituição (museu, universidade, órgão público) pode ser anotado pelo nome: dado pessoal é o de pessoa natural (LGPD, art. 5º, I). Voz de criança ou adolescente: nunca.
 - **Objeto:** descreva (material, tamanho, estado, uso conhecido), cite o catálogo do acervo e **não publique foto sem licença**: sem ela, só o link.
 
 ## 4. Consentimento e licença de quem contribui
 Quando houver porta (fase 2, [PROPOSTA] da Fundação, §5.4), ela será o formulário público de 8 perguntas curtas, até 500 caracteres e links, mapeadas aos eixos X, Y, Z e W (P53; Fundação, l. 186 e 450). O texto das 8 perguntas não está na Fundação e não é reproduzido aqui. A pessoa que contribui deverá, no mínimo:
-- dar **consentimento** sobre o que envia, quando há pessoa na fonte (a de terceiros, só com o consentimento dela; o projeto vira **controlador** dos dados, LGPD, art. 5º, V, a conferir);
-- dar uma **licença curta e simples** para o projeto usar o que enviou (arts. 49 e 50 da Lei 9.610, a conferir);
+- dar **consentimento** sobre o que envia, quando há pessoa na fonte (a de terceiros, só com o consentimento dela; o projeto vira **controlador** dos dados, LGPD, art. 5º, VI);
+- dar uma **licença curta e simples** para o projeto usar o que enviou (art. 49 da Lei 9.610, que prevê a transferência por licenciamento; a cessão, do art. 50, é outra coisa: sempre por escrito e presumida onerosa);
 - **escolher a atribuição**: nome, pseudônimo, anônimo ou coletivo;
 - saber que pode pedir **retirada**: o registro passa a dizer só "havia uma fala retirada", sem o conteúdo;
 - ver o que aconteceu com o que mandou (**devolutiva**).
@@ -68,7 +69,7 @@ Texto de licença e de consentimento definitivos dependem do juridico e de profi
 O que é barrado não é descartado: o projeto **avisa** e a fonte pode seguir em **quarentena** com selo, ou ficar como Falta com o caminho de liberação (princípios 10 e 12).
 
 ## 6. Exemplo guiado: a cajuína (CL-0001)
-Só aparecem fontes do acervo do piloto (`acervo/fontes/`), com link e nível. **Nível, aqui:** o tipo de evidência é "escrito publicado, de arquivo ou oficial"; o trecho foi **localizado** no texto da fonte pelo script do projeto; a licença de todas está **"não conferido"**; eu não reabri as páginas (sem web). Cada afirmação traz a Proposição (PR) da ficha.
+Só aparecem fontes do acervo do piloto (`acervo/fontes/`), com link e nível. Para a pergunta "como se faz e como se sabe a cajuína", estas fontes são **secundárias** (estudos e sínteses feitos depois); o exemplo mostra o registro de uma **fonte direta**, não de uma fonte primária. **Nível, aqui:** o tipo de evidência é "escrito publicado, de arquivo ou oficial"; o trecho foi **localizado** no texto da fonte pelo script do projeto; a licença de todas está **"não conferido"**; eu não reabri as páginas (sem web). Cada afirmação traz a Proposição (PR) da ficha.
 
 | Fonte | Título, instituição, ano | Link |
 |---|---|---|
