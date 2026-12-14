@@ -306,6 +306,62 @@
       ],
       "saida_contem": "PR-0412: marca sem termo gravada (contexto aponta CL-0003)",
       "criterio": "insumo 97: o caso que abriu o insumo, marcado pelo clb_sem_termo.py --marcar, não à mão"
+    },
+    {
+      "nome": "kit para o educador (insumo 146): o corpo sem códigos internos, o rastreio no anexo",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-trava/conferir_kit_educador.py",
+        "campo_de_acao/kit-fonte-primaria-cajuina.md"
+      ],
+      "saida_contem": "corpo na língua da sala, rastreio no anexo",
+      "criterio": "a crítica do kit: dezenas de referências opacas pesam para o educador; como nas aulas (D-063), o rastreio vai para uma nota à parte"
+    },
+    {
+      "nome": "kit para o educador (insumo 146): o kit de antes da reescrita reprova",
+      "espera": "reprova",
+      "comando": [
+        "testes/clv02-trava/conferir_kit_educador.py",
+        "testes/clv02-trava/kit-antes-da-reescrita.md"
+      ],
+      "saida_contem": "código(s) ou termo(s) no corpo; sem anexo",
+      "criterio": "o conferidor pega o vocabulário interno que a crítica apontou"
+    },
+    {
+      "nome": "kit para o educador (insumo 146): sugestão de termo de consentimento pela LGPD",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-casa/conferir_texto.py",
+        "campo_de_acao/kit-fonte-primaria-cajuina.md",
+        "--contem",
+        "Modelo de termo de consentimento (sugestão)",
+        "--contem",
+        "LGPD, art. 5º, XII",
+        "--contem",
+        "LGPD, art. 8º, § 4º",
+        "--contem",
+        "LGPD, art. 8º, § 5º",
+        "--contem",
+        "LGPD, art. 14, § 1º",
+        "--contem",
+        "não é parecer jurídico"
+      ],
+      "saida_contem": "em ordem",
+      "criterio": "conferido em planalto.gov.br: consentimento livre, informado e inequívoco, para finalidade determinada, revogável; de criança, de pelo menos um dos pais ou responsável; o modelo é sugestão, não parecer"
+    },
+    {
+      "nome": "kit para o educador (insumo 146): o tempo da ficha é previsão, não cronômetro",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-casa/conferir_texto.py",
+        "campo_de_acao/kit-fonte-primaria-cajuina.md",
+        "--contem",
+        "é previsão, não cronômetro",
+        "--contem",
+        "pode terminar em casa"
+      ],
+      "saida_contem": "em ordem",
+      "criterio": "D-064: o tempo da aula é previsão; os 7 minutos da versão antiga das aulas não cabiam dez campos; o kit não fixa minuto"
     }
   ]
 }
