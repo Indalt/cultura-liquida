@@ -1,0 +1,9 @@
+{
+  "id": "EV-0001",
+  "trecho": "TR-0001",
+  "proposicao": "PR-0001",
+  "sentido": "a favor",
+  "lugares": {
+    "pratica": "LU-0001"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "PC-0001",
+  "nome": "lavar e cortar o caju (fixture)",
+  "tipo": "preparo",
+  "proposicoes": ["PR-0001", "PR-0003"]
+}

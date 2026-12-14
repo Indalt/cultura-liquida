@@ -1,0 +1,3 @@
+{"agente": "script", "habilidade": "n/a", "decisoes": [{"item": "EN-0002", "decisao": "aceito", "automatica": true, "versao_regra": "regra-a-0.1", "motivo": "fixture"}]}
+{"agente": "script", "habilidade": "n/a", "decisoes": [{"item": "EN-0002", "decisao": "quarentena", "automatica": true, "versao_regra": "regra-b-0.1", "motivo": "fixture"}]}
+{"id": "EX-0001", "agente": "avaliador", "habilidade": "extrair-evidencia", "tokens": 20000, "chamadas": 4, "saidas": ["acervo/fichas/CL-0001.md"], "decisoes": []}

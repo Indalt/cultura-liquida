@@ -662,6 +662,18 @@
         "scripts/manutencao.py"
       ],
       "calibracao": "pelo uso; o limite de contexto se revê quando Vicente encurtar a seção de decisões do AGENTS.md"
+    },
+    "custo_por_parte": {
+      "valor": {
+        "bytes_por_token": 4.0,
+        "regra": "separa o total de tokens de uma execução em agente (AGENTS.md, CLAUDE.md, arquivo do agente e SKILL.md, reenviados a cada chamada), escrita (arquivos de saidas) e leitura (o resíduo); bytes ÷ bytes_por_token"
+      },
+      "linha_fundacao": "não fixado pela Fundação",
+      "base": "custo-por-parte-0.1 (14/12/2026); insumo 141; sem medida no projeto: razão de partida para texto em português, dita como estimativa em toda saída",
+      "quem_usa": [
+        "scripts/custo_por_parte.py"
+      ],
+      "calibracao": "quando a rotina com IA rodar, pelo contador de tokens de entrada de cada chamada dividido pelos bytes enviados"
     }
   }
 }

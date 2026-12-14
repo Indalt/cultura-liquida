@@ -197,9 +197,13 @@ def main() -> int:
         arq = raiz / "trilhas" / "planejamento" / "clb-candidatas.md"
         arq.parent.mkdir(parents=True, exist_ok=True)
         termos = {r["id"]: r for r in registros(raiz, "acervo/termos")}
+        # o bloco do detector de nomes (scripts/detectar_clb.py, insumo 140) fica como está
+        antigo = arq.read_text(encoding="utf-8") if arq.exists() else ""
+        i0, i1b = antigo.find("<!-- detectar-clb: início"), antigo.find("<!-- detectar-clb: fim -->")
+        bloco = "\n" + antigo[i0:i1b + len("<!-- detectar-clb: fim -->")] + "\n" if 0 <= i0 < i1b else ""
         arq.write_text("# CLB candidatas de outro termo (D-039)\n\n" + "".join(
             f"- {c['id']}: termo {c.get('termo')} ({forma(termos.get(c.get('termo'), {}))}); {origem_da_candidata(c)}\n"
-            for c in lista["candidatas"]), encoding="utf-8")
+            for c in lista["candidatas"]) + bloco, encoding="utf-8")
     for p in problemas:
         print("PROBLEMA", p)
     print(f"{VERSAO}: {len(novos)} cartão(ões) novo(s){' gravado(s)' if a.abrir_cartoes and novos else ''}; fila {len(fila)} de {LIMITE}; "

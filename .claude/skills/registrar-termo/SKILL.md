@@ -19,7 +19,7 @@ Que o glossário seja o motor de busca: um único registro de Termo gera, por sc
 - **Saída:** Termo no modelo conceito → designações → variantes (tipo de variação: regional, étnica, histórica, grafia antiga; lugar; período) → abonações (Evidências com fonte), exportável para SKOS e TBX; estado candidato ou atestado; booleanos derivados. **Esquema:** `esquemas/termo.schema.json` (0.2.0). Cada designação é um objeto `{"forma": ...}`; quando a fonte der a língua, `lingua` (etiqueta BCP 47, como `pt-BR`) e `lingua_fonte` (a Evidência ou a URL que a dá), o mesmo na variante (insumo 30: no TBX, a seção de língua; no SKOS, o rótulo com a etiqueta). Validar: `.venv/Scripts/python.exe scripts/validar.py termo <arquivo>`.
 
 ## Passos
-1. Procure o conceito existente; se não houver, crie o Termo candidato.
+1. Procure o conceito existente; se não houver, crie o Termo candidato. Os passos 1, 2, 4 e 6, no que é formal (Termo existente, diferença só de grafia, abonações candidatas em Trecho localizado, forma em mais de um Termo sem a marca), vêm de `scripts/abonar_termo.py --forma ...` (insumo 148); o resto fica com a leitura.
 2. Separe variante linguística de forma de busca.
 3. Dê a língua da designação e da variante **só quando a fonte a der**, com `lingua_fonte`; sem ela, deixe sem língua (a exportação usa `und`). Nunca infira a língua.
 4. Ligue a abonação (trecho localizado) e mude para atestado.

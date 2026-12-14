@@ -1,0 +1,13 @@
+{
+  "id": "PR-0001",
+  "clb": "CL-0001",
+  "atributo": "processo e modo de fazer",
+  "valor": "o caju é lavado antes do corte",
+  "periodo": {
+    "referido": "2008"
+  },
+  "evidencias": [
+    "EV-0001",
+    "EV-0002"
+  ]
+}
