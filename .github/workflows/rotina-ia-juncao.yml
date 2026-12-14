@@ -4,6 +4,10 @@
 # camada 2 com os scripts do **main** (nunca com os da proposta; insumo 119) e, se passa, envia ao main
 # pelo `ROTINAS_TOKEN` (o mesmo da camada 1, só Contents). Quem propõe não aprova (D-038).
 # Se reprova, a ramificação fica como está, e o motivo vai ao Issue do relatório do dia.
+# Se a proteção do main voltar a exigir pull request (insumo 113), o envio direto falha e a junção abre um
+# pull request da ramificação ao main, com o resultado do portão: a rotina segue sem gravar no main.
+# O scripts/conferir_workflows.py (na suíte) reprova este workflow se o envio ao main deixar de depender
+# do portão (insumo 126).
 name: rotina-ia-juncao
 on:
   push:
@@ -17,6 +21,7 @@ on:
 permissions:
   contents: read
   issues: write
+  pull-requests: write   # só para abrir o pull request quando a proteção do main recusar o envio (insumo 113)
 concurrency:
   group: rotina-ia-juncao
   cancel-in-progress: false
@@ -96,7 +101,12 @@ jobs:
             echo "junção: main em dia com $RAMO" | tee -a "$J"
             git -c http.extraheader="$AUTH" push origin --delete "$RAMO" 2>&1 | tee -a "$J" || true
           else
-            echo "junção: o push ao main falhou (o main andou?); a ramificação fica e o portão roda de novo no próximo envio" | tee -a "$J"
+            echo "junção: o push ao main falhou (o main andou, ou a proteção exige pull request?); a ramificação fica" | tee -a "$J"
+            # proteção que exige pull request (insumo 113): a junção pede pelo pull request, com o portão que passou
+            if gh pr create --base main --head "$RAMO" --title "Junção da proposta da rotina com IA ($RAMO)" \
+                 --body "O portão da camada 2 passou nesta proposta (execução ${{ github.run_id }}). Junção por pull request porque o envio direto ao main foi recusado." 2>&1 | tee -a "$J"; then
+              echo "junção: pull request aberto" | tee -a "$J"
+            fi
             exit 1
           fi
       - name: Resultado no Issue do relatório do dia

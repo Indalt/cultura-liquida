@@ -1,0 +1,259 @@
+{
+ "habilidade": "rotinas do CLV02 (insumos 70, 101, 104, 126, 129, 132, 135; O3 do Sprint 2)",
+ "rodada": "A",
+ "casos": [
+  {
+   "nome": "amostra do lote: o universo é só o que o lote gravou",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-rotinas/teste_rotinas_ia.py",
+    "amostra-do-lote"
+   ],
+   "saida_contem": "as Entradas da camada 1 ficaram fora",
+   "criterio": "insumo 70: com --lote e --universo, a amostra sorteia só entre o que o lote gravou (sem as Entradas da camada 1 nem o acúmulo desde a amostra anterior), grava o rótulo do lote e bate no --conferir"
+  },
+  {
+   "nome": "portão da camada 2: amostra só do lote passa",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-rotinas/teste_rotinas_ia.py",
+    "portao-amostra-do-lote"
+   ],
+   "saida_contem": "só tem o que o lote gravou",
+   "criterio": "insumo 70: o portão aceita a amostra cujo universo é o que a proposta mudou"
+  },
+  {
+   "nome": "portão da camada 2: amostra com Entrada da camada 1 reprova",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-rotinas/teste_rotinas_ia.py",
+    "erro-amostra-mistura-camadas"
+   ],
+   "saida_contem": "REPROVA como esperado",
+   "criterio": "insumo 70: Entrada que o lote não gravou no universo da amostra reprova a proposta"
+  },
+  {
+   "nome": "faixa de IDs própria da camada 2",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-rotinas/teste_rotinas_ia.py",
+    "faixa-camada2"
+   ],
+   "saida_contem": "sem sobrepor",
+   "criterio": "insumo 129: a rotina com IA tem faixa própria (rotina-ia) que não sobrepõe nenhuma outra, e o portão a aceita"
+  },
+  {
+   "nome": "portão da camada 2: ID da faixa da camada 1 reprova",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-rotinas/teste_rotinas_ia.py",
+    "erro-faixa-da-camada1"
+   ],
+   "saida_contem": "REPROVA como esperado",
+   "criterio": "insumo 129: registro novo da camada 2 com número da faixa da camada 1 reprova, sem depender do horário"
+  },
+  {
+   "nome": "guarda do envio: ramificação claude/rotina-ia-* passa",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-rotinas/teste_rotinas_ia.py",
+    "guarda-push-ramificacao"
+   ],
+   "saida_contem": "pode seguir",
+   "criterio": "insumo 126: com CL_GRAVADOR=rotina-ia, o gancho pre-push deixa enviar à ramificação própria da rotina"
+  },
+  {
+   "nome": "guarda do envio: o main reprova",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-rotinas/teste_rotinas_ia.py",
+    "erro-guarda-push-main"
+   ],
+   "saida_contem": "recusado",
+   "criterio": "insumo 126: com CL_GRAVADOR=rotina-ia, o gancho pre-push recusa enviar ao main"
+  },
+  {
+   "nome": "rotina_ia enviar recusa o main",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-rotinas/teste_rotinas_ia.py",
+    "enviar-recusa-main"
+   ],
+   "saida_contem": "recusado",
+   "criterio": "insumo 126: o envio da rotina com IA só sai de uma ramificação claude/rotina-ia-*; no main, recusa sem enviar"
+  },
+  {
+   "nome": "workflows reais: nenhuma rotina com IA envia ao main",
+   "espera": "passa",
+   "comando": [
+    "scripts/conferir_workflows.py"
+   ],
+   "saida_contem": "conferir-workflows-0.1: passa",
+   "criterio": "insumos 126 e 113: só a junção envia ao main, e só com o portão passando; as rotinas com IA enviam só por rotina_ia.py enviar"
+  },
+  {
+   "nome": "workflow de rotina com IA que envia ao main reprova",
+   "espera": "reprova",
+   "comando": [
+    "scripts/conferir_workflows.py",
+    "--pasta",
+    "testes/clv02-rotinas/workflows-ruins/push-main"
+   ],
+   "saida_contem": "envia ao main",
+   "criterio": "insumo 126: o teste que reprova workflow que dá push no main a partir da rotina com IA"
+  },
+  {
+   "nome": "workflow de rotina com IA com git push solto reprova",
+   "espera": "reprova",
+   "comando": [
+    "scripts/conferir_workflows.py",
+    "--pasta",
+    "testes/clv02-rotinas/workflows-ruins/push-solto"
+   ],
+   "saida_contem": "rotina_ia.py enviar",
+   "criterio": "insumo 126: a rotina com IA envia só pela guarda (rotina_ia.py enviar), nunca por git push solto"
+  },
+  {
+   "nome": "junção que envia ao main sem o portão reprova",
+   "espera": "reprova",
+   "comando": [
+    "scripts/conferir_workflows.py",
+    "--pasta",
+    "testes/clv02-rotinas/workflows-ruins/juncao-sem-portao"
+   ],
+   "saida_contem": "sem depender do portão",
+   "criterio": "insumo 126: a junção só envia ao main num passo condicionado ao portão da camada 2"
+  },
+  {
+   "nome": "vistoria: agenda ligada e 50 dias sem commit de pessoa avisa",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-rotinas/teste_rotinas_ia.py",
+    "agenda-aviso"
+   ],
+   "saida_contem": "50 dias",
+   "criterio": "insumo 104: a vistoria conta os dias sem commit que não seja de rotina e avisa a partir do limiar, mesmo com commit recente da própria rotina"
+  },
+  {
+   "nome": "vistoria: agenda desligada só anota",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-rotinas/teste_rotinas_ia.py",
+    "agenda-desligada"
+   ],
+   "saida_contem": "nenhum schedule ativo",
+   "criterio": "insumo 104: sem agenda ligada, o olhar só anota os dias, sem aviso"
+  },
+  {
+   "nome": "cadência: a regra da calibração pelo rendimento",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-rotinas/teste_rotinas_ia.py",
+    "cadencia-regra"
+   ],
+   "saida_contem": "AM-1: 14 dia(s)",
+   "criterio": "insumo 101: rodadas com erro não medem; a taxa de novidade alonga o mínimo da ficha; o rendimento dos primeiros 7 dias é contado"
+  },
+  {
+   "nome": "cadência: a calibração gravada bate com as rodadas medidas",
+   "espera": "passa",
+   "comando": [
+    "scripts/calibrar_cadencia.py",
+    "--conferir"
+   ],
+   "saida_contem": "calibrar-cadencia-0.1: bate",
+   "criterio": "insumo 101: o valor provisório cadencia_rotinas_medida é o que o script calcula de trilhas/relatorios/rodadas.jsonl"
+  },
+  {
+   "nome": "cadência: calibração diferente das rodadas reprova",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-rotinas/teste_rotinas_ia.py",
+    "erro-cadencia-desatualizada"
+   ],
+   "saida_contem": "desatualizada",
+   "criterio": "insumo 101: com outras rodadas, a calibração gravada não bate e o --conferir reprova"
+  },
+  {
+   "nome": "vistoria da casa dentro da rotina diária",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-rotinas/teste_rotinas_ia.py",
+    "vistoria-na-rotina"
+   ],
+   "saida_contem": "vistoria da casa na rotina diária",
+   "criterio": "insumo 135: a rotina diária sem IA roda a vistoria depois do relatório e grava uma linha em trilhas/relatorios/vistorias.jsonl"
+  },
+  {
+   "nome": "lote dimensionado pelo custo medido e pelo teto da D-050",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-rotinas/teste_rotinas_ia.py",
+    "lote-dimensionado"
+   ],
+   "saida_contem": "lote de 16 Entradas, 3 lote(s)",
+   "criterio": "insumo 132: com o custo medido (avaliador até 260.510 tokens e 35 chamadas por 15 Entradas; auditor 89.320) e 20% da semana, o script dá 16 Entradas por lote e 3 lotes"
+  },
+  {
+   "nome": "lote: teto que não cabe um lote reprova",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-rotinas/teste_rotinas_ia.py",
+    "erro-teto-sem-lote"
+   ],
+   "saida_contem": "REPROVA como esperado",
+   "criterio": "insumo 132: se nem um lote cabe no teto, o dimensionamento para em vez de dar lote zero"
+  },
+  {
+   "nome": "lote: o registro guarda o lote que o script calcula",
+   "espera": "passa",
+   "comando": [
+    "scripts/rotina_ia.py",
+    "dimensionar",
+    "--conferir"
+   ],
+   "saida_contem": "dimensionar-0.1: bate",
+   "criterio": "insumo 132: o valor provisório lote_rotina_ia é o que o script calcula dos números medidos"
+  },
+  {
+   "nome": "fonte longa dividida em partes",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-rotinas/teste_rotinas_ia.py",
+    "fonte-longa"
+   ],
+   "saida_contem": "207 páginas em 3 partes",
+   "criterio": "insumos 132 e 75: a fonte de 207 páginas se divide em 3 partes de até 69 páginas pelas marcas de página"
+  },
+  {
+   "nome": "medida da rodada gravada no log",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-rotinas/teste_rotinas_ia.py",
+    "medida-da-sessao"
+   ],
+   "saida_contem": "290000 tokens dos agentes",
+   "criterio": "insumos 132, 38 e 127: a medida da rodada soma os tokens dos agentes, converte em pp e grava o log da sessão (tokens null com o motivo)"
+  },
+  {
+   "nome": "rotina com IA pronta: lote pela fila, fonte longa à parte (dados de exemplo)",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-rotinas/teste_rotinas_ia.py",
+    "rotina-exemplo"
+   ],
+   "saida_contem": "fonte longa à parte",
+   "criterio": "O3 do Sprint 2: com a chave ligada, a rotina prepara o lote na ordem da fila (faixas menores primeiro) sem rede nem IA, e a fonte longa vai a um lote só dela, por partes"
+  },
+  {
+   "nome": "rotina com IA: chave desligada não prepara lote",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-rotinas/teste_rotinas_ia.py",
+    "erro-chave-desligada"
+   ],
+   "saida_contem": "chave",
+   "criterio": "O3 e D-058: com a leitura em bruto desligada, a rotina não prepara lote nem grava nada"
+  }
+ ]
+}

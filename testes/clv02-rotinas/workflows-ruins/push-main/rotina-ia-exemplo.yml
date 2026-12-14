@@ -1,0 +1,17 @@
+# Exemplo ruim (testes do CLV02, frente rotinas): a rotina com IA envia direto ao main.
+name: rotina-ia-exemplo
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  rodada:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Avaliador
+        run: python scripts/rotina_ia.py preparar --rotulo R
+      - name: Envio
+        run: |
+          git commit -qam "lote"
+          git push origin HEAD:main

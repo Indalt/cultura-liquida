@@ -1,0 +1,13 @@
+{
+ "versao": "rotinas-ia-exemplo",
+ "rotinas": [
+  {
+   "nome": "exemplo",
+   "chave": "claude",
+   "leitura_em_bruto": {
+    "ligada": true,
+    "porque": "dado de exemplo"
+   }
+  }
+ ]
+}

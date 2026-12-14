@@ -26,6 +26,9 @@ Os olhares (um por regra; `--olhar a,b` escolhe):
 - scripts     script de `scripts/` que nada chama (rotina, hook, habilidade, teste, outro script, regra).
 - logs        dia em que o hook viu agente terminar (`_desconhecido`) e nenhum agente tem o log completo.
 - git         arquivo fora do Git, mudança sem commit, commit sem envio, ramificação remota parada.
+- agenda      workflow com `schedule:` ativo e o repositório perto dos 60 dias sem atividade que fazem o GitHub
+              desligar o agendamento em repositório público (insumo 104; registro, agenda_github): conta só os
+              commits que não são das rotinas, porque a documentação não diz se o commit do workflow conta.
 
 Graus: **arrumar** (a regra foi quebrada), **olhar** (pode ser falso alarme; alguém decide), e o silêncio
 (nada a dizer). Os limites são provisórios (D-034) e ficam na tabela LIMITES, com a versão da regra.
@@ -52,12 +55,13 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
 
-VERSAO = "manutencao-0.1"
+VERSAO = "manutencao-0.2"
 RAIZ_PADRAO = Path(__file__).resolve().parent.parent
 
 # Limites provisórios (D-034), no registro de valores (vistoria_casa; K-127, insumo 135): mudar lá muda a regra.
 LIMITES = {k: v for k, v in json.loads((RAIZ_PADRAO / "esquemas" / "valores-provisorios.json").read_text(encoding="utf-8"))
            ["valores"]["vistoria_casa"]["valor"].items() if k != "regra"}
+AGENDA = json.loads((RAIZ_PADRAO / "esquemas" / "valores-provisorios.json").read_text(encoding="utf-8"))["valores"]["agenda_github"]["valor"]
 
 ESPERADOS_RAIZ = {
     "00_Fundacao_Cultura_Liquida.md", "AGENTS.md", "CLAUDE.md", "README.md", "RETOMAR.md", "requirements.txt",
@@ -360,10 +364,38 @@ def olhar_git(raiz: Path) -> list[dict]:
     return saida
 
 
+def olhar_agenda(raiz: Path) -> list[dict]:
+    """manutencao-0.2 (insumo 104): o schedule ativo e os dias desde o último commit que não é de rotina."""
+    pasta = raiz / ".github" / "workflows"
+    ativos = sorted(p.name for p in pasta.glob("*.y*ml")
+                    if any(x.lstrip().startswith("schedule:") for x in ler(p).splitlines())) if pasta.is_dir() else []
+    ref = "origin/main" if git(raiz, "rev-parse", "--verify", "-q", "origin/main") else "HEAD"
+    ultimo = next(((d, s) for d, _, s in (x.partition(" ") for x in git(raiz, "log", ref, "--format=%cI %s", "-n", "500"))
+                   if not s.startswith(tuple(AGENDA["rotinas"]))), None)
+    if ultimo:
+        dias = (datetime.now().astimezone() - datetime.fromisoformat(ultimo[0])).days
+        desde = f"{dias} dias desde o último commit que não é de rotina ({ultimo[0][:10]}, em {ref})"
+    else:
+        dias, desde = None, f"nenhum commit que não seja de rotina em {ref}"
+    if not ativos:
+        return [achado("agenda", "nota", f"nenhum schedule ativo em .github/workflows; {desde}")]
+    onde = ", ".join(ativos)
+    if dias is None or dias >= AGENDA["desliga_dias"]:
+        return [achado("agenda", "arrumar", f"schedule ativo e {desde}: o GitHub desliga o agendamento depois de "
+                       f"{AGENDA['desliga_dias']} dias sem atividade em repositório público", onde,
+                       "um commit que não seja de rotina, e conferir na aba Actions se o workflow segue ligado")]
+    if dias >= AGENDA["aviso_dias"]:
+        return [achado("agenda", "olhar", f"schedule ativo e {desde}; o GitHub desliga com {AGENDA['desliga_dias']} "
+                       "dias sem atividade em repositório público", onde,
+                       f"um commit que não seja de rotina antes de {AGENDA['desliga_dias']} dias")]
+    return [achado("agenda", "nota", f"schedule ativo em {onde}; {desde}")]
+
+
 OLHARES = {
     "raiz": olhar_raiz, "sobras": olhar_sobras, "tamanho": olhar_tamanho, "contexto": olhar_contexto,
     "decisoes": olhar_decisoes, "quadro": olhar_quadro, "retomar": olhar_retomar, "harness": olhar_harness,
     "referencias": olhar_referencias, "scripts": olhar_scripts, "logs": olhar_logs, "git": olhar_git,
+    "agenda": olhar_agenda,
 }
 
 

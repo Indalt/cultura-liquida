@@ -1,7 +1,8 @@
 # Rotina com IA semanal pela API do Gemini (bloco 10b, camada 2; K-125; D-054, D-055, D-050, D-038).
 # Um lote de entrada/ pela fila (fila_ia.py), extrair-evidencia no gemini-4-hydrogen pelo executor
 # scripts/gemini_agente.py; a proposta vai a uma ramificação claude/rotina-ia-gemini-<data> com o token do
-# workflow, que a proteção do main barra e que não dispara a junção. Na ordem (D-055): a rotina do Claude
+# workflow, que a proteção do main barra e que não dispara a junção; o envio é pelo `rotina_ia.py enviar`, que
+# recusa outra ramificação, e o scripts/conferir_workflows.py (na suíte) reprova push ao main ou solto (insumo 126). Na ordem (D-055): a rotina do Claude
 # Code (Opus 5.5 médio; ambientes/rotinas-ia/segunda-leitura.md) faz depois a segunda leitura na mesma
 # ramificação, e o envio dela dispara o rotina-ia-juncao.yml (portão da camada 2). Com proposta à espera
 # (ramificação claude/rotina-ia-gemini-* no repositório), não se abre lote novo. O contador do executor
@@ -31,7 +32,7 @@ jobs:
     env:
       PYTHONUTF8: "1"
       TZ: America/Fortaleza
-      CL_GRAVADOR: rotina
+      CL_GRAVADOR: rotina-ia   # a faixa da camada 2 (insumo 129); a guarda de envio só deixa claude/rotina-ia-*
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -77,8 +78,9 @@ jobs:
         run: |
           git config user.name "Rotina IA Gemini"
           git config user.email "rotina-ia-gemini@users.noreply.github.com"
+          git config core.hooksPath .githooks   # o gancho pre-push recusa envio fora de claude/rotina-ia-* (insumo 126)
           git checkout -b "${{ steps.cfg.outputs.ramo }}"
-          python scripts/rotina_ia.py preparar --rotulo "$R" --lote "${{ steps.cfg.outputs.lote }}" | tee "$RUNNER_TEMP/prep.out"
+          python scripts/rotina_ia.py preparar --rotina gemini --rotulo "$R" --lote "${{ steps.cfg.outputs.lote }}" | tee "$RUNNER_TEMP/prep.out"
           if grep -q "fila vazia" "$RUNNER_TEMP/prep.out"; then echo "vazia=1" >> "$GITHUB_OUTPUT"; fi
           echo "T=$CL_FONTES_TMP/rotina-ia/$R" >> "$GITHUB_ENV"
       - name: Avaliador (extrair-evidencia) pelo executor do Gemini
@@ -160,7 +162,7 @@ jobs:
           python scripts/procurar_dado_pessoal.py --git | tail -3 | tee -a "$RUNNER_TEMP/validar.out"
           git add -A acervo entrada trilhas
           git commit -q -m "Rotina com IA (Gemini), lote $R" || { echo "nada a enviar"; exit 0; }
-          git push -q -u origin HEAD
+          python scripts/rotina_ia.py enviar   # só a ramificação claude/rotina-ia-*; quem junta ao main é o portão (insumo 126)
           echo "enviado=1" >> "$GITHUB_OUTPUT"
       - name: Resultado e avisos no Issue do relatório do dia
         if: ${{ always() }}

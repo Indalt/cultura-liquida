@@ -1,0 +1,19 @@
+# Exemplo ruim (testes do CLV02, frente rotinas): a junção envia ao main sem depender do portão.
+name: rotina-ia-juncao
+on:
+  push:
+    branches: ["claude/**"]
+permissions:
+  contents: read
+jobs:
+  juncao:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Portão da camada 2 (scripts do main)
+        id: portao
+        run: python main/scripts/portao_camada2.py --proposta proposta --base origin/main
+      - name: Junção ao main
+        env:
+          TOKEN: ${{ secrets.ROTINAS_TOKEN }}
+        run: |
+          git push origin HEAD:main
