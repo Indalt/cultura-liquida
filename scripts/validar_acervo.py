@@ -8,6 +8,8 @@ Confere, em ambientes/, entrada/ e acervo/ (pasta ausente não é erro; l. 723):
   4. Evidência → Trecho → Fonte; a Evidência aponta para uma Proposição que a lista;
   5. Proposição com ao menos uma Evidência;
   6. Termo atestado só com abonação localizada (Evidência cujo Trecho está "localizado");
+     Evidência de "leitura divergente" não abona o Termo nem a variante (regra R-ABON de
+     clv02/regras/REGRAS.md, insumo 123; como na conta de μ e λ, D-041: fica visível e fora);
      forma de OCR ou grafia truncada nunca é variante, só forma de busca;
   7. W (Compreensão local) só com a voz de quem pratica, pelo papel da Pessoa
      (PAPEIS_DE_QUEM_PRATICA) ou pelo papel dito na voz da Evidência;
@@ -257,6 +259,12 @@ def validar(raiz: Path) -> list[str]:
                 erros.append(f"{rel(id_)}: Evidência marcada por aviso, saúde ou política ({', '.join(marcadas)}) e a Proposição sem a marca")
         elif p == "TE":
             erros += [f"{rel(id_)}: {e}" for e in checar_termo(r)]
+            # item 6 (R-ABON, insumo 123): a Evidência de leitura divergente não abona (D-041)
+            abon = list(r.get("abonacoes", [])) + [ev for v in r.get("variantes", []) or [] for ev in (v.get("abonacoes") or [])]
+            div = sorted({ev for ev in abon if indice.get(ev, {}).get("estado") == "leitura divergente"})
+            if div:
+                erros.append(f"{rel(id_)}: abonação por Evidência de leitura divergente ({', '.join(div)}); "
+                             "a divergente fica visível, fora da abonação (R-ABON)")
             if r.get("estado") == "atestado":
                 loc = [ev for ev in r.get("abonacoes", [])
                        if indice.get(indice.get(ev, {}).get("trecho"), {}).get("estado") == "localizado"]

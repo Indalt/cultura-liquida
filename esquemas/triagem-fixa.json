@@ -1,8 +1,8 @@
 {
-  "versao_regra": "triagem-fixa-0.3",
-  "data": "2026-10-24",
-  "cartao": "K-124 (D-042; antes: K-105, bloco 3 do brief de execuções)",
-  "descricao": "Regras fixas do Jurídico para os casos óbvios (Fundação l. 695; brief, bloco 3), lidas por scripts/triagem_fixa.py. Regra de precaução: o script cria Faltas e nunca autoriza (D-020); o caminho de liberação aponta o guia da habilidade guia-de-liberacao. Mudar uma lista ou uma norma é versão nova da regra. Versão 0.2 (K-105, A-011): palavra inteira; '*' no fim marca radical. Versão 0.3 (K-124, D-042, insumo 32, parecer EX-0026): a regra da informação pública e acessível (ler, localizar, linkar e citar trecho curto com autor e origem não gera Falta; é regra de Vicente, não parecer de licitude); o ato da triagem ('ler', o padrão; 'copiar', cópia além da citação; 'publicar'), e cada caso só vale para os atos que lista; vale_para em cada Falta ('agora' ou 'publicar'); a cópia além da citação como caso próprio, que barra agora; a licença ausente só diante de cópia ou de publicação, e só para a publicação; o autor citado (pessoa com papel 'autor') fora do caso dado pessoal; o conhecimento tradicional só para a publicação, com a nota do art. 9º; a substância controlada reduzida às substâncias e às plantas da Lista E (Portaria 344, secundária), barrando agora só quando o registro traz também o modo de obter ou de preparar (Lei 11.343, art. 33); ayahuasca e jurema como dúvida. Sem caso, a saída diz 'sem Falta pela regra'.",
+  "versao_regra": "triagem-fixa-0.3.1",
+  "data": "2026-12-14",
+  "cartao": "K-124 (D-042; antes: K-105, bloco 3 do brief de execuções); 0.3.1: CLV02, frente regras (insumos 53, 67, 87 e 124)",
+  "descricao": "Regras fixas do Jurídico para os casos óbvios (Fundação l. 695; brief, bloco 3), lidas por scripts/triagem_fixa.py. Regra de precaução: o script cria Faltas e nunca autoriza (D-020); o caminho de liberação aponta o guia da habilidade guia-de-liberacao. Mudar uma lista ou uma norma é versão nova da regra. Versão 0.2 (K-105, A-011): palavra inteira; '*' no fim marca radical. Versão 0.3 (K-124, D-042, insumo 32, parecer EX-0026): a regra da informação pública e acessível (ler, localizar, linkar e citar trecho curto com autor e origem não gera Falta; é regra de Vicente, não parecer de licitude); o ato da triagem ('ler', o padrão; 'copiar', cópia além da citação; 'publicar'), e cada caso só vale para os atos que lista; vale_para em cada Falta ('agora' ou 'publicar'); a cópia além da citação como caso próprio, que barra agora; a licença ausente só diante de cópia ou de publicação, e só para a publicação; o autor citado (pessoa com papel 'autor') fora do caso dado pessoal; o conhecimento tradicional só para a publicação, com a nota do art. 9º; a substância controlada reduzida às substâncias e às plantas da Lista E (Portaria 344, secundária), barrando agora só quando o registro traz também o modo de obter ou de preparar (Lei 11.343, art. 33); ayahuasca e jurema como dúvida. Sem caso, a saída diz 'sem Falta pela regra'. Versão 0.3.1 (CLV02, 14/12/2026; insumos 53, 67, 87 e 124; regras R-TF, R-ALC e R-CT de clv02/regras/REGRAS.md): só acrescenta, nada sai (por isso 0.3.x); 'indigena*' (radical) e 'indio*' na lista de conhecimento tradicional, que não pegava 'indígenas' nem 'índios'; a Lista E conferida na fonte oficial e atual (RDC Anvisa 985/2025, atualização n. 96 do Anexo I da Portaria 344), com as três plantas que a cópia de 2022 não tinha; o guia de cada caso pelo ID do guia que existe (rascunhos do K-109) ou 'a preparar'; e a seção 'avisos': o aviso não é Falta, não barra nenhum ato e diz a lei e o que fazer em cada uso (educação, pesquisa, campo de ação, publicação), para o conhecimento tradicional (sempre que o caso aparece) e para o modo de preparar bebida alcoólica (a pergunta que faltava). As listas foram medidas no acervo do piloto (scripts/medir_triagem_fixa.py; clv02/regras/medida-triagem-fixa.json) e as normas conferidas em clv02/regras/conferencia-normas-2026-12-14.json.",
   "atos": {
     "ler": "ler, localizar, linkar e citar trecho curto com autor e origem (o padrão da coleta)",
     "copiar": "guardar cópia além da citação curta (página inteira, documento, imagem, áudio)",
@@ -76,7 +76,7 @@
         "F-0004 (a captura de página inteira, relida no K-124)",
         "D-042, item 2"
       ],
-      "guia": "guia-de-liberacao: licença de uso de texto, imagem e áudio de terceiros (Lei 9.610)",
+      "guia": "G-licenca-lei-9610 (rascunho em trilhas/2026-10-29_K-109/guias/)",
       "valores_sem_licenca": [
         "",
         "não conferido",
@@ -99,7 +99,7 @@
         "C5.4 (autor desconhecido, art. 45, II)",
         "D-042, item 2: a licença ausente só vale diante de cópia ou de publicação, e barra só a publicação"
       ],
-      "guia": "guia-de-liberacao: licença de uso de texto, imagem e áudio de terceiros (Lei 9.610)",
+      "guia": "G-licenca-lei-9610 (rascunho em trilhas/2026-10-29_K-109/guias/)",
       "valores_sem_licenca": [
         "",
         "não conferido",
@@ -128,7 +128,7 @@
         "CF art. 5º, X, e Código Civil art. 20 (normas_conferidas.imagem_e_voz)",
         "D-042, item 1: o nome do autor citado não é dado pessoal a barrar"
       ],
-      "guia": "guia-de-liberacao: termo de consentimento e atendimento ao titular (LGPD)",
+      "guia": "G-lgpd-consentimento (rascunho em trilhas/2026-10-29_K-109/guias/)",
       "consentimento_ausente": [
         "",
         "não se aplica",
@@ -152,7 +152,7 @@
       "apoio": [
         "C5.8 (LGPD art. 11)"
       ],
-      "guia": "guia-de-liberacao: termo de consentimento e atendimento ao titular (LGPD)",
+      "guia": "G-lgpd-consentimento (rascunho em trilhas/2026-10-29_K-109/guias/)",
       "vale_para": "agora"
     },
     "conhecimento_tradicional": {
@@ -172,9 +172,10 @@
         "C5.12 (art. 12, I, cadastro)",
         "C5.4 (Lei 9.610 art. 45, II)"
       ],
-      "guia": "guia-de-liberacao: cadastro no SisGen e consentimento prévio informado (Lei 13.123)",
+      "guia": "G-sisgen-lei-13123 (rascunho em trilhas/2026-10-29_K-109/guias/); liberação pela regra geral R-CT de clv02/regras/REGRAS.md",
       "palavras": [
-        "indigena",
+        "indigena*",
+        "indio*",
         "quilombola",
         "comunidade tradicional",
         "povo tradicional",
@@ -193,7 +194,7 @@
         "propriedade medicinal"
       ],
       "vale_para": "publicar",
-      "nota": "Art. 9º da Lei 13.123 (oficial): 'O acesso ao conhecimento tradicional associado de origem identificável está condicionado à obtenção do consentimento prévio informado.' Com origem identificável, o detalhe não se aprofunda e espera numa pasta local, fora da pasta versionada, até o K-010 (D-042; D-043, padrão da F-0003). Se o trabalho do projeto é 'acesso' é interpretação não conferida."
+      "nota": "Art. 9º da Lei 13.123 (oficial): 'O acesso ao conhecimento tradicional associado de origem identificável está condicionado à obtenção do consentimento prévio informado.' Com origem identificável, o detalhe não se aprofunda e espera numa pasta local, fora da pasta versionada, até o K-010 (D-042; D-043, padrão da F-0003). Se o trabalho do projeto é 'acesso' é interpretação não conferida. Regra geral para todas as CLB (R-CT, clv02/regras/REGRAS.md; proposta de Vicente no insumo 87 e D-047): a Falta é precaução por palavra; o juridico a libera, com a regra como comprovante, quando nenhuma fonte atribui hoje o saber a povo indígena, comunidade tradicional ou agricultor tradicional nomeado como detentor (atribuição genérica ou só histórica de origem não o nomeia); o aviso da lei e do caminho em cada uso fica sempre. Com detentor nomeado, a Falta fica e o detalhe vai à pasta local (D-043, 3; D-047, 4)."
     },
     "substancia_controlada": {
       "subtipo": "substancia_controlada",
@@ -210,9 +211,9 @@
       "apoio": [
         "C5.13 (Lei 11.343 art. 1º, parágrafo único: drogas são as listadas)",
         "Lei 11.343 art. 33, §2º ('Induzir, instigar ou auxiliar alguém ao uso indevido de droga', oficial; ADI 4274 só por resumo de busca, secundária)",
-        "Portaria SVS/MS 344/1998, Lista E (6 plantas) e Lista F2 (DMT, psilocibina, psilocina, mescalina, LSD): secundária, cópia de 2022 em https://www.saude.pr.gov.br/sites/default/arquivos_restritos/files/documento/2022-07/portaria_ms_ndeg344-1998_-_aprova_o_regulamento_tecnico_sobre_substancias_e_medicamentos_sujeitos_a_controle_especial.pdf; a lista oficial e atual (RDC da Anvisa) não foi conferida"
+        "Portaria SVS/MS 344/1998, Anexo I na atualização n. 96 (RDC Anvisa 985, de 29/07/2025): Lista E com 9 plantas (Cannabis sativa L.; Claviceps paspali Stevens & Hall.; Datura suaveolens Willd.; Erythroxylum coca Lam.; Lophophora williamsii Coult.; Mitragyna speciosa; Papaver somniferum L.; Prestonia amazonica J. F. Macbr.; Salvia divinorum) e, na Lista F2, DMT, psilocibina, psilocina, mescalina e lisérgida (LSD); oficial, lida em 14/12/2026 em https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/controlados/copy4_of_ResoluodaDiretoriaColegiadaRDCn985de29072025.pdf/@@display-file/file (clv02/regras/conferencia-normas-2026-12-14.json); antes, cópia secundária de 2022"
       ],
-      "guia": "guia-de-liberacao: a preparar para substância controlada (fora dos quatro guias da l. 695)",
+      "guia": "a preparar: guia de substância controlada (fora dos quatro guias da l. 695)",
       "palavras": [
         "dmt",
         "dimetiltriptamina",
@@ -233,7 +234,10 @@
         "peiote",
         "peyote",
         "prestonia amazonica",
-        "haemadictyon amazonicum"
+        "haemadictyon amazonicum",
+        "mitragyna speciosa",
+        "papaver somniferum",
+        "salvia divinorum"
       ],
       "palavras_modo": [
         "prepar*",
@@ -267,7 +271,7 @@
         "Lei 11.343 art. 33 (o modo de obter ou de preparar barra agora)",
         "Resolução CONAD 1/2010: não conferida, fora do alcance do K-124"
       ],
-      "guia": "guia-de-liberacao: a preparar para substância controlada (fora dos quatro guias da l. 695)",
+      "guia": "a preparar: guia de substância controlada (fora dos quatro guias da l. 695)",
       "palavras": [
         "ayahuasca",
         "jurema"
@@ -302,7 +306,7 @@
         "C5.18 (LGPD art. 14, §1º)",
         "C5.17 (ECA art. 100, parágrafo único, V, apoio)"
       ],
-      "guia": "guia-de-liberacao: termo de consentimento e atendimento ao titular (LGPD), com o responsável legal",
+      "guia": "G-lgpd-consentimento (rascunho em trilhas/2026-10-29_K-109/guias/), com o responsável legal",
       "palavras": [
         "crianca",
         "menino",
@@ -311,6 +315,96 @@
         "menor de idade"
       ],
       "vale_para": "agora"
+    }
+  },
+  "avisos": {
+    "descricao": "Aviso não é Falta: não barra nenhum ato, não pede liberação e não diz 'pode'. Diz a lei e o que fazer em cada uso que a ferramenta propõe (educação, pesquisa, campo de ação, publicação), como pede o princípio 12 e a proposta de Vicente no insumo 87. Lido por scripts/triagem_fixa.py (regras R-CT e R-ALC de clv02/regras/REGRAS.md). Norma sem trecho, sem URL ou 'não conferido' não sai: o script recusa.",
+    "conhecimento_tradicional": {
+      "palavras_do_caso": "conhecimento_tradicional",
+      "o_que_avisa": "o trecho fala de saber que pode ser de povo indígena, comunidade tradicional ou agricultor tradicional",
+      "normas": [
+        {
+          "referencia": "Lei 13.123/2015, art. 2º, II",
+          "trecho": "II - conhecimento tradicional associado - informação ou prática de população indígena, comunidade tradicional ou agricultor tradicional sobre as propriedades ou usos diretos ou indiretos associada ao patrimônio genético;",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13123.htm",
+          "nivel": "oficial",
+          "conferencia": "clv02/regras/conferencia-normas-2026-12-14.json"
+        },
+        {
+          "referencia": "Lei 13.123/2015, art. 9º, caput e § 2º",
+          "trecho": "Art. 9º O acesso ao conhecimento tradicional associado de origem identificável está condicionado à obtenção do consentimento prévio informado. (...) § 2º O acesso a conhecimento tradicional associado de origem não identificável independe de consentimento prévio informado.",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13123.htm",
+          "nivel": "oficial",
+          "conferencia": "clv02/regras/conferencia-normas-2026-12-14.json"
+        },
+        {
+          "referencia": "Lei 13.123/2015, art. 10, caput e II",
+          "trecho": "Às populações indígenas, às comunidades tradicionais e aos agricultores tradicionais que criam, desenvolvem, detêm ou conservam conhecimento tradicional associado são garantidos os direitos de: (...) II - ter indicada a origem do acesso ao conhecimento tradicional associado em todas as publicações, utilizações, explorações e divulgações;",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13123.htm",
+          "nivel": "oficial",
+          "conferencia": "clv02/regras/conferencia-normas-2026-12-14.json"
+        }
+      ],
+      "usos": {
+        "educacao": "dizer de onde vem o saber, com a fonte, e não apresentá-lo como sem dono quando a fonte nomeia povo ou comunidade (art. 10, II)",
+        "pesquisa": "ler, citar e descrever a partir de fonte pública não é pesquisar o patrimônio genético; se o trabalho passar a isso, o cadastro vem antes de divulgar (art. 12, § 2º)",
+        "campo_de_acao": "com povo, comunidade ou agricultor tradicional nomeado como detentor, o consentimento prévio informado vem antes (art. 9º); sem detentor nomeado, indicar a origem (art. 9º, § 2º; art. 10, II)",
+        "publicar": "indicar a origem em toda publicação (art. 10, II); o detalhe com detentor nomeado fica na pasta local até a decisão de publicar (D-043, 3)"
+      }
+    },
+    "bebida_alcoolica": {
+      "palavras": [
+        "alcoolic*",
+        "fermentad*",
+        "fermentacao",
+        "aguardente",
+        "cachaca",
+        "vinho",
+        "licor*",
+        "destilad*",
+        "teor alcoolico",
+        "graduacao alcoolica"
+      ],
+      "palavras_modo": [
+        "prepar*",
+        "receita",
+        "extracao",
+        "extrair",
+        "extraid*",
+        "cultivo",
+        "cultivar",
+        "plantio",
+        "colheita",
+        "como obter",
+        "obtencao",
+        "dosagem",
+        "dose*"
+      ],
+      "exige_modo": true,
+      "o_que_avisa": "o trecho traz o modo de preparar uma bebida que pode ser alcoólica",
+      "nao_e_falta": "bebida alcoólica não está entre o que gera Falta (D-042, item 1); o modo de preparar só barra agora na substância controlada (D-042, item 2; Lei 11.343, art. 33)",
+      "normas": [
+        {
+          "referencia": "Decreto 12.709/2025, art. 11, II (regulamenta a Lei 8.918/1994; revogou o Decreto 6.871/2009)",
+          "trecho": "bebida alcoólica - aquela com graduação alcoólica maior ou igual a 0,5% (cinco décimos por cento) (...) e menor ou igual a 54% (cinquenta e quatro por cento) em volume",
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12709.htm",
+          "nivel": "oficial",
+          "conferencia": "clv02/regras/conferencia-normas-2026-12-14.json"
+        },
+        {
+          "referencia": "Lei 8.069/1990 (ECA), art. 81, II",
+          "trecho": "É proibida a venda à criança ou ao adolescente de: (...) II - bebidas alcoólicas;",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/L8069compilado.htm",
+          "nivel": "oficial",
+          "conferencia": "clv02/regras/conferencia-normas-2026-12-14.json"
+        }
+      ],
+      "usos": {
+        "educacao": "a aula descreve o modo de fazer; não serve, não vende nem dá a provar a criança ou adolescente (ECA, art. 81, II)",
+        "pesquisa": "descrever e citar o modo de fazer a partir da fonte é leitura; dizer a graduação só quando a fonte a diz",
+        "campo_de_acao": "fazer para vender pede o registro previsto na Lei 8.918/1994 e no Decreto 12.709/2025 (o artigo do registro não foi conferido); o kit não ensina a vender",
+        "publicar": "dizer que a bebida é alcoólica quando a fonte o diz; nada dirigido a menor de idade"
+      }
     }
   }
 }

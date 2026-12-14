@@ -1,0 +1,185 @@
+{
+  "data": "2026-12-14",
+  "quem": "frente regras do CLV02 (Claude Opus 5.5)",
+  "metodo": "Página oficial aberta pela ferramenta WebFetch (o curl direto a planalto.gov.br e a gov.br foi recusado pela rede da sessão). A ferramenta devolve o texto pela leitura de um modelo; por isso cada fragmento devolvido se compara, por script, com o trecho que a regra guarda (scripts/conferir_normas_triagem.py). Robô identificado; nenhuma barreira contornada.",
+  "regra": "triagem-fixa-0.3.1",
+  "itens": [
+    {
+      "referencia": "Lei 11.343/2006, art. 33, caput",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm",
+      "resultado": "bate",
+      "fragmentos": [
+        "Importar, exportar, remeter, preparar, produzir, fabricar, adquirir, vender, expor à venda, oferecer, ter em depósito,",
+        "transportar, trazer consigo, guardar, prescrever, ministrar, entregar a consumo ou fornecer drogas,",
+        "ainda que gratuitamente, sem autorização ou em desacordo com determinação legal ou regulamentar:"
+      ],
+      "revogacao": "o caput sem marca de revogação (só o § 4º do art. 33 aparece riscado)"
+    },
+    {
+      "referencia": "Lei 11.343/2006, art. 2º, caput",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm",
+      "resultado": "bate",
+      "fragmentos": [
+        "Ficam proibidas, em todo o território nacional, as drogas, bem como o plantio, a cultura, a colheita e a exploração",
+        "de vegetais e substratos dos quais possam ser extraídas ou produzidas drogas,",
+        "ressalvada a hipótese de autorização legal ou regulamentar, bem como o que estabelece a Convenção de Viena,",
+        "das Nações Unidas, sobre Substâncias Psicotrópicas, de 1971, a respeito de plantas",
+        "de uso estritamente ritualístico-religioso."
+      ],
+      "revogacao": "sem marca de revogação"
+    },
+    {
+      "referencia": "Lei 11.343/2006, art. 1º, parágrafo único",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm",
+      "resultado": "lido (apoio, fora dos casos)",
+      "fragmentos": [
+        "Para fins desta Lei, consideram-se como drogas as substâncias ou os produtos capazes de causar dependência,",
+        "assim especificados em lei ou relacionados em listas atualizadas periodicamente pelo Poder Executivo da União."
+      ],
+      "revogacao": "sem marca de revogação"
+    },
+    {
+      "referencia": "Lei 9.610/1998, art. 29, caput e inciso I",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm",
+      "resultado": "bate",
+      "fragmentos": [
+        "Depende de autorização prévia e expressa do autor a utilização da obra, por quaisquer modalidades, tais como:",
+        "I - a reprodução parcial ou integral;"
+      ],
+      "revogacao": "sem marca de revogação"
+    },
+    {
+      "referencia": "Lei 9.610/1998, art. 29, caput",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm",
+      "resultado": "bate",
+      "fragmentos": [
+        "Depende de autorização prévia e expressa do autor a utilização da obra, por quaisquer modalidades, tais como:"
+      ],
+      "revogacao": "sem marca de revogação"
+    },
+    {
+      "referencia": "Lei 13.709/2018 (LGPD), art. 5º, I",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "resultado": "bate",
+      "fragmentos": [
+        "I - dado pessoal: informação relacionada a pessoa natural identificada ou identificável;"
+      ],
+      "revogacao": "sem marca de revogação"
+    },
+    {
+      "referencia": "Lei 13.709/2018 (LGPD), art. 5º, II",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "resultado": "bate",
+      "fragmentos": [
+        "II - dado pessoal sensível: dado pessoal sobre origem racial ou étnica, convicção religiosa, opinião política,",
+        "filiação a sindicato ou a organização de caráter religioso, filosófico ou político,",
+        "dado referente à saúde ou à vida sexual, dado genético ou biométrico, quando vinculado a uma pessoa natural;"
+      ],
+      "revogacao": "sem marca de revogação"
+    },
+    {
+      "referencia": "Lei 13.123/2015, art. 12, §2º",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13123.htm",
+      "resultado": "conferido antes",
+      "conferencia_anterior": "trilhas/2026-10-24_K-124/parecer-juridico.md#item-2",
+      "fragmentos": [],
+      "nota": "não relido em 14/12/2026 (teto de chamadas à web da frente); fica a conferência do K-124"
+    },
+    {
+      "referencia": "Lei 13.123/2015, art. 2º, II",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13123.htm",
+      "resultado": "bate",
+      "fragmentos": [
+        "II - conhecimento tradicional associado - informação ou prática de população indígena, comunidade tradicional",
+        "ou agricultor tradicional sobre as propriedades ou usos diretos ou indiretos associada ao patrimônio genético;"
+      ],
+      "revogacao": "sem marca de revogação"
+    },
+    {
+      "referencia": "Lei 13.123/2015, art. 2º, III",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13123.htm",
+      "resultado": "lido (apoio da regra R-CT)",
+      "fragmentos": [
+        "III - conhecimento tradicional associado de origem não identificável - conhecimento tradicional associado em que não há",
+        "a possibilidade de vincular a sua origem a, pelo menos, uma população indígena, comunidade tradicional",
+        "ou agricultor tradicional;"
+      ],
+      "revogacao": "sem marca de revogação"
+    },
+    {
+      "referencia": "Lei 13.123/2015, art. 9º, caput e § 2º",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13123.htm",
+      "resultado": "bate",
+      "fragmentos": [
+        "Art. 9º O acesso ao conhecimento tradicional associado de origem identificável está condicionado",
+        "à obtenção do consentimento prévio informado.",
+        "§ 2º O acesso a conhecimento tradicional associado de origem não identificável independe de consentimento prévio informado."
+      ],
+      "revogacao": "sem marca de revogação"
+    },
+    {
+      "referencia": "Lei 13.123/2015, art. 10, caput e II",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13123.htm",
+      "resultado": "bate",
+      "fragmentos": [
+        "Às populações indígenas, às comunidades tradicionais e aos agricultores tradicionais que criam, desenvolvem, detêm ou",
+        "conservam conhecimento tradicional associado são garantidos os direitos de:",
+        "II - ter indicada a origem do acesso ao conhecimento tradicional associado em todas as publicações,",
+        "utilizações, explorações e divulgações;"
+      ],
+      "revogacao": "sem marca de revogação"
+    },
+    {
+      "referencia": "Lei 8.069/1990 (ECA), art. 17",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l8069.htm",
+      "resultado": "conferido antes",
+      "conferencia_anterior": "trilhas/2026-10-22_K-105/conferencia-C5.json#C5.16",
+      "fragmentos": [],
+      "nota": "a página do ECA vem truncada na leitura de 14/12/2026 antes do art. 81 na versão não compilada; o art. 17 fica com a conferência do K-105"
+    },
+    {
+      "referencia": "Lei 8.069/1990 (ECA), art. 81, II",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/L8069compilado.htm",
+      "resultado": "bate",
+      "fragmentos": [
+        "É proibida a venda à criança ou ao adolescente de:",
+        "II - bebidas destiladas;"
+      ],
+      "revogacao": "sem marca de revogação"
+    },
+    {
+      "referencia": "Decreto 12.709/2025, art. 11, II (regulamenta a Lei 8.918/1994; revogou o Decreto 6.871/2009)",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12709.htm",
+      "resultado": "bate",
+      "fragmentos": [
+        "bebida alcoólica - aquela com graduação alcoólica maior ou igual a 0,5% (cinco décimos por cento)",
+        "e menor ou igual a 54% (cinquenta e quatro por cento) em volume"
+      ],
+      "revogacao": "o Decreto 6.871/2009, que regulamentava a Lei 8.918/1994, aparece na página oficial como 'Revogado pelo Decreto nº 12.709, de 2025'; por isso a regra cita o 12.709",
+      "nota": "os dois fragmentos vieram separados; o trecho guardado marca '(...)' entre eles"
+    },
+    {
+      "referencia": "Portaria SVS/MS 344/1998, Anexo I (RDC Anvisa 985/2025, atualização n. 96)",
+      "url": "https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/controlados/copy4_of_ResoluodaDiretoriaColegiadaRDCn985de29072025.pdf/@@display-file/file",
+      "resultado": "lido (lista de palavras do caso substancia_controlada)",
+      "fragmentos": [
+        "Cannabis sativa L.",
+        "Claviceps paspali Stevens & Hall.",
+        "Datura suaveolens Willd.",
+        "Erythroxylum coca Lam.",
+        "Lophophora williamsii Coult.",
+        "Mitragyna speciosa",
+        "Papaver somniferum L.",
+        "Prestonia amazonica J. F. Macbr.",
+        "Salvia divinorum"
+      ],
+      "nota": "Lista E literal; na Lista F2, 'DMT ou 3-[2-(DIMETILAMINO)ETIL] INDOL ; N,N-DIMETILTRIPTAMINA' (item 112), 'PSILOCIBINA' (170), 'PSILOCINA ou PSILOTSINA' (171), 'MESCALINA' (152), '(+) - LISÉRGIDA ou LSD; LSD-25' (1). A RDC 'Dispõe sobre a atualização do Anexo I (...) da Portaria SVS/MS nº 344, de 12 de maio de 1998', publicada no DOU de 31/07/2025. Atualização posterior a esta, se houver, não foi procurada."
+    }
+  ],
+  "fora_do_alcance": [
+    "Lei 8.069/1990 (ECA), art. 243 (a leitura parou antes do artigo)",
+    "o artigo do Decreto 12.709/2025 que exige o registro do estabelecimento (não procurado)",
+    "Resolução CONAD 1/2010 e as ADI 4815 e 4274 (como no K-124)",
+    "CF, art. 5º, X, e Código Civil, art. 20 (normas_conferidas da regra; ficam com a conferência do K-124)"
+  ]
+}

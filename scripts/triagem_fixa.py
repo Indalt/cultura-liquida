@@ -17,6 +17,11 @@ as regras de esquemas/triagem-fixa.json (versão da regra no próprio arquivo), 
   - criança ou adolescente (protecao.crianca_ou_adolescente = true; palavras da regra; barra agora).
 Ler, localizar, linkar e citar trecho curto de informação pública e acessível não gera Falta (regra
 de Vicente, D-042, não parecer de licitude): sem caso, a saída diz "sem Falta pela regra".
+Avisos (regras R-CT e R-ALC de clv02/regras/REGRAS.md; bloco "avisos" da regra): o aviso não é Falta,
+não barra nenhum ato e não diz "pode"; diz a lei e o que fazer em cada uso que a ferramenta propõe
+(educação, pesquisa, campo de ação, publicação). O aviso de conhecimento tradicional sai sempre que o
+caso de conhecimento tradicional sai; o de bebida alcoólica, quando o registro fala de bebida alcoólica
+e traz o modo de preparar. Aviso com norma sem trecho, sem URL ou "não conferido" não sai: o script recusa.
 Cada caso vira uma Falta jurídica válida no falta.schema.json, com a norma citada (referência,
 trecho literal, URL e nível), o vale_para e o caminho de liberação (o guia da habilidade
 guia-de-liberacao, estado "não iniciado"). Cria Faltas e nunca autoriza. Norma sem trecho, sem URL
@@ -117,6 +122,28 @@ def casos_do_registro(r: dict, regras: dict, ato: str = "ler") -> list[tuple[str
     return achou
 
 
+def avisos_do_registro(r: dict, regras: dict, casos_achados: list[str]) -> list[tuple[str, str]]:
+    """Lista (aviso, por que) para um registro; o aviso não é Falta e não barra ato nenhum."""
+    av = {k: v for k, v in (regras.get("avisos") or {}).items() if isinstance(v, dict)}
+    corpo = [t for cam, t in textos(r) if not cam.startswith("/origem_registro")]
+    texto = sem_acento(" ".join(corpo))
+    achou = []
+    for nome, v in av.items():
+        if v.get("palavras_do_caso"):
+            if v["palavras_do_caso"] in casos_achados:
+                achou.append((nome, f"acompanha o caso {v['palavras_do_caso']}"))
+            continue
+        palavras = palavras_achadas(v.get("palavras", []), texto)
+        if not palavras:
+            continue
+        modo = palavras_achadas(v.get("palavras_modo", []), texto)
+        if v.get("exige_modo") and not modo:
+            continue
+        achou.append((nome, f"palavras da regra: {', '.join(palavras)}"
+                      + (f"; modo de preparar: {', '.join(modo)}" if modo else "")))
+    return achou
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("registros", nargs="+", type=Path)
@@ -136,14 +163,29 @@ def main() -> int:
         for k, v in ruins.items():
             print(f"RECUSADO: o caso {k} tem norma incompleta ({', '.join(v)}); Falta jurídica sem norma não sai")
         return 1
+    ruins_av = {k: [f"norma {i + 1}: {', '.join(e)}" for i, n in enumerate(v.get("normas") or [{}]) if (e := norma_ok(n))]
+                for k, v in (regras.get("avisos") or {}).items() if isinstance(v, dict)}
+    ruins_av = {k: v for k, v in ruins_av.items() if v}
+    if ruins_av:
+        for k, v in ruins_av.items():
+            print(f"RECUSADO: o aviso {k} tem norma incompleta ({'; '.join(v)}); aviso sem a lei com trecho não sai")
+        return 1
     indice, _, _ = carregar_acervo(raiz)
     ids = set(indice)
     esq = carregar_esquema("falta")
-    faltas, invalidas = [], 0
+    faltas, invalidas, n_avisos = [], 0, 0
     for arq in a.registros:
         r = carregar_json(arq if arq.is_absolute() else RAIZ / arq)
         onde = id_do_registro(r) or str(arq)
-        for caso, motivo, vale in casos_do_registro(r, regras, a.ato):
+        achados = casos_do_registro(r, regras, a.ato)
+        for nome, motivo in avisos_do_registro(r, regras, [c[0] for c in achados]):
+            v = regras["avisos"][nome]
+            n_avisos += 1
+            lei = [f'{n["referencia"]} — "{n["trecho"]}"' for n in v["normas"]]
+            print(f"{onde}: AVISO {nome} (não é Falta; não barra nenhum ato): {v['o_que_avisa']} ({motivo}). "
+                  f"Lei: {'; '.join(lei)}. "
+                  f"Em cada uso: {'; '.join(f'{u}: {t}' for u, t in v.get('usos', {}).items())}.")
+        for caso, motivo, vale in achados:
             c = regras["casos"][caso]
             fid = proximo_id("F", ids)
             ids.add(fid)
@@ -172,7 +214,7 @@ def main() -> int:
     if not faltas:
         print(f"sem Falta pela regra {versao} (ato: {a.ato}; D-042)")
     print(f"{versao}: {len(a.registros)} registro(s), {len(faltas)} Falta(s) jurídica(s)"
-          f"{'' if not invalidas else f', {invalidas} inválida(s)'}")
+          f"{'' if not invalidas else f', {invalidas} inválida(s)'}, {n_avisos} aviso(s)")
     if invalidas:
         return 1
     if a.portao:

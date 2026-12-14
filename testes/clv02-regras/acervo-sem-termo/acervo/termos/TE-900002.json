@@ -1,0 +1,17 @@
+{
+ "id": "TE-900002",
+ "designacoes": [
+  {
+   "forma": "cajuína"
+  }
+ ],
+ "formas_de_busca": [
+  "cajuina"
+ ],
+ "relacoes": [
+  {
+   "tipo": "relacionado",
+   "termo": "TE-900001"
+  }
+ ]
+}

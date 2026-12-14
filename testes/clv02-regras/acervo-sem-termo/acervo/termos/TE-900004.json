@@ -1,0 +1,14 @@
+{
+ "id": "TE-900004",
+ "designacoes": [
+  {
+   "forma": "mocororó"
+  }
+ ],
+ "relacoes": [
+  {
+   "tipo": "relacionado",
+   "termo": "TE-900002"
+  }
+ ]
+}
