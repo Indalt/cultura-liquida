@@ -27,10 +27,12 @@ Subcomandos:
   enviar                            envia a ramificação da rotina com IA ao GitHub, só se ela for
                                     `claude/rotina-ia-*`; no main ou noutra ramificação, recusa (insumo 126;
                                     a junção ao main é do portão da camada 2).
-  filtrar --rotulo R                tira da saída do avaliador a Entrada com pessoa citada por rótulo
-                                    (`voz.rotulo_pessoa`): a tabela código → nome fica fora do Git e fora
-                                    da nuvem (D-021; K-110), e só a conversa de trabalho a grava. A Entrada
-                                    fica em "bruto", dita no relatório; volta numa conversa de trabalho.
+  filtrar --rotulo R                separa a Entrada com Evidência de outra CLB (fica para a conversa; D-039).
+                                    A Entrada com pessoa citada por rótulo (`voz.rotulo_pessoa`) segue para a
+                                    gravação com `gravar_extracao.py --sem-tabela`: código provisório por
+                                    Entrada, nenhum nome; a tabela código → nome segue fora do Git e fora da
+                                    nuvem (D-021; K-110) e `ligar_pessoas.py` faz a ligação na máquina local
+                                    (insumo 128, regra R-PES-PROVISORIO; rotina-ia-0.5).
   amostra --rotulo R                lista o que o lote gravou e sorteia a amostra da segunda leitura só
                                     entre isso (`sortear_amostra.py --lote R --universo`, regra amostra-0.3,
                                     semente gravada; insumo 70) e escreve o pedido ao auditor. Sem mudanças
@@ -70,7 +72,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comum import RAIZ, carregar_valores  # noqa: E402
 
-VERSAO = "rotina-ia-0.4"
+VERSAO = "rotina-ia-0.5"
 VERSAO_DIMENSIONAR = "dimensionar-0.1"
 PY = sys.executable
 S = Path(__file__).resolve().parent
@@ -141,7 +143,7 @@ Domínios (escala `escala_valencias` de `esquemas/valores-provisorios.json`, val
 o motivo vai ao log. Entrada sem texto lido: os três em 0, estado "quarentena", `criterio_em_falta` com os três.
 A Evidência de outra CLB (outro termo; D-039) leva `"clb": "outra: <termo>"` e fica para o cartão de lista.
 
-Validação (tem de passar): `{py} scripts/gravar_extracao.py {trab}/saida-avaliador.json --execucao EX-0000 --simular --manifestos {tmp} --privado {trab}/privado`.
+Validação (tem de passar): `{py} scripts/gravar_extracao.py {trab}/saida-avaliador.json --execucao EX-0000 --simular --manifestos {tmp} --sem-tabela`.
 Termine com o resultado da validação e o bloco LOG (agente avaliador, habilidade extrair-evidencia, decisões por Entrada, alcance).
 """
 
@@ -474,29 +476,33 @@ def filtrar(a) -> int:
     t = trabalho(a.rotulo)
     arq = t / "saida-avaliador.json"
     s = json.loads(arq.read_text(encoding="utf-8"))
-    fica, sai, outra = [], [], []
+    fica, outra = [], []
     for en in s.get("entradas", []):
         evs = en.get("evidencias", [])
-        if any((ev.get("voz") or {}).get("rotulo_pessoa") for ev in evs):
-            sai.append(en["entrada"])
+        # Pessoa citada por rótulo (insumo 128, regra R-PES-PROVISORIO em clv02/regras/REGRAS.md): a Entrada segue
+        # para a gravação com `--sem-tabela` (código provisório por Entrada, sem nome); a ligação à tabela local
+        # fica para `ligar_pessoas.py`, na máquina de Vicente. Não fica mais em bruto à espera da conversa.
         # Evidência de outra CLB (D-039): não entra na CLB do lote; a Entrada fica para a conversa, que grava com
         # `--clb` na CLB candidata e manda o detalhe de povo nomeado à pasta local (D-043, 3; rodada de 13/11)
-        elif any(str(ev.get("clb", "")).startswith("outra") for ev in evs):
+        if any(str(ev.get("clb", "")).startswith("outra") for ev in evs):
             outra.append(en["entrada"])
         else:
             fica.append(en)
+    com_pessoa = [en["entrada"] for en in fica
+                  if any((ev.get("voz") or {}).get("rotulo_pessoa") for ev in en.get("evidencias", []))]
     s["entradas"] = fica
     (t / "saida-filtrada.json").write_text(json.dumps(s, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (trilha(a.rotulo) / "fora-pessoa-citada.json").write_text(json.dumps(
-        {"versao_regra": VERSAO, "motivo": "pessoa citada por rótulo: a tabela código → nome só se grava na "
-         "conversa de trabalho (fora do Git e fora da nuvem)", "entradas": sai,
+        {"versao_regra": VERSAO, "motivo": "pessoa citada por rótulo: grava com código provisório (--sem-tabela, "
+         "R-PES-PROVISORIO); a ligação à tabela código → nome fica para ligar_pessoas.py, fora do Git e fora da nuvem",
+         "entradas": [], "com_pessoa_provisoria": com_pessoa,
          "outra_clb": outra, "motivo_outra_clb": "Evidência de outra CLB (D-039): a conversa grava com --clb e manda o "
          "detalhe de povo nomeado à pasta local (D-043, 3)"}, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8")
-    print(f"{VERSAO}: {len(fica)} Entrada(s) seguem para a gravação; {len(sai) + len(outra)} ficam para a conversa "
-          f"({', '.join(sai + outra) or '-'})")
+    print(f"{VERSAO}: {len(fica)} Entrada(s) seguem para a gravação ({len(com_pessoa)} com pessoa citada, código "
+          f"provisório); {len(outra)} ficam para a conversa ({', '.join(outra) or '-'})")
     print(f"gravar: {Path(PY).as_posix()} scripts/gravar_extracao.py {(t / 'saida-filtrada.json').as_posix()} --execucao <EX do avaliador> "
-          f"--manifestos {tmp().as_posix()} --privado {(t / 'privado').as_posix()}")
+          f"--manifestos {tmp().as_posix()} --sem-tabela")
     return 0
 
 

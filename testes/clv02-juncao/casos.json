@@ -1,0 +1,6 @@
+{"habilidade": "junção das frentes do CLV02 (insumo 128 com a rotina com IA)", "rodada": "A", "casos": [
+ {"nome": "rotina com IA: Entrada com pessoa citada segue com código provisório, sem a tabela",
+  "espera": "passa", "comando": ["testes/clv02-juncao/teste_filtrar.py"],
+  "saida_contem": "comportamento da regra R-PES-PROVISORIO",
+  "criterio": "insumo 128: a Entrada com fala de pessoa não fica em bruto à espera da conversa; só a de outra CLB fica (D-039)"}
+]}

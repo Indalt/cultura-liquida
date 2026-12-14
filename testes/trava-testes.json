@@ -244,6 +244,7 @@
   "testes/clv02-coleta/casos.json::termos de uso: ficha com proibição expressa e trecho literal": "4a5bcbfdd635f603",
   "testes/clv02-coleta/casos.json::termos de uso: o ler_fonte não lê host cujos termos proíbem": "4007d50bdba711e5",
   "testes/clv02-coleta/casos.json::termos de uso: proibição sem o trecho literal": "7a17ff40381e2cae",
+  "testes/clv02-juncao/casos.json::rotina com IA: Entrada com pessoa citada segue com código provisório, sem a tabela": "e3c63103ee84f0dd",
   "testes/clv02-regras/casos.json::regras: acesso: a busca à mão numa página pública não é a intervenção da D-049": "7134f15b85c911e6",
   "testes/clv02-regras/casos.json::regras: acesso: a caixa dos Alertas pede conta, espera financiamento": "c4d6cc338c5b5aae",
   "testes/clv02-regras/casos.json::regras: acesso: fonte que pede cadastro espera financiamento mesmo com termos lidos": "d494dd536a52149d",

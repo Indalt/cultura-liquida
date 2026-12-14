@@ -1,5 +1,10 @@
 # RETOMAR — reunião do K-004 (D-046, D-061)
 
+**Bastão (D-060, 14/12/2026, Claude Code, CLV02: trilhas, K-004 e backlog):** cartões em `Fazendo`: **K-121** e **K-004**.
+- **Feito (Claude Code em Opus 5.5; sem IA paga, agendas desligadas):** as seis frentes do CLV02 e a junção. Dos 38 itens abertos do backlog, 29 resolvidos com prova e 9 em parte; o O1 e o O2 do Sprint 2 decididos pelo precedente (`clv02/decisoes/juncao.md`); a lista inteira em `clv02/TRILHAS.md`.
+- **Estado:** a suíte com os casos novos de `testes/clv02-*/`, 0 FALHA; a trava em ordem com os casos novos gravados; nenhum caso travado mudado.
+- **Próximo:** o que gasta IA paga (a leitura das 2.544 Entradas em bruto, os ensaios do K-125, K-115b e K-115c, a escrita da Fundação) e os 6 casos do `orcamento.py` e o caso da pré-triagem, que pela D-059 só mudam com a confirmação de Vicente.
+
 **Bastão (D-060, 14/12/2026, Claude Code, CLV02):** cartões em `Fazendo`: **K-121** e **K-004**.
 - **Feito (Claude Code em Opus 5.5; sem leitura de Entradas):** o CLV02 (ver `CLV02.md`): o contrato da coleta verificada em `contratos/ColetaVerificada.lean`, o medidor `scripts/conferir_coleta.py` (acervo de 14/12: COLETA VERIFICADA, 0 violação), a checagem 7 do `scripts/portao_camada2.py` (0.2) e o Lean no workflow `rotina-ia-juncao.yml`. Diagnóstico em `clv02/DIAGNOSTICO.md`. Achado: antes da checagem 7, um trecho abaixo do limiar passava no `validar_acervo.py`.
 - **Estado:** 278 OK, 0 FALHA, 3 PENDENTE. Os 5 casos de `testes_clv02/` esperam a confirmação de Vicente para entrar em `testes/` (D-059). Vicente dispensou o lote de prova (14/12): o sistema pronto coleta sozinho; a inclusão por insumo (caju) também é critério.

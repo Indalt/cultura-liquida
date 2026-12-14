@@ -106,7 +106,7 @@ jobs:
           EX: ${{ steps.aval.outputs.ex }}
         run: |
           python scripts/rotina_ia.py filtrar --rotulo "$R"
-          if python scripts/gravar_extracao.py "$T/saida-filtrada.json" --execucao "$EX" --manifestos "$CL_FONTES_TMP" --privado "$T/privado" | tee "$RUNNER_TEMP/grav.out"; then
+          if python scripts/gravar_extracao.py "$T/saida-filtrada.json" --execucao "$EX" --manifestos "$CL_FONTES_TMP" --sem-tabela | tee "$RUNNER_TEMP/grav.out"; then
             echo "ok=1" >> "$GITHUB_OUTPUT"
           else
             echo "a gravação reprovou: nada do lote se grava" | tee -a "$RUNNER_TEMP/grav.out"
@@ -154,7 +154,7 @@ jobs:
           f = Path(f"trilhas/rotina-ia/{r}/fora-pessoa-citada.json")
           if f.exists():
               d = json.loads(f.read_text(encoding="utf-8"))
-              print(f"- **ficam para a conversa:** {', '.join(d['entradas'] + d['outra_clb']) or 'nenhuma'}")
+              print(f"- **ficam para a conversa:** {', '.join(d.get('entradas', []) + d['outra_clb']) or 'nenhuma'}")
           EOF
           python scripts/gemini_agente.py --semana | tee -a "$RUNNER_TEMP/semana.out"
           { echo; echo "Semana (contador do executor): \`$(cat "$RUNNER_TEMP/semana.out")\`"; } >> "$REL"

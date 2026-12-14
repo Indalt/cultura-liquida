@@ -60,17 +60,20 @@
   },
   {
     "item": "128",
-    "estado": "parcial",
-    "o_que_foi_feito": "gravar_extracao.py --sem-tabela grava a Entrada com pessoa citada com código provisório por Entrada e rótulo, sem ler nem gravar a tabela e sem nome; ligar_pessoas.py liga o provisório à tabela na máquina local; regra R-PES-PROVISORIO",
+    "estado": "resolvido",
+    "o_que_foi_feito": "gravar_extracao.py --sem-tabela grava a Entrada com pessoa citada com código provisório por Entrada e rótulo, sem ler nem gravar a tabela e sem nome; ligar_pessoas.py liga o provisório à tabela na máquina local; regra R-PES-PROVISORIO; na junção das frentes, rotina_ia.py filtrar (rotina-ia-0.5) passou a mandar a Entrada com pessoa citada à gravação com --sem-tabela, e o workflow da rotina com IA grava com --sem-tabela (clv02/decisoes/juncao.md)",
     "prova": {
       "arquivos": [
         "scripts/gravar_extracao.py",
         "scripts/ligar_pessoas.py",
-        "testes/clv02-regras/raiz-ligar/acervo/pessoas/P-0001.json"
+        "testes/clv02-regras/raiz-ligar/acervo/pessoas/P-0001.json",
+        "scripts/rotina_ia.py",
+        ".github/workflows/rotina-ia-gemini.yml",
+        "testes/clv02-juncao/teste_filtrar.py"
       ],
-      "comando": "python3 scripts/gravar_extracao.py testes/extracao/saida-pessoa.json --execucao EX-0046 --simular --raiz testes/extracao/raiz --manifestos testes/extracao/manifesto-ok --sem-tabela --pessoas testes/extracao/pessoas-ficticias.json && python3 scripts/ligar_pessoas.py testes/clv02-regras/pessoas/ligacao-local.json --raiz testes/clv02-regras/raiz-ligar --privado testes/clv02-regras/pessoas/privado-vazio --simular"
+      "comando": "python3 scripts/gravar_extracao.py testes/extracao/saida-pessoa.json --execucao EX-0046 --simular --raiz testes/extracao/raiz --manifestos testes/extracao/manifesto-ok --sem-tabela --pessoas testes/extracao/pessoas-ficticias.json && python3 scripts/ligar_pessoas.py testes/clv02-regras/pessoas/ligacao-local.json --raiz testes/clv02-regras/raiz-ligar --privado testes/clv02-regras/pessoas/privado-vazio --simular && python3 testes/clv02-juncao/teste_filtrar.py"
     },
-    "falta": "a rotina com IA (rotina_ia.py filtrar) ainda deixa a Entrada para a conversa; trocar para --sem-tabela é da frente das rotinas (lacuna L-PES-2); a junção no Git de dois provisórios da mesma pessoa é a lacuna L-PES-1"
+    "falta": "a junção no Git de dois provisórios da mesma pessoa fica como lacuna registrada (L-PES-1); a ligação continua na máquina local (ligar_pessoas.py)"
   },
   {
     "item": "97",

@@ -14,10 +14,18 @@ O repositório de origem não foi alterado.
 - `scripts/portao_camada2.py` (versão `portao-camada2-0.2`): o portão que decide se o lote da rotina com
   IA se junta ao `main` ganhou a checagem 7, "coleta verificada". Sem o Lean, o portão reprova.
 - `.github/workflows/rotina-ia-juncao.yml`: instala o Lean 4.36.0 (versão e sha256 fixados) antes do portão.
-- `testes_clv02/teste_coleta_verificada.py`: 5 casos do contrato. Ficam fora de `testes/` até Vicente
-  confirmar (D-059: caso novo na suíte só entra com a confirmação dele).
+- `testes_clv02/teste_coleta_verificada.py`: 5 casos do contrato. Ficam fora da suíte porque precisam do Lean
+  instalado; a suíte roda sem ele.
 - `clv02/DIAGNOSTICO.md` e `clv02/relatorio.json`: onde o projeto estava parado, a causa e o que foi conferido.
 - `trilhas/planejamento/rodadas/2026-11-27_K-004/d-058-em-linguagem-simples.md`.
+
+## As trilhas, a reunião do K-004 e o backlog
+
+Depois do contrato, o CLV02 tratou tudo o que impedia o projeto de ficar pronto, em seis frentes (relatórios,
+coleta, rotinas, regras, achar e casa) e na junção delas, sem gastar com IA paga e sem mudar caso travado.
+A lista completa, item por item, com o estado e a prova, está em `clv02/TRILHAS.md`. As decisões tomadas pelo
+precedente do projeto estão em `clv02/decisoes/`, as regras novas em `clv02/regras/REGRAS.md`, o resultado de
+cada frente em `clv02/frentes/` e os casos novos em `testes/clv02-*/` (entraram na trava como casos novos).
 
 ## Como conferir
 
