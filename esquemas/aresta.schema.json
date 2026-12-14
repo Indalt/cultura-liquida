@@ -90,7 +90,7 @@
         "type": "string",
         "minLength": 1
       },
-      "description": "Evidências visíveis e fora da conta de μ e λ, com o motivo: trecho não localizado ou leitura divergente (D-041; mu-lambda-0.2)"
+      "description": "Evidências visíveis e fora da conta de μ e λ, com o motivo: trecho não localizado, leitura divergente (D-041; mu-lambda-0.2) ou Evidência de Proposição sem termo (R-SEMTERMO; insumo 97)"
     },
     "versao_regra": {
       "type": "string",

@@ -193,6 +193,119 @@
         "- A proteção do `main` (desde 05/11/2026)"
       ],
       "criterio": "o texto sai do contexto mas não se perde: fica, sem mudança, no arquivo para onde o AGENTS.md e o CLAUDE.md apontam"
+    },
+    {
+      "nome": "sem termo: a Proposição leva a marca com a regra, a CLB que o contexto aponta e onde se leu",
+      "espera": "passa",
+      "esquema": "proposicao",
+      "entrada": "testes/clv02-trava/proposicao-sem-termo.json",
+      "criterio": "insumo 97 (L-SEMTERMO-1): a decisão 'sem termo' do clb_sem_termo.py fica gravada na Proposição"
+    },
+    {
+      "nome": "sem termo: a marca sem a base do contexto reprova",
+      "espera": "reprova",
+      "esquema": "proposicao",
+      "entrada": "testes/clv02-trava/erro-proposicao-sem-termo-sem-base.json",
+      "criterio": "quem lê o contexto diz onde leu (R-SEMTERMO, passo 1); sem base a marca não vale"
+    },
+    {
+      "nome": "sem termo: a Evidência da Proposição sem termo fica visível e fora da conta da Aresta",
+      "espera": "passa",
+      "comando": [
+        "scripts/calcular_mu_lambda.py",
+        "--raiz",
+        "testes/clv02-trava/acervo-sem-termo-conta",
+        "--sem-grafo"
+      ],
+      "saida_contem": "  fora da conta: EV-900005 (Proposição PR-900003 sem termo (clb-sem-termo-0.1): fora da conta da CL-900001)",
+      "criterio": "insumo 97: a Proposição sem termo sai da conta da CLB sem ir à outra e fica visível, como a Evidência de leitura divergente (D-041)"
+    },
+    {
+      "nome": "sem termo: a Aresta não pesa a Evidência divergente da Proposição sem termo",
+      "espera": "passa",
+      "comando": [
+        "scripts/calcular_mu_lambda.py",
+        "--raiz",
+        "testes/clv02-trava/acervo-sem-termo-conta",
+        "--sem-grafo"
+      ],
+      "saida_contem": "AR-900001: μ=1.0 λ=0.0 Dc=1.0 Dct=0.0 verdadeiro · linhagens 2 a favor, 0 divergentes",
+      "criterio": "sem a marca, a linhagem da Fonte 3 contaria como divergente (λ=0.5); com a marca, não conta"
+    },
+    {
+      "nome": "sem termo: a Proposição marcada diz que está fora da conta da CLB",
+      "espera": "passa",
+      "comando": [
+        "scripts/calcular_mu_lambda.py",
+        "--raiz",
+        "testes/clv02-trava/acervo-sem-termo-conta",
+        "--sem-grafo"
+      ],
+      "saida_contem": "  sem termo: fora da conta da CL-900001 (o contexto aponta a CL-900002; clb-sem-termo-0.1)",
+      "criterio": "a Proposição fica visível com os seus μ e λ, e a linha diz que ela não entra na conta da CLB"
+    },
+    {
+      "nome": "sem termo: o recálculo bate com o gravado no acervo de teste",
+      "espera": "passa",
+      "comando": [
+        "scripts/calcular_mu_lambda.py",
+        "--raiz",
+        "testes/clv02-trava/acervo-sem-termo-conta",
+        "--sem-grafo",
+        "--conferir"
+      ],
+      "saida_contem": "recálculo bate",
+      "criterio": "a conta gravada na Aresta (fora_da_conta com o motivo) é a mesma que o script recalcula"
+    },
+    {
+      "nome": "sem termo: o grafo da CLB não conta a Proposição sem termo",
+      "espera": "passa",
+      "comando": [
+        "scripts/montar_grafo.py",
+        "--raiz",
+        "testes/clv02-trava/acervo-sem-termo-conta",
+        "--clb",
+        "CL-900001"
+      ],
+      "saida_contem": "- Y PC-900001 · W Falta · X Falta · Z 2026 · 1 Proposição(ões)\n",
+      "criterio": "a PR-900003 está no Processo PC-900001, mas sem termo não vira parte do Elemento da CLB"
+    },
+    {
+      "nome": "sem termo: o grafo lista a Proposição sem termo à parte",
+      "espera": "passa",
+      "comando": [
+        "scripts/montar_grafo.py",
+        "--raiz",
+        "testes/clv02-trava/acervo-sem-termo-conta",
+        "--clb",
+        "CL-900001"
+      ],
+      "saida_contem": "1 Proposição(ões) sem termo, fora da conta da CLB: PR-900003",
+      "criterio": "fica visível, não some"
+    },
+    {
+      "nome": "sem termo: a decisão sem a marca gravada no acervo reprova na conferência",
+      "espera": "reprova",
+      "comando": [
+        "scripts/clb_sem_termo.py",
+        "testes/clv02-regras/sem-termo/declaracao-fixture.json",
+        "--raiz",
+        "testes/clv02-regras/acervo-sem-termo",
+        "--conferir-marca"
+      ],
+      "saida_contem": "REPROVA: PR-900003: sem termo, sem a marca no acervo (gravar com --marcar)",
+      "criterio": "a decisão do script e o acervo não podem divergir calados"
+    },
+    {
+      "nome": "sem termo: a PR-0412 do acervo leva a marca, gravada pela ferramenta",
+      "espera": "passa",
+      "comando": [
+        "scripts/clb_sem_termo.py",
+        "clv02/regras/declaracao-contexto-outra-clb.json",
+        "--conferir-marca"
+      ],
+      "saida_contem": "PR-0412: marca sem termo gravada (contexto aponta CL-0003)",
+      "criterio": "insumo 97: o caso que abriu o insumo, marcado pelo clb_sem_termo.py --marcar, não à mão"
     }
   ]
 }

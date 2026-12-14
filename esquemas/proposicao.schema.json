@@ -94,6 +94,30 @@
       },
       "description": "Evidências visíveis e fora da conta de μ e λ, com o motivo: trecho não localizado ou leitura divergente (D-041; mu-lambda-0.2)"
     },
+    "sem_termo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "regra",
+        "contexto_aponta",
+        "base"
+      ],
+      "properties": {
+        "regra": {
+          "type": "string",
+          "pattern": "^clb-sem-termo-[0-9]+\\.[0-9]+$"
+        },
+        "contexto_aponta": {
+          "type": "string",
+          "pattern": "^CL-[0-9]{4,}$"
+        },
+        "base": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "o trecho não nomeia termo e o contexto aponta outra CLB: a Proposição fica visível, com os seus μ e λ, mas sai da conta da CLB sem ir à outra; as suas Evidências ficam em fora_da_conta das Arestas e fora do grafo da CLB (R-SEMTERMO; insumo 97; gravada só por scripts/clb_sem_termo.py --marcar)"
+    },
     "sustenta_aviso_saude_politica": {
       "type": "boolean",
       "description": "marca posta na triagem; o auditor lê todos os marcados, fora da amostra (D-038; l. 473)"
