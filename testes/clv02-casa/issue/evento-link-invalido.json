@@ -1,0 +1,25 @@
+{
+  "action": "opened",
+  "issue": {
+    "number": 7,
+    "title": "Link trazido",
+    "body": "### Link\n\nhdl.handle.net/20.500.12733/1641178\n\n### Localizador\n\nresumo\n\n### Ambiente\n\n_No response_\n\n### Nota\n\n_No response_\n\n### Confirmação\n\n- [X] É um link público: aponta uma fonte já publicada, não relata um saber meu nem de outra pessoa",
+    "author_association": "OWNER",
+    "user": {
+      "login": "dono-exemplo"
+    },
+    "labels": [
+      {
+        "name": "entrada-link"
+      }
+    ]
+  },
+  "sender": {
+    "login": "dono-exemplo"
+  },
+  "repository": {
+    "owner": {
+      "login": "dono-exemplo"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# Transcrição de EXEMPLO (à mão), para os testes do scripts/transcricao_oral.py. Não é fala real.
+[00:01:00] P-0001: A gente coava o suco no pano de algodão, devagar.
+[00:01:08] P-0001: Depois punha a garrafa no banho-maria até a cor ficar de âmbar.
+[00:01:20] P-0002: E a garrafa descansava uns dias antes de abrir.

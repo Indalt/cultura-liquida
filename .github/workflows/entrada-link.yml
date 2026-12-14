@@ -1,0 +1,112 @@
+# Porta sem terminal para o link trazido por Vicente (insumo 61): a Issue aberta pelo formulário
+# .github/ISSUE_TEMPLATE/link-trazido.yml vira Entrada pelo mesmo fluxo da caixa de entrada
+# (scripts/issue_link.py -> scripts/entrada_link.py), na ramificação `rotinas`, e se junta ao main pelo
+# portão da camada 1, como a rotina diária (D-048). Sem IA, sem chave, sem serviço pago.
+# Só a Issue do dono do repositório entra: a condição do job confere o rótulo, a associação OWNER e
+# quem disparou o evento; o script confere tudo de novo. O corpo da Issue nunca vai ao shell: o script
+# o lê do arquivo do evento ($GITHUB_EVENT_PATH).
+name: entrada-link
+on:
+  issues:
+    types: [opened, labeled]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: rotinas     # o mesmo grupo da rotina diária: as duas gravam na ramificação `rotinas`
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+jobs:
+  entrada:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'entrada-link') &&
+      github.event.issue.author_association == 'OWNER' &&
+      github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: "1"
+      TZ: America/Fortaleza
+      CL_GRAVADOR: rotina        # IDs na faixa da rotina: nunca colidem com a conversa
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMERO: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Ramificação das rotinas, em dia com o main
+        run: |
+          git config user.name "Vicente"
+          git config user.email "vicente@dacaatinga.com.br"
+          git fetch -q origin main rotinas 2>/dev/null || git fetch -q origin main
+          if git ls-remote --exit-code --heads origin rotinas >/dev/null; then
+            git checkout -B rotinas origin/rotinas
+            git merge --no-edit origin/main
+          else
+            git checkout -b rotinas
+          fi
+      - name: Link da Issue para a caixa de entrada
+        id: entrada
+        run: |
+          if python scripts/issue_link.py --evento "$GITHUB_EVENT_PATH" --executar | tee "$RUNNER_TEMP/entrada.out"; then
+            echo "passa=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "passa=0" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Portão da camada 1
+        id: portao
+        if: ${{ steps.entrada.outputs.passa == '1' }}
+        run: |
+          git add -A
+          if python scripts/portao.py --testes --entrada-ref "portão da camada 1, link da Issue #$NUMERO (insumo 61)" | tee "$RUNNER_TEMP/portao.out"; then
+            echo "passa=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "passa=0" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Gravar na ramificação das rotinas
+        if: ${{ steps.portao.outputs.passa == '1' }}
+        run: |
+          git add -A
+          git commit -q -m "Link trazido por Vicente (Issue #$NUMERO; camada 1, sem IA; portão: passa)" || echo "nada a gravar"
+          git push origin rotinas
+      - name: Junção ao main pelo portão (sem esperar Vicente; D-048)
+        if: ${{ steps.portao.outputs.passa == '1' }}
+        env:
+          TOKEN: ${{ secrets.ROTINAS_TOKEN }}
+        run: |
+          J="$RUNNER_TEMP/juncao.out"
+          git fetch -q origin main
+          if [ -z "$TOKEN" ]; then
+            echo "junção: sem o segredo ROTINAS_TOKEN; a Entrada fica na ramificação 'rotinas' até a próxima junção." | tee "$J"
+          elif ! git merge-base --is-ancestor origin/main rotinas; then
+            echo "junção: o main andou; fica para a próxima rodada das rotinas" | tee "$J"
+          elif git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push origin rotinas:main 2>&1 | tee "$J"; then
+            echo "junção: main em dia com rotinas" | tee -a "$J"
+          else
+            echo "junção: o push ao main falhou; fica para a próxima rodada das rotinas" | tee -a "$J"
+          fi
+      - name: Resposta na Issue
+        if: ${{ always() }}
+        run: |
+          T="$RUNNER_TEMP"
+          {
+            echo "**Entrada do link** — execução ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            echo '```'
+            cat "$T/entrada.out" 2>/dev/null || echo "(o script não rodou)"
+            echo '```'
+            if [ -f "$T/portao.out" ]; then echo; echo "Portão da camada 1:"; echo '```'; cat "$T/portao.out"; echo '```'; fi
+            if [ -f "$T/juncao.out" ]; then echo; cat "$T/juncao.out"; fi
+          } > "$T/c.md"
+          gh issue comment "$NUMERO" --body-file "$T/c.md"
+          if [ "${{ steps.portao.outputs.passa }}" = "1" ]; then gh issue close "$NUMERO"; fi
+      - name: Falhar se a entrada ou o portão reprovaram
+        if: ${{ always() && (steps.entrada.outputs.passa != '1' || steps.portao.outputs.passa != '1') }}
+        run: exit 1
