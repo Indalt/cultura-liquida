@@ -1,0 +1,18 @@
+{
+  "id": "EN-900002",
+  "canal": "recorte",
+  "ambiente": "AM-900001",
+  "data_entrada": "2026-10-24",
+  "titulo": "Item de exemplo 2",
+  "estado": "aceito",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-10-24",
+    "execucao": "EX-900010"
+  },
+  "gera": {
+    "fontes": [
+      "FO-900002"
+    ]
+  }
+}

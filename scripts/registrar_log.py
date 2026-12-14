@@ -13,8 +13,14 @@ Uso:
 Preenche `data_hora` (hora local, ISO 8601), `fonte_do_registro` ("curador") e o `id` da
 Execução (EX-nnnn, o próximo número livre da faixa da conversa em trilhas/logs/; prefixo e
 faixa no registro de valores provisórios, esquemas/valores-provisorios.json) se faltarem.
+Na linha do curador sem o campo `medida`, preenche a medida pela regra do leitor único (`scripts/medida.py`;
+insumo 136): "agregado" na linha do agente curador (soma os subagentes, que têm linha própria), "workflow",
+"retomada" (com `retomada_de`), "nao_medido" (tokens null, com o motivo; Bloco 3 do K-004) ou "agente".
+O curador declara "consumo_proprio" quando a linha tem consumo que nenhuma outra tem.
 Reprova (código 1, sem gravar) se:
   - o objeto não passa no esquema de log (com id, o alcance é obrigatório: D-030);
+  - a marca de Execução descartada (`descarta`; insumo 46) aponta para Execução que não está nos logs, já
+    marcada, ou para a própria linha;
   - aparece dado pessoal de terceiros (scripts/procurar_dado_pessoal.py).
 """
 from __future__ import annotations
@@ -62,11 +68,55 @@ def preparar(entrada: dict) -> dict:
     e.setdefault("fonte_do_registro", "curador")
     if e["fonte_do_registro"] != "hook-SubagentStop":
         e.setdefault("id", proximo_id())
+    if e["fonte_do_registro"] == "curador" and "medida" not in e:
+        e["medida"] = medida_padrao(e)
     return e
+
+
+def medida_padrao(e: dict) -> str:
+    """A medida que a linha de agente declara, quando o curador não a deu (insumo 136; scripts/medida.py):
+    a do curador agrega os subagentes; a de workflow é a outra conta; tokens null é não medido."""
+    if e.get("workflow"):
+        return "workflow"
+    if e.get("tokens") is None:
+        return "nao_medido"
+    if e.get("retomada_de"):
+        return "retomada"
+    return "agregado" if e.get("agente") == "curador" else "agente"
+
+
+def linhas_dos_logs() -> dict[str, dict]:
+    """As linhas com id dos logs, por id."""
+    out = {}
+    for arq in sorted(PASTA_LOGS.glob("*.jsonl")):
+        for l in arq.read_text(encoding="utf-8").splitlines():
+            if '"id": "' in l:
+                d = json.loads(l)
+                if d.get("id"):
+                    out[d["id"]] = d
+    return out
+
+
+def conferir_descarte(e: dict) -> list[str]:
+    """A marca de Execução descartada (insumo 46) aponta para Execução que está nos logs e ainda sem marca."""
+    if not e.get("descarta"):
+        return []
+    todas = linhas_dos_logs()
+    ja = {x["execucao"] for d in todas.values() for x in d.get("descarta", [])}
+    erros = []
+    for x in e["descarta"]:
+        if x["execucao"] not in todas:
+            erros.append(f"descarta: {x['execucao']} não está nos logs")
+        elif x["execucao"] in ja:
+            erros.append(f"descarta: {x['execucao']} já está marcada como descartada")
+        elif x["execucao"] == e.get("id"):
+            erros.append("descarta: a linha não marca a si mesma")
+    return erros
 
 
 def conferir(e: dict) -> list[str]:
     erros = [f"esquema: {x}" for x in validar_objeto(e, carregar_esquema("log"))]
+    erros += conferir_descarte(e)
     texto = json.dumps(e, ensure_ascii=False, indent=0)
     erros += [f"dado pessoal de terceiros: {tipo}: {s}" for _, tipo, s in achar(texto)]
     return erros

@@ -1,0 +1,14 @@
+{
+  "id": "RC-900004",
+  "ambiente": "AM-900002",
+  "consulta": "CO-900001",
+  "estado": "lido por inteiro",
+  "total_informado": 3,
+  "total_visto": 3,
+  "data": "2026-11-01",
+  "origem_registro": {
+    "criado_por": "exemplo sintético",
+    "data": "2026-10-20",
+    "execucao": "EX-900001"
+  }
+}

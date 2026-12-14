@@ -1,0 +1,11 @@
+{
+  "id": "AM-900003",
+  "nome": "Ambiente de exemplo nunca consultado",
+  "estado_escavacao": "proposto",
+  "estado_monitoramento": "não iniciado",
+  "origem_registro": {
+    "criado_por": "exemplo sintético",
+    "data": "2026-10-20",
+    "execucao": "EX-900001"
+  }
+}

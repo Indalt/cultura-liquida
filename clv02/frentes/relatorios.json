@@ -1,0 +1,82 @@
+[
+  {
+    "item": "Insumo 46 — Execução descartada marcada no log, sem ID reaproveitado",
+    "estado": "resolvido",
+    "o_que_foi_feito": "Campo descarta no esquema de log; registrar_log.py recusa marca inválida; conferir_execucoes.py aponta ID dado por Execução descartada e usado de novo; linha EX-0176 marca EX-0019, EX-0020 e EX-0028 com os IDs reemitidos. Conferência real: 3 descartadas, 0 ID reaproveitado, 0 problema.",
+    "prova": {
+      "arquivos": ["esquemas/log.schema.json", "scripts/registrar_log.py", "scripts/conferir_execucoes.py", "trilhas/logs/2026-12-14_curador.jsonl", "testes/clv02-relatorios/casos.json"],
+      "comando": "python3 scripts/conferir_execucoes.py"
+    },
+    "falta": "Impedir na hora de alocar ID (recorte.py) é da frente de coleta. O ID EX-0176 pode coincidir com ID dado por outra frente na junção."
+  },
+  {
+    "item": "Insumo 63 — relatório do lote conta a triagem do lote",
+    "estado": "resolvido",
+    "o_que_foi_feito": "fila_curadoria.py 0.3 conta as triadas no lote pela origem de registro das Fontes (entraram na base, quarentena, Faltas do dia sem Execução) e, com --conferir, aponta Execução fora dos logs. Lote real EX-0046: 15 triadas (13 na base, 2 em quarentena).",
+    "prova": {
+      "arquivos": ["scripts/fila_curadoria.py", "testes/clv02-relatorios/raiz-lote/", "testes/clv02-relatorios/casos.json"],
+      "comando": "python3 scripts/rodar_testes.py"
+    },
+    "falta": ""
+  },
+  {
+    "item": "Insumo 111 — atraso do main contado com o commit da rodada",
+    "estado": "resolvido",
+    "o_que_foi_feito": "relatorio_dia.py 0.4.1 com --commit-da-rodada conta origin/main..HEAD no ramo rotinas mais o commit que a rodada vai fazer; rotina_diaria.py chama com a opção. Workflow sem mudança. Teste em repositório temporário reprova a conta antiga.",
+    "prova": {
+      "arquivos": ["scripts/relatorio_dia.py", "scripts/rotina_diaria.py", "testes/clv02-relatorios/teste_ramificacao.py"],
+      "comando": "python3 testes/clv02-relatorios/teste_ramificacao.py"
+    },
+    "falta": "Conferir na primeira rodada real das rotinas depois da junção."
+  },
+  {
+    "item": "Insumo 137 — estado do Ambiente calculado dos Recortes e da agenda",
+    "estado": "resolvido",
+    "o_que_foi_feito": "Valor provisório estado_ambiente (estado-ambiente-0.1) e estado_ambientes.py, que calcula monitoramento e escavação na leitura sem regravar os Ambientes; relatório do dia e do piloto mostram o calculado. Real: 4 ativos, 1 pausado, 64 não iniciados.",
+    "prova": {
+      "arquivos": ["esquemas/valores-provisorios.json", "scripts/estado_ambientes.py", "scripts/relatorio_dia.py", "scripts/relatorio_piloto.py", "testes/clv02-relatorios/raiz-ambientes/"],
+      "comando": "python3 scripts/estado_ambientes.py"
+    },
+    "falta": "Os campos gravados nos arquivos dos Ambientes não são atualizados; --conferir mostra a diferença."
+  },
+  {
+    "item": "Insumo 136 (com 15 e 43) — uma medida única de tokens",
+    "estado": "parcial",
+    "o_que_foi_feito": "medida.py classifica cada linha de log e soma só a produção; agregado do curador e Workflow ficam à parte; esquema ganha medida e retomada_de; registrar_log.py grava a medida nas linhas novas do curador; orcamento.py e relatorio_piloto.py usam o mesmo leitor.",
+    "prova": {
+      "arquivos": ["scripts/medida.py", "esquemas/log.schema.json", "scripts/registrar_log.py", "scripts/relatorio_piloto.py", "testes/clv02-relatorios/medida/"],
+      "comando": "python3 scripts/medida.py logs"
+    },
+    "falta": "Sem calibração entre o número do Workflow e o do Agent; o consumo próprio do curador nas linhas antigas não se recupera sem editar log."
+  },
+  {
+    "item": "Insumo 139 — um só leitor da tabela Semana da conta",
+    "estado": "resolvido",
+    "o_que_foi_feito": "medida.linhas_semana é o leitor único (medido, estimado em campo próprio, vazio e ilegível); orcamento.py e relatorio_piloto.py usam esse leitor; a cópia de numero() do orcamento.py saiu; os 6 casos antigos seguem iguais.",
+    "prova": {
+      "arquivos": ["scripts/medida.py", "scripts/orcamento.py", "scripts/relatorio_piloto.py"],
+      "comando": "python3 scripts/medida.py conferir-leitores"
+    },
+    "falta": ""
+  },
+  {
+    "item": "Logs com tokens 0 que querem dizer não medido (K-004 Bloco 3)",
+    "estado": "resolvido",
+    "o_que_foi_feito": "Esquema aceita medida nao_medido com motivo obrigatório e tokens null; recusa sem motivo ou com número. Linhas antigas com 0 ficam como estão e o leitor único as tira da soma e da estimativa.",
+    "prova": {
+      "arquivos": ["esquemas/log.schema.json", "scripts/medida.py", "testes/clv02-relatorios/medida/"],
+      "comando": "python3 scripts/validar.py log trilhas/logs/2026-12-14_curador.jsonl"
+    },
+    "falta": ""
+  },
+  {
+    "item": "Descontinuação formal do orcamento.py (6 casos da trava)",
+    "estado": "aberto",
+    "o_que_foi_feito": "Não feito: tirar o orcamento.py exige mudar ou tirar casos travados, que só entram com a confirmação de Vicente.",
+    "prova": {
+      "arquivos": [],
+      "comando": ""
+    },
+    "falta": "Confirmação de Vicente para mudar ou tirar os 6 casos do orcamento.py na trava."
+  }
+]

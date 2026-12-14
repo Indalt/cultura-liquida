@@ -1,0 +1,270 @@
+"""Leitor único da medida de consumo: as linhas de log (tokens) e a tabela "Semana da conta" do checklist
+do piloto (pp). Sem IA; não grava nada.
+
+O `orcamento.py` (a conta antes de abrir um agente), o `relatorio_piloto.py` (os números do piloto) e o
+`relatorio_dia.py` (o consumo da semana) leem por aqui, para que a mesma linha não se conte de dois modos
+(insumos 15, 43, 136 e 139; Bloco 3 do K-004).
+
+**Tabela "Semana da conta"** (coluna pp; insumo 139). Cada célula se lê uma vez só, em três campos:
+  - `medido`: a célula só com o número ("5", "2,5", "12.5");
+  - `estimado`: o número com "~" na frente ou seguido de um parêntese que diz "estimado"
+    ("~4 (estimado: ...)", "8 (estimado; ...)"); também a coluna própria "pp estimado", se a tabela a tiver;
+  - sem pp: "—", "-", "a informar", "em curso", "não lido" e a célula vazia.
+  Qualquer outra coisa é "ilegível" e vira aviso (com `--conferir`, reprova): nada some calado da soma.
+  A soma da semana (`orcamento.py`) usa só o medido; o estimado fica à parte, como já fazia a 0.2 do
+  `relatorio_piloto.py`.
+
+**Linhas de log** (tokens; insumos 15, 43 e 136). Cada linha tem uma só medida (o campo `medida` do esquema
+de log, ou, nas linhas antigas sem o campo, a regra abaixo):
+  - `agente`: o número do retorno do Agent, de um lote aberto do zero: é produção e é a base da
+    estimativa do lote seguinte do mesmo agente e habilidade;
+  - `retomada`: o mesmo agente retomado (campo `retomada_de`): é produção, mas o número inclui a releitura do
+    contexto, e por isso não serve de estimativa de lote novo (insumo 43);
+  - `consumo_proprio`: consumo que só esta linha tem (ex.: o da própria conversa, medido): é produção;
+  - `agregado`: a linha do curador que soma os subagentes da conversa, que já têm linha própria: fica à
+    parte e não soma (insumo 136; achado A1 do auditor no K-116). Regra das linhas antigas: agente "curador";
+  - `workflow`: o agente rodou num Workflow (campo `workflow`), que conta outra coisa (a entrada do último
+    turno de cada agente, sem a saída: insumo 15), com número ou sem: fica à parte, sem somar com a conta do
+    Agent e sem virar estimativa de lote;
+  - `nao_medido`: o consumo não foi medido (tokens null com o motivo; ex.: sessão de outra LLM);
+  - `zero`: as linhas com 0 (as antigas, de antes de o esquema aceitar o null com o motivo): 0 quer dizer
+    "não rodou", "nenhum subagente" ou "não medido", e nunca entra como medida nem como estimativa;
+  - fora da medida: a linha mínima do hook SubagentStop (segurança), o teste de modelo (entrada_ref começando
+    por "[teste de modelo]"; D-051, D-053) e as linhas de script, rotina e pessoa sem tokens.
+
+Uso:
+    python scripts/medida.py semana [--checklist <md>] [--semana <semana>] [--conferir]
+    python scripts/medida.py logs [--logs <pasta>]
+    python scripts/medida.py conferir-leitores [--checklist <md>]
+Código 0 = leu; 1 = com --conferir, célula ilegível; em conferir-leitores, as leituras divergem.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _comum import RAIZ  # noqa: E402
+
+VERSAO = "medida-0.1"
+CHECKLIST = RAIZ / "trilhas" / "2026-10-17_execucao-piloto.md"
+LOGS = RAIZ / "trilhas" / "logs"
+CABECALHO = "| Semana da conta |"
+MARCA_TESTE = "[teste de modelo]"
+VAZIOS = {"", "—", "-", "–", "a informar", "em curso", "não lido", "nao lido"}
+PRODUCAO = ("agente", "retomada", "consumo_proprio")
+MEDIDAS = ("agente", "retomada", "consumo_proprio", "agregado", "workflow", "nao_medido")
+_NUM = r"-?\d+(?:[.,]\d+)?"
+
+
+# --- a tabela "Semana da conta" ---------------------------------------------------------------------
+def _float(s: str) -> float:
+    return float(s.replace(",", "."))
+
+
+def ler_pp(celula: str | None) -> dict:
+    """Uma célula da coluna pp: {"medido", "estimado", "vazio", "ilegivel"} (um só dos três primeiros)."""
+    c = (celula or "").strip()
+    r = {"medido": None, "estimado": None, "vazio": False, "ilegivel": False}
+    if c.lower() in VAZIOS:
+        r["vazio"] = True
+    elif m := re.fullmatch(rf"({_NUM})", c):
+        r["medido"] = _float(m.group(1))
+    elif m := re.fullmatch(rf"~\s*({_NUM})(?:\s*\(.*\))?", c):
+        r["estimado"] = _float(m.group(1))
+    elif (m := re.fullmatch(rf"({_NUM})\s*\((.*)\)", c)) and "estimad" in m.group(2).lower():
+        r["estimado"] = _float(m.group(1))
+    else:
+        r["ilegivel"] = True
+    return r
+
+
+def linhas_semana(checklist: Path) -> list[dict]:
+    """As linhas da tabela "Semana da conta": semana, frente, cartão, pp (o medido), pp_estimado, a célula."""
+    linhas, dentro, cols = [], False, []
+    for l in checklist.read_text(encoding="utf-8").splitlines():
+        if l.startswith(CABECALHO):
+            dentro, cols = True, [c.strip().lower() for c in l.strip().strip("|").split("|")]
+            continue
+        if dentro:
+            if not l.startswith("|"):
+                break
+            cel = [c.strip() for c in l.strip().strip("|").split("|")]
+            if set(cel[0]) <= set("-: "):
+                continue
+            r = dict(zip(cols, cel))
+            pp = ler_pp(r.get("pp", ""))
+            if "pp estimado" in r and pp["estimado"] is None:  # a coluna própria, quando a tabela a tiver
+                est = ler_pp(r["pp estimado"])
+                pp["estimado"] = est["medido"] if est["medido"] is not None else est["estimado"]
+            linhas.append({"semana": r.get("semana da conta", ""), "frente": r.get("frente", "").lower(),
+                           "cartao": r.get("cartão", ""), "pp": pp["medido"], "pp_estimado": pp["estimado"],
+                           "sem_pp": pp["vazio"], "ilegivel": pp["ilegivel"], "celula": r.get("pp", "")})
+    return linhas
+
+
+def soma_semana(linhas: list[dict], semana: str) -> dict:
+    """Medido e estimado da semana, por frente; avisos das linhas sem pp medido."""
+    da = [l for l in linhas if l["semana"] == semana]
+    por: dict[str, dict[str, float]] = defaultdict(lambda: {"medido": 0.0, "estimado": 0.0})
+    for l in da:
+        por[l["frente"]]["medido"] += l["pp"] or 0
+        por[l["frente"]]["estimado"] += l["pp_estimado"] or 0
+    avisos = [f"linha sem pp ({l['cartao'] or l['frente']}): não entra na soma" for l in da if l["pp"] is None]
+    ileg = [f"pp ilegível ({l['cartao'] or l['frente']}): {l['celula']!r}" for l in da if l["ilegivel"]]
+    return {"por_frente": dict(por), "medido": sum(v["medido"] for v in por.values()),
+            "estimado": sum(v["estimado"] for v in por.values()), "avisos": avisos, "ilegiveis": ileg}
+
+
+# --- as linhas de log --------------------------------------------------------------------------------
+def classificar(d: dict) -> str:
+    """A medida de uma linha de log (ver o topo). Fora da medida: 'hook', 'teste', 'sem_consumo'."""
+    if d.get("fonte_do_registro") == "hook-SubagentStop":
+        return "hook"
+    if str(d.get("entrada_ref", "")).startswith(MARCA_TESTE):
+        return "teste"
+    m = d.get("medida")
+    if m in ("workflow", "nao_medido"):
+        return m
+    tok = d.get("tokens")
+    if d.get("workflow") and m not in MEDIDAS:  # com número ou sem: a conta do Workflow é outra (insumo 15)
+        return "workflow"
+    if not isinstance(tok, int):
+        return "nao_medido" if d.get("fonte_do_registro") in (None, "curador") else "sem_consumo"
+    if tok == 0:
+        return "zero"
+    if m in MEDIDAS:
+        return m
+    if d.get("retomada_de"):
+        return "retomada"
+    if d.get("agente") == "curador":
+        return "agregado"
+    return "agente"
+
+
+def ler_logs(pasta: Path) -> list[dict]:
+    out = []
+    for arq in sorted(pasta.glob("*.jsonl")):
+        for l in arq.read_text(encoding="utf-8").splitlines():
+            if l.strip():
+                try:
+                    out.append(json.loads(l))
+                except json.JSONDecodeError:
+                    pass
+    return out
+
+
+def ultima_medida(pasta: Path, agente: str, habilidade: str) -> dict | None:
+    """A última linha de lote novo (medida 'agente') do mesmo agente com a mesma habilidade."""
+    ultima = None
+    for d in ler_logs(pasta):
+        if d.get("agente") == agente and d.get("habilidade") == habilidade and classificar(d) == "agente":
+            if ultima is None or d.get("data_hora", "") >= ultima.get("data_hora", ""):
+                ultima = d
+    return ultima
+
+
+def somar_logs(linhas: list[dict]) -> dict:
+    """Tokens por medida e por agente/habilidade, sem dupla contagem."""
+    por = defaultdict(lambda: {"linhas": 0, "tokens": 0, "chamadas": 0})
+    por_agente = defaultdict(lambda: defaultdict(lambda: {"execucoes": 0, "tokens": 0, "chamadas": 0, "modelos": set()}))
+    for d in linhas:
+        m = classificar(d)
+        por[m]["linhas"] += 1
+        if isinstance(d.get("tokens"), int):
+            por[m]["tokens"] += d["tokens"]
+            por[m]["chamadas"] += d.get("chamadas") or 0
+        if m in PRODUCAO + ("agregado", "workflow", "teste") and isinstance(d.get("tokens"), int):
+            k = f'{d.get("agente")} / {d.get("habilidade")}'
+            a = por_agente[m][k]
+            a["execucoes"] += 1
+            a["tokens"] += d["tokens"]
+            a["chamadas"] += d.get("chamadas") or 0
+            a["modelos"].add(str(d.get("modelo")))
+    return {"por_medida": {k: dict(v) for k, v in por.items()},
+            "producao_tokens": sum(por[m]["tokens"] for m in PRODUCAO),
+            "producao_chamadas": sum(por[m]["chamadas"] for m in PRODUCAO),
+            "por_agente": {m: {k: {**v, "modelos": sorted(v["modelos"])} for k, v in t.items()}
+                           for m, t in por_agente.items()}}
+
+
+# --- saída --------------------------------------------------------------------------------------------
+def milhar(n: int) -> str:
+    return f"{n:,}".replace(",", ".")
+
+
+def fmt(x: float) -> str:
+    return f"{x:.2f}".replace(".", ",")
+
+
+def _leitura_piloto(checklist: Path) -> list[tuple]:
+    import relatorio_piloto  # a leitura que o relatório do piloto faz da tabela
+    return relatorio_piloto.leitura_semana(checklist)
+
+
+def _leitura_orcamento(checklist: Path) -> list[tuple]:
+    import orcamento  # a leitura que a conta antes do agente faz da tabela
+    return [(l["semana"], l["frente"], l["pp"]) for l in orcamento.linhas_semana(checklist)]
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("modo", choices=["semana", "logs", "conferir-leitores"])
+    ap.add_argument("--checklist", type=Path, default=CHECKLIST)
+    ap.add_argument("--semana")
+    ap.add_argument("--logs", type=Path, default=LOGS)
+    ap.add_argument("--conferir", action="store_true")
+    a = ap.parse_args()
+    chk = a.checklist if a.checklist.is_absolute() else RAIZ / a.checklist
+    logs = a.logs if a.logs.is_absolute() else RAIZ / a.logs
+
+    if a.modo == "semana":
+        linhas = linhas_semana(chk)
+        if not linhas:
+            print(f"sem a tabela '{CABECALHO.strip('| ')}' em {chk}")
+            return 1
+        semana = a.semana or linhas[-1]["semana"]
+        s = soma_semana(linhas, semana)
+        print(f"{semana}: medido {fmt(s['medido'])} pp; estimado {fmt(s['estimado'])} pp")
+        for fr, v in sorted(s["por_frente"].items()):
+            print(f"- {fr}: medido {fmt(v['medido'])} pp; estimado {fmt(v['estimado'])} pp")
+        for x in s["avisos"] + s["ilegiveis"]:
+            print(f"- {x}")
+        todas = [l for l in linhas if l["ilegivel"]]
+        print(f"{VERSAO}: {len(linhas)} linha(s) na tabela; {len(todas)} com pp ilegível")
+        return 1 if a.conferir and todas else 0
+
+    if a.modo == "logs":
+        s = somar_logs(ler_logs(logs))
+        pm = s["por_medida"]
+        g = lambda m, c="tokens": pm.get(m, {}).get(c, 0)  # noqa: E731
+        print(f"produção {milhar(s['producao_tokens'])} tokens; agregado do curador {milhar(g('agregado'))} (não soma)")
+        print(f"- lote novo de agente: {milhar(g('agente'))} em {g('agente', 'linhas')} linha(s); "
+              f"retomada: {milhar(g('retomada'))} em {g('retomada', 'linhas')}; "
+              f"consumo próprio: {milhar(g('consumo_proprio'))} em {g('consumo_proprio', 'linhas')}")
+        print(f"- workflow (outra conta, não soma): {g('workflow', 'linhas')} linha(s); "
+              f"não medido: {g('nao_medido', 'linhas')} linha(s); com 0 (não rodou ou sem número): {g('zero', 'linhas')} linha(s); "
+              f"tokens na conta do workflow: {milhar(g('workflow'))}")
+        print(f"- fora da medida: hook {g('hook', 'linhas')}, teste de modelo {g('teste', 'linhas')}, "
+              f"script/rotina/pessoa sem consumo {g('sem_consumo', 'linhas')}")
+        print(f"{VERSAO}: {sum(v['linhas'] for v in pm.values())} linha(s) lida(s)")
+        return 0
+
+    # conferir-leitores: os dois scripts que leem a tabela dão o mesmo, linha a linha
+    p, o = _leitura_piloto(chk), _leitura_orcamento(chk)
+    dif = [f"linha {i + 1}: piloto {x} × orçamento {y}" for i, (x, y) in enumerate(zip(p, o)) if x != y]
+    if len(p) != len(o):
+        dif.append(f"{len(p)} linha(s) no piloto × {len(o)} no orçamento")
+    for x in dif:
+        print(f"- {x}")
+    print(f"{VERSAO}: " + ("mesma leitura" if not dif else f"{len(dif)} divergência(s)")
+          + f" da tabela em {len(o)} linha(s)")
+    return 1 if dif else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

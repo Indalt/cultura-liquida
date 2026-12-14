@@ -1,0 +1,28 @@
+{
+ "versao_harness": "0.2.0",
+ "entrada_ref": "exemplo sintético (CLV02, frente relatórios)",
+ "acoes": [
+  "exemplo"
+ ],
+ "resultados": [
+  "exemplo"
+ ],
+ "decisoes": [],
+ "duracao_s": null,
+ "erros": [],
+ "alcance": {
+  "olhado": [
+   "exemplo sintético"
+  ]
+ },
+ "id": "EX-900101",
+ "data_hora": "2026-12-01T10:00:00-03:00",
+ "agente": "auditor",
+ "habilidade": "verificar-fundacao",
+ "modelo": "claude-sonnet-5-5",
+ "esforco": "high",
+ "tokens": 100000,
+ "chamadas": 12,
+ "fonte_do_registro": "curador",
+ "medida": "nao_medido"
+}

@@ -1,0 +1,33 @@
+{
+ "agente": "curador",
+ "habilidade": "executar-brief",
+ "versao_harness": "0.2.0",
+ "modelo": "claude-opus-5-5",
+ "esforco": "medium",
+ "entrada_ref": "exemplo sintético (CLV02, frente relatórios)",
+ "acoes": [
+  "marca a Execução descartada"
+ ],
+ "resultados": [
+  "x"
+ ],
+ "decisoes": [],
+ "tokens": null,
+ "chamadas": null,
+ "medida": "nao_medido",
+ "motivo_sem_consumo": "exemplo sintético",
+ "duracao_s": null,
+ "erros": [],
+ "descarta": [
+  {
+   "execucao": "EX-099999",
+   "motivo": "Execução que não existe (exemplo)",
+   "ids_reemitidos": []
+  }
+ ],
+ "alcance": {
+  "olhado": [
+   "exemplo sintético"
+  ]
+ }
+}

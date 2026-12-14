@@ -1,0 +1,13 @@
+{
+  "id": "EN-900004",
+  "canal": "recorte",
+  "ambiente": "AM-900001",
+  "data_entrada": "2026-10-24",
+  "titulo": "Item de exemplo 4",
+  "estado": "candidata",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-10-24",
+    "execucao": "EX-900010"
+  }
+}

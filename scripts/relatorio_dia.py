@@ -3,7 +3,8 @@ processamento: a CLB do piloto, os vácuos por região e período; não são as 
 Abre cada conversa de trabalho a partir do bloco 5 e, a partir do bloco 10, cada rotina (l. 505, 512).
 
 Calcula, sem IA: as Entradas novas do dia (por canal e ambiente) e o total; os Recortes por estado;
-as Faltas (abertas e novas do dia); a fila de curadoria (cartões que esperam Vicente, contra 15 por
+as Faltas (abertas e novas do dia); o estado dos Ambientes calculado dos Recortes e da agenda das rotinas
+(`estado_ambientes.py`; insumo 137); a fila de curadoria (cartões que esperam Vicente, contra 15 por
 semana); as propostas das rotinas à espera de junção, com o resultado do portão (ramificações
 `claude/`; A-10, D-038); a Matriz de Pegadas e Vácuos (vácuos de busca); o consumo da semana da conta
 (tabela do checklist do piloto; D-040); a guarda das Entradas (D-045): as pegadas por estado da
@@ -11,7 +12,9 @@ pré-triagem e o alarme de tamanho; e avisa quando o gancho de pre-commit está 
 (bloco 8): aqui, só o que a coleta mostra.
 
 Uso:
-    python scripts/relatorio_dia.py [--data AAAA-MM-DD] [--saida <arquivo.md>] [--raiz <pasta>]
+    python scripts/relatorio_dia.py [--data AAAA-MM-DD] [--saida <arquivo.md>] [--raiz <pasta>] [--commit-da-rodada]
+`--commit-da-rodada` (a rotina_diaria.py o passa): a ramificação das rotinas à frente do main conta o commit
+que a própria rodada vai fazer (insumo 111).
 """
 from __future__ import annotations
 
@@ -28,8 +31,9 @@ import fila_curadoria  # noqa: E402
 import orcamento  # noqa: E402
 import guarda  # noqa: E402
 import pegadas  # noqa: E402
+import estado_ambientes  # noqa: E402
 
-VERSAO = "relatorio-dia-0.4"
+VERSAO = "relatorio-dia-0.4.1"  # 0.4.1: insumos 111 e 137 (CLV02); o "relatorio-dia-0.4" dos casos antigos segue no texto
 
 
 def ramificacoes_claude(raiz: Path) -> list[str]:
@@ -41,10 +45,27 @@ def ramificacoes_claude(raiz: Path) -> list[str]:
         return []
 
 
-def ramificacao_rotinas(raiz: Path) -> str | None:
-    """Commits da ramificação das rotinas que o main ainda não tem (K-112; D-048)."""
+def _git(raiz: Path, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=raiz, capture_output=True, text=True, encoding="utf-8")
+
+
+def ramificacao_rotinas(raiz: Path, commit_da_rodada: bool = False) -> str | None:
+    """Commits da ramificação das rotinas que o main ainda não tem (K-112; D-048).
+
+    Na rodada (`commit_da_rodada`, como a rotina_diaria.py chama), o relatório se escreve antes do commit
+    da própria rodada, na cópia em `rotinas` (com a junção do main já feita ali e ainda não enviada):
+    conta-se o que a cópia tem à frente do main, mais o commit que a rodada vai fazer quando houver o que
+    gravar (insumo 111: a contagem antiga, pela ramificação enviada, dizia um a menos)."""
+    if commit_da_rodada:
+        ramo = _git(raiz, "rev-parse", "--abbrev-ref", "HEAD")
+        conta = _git(raiz, "rev-list", "--count", "origin/main..HEAD")
+        if ramo.returncode == 0 and ramo.stdout.strip() == "rotinas" and conta.returncode == 0:
+            pendente = bool(_git(raiz, "status", "--porcelain").stdout.strip())
+            n = int(conta.stdout.strip()) + (1 if pendente else 0)
+            return (f"rotinas: {n} commit(s) à frente do main, "
+                    + ("contando o commit desta rodada" if pendente else "sem commit desta rodada (nada a gravar)"))
     for ref in ("origin/rotinas", "rotinas"):
-        r = subprocess.run(["git", "rev-list", "--count", f"origin/main..{ref}"], cwd=raiz, capture_output=True, text=True)
+        r = _git(raiz, "rev-list", "--count", f"origin/main..{ref}")
         if r.returncode == 0:
             return f"{ref}: {r.stdout.strip()} commit(s) à frente do main"
     return None
@@ -81,6 +102,8 @@ def main() -> int:
     ap.add_argument("--data")
     ap.add_argument("--saida", type=Path)
     ap.add_argument("--raiz", type=Path, default=RAIZ)
+    ap.add_argument("--commit-da-rodada", action="store_true",
+                    help="na rodada da rotina: conta o commit que a rodada vai fazer (insumo 111)")
     a = ap.parse_args()
     raiz = a.raiz if a.raiz.is_absolute() else RAIZ / a.raiz
     hoje = a.data or date.today().isoformat()
@@ -111,6 +134,13 @@ def main() -> int:
     ls += [f"- **ALARME:** {av}; as pegadas de Recortes fechados há muito podem ser comprimidas (D-045, item 4)" for av in m["avisos"]]
     ls += ["", f"## Recortes: {len(rcs)}"]
     ls += [f"- {k}: {v}" for k, v in sorted(Counter(r["estado"] for r in rcs).items())] or ["- nenhum"]
+    amb = estado_ambientes.calcular(raiz)
+    k = estado_ambientes.contagem(amb)
+    ls += ["", f"## Ambientes: {len(amb)} (estado calculado dos Recortes e da agenda das rotinas, {estado_ambientes.VERSAO})",
+           "- monitoramento: " + (", ".join(f"{x} {n}" for x, n in k["por_estado_monitoramento"].items()) or "nenhum"),
+           "- escavação: " + (", ".join(f"{x} {n}" for x, n in k["por_estado_escavacao"].items()) or "nenhum")]
+    ls += [f"- {x['id']}: monitoramento {x['calculado']['monitoramento']}, escavação {x['calculado']['escavacao']}"
+           for x in amb if x["calculado"]["monitoramento"] == "ativo"]
     ls += ["", f"## Faltas no acervo: {len(faltas)} ({sum(1 for f in faltas if f.get('data') == hoje)} nova(s) hoje)"]
     ls += [f"- {k}: {v}" for k, v in sorted(Counter(f.get("tipo") for f in faltas).items())] or ["- nenhuma"]
     quadro = raiz / "trilhas" / "planejamento" / "quadro.md"
@@ -124,7 +154,7 @@ def main() -> int:
         ls.append(f"- itens no acervo que pedem cartão: {pend} (os novos se abrem com `fila_curadoria.py --abrir-cartoes`)")
     ls += secao_rotina(raiz, hoje, novas)
     ram = ramificacoes_claude(raiz)
-    rot = ramificacao_rotinas(raiz)
+    rot = ramificacao_rotinas(raiz, a.commit_da_rodada)
     if rot:
         ls += ["", f"## Ramificação das rotinas (camada 1): {rot}"]
     ls += ["", f"## Propostas das rotinas à espera de junção: {len(ram)}"]

@@ -1,0 +1,28 @@
+{
+ "versao_harness": "0.2.0",
+ "entrada_ref": "exemplo sintético (CLV02, frente relatórios)",
+ "acoes": [
+  "exemplo"
+ ],
+ "resultados": [
+  "exemplo"
+ ],
+ "decisoes": [],
+ "duracao_s": null,
+ "erros": [],
+ "alcance": {
+  "olhado": [
+   "exemplo sintético"
+  ]
+ },
+ "id": "EX-900107",
+ "data_hora": "2026-12-01T16:00:00-03:00",
+ "agente": "curador",
+ "habilidade": "registrar-decisao",
+ "modelo": "gemini-exemplo",
+ "esforco": "n/a",
+ "tokens": null,
+ "chamadas": null,
+ "fonte_do_registro": "curador",
+ "medida": "nao_medido"
+}

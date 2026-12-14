@@ -4,17 +4,18 @@ Lê o acervo, as Entradas, os ambientes, os Recortes, as pegadas, o grafo, as Fa
 do checklist do piloto, e grava os números num JSON e num Markdown, para o redator escrever e o auditor
 conferir. Não muda nada fora da pasta de saída.
 
-Regras da conta:
-  - tokens e chamadas de agente: só as linhas com tokens que não vêm do hook SubagentStop (o hook grava
-    só uma linha mínima de segurança) e que não são do agente "curador": as linhas do curador agregam
-    os subagentes da conversa, que já têm linha própria (achado A1 do auditor no K-116, 0.2); elas ficam
-    à parte, em "agregados_do_curador", sem somar;
-  - linhas com 0 tokens (prova que não rodou) não contam como execução;
+Regras da conta (0.3: as duas leituras de consumo pelo leitor único, scripts/medida.py; insumos 136 e 139):
+  - tokens e chamadas: uma medida por linha de log. Produção = lote novo de agente + agente retomado +
+    consumo próprio declarado; a linha do curador sem o campo `medida` agrega os subagentes da conversa, que
+    já têm linha própria (achado A1 do auditor no K-116), e fica à parte, em "agregados_do_curador", sem
+    somar; workflow (outra conta, insumo 15), não medido e linhas com 0 (não rodou ou sem número) ficam à
+    parte; a linha mínima do hook SubagentStop não conta;
   - os registros de teste de modelo (entrada_ref com "[teste de modelo]", D-051) ficam à parte, fora da
-    medida de produção;
-  - pp por frente: a soma da coluna pp da tabela "Semana da conta" do checklist, só a célula inteiramente
-    numérica, como no orcamento.py ("não lido", "—" e "4 (estimado...)" não somam; a estimada fica à parte).
-  - teste de modelo: separado por família (claude, gemini).
+    medida de produção, separados por família (claude, gemini);
+  - pp por frente: a soma da coluna pp da tabela "Semana da conta" do checklist, só o medido; o estimado
+    ("~4 (estimado...)", "8 (estimado; ...)") fica à parte, no seu campo; a célula ilegível é listada;
+  - Ambientes: além do estado registrado em cada AM, o estado calculado dos Recortes e da agenda das
+    rotinas (scripts/estado_ambientes.py; insumo 137).
 
 Uso:
     python scripts/relatorio_piloto.py [--saida trilhas/2026-11-14_relatorio-piloto]
@@ -26,8 +27,13 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 
-VERSAO = "relatorio-piloto-0.2"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import medida  # noqa: E402  (o leitor único da tabela da conta e dos logs; insumos 136 e 139)
+import estado_ambientes  # noqa: E402  (o estado dos Ambientes calculado dos Recortes; insumo 137)
+
+VERSAO = "relatorio-piloto-0.3"
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHECKLIST = "trilhas/2026-10-17_execucao-piloto.md"
 
@@ -63,14 +69,16 @@ def json_dir(padrao):
 
 
 def numero(s):
+    """Um número com separador de milhar (ex.: os totais dos Recortes, "1.306"); não lê a tabela da conta,
+    que tem leitor único em scripts/medida.py (insumo 139)."""
     s = (s or "").strip().replace(".", "").replace(",", ".")
     m = re.match(r"^-?\d+(\.\d+)?", s)
     return float(m.group(0)) if m else None
 
 
-def numero_estrito(s):
-    s = (s or "").strip().replace(".", "").replace(",", ".")
-    return float(s) if re.fullmatch(r"-?\d+(\.\d+)?", s) else None
+def leitura_semana(checklist):
+    """(semana, frente, pp medido) de cada linha da tabela "Semana da conta", pelo leitor único."""
+    return [(l["semana"], l["frente"], l["pp"]) for l in medida.linhas_semana(checklist)]
 
 
 def tabela_md(texto, cabecalho_inicio):
@@ -167,6 +175,7 @@ def main():
         "por_estado_escavacao": contar(ams, "estado_escavacao"),
         "por_via": dict(via.most_common()),
         "por_tipo": contar(ams, "tipo"),
+        "calculado_dos_recortes_e_da_agenda": estado_ambientes.contagem(estado_ambientes.calcular(Path(RAIZ))),
     }
     rcs = json_dir("ambientes/recortes/*.json")
     inf = [numero(str(x.get("total_informado"))) for x in rcs]
@@ -208,42 +217,41 @@ def main():
                         linhas.append(json.loads(l))
                     except json.JSONDecodeError:
                         pass
-    novo = lambda: {"execucoes": 0, "tokens": 0, "chamadas": 0, "modelos": set()}  # noqa: E731
-    prod = collections.defaultdict(novo)
-    teste = collections.defaultdict(novo)
-    curador = collections.defaultdict(novo)
-    teste_familia = collections.Counter()
-    por_fonte = collections.Counter()
-    for d in linhas:
-        por_fonte[d.get("fonte_do_registro", "(sem campo)")] += 1
-        if d.get("fonte_do_registro") == "hook-SubagentStop" or not isinstance(d.get("tokens"), int):
-            continue
-        if d["tokens"] == 0:
-            continue
-        e_teste = "[teste de modelo]" in str(d.get("entrada_ref", ""))
-        alvo = teste if e_teste else (curador if d.get("agente") == "curador" else prod)
-        if e_teste:
-            teste_familia["gemini" if "gemini" in str(d.get("modelo", "")) else "claude"] += d["tokens"]
-        k = f'{d.get("agente")} / {d.get("habilidade")}'
-        alvo[k]["execucoes"] += 1
-        alvo[k]["tokens"] += d["tokens"]
-        alvo[k]["chamadas"] += d.get("chamadas") or 0
-        alvo[k]["modelos"].add(str(d.get("modelo")))
+    soma = medida.somar_logs(linhas)
+    pa = soma["por_agente"]
+    juntar = {}
+    for m in medida.PRODUCAO:
+        for k, v in pa.get(m, {}).items():
+            j = juntar.setdefault(k, {"execucoes": 0, "tokens": 0, "chamadas": 0, "modelos": set()})
+            j["execucoes"] += v["execucoes"]
+            j["tokens"] += v["tokens"]
+            j["chamadas"] += v["chamadas"]
+            j["modelos"] |= set(v["modelos"])
 
     def fechar(t):
         return {k: {**v, "modelos": sorted(v["modelos"])} for k, v in sorted(t.items(), key=lambda x: -x[1]["tokens"])}
 
+    teste = pa.get("teste", {})
+    teste_familia = collections.Counter()
+    for d in linhas:
+        if medida.classificar(d) == "teste" and isinstance(d.get("tokens"), int):
+            teste_familia["gemini" if "gemini" in str(d.get("modelo", "")) else "claude"] += d["tokens"]
+    por_fonte = collections.Counter(d.get("fonte_do_registro", "(sem campo)") for d in linhas)
     r["logs"] = {
         "linhas": len(linhas),
+        "regra_da_medida": f"{medida.VERSAO} (scripts/medida.py): produção = lote novo de agente + retomada + consumo próprio; agregado do curador, workflow, não medido, 0, hook e teste de modelo à parte",
         "por_fonte_do_registro": dict(por_fonte.most_common()),
-        "producao_por_agente_habilidade": fechar(prod),
-        "producao_total_tokens": sum(v["tokens"] for v in prod.values()),
-        "producao_total_chamadas": sum(v["chamadas"] for v in prod.values()),
-        "teste_de_modelo_por_agente_habilidade": fechar(teste),
+        "por_medida": soma["por_medida"],
+        "producao_por_agente_habilidade": fechar(juntar),
+        "producao_total_tokens": soma["producao_tokens"],
+        "producao_total_chamadas": soma["producao_chamadas"],
+        "teste_de_modelo_por_agente_habilidade": teste,
         "teste_total_tokens": sum(v["tokens"] for v in teste.values()),
         "teste_tokens_por_familia": dict(teste_familia),
-        "agregados_do_curador_nao_somados": fechar(curador),
-        "agregados_do_curador_total_tokens": sum(v["tokens"] for v in curador.values()),
+        "workflow_outra_conta_nao_somada": pa.get("workflow", {}),
+        "workflow_total_tokens": soma["por_medida"].get("workflow", {}).get("tokens", 0),
+        "agregados_do_curador_nao_somados": pa.get("agregado", {}),
+        "agregados_do_curador_total_tokens": soma["por_medida"].get("agregado", {}).get("tokens", 0),
         "primeira_data": min((str(d.get("data_hora", ""))[:10] for d in linhas if d.get("data_hora")), default=None),
         "ultima_data": max((str(d.get("data_hora", ""))[:10] for d in linhas if d.get("data_hora")), default=None),
     }
@@ -254,22 +262,18 @@ def main():
     # Checklist: Semana da conta e horas
     with open(os.path.join(RAIZ, CHECKLIST), encoding="utf-8") as h:
         ck = h.read()
-    sem = tabela_md(ck, "| Semana da conta |")
+    sem = medida.linhas_semana(Path(RAIZ) / CHECKLIST)
     pp = collections.defaultdict(float)
-    sem_pp = 0
-    estimados = []
+    estimados = [{"semana": l["semana"], "frente": l["frente"], "cartao": l["cartao"], "pp": l["celula"],
+                  "pp_estimado": l["pp_estimado"]} for l in sem if l["pp_estimado"] is not None]
     for l in sem:
-        v = numero_estrito(l.get("pp", ""))
-        if v is None:
-            sem_pp += 1
-            if numero(l.get("pp", "")) is not None:
-                estimados.append({"semana": l.get("Semana da conta"), "frente": l.get("Frente"),
-                                  "cartao": l.get("Cartão"), "pp": l.get("pp")})
-            continue
-        pp[(l.get("Semana da conta"), l.get("Frente"))] += v
+        if l["pp"] is not None:
+            pp[(l["semana"], l["frente"])] += l["pp"]
     r["semana_da_conta"] = {
+        "leitor": f"{medida.VERSAO} (scripts/medida.py), o mesmo do orcamento.py",
         "linhas": len(sem),
-        "linhas_sem_pp_medido": sem_pp,
+        "linhas_sem_pp_medido": sum(1 for l in sem if l["pp"] is None),
+        "linhas_com_pp_ilegivel": [l["celula"] for l in sem if l["ilegivel"]],
         "pp_estimados_nao_somados": estimados,
         "pp_por_semana_e_frente": {f"{s} | {fr}": round(v, 2) for (s, fr), v in pp.items()},
         "pp_por_frente": {fr: round(sum(v for (s2, f2), v in pp.items() if f2 == fr), 2) for fr in sorted({f for _, f in pp})},

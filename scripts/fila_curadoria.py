@@ -1,8 +1,9 @@
 """Fila de curadoria (l. 512; D-037; D-038; D-039): o relatório de cada lote e os cartões da frente de
 operação, sem pedir aprovação.
 
-- **Relatório do lote** (uma tela): o que entrou (Entradas da Execução ou da data), o que ficou em
-  quarentena e as Faltas novas. Grava-se na trilha (`--saida`), sem pedir aprovação.
+- **Relatório do lote** (uma tela): o que entrou (Entradas da Execução ou da data), as Entradas que a
+  triagem do lote mudou (reconhecidas pela Fonte que a triagem cria; insumo 63: antes, só as criadas pelo
+  lote contavam, e o relatório do dia da triagem dizia 0), o que ficou em quarentena e as Faltas novas. Grava-se na trilha (`--saida`), sem pedir aprovação.
 - **Cartões** na tabela da frente de operação do quadro (`--abrir-cartoes`), um por item, nunca
   repetidos (o cartão leva o ID do item):
   - de conflito: Proposição com estado "inconsistente" (de `calcular_mu_lambda.py`), a tensão da
@@ -17,7 +18,8 @@ operação, sem pedir aprovação.
 - **Fila:** os cartões da frente de operação em "A fazer" que chamam Vicente, contra o valor
   `fila_curadoria` do registro (15 por semana): acima dele, a fila passa de uma semana.
 - `--conferir` reprova (código 1) se um cartão de conflito aponta para Proposição que não existe ou
-  que não está mais inconsistente, ou se há dois cartões abertos para o mesmo item.
+  que não está mais inconsistente, se há dois cartões abertos para o mesmo item, ou se a Execução do
+  relatório (`--execucao`) não está nos logs.
 A ação de Vicente num cartão vira Execução com executor "pessoa" e fecha o cartão (à mão, na fase 1).
 A saída da quarentena não passa por aqui: é a regra, pelo portão (A-05, D-038).
 Só `--abrir-cartoes` grava (o quadro) e por isso deixa Execução com o alcance no log (D-030); o resto é
@@ -31,6 +33,7 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from datetime import date
@@ -40,7 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comum import RAIZ, carregar_json, carregar_valores  # noqa: E402
 from _coleta import Execucao  # noqa: E402
 
-VERSAO = "fila-curadoria-0.2"
+VERSAO = "fila-curadoria-0.3"
 LIMITE = carregar_valores()["valores"]["fila_curadoria"]["valor"]["cartoes_por_semana"]
 TERMOS_PILOTO = ("TE-0001", "TE-0002")
 CAB_OPERACAO = "## Operação"
@@ -70,6 +73,50 @@ def pendencias(raiz: Path, termos_piloto) -> list[dict]:
         itens.append({"tipo": "lista", "id": "clb-candidatas", "chama": False, "candidatas": candidatas,
                       "titulo": "Lista das CLB candidatas de outro termo (uma linha por CLB em `trilhas/planejamento/clb-candidatas.md`; baixa prioridade, não chama Vicente)"})
     return itens
+
+
+NA_BASE = ("extraído", "aceito")  # o que entrou na base pela triagem (gravar_extracao.py); quarentena à parte
+
+
+def execucao_no_log(raiz: Path, execucao: str) -> dict | None:
+    """A linha de log da Execução, se está em trilhas/logs/ da raiz."""
+    for arq in sorted((raiz / "trilhas" / "logs").glob("*.jsonl")):
+        for l in arq.read_text(encoding="utf-8").splitlines():
+            if f'"{execucao}"' in l:
+                d = json.loads(l)
+                if d.get("id") == execucao:
+                    return d
+    return None
+
+
+def do_lote(raiz: Path, execucao: str | None, hoje: str) -> dict:
+    """O que o lote fez: as Entradas que criou (pela origem), as Entradas antigas que triou e as Faltas novas.
+
+    A triagem do bloco 7 muda Entradas que outra Execução criou (insumo 63): a Entrada triada se reconhece
+    pela Fonte que a triagem cria para ela (`entrada` da Fonte, com `origem_registro.execucao` e `data` da
+    triagem), e não pela origem da Entrada."""
+    def meu(o: dict, data: str | None = None) -> bool:
+        return o.get("execucao") == execucao if execucao else (o.get("data") or data) == hoje
+    ents = registros(raiz, "entrada")
+    por_id = {e["id"]: e for e in ents if "id" in e}
+    criadas = [e for e in ents if meu(e.get("origem_registro", {}), e.get("data"))]
+    triadas_ids = []
+    for fo in registros(raiz, "acervo/fontes"):
+        if meu(fo.get("origem_registro", {})) and fo.get("entrada") in por_id and fo["entrada"] not in triadas_ids:
+            triadas_ids.append(fo["entrada"])
+    triadas = [por_id[i] for i in sorted(triadas_ids)]
+    vistas = {e["id"] for e in criadas} | set(triadas_ids)
+    quar = [e for e in ents if e.get("estado") == "quarentena" and e.get("id") in vistas]
+    faltas = [f for f in registros(raiz, "acervo/faltas")
+              if (execucao and (execucao in f.get("criada_por", "") or f.get("origem_registro", {}).get("execucao") == execucao))
+              or (not execucao and (f.get("data") or f.get("origem_registro", {}).get("data")) == hoje)]
+    no_log = execucao_no_log(raiz, execucao) if execucao else None
+    dia = str((no_log or {}).get("data_hora", ""))[:10]
+    sem_ex = [f for f in registros(raiz, "acervo/faltas") if dia and f.get("data") == dia and f not in faltas
+              and not re.search(r"EX-\d{4,}", f.get("criada_por", "")) and not f.get("origem_registro", {}).get("execucao")]
+    return {"criadas": criadas, "triadas": triadas, "quarentena": quar, "faltas": faltas,
+            "no_log": no_log, "dia": dia, "faltas_do_dia": sem_ex,
+            "regra": "Fonte da Execução" if execucao else "Fonte do dia"}
 
 
 def tabela_operacao(texto: str) -> tuple[int, int, list[str]]:
@@ -159,19 +206,26 @@ def main() -> int:
 
     # --- relatório do lote ---
     hoje = a.data or date.today().isoformat()
-    def do_lote(r: dict) -> bool:
-        o = r.get("origem_registro", {})
-        return o.get("execucao") == a.execucao if a.execucao else (o.get("data") or r.get("data")) == hoje
-    ents = [e for e in registros(raiz, "entrada") if do_lote(e)]
-    quar = [e for e in registros(raiz, "entrada") if e.get("estado") == "quarentena" and do_lote(e)]
-    falts = [f for f in registros(raiz, "acervo/faltas")
-             if (a.execucao and a.execucao in f.get("criada_por", "")) or (not a.execucao and f.get("data") == hoje)]
+    lote = do_lote(raiz, a.execucao, hoje)
+    if a.execucao and not lote["no_log"]:
+        problemas.append(f"a Execução {a.execucao} do lote não está nos logs ({(raiz / 'trilhas' / 'logs').as_posix()}): "
+                         "as contagens do relatório não dizem nada sobre ela")
+    ents, quar, falts, triadas = lote["criadas"], lote["quarentena"], lote["faltas"], lote["triadas"]
+    na_base = [e for e in triadas if e.get("estado") in NA_BASE]
+    em_quar = [e for e in triadas if e.get("estado") == "quarentena"]
     alvo = f"Execução {a.execucao}" if a.execucao else f"dia {hoje}"
     rel = [f"# Relatório do lote ({alvo})", "",
            f"Gerado por `scripts/fila_curadoria.py` ({VERSAO}), sem pedir aprovação (l. 512 relida pela D-037).", "",
            f"- **Entraram:** {len(ents)} Entrada(s)" + (": " + ", ".join(e["id"] for e in ents[:30]) + (" …" if len(ents) > 30 else "") if ents else "."),
+           f"- **Triadas neste lote: {len(triadas)} (entraram na base {len(na_base)}, em quarentena {len(em_quar)})**"
+           + (f"; estado de hoje das Entradas que o lote triou (a Fonte nasce na triagem: {lote['regra']})" if triadas else "."),
+           *([f"  - na base: " + ", ".join(e["id"] for e in na_base[:40]) + (" …" if len(na_base) > 40 else "")] if na_base else []),
+           *([f"  - em quarentena: " + ", ".join(f"{e['id']} ({e.get('motivo_quarentena', '')})" for e in em_quar)] if em_quar else []),
            f"- **Em quarentena:** {len(quar)}" + (": " + ", ".join(f"{e['id']} ({e.get('motivo_quarentena', '')})" for e in quar) if quar else "."),
            f"- **Faltas novas:** {len(falts)}" + (": " + "; ".join(f"{f['id']} ({f['o_que_falta']})" for f in falts) if falts else "."),
+           *([f"  - do mesmo dia ({lote['dia']}), sem a Execução gravada na Falta: {len(lote['faltas_do_dia'])} "
+              f"({', '.join(f['id'] for f in lote['faltas_do_dia'])}); o relatório pela data (`--data {lote['dia']}`) as lista"]
+             if lote.get("faltas_do_dia") else []),
            f"- **Cartões novos na frente de operação:** {len(novos)}" + (": " + "; ".join(it["titulo"] for it in novos) if novos else "."),
            f"- **Fila de curadoria:** {len(fila)} cartão(ões) à espera de Vicente, para {LIMITE} por semana"
            + (" — **a fila passa de uma semana**" if len(fila) > LIMITE else "") + "."]

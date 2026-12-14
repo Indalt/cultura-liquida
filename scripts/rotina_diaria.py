@@ -147,7 +147,8 @@ def main() -> int:
         for cmd in ([PY, str(scripts / "feed.py"), "--data", hoje.isoformat(), "--raiz", str(raiz)],
                     [PY, str(scripts / "verificar_links.py"), "--max", str(a.links), "--data", hoje.isoformat(), "--raiz", str(raiz)],
                     [PY, str(scripts / "relatorio_dia.py"), "--data", hoje.isoformat(), "--raiz", str(raiz),
-                     "--saida", str(raiz / "trilhas" / "relatorios" / f"{hoje.isoformat()}.md")]):
+                     "--saida", str(raiz / "trilhas" / "relatorios" / f"{hoje.isoformat()}.md"),
+                     "--commit-da-rodada"]):  # a contagem de rotinas à frente do main com o commit da rodada (insumo 111)
             r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
             print((r.stdout or "")[-1500:] + (r.stderr or "")[-1500:])
             if r.returncode != 0:

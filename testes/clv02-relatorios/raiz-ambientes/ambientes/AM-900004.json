@@ -1,0 +1,11 @@
+{
+  "id": "AM-900004",
+  "nome": "Ambiente de exemplo com Recorte ainda sem item visto",
+  "estado_escavacao": "mapeando",
+  "estado_monitoramento": "não iniciado",
+  "origem_registro": {
+    "criado_por": "exemplo sintético",
+    "data": "2026-10-20",
+    "execucao": "EX-900001"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "FO-900003",
+  "entrada": "EN-900003",
+  "origem_registro": {
+    "criado_por": "scripts/gravar_extracao.py (gravar-extracao-0.1)",
+    "data": "2026-10-29",
+    "execucao": "EX-900020"
+  }
+}

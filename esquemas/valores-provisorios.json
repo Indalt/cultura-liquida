@@ -662,6 +662,26 @@
         "scripts/manutencao.py"
       ],
       "calibracao": "pelo uso; o limite de contexto se revê quando Vicente encurtar a seção de decisões do AGENTS.md"
+    },
+    "estado_ambiente": {
+      "valor": {
+        "versao_regra": "estado-ambiente-0.1",
+        "monitoramento": "ativo: ligado na agenda das rotinas (ambientes/rotinas.json); pausado: na agenda, desligado, depois de ter Recorte; não iniciado: o resto",
+        "escavacao": "proposto: sem Recorte; mapeando: com Recorte e nenhum item visto; minerando: com item visto e Recorte por terminar; exaurido: todos os Recortes terminados",
+        "recorte_terminado": [
+          "percorrido pela busca",
+          "lido por inteiro"
+        ],
+        "regra": "o estado de cada Ambiente se calcula a cada leitura, dos seus Recortes (os retirados fora) e da agenda das rotinas, e não se grava no AM: o campo do AM fica como o registro de quando o Ambiente nasceu"
+      },
+      "linha_fundacao": "l. 415 e l. 590 ([PROPOSTA]: escavação proposto → mapeando → minerando → exaurido, sempre por Recorte; monitoramento, que nunca se exaure)",
+      "base": "D-034 (o [PROPOSTA] da Fundação vira valor provisório usado); insumos 47 e 137 (CLV02, frente relatórios, 14/12/2026)",
+      "quem_usa": [
+        "scripts/estado_ambientes.py",
+        "scripts/relatorio_dia.py",
+        "scripts/relatorio_piloto.py"
+      ],
+      "calibracao": "na reunião do K-004 ou quando o primeiro Ambiente chegar a exaurido e uma variante nova o reabrir (l. 415: o gatilho marca 'a reabrir')"
     }
   }
 }

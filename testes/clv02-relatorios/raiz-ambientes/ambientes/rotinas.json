@@ -1,0 +1,15 @@
+{
+  "nota": "exemplo sintético",
+  "versao": "rotinas-0.1",
+  "AM-900001": {
+    "ligado": true,
+    "consultas": [
+      "CO-900001"
+    ]
+  },
+  "AM-900002": {
+    "ligado": false,
+    "consultas": [],
+    "motivo": "exemplo"
+  }
+}

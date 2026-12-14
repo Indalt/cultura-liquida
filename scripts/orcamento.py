@@ -14,10 +14,12 @@ De onde vem cada número:
 - A0 e a janela de 5 h: a leitura de Vicente ao abrir (--a0, --janela).
 - O que o desenvolvimento já usou na semana: a soma da coluna pp das linhas da frente
   "desenvolvimento" na tabela "Semana da conta" do checklist do piloto, na semana da última linha
-  (ou --semana). O que o projeto já usou: A0, menos as linhas "fora do projeto" da semana; todo
+  (ou --semana), lida pelo leitor único (scripts/medida.py): só o pp medido soma; o estimado ("~4",
+  "8 (estimado...)") fica fora, com aviso. O que o projeto já usou: A0, menos as linhas "fora do projeto" da semana; todo
   uso sem linha conta como do projeto, como no K-005. --dev-usado e --projeto-usado substituem.
 - A estimativa do lote: a última medida do mesmo agente com a mesma habilidade nos logs, fora os testes de modelo
-  (entrada_ref começando por "[teste de modelo]"; orcamento-0.3, K-115a, D-051 e D-053)
+  (entrada_ref começando por "[teste de modelo]"; orcamento-0.3, K-115a, D-051 e D-053), as retomadas,
+  os workflows, as linhas com 0 e as não medidas (scripts/medida.py; insumos 15, 43 e 136)
   (trilhas/logs/*.jsonl, tokens do retorno do Agent); sem medida, estimativa_sem_medida. --estimativa substitui.
 - Com a janela de 5 h acima de janela_5h_lote_unico_pct: só um lote, e a conversa fecha com o estado salvo.
 
@@ -30,13 +32,12 @@ Código 0 = PODE abrir o agente; 1 = PARAR (Parada b, com o estado salvo).
 from __future__ import annotations
 
 import argparse
-import json
-import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comum import RAIZ, carregar_valores  # noqa: E402
+import medida  # noqa: E402  (o leitor único da tabela da conta e dos logs; insumos 136 e 139)
 
 ORC = carregar_valores()["valores"]["orcamento"]["valor"]
 VERSAO = ORC["versao_regra"]
@@ -45,28 +46,10 @@ LOGS = RAIZ / "trilhas" / "logs"
 CABECALHO = "| Semana da conta |"
 
 
-def numero(cel: str) -> float | None:
-    m = re.fullmatch(r"\s*~?\s*(-?\d+(?:[.,]\d+)?)\s*", cel)
-    return float(m.group(1).replace(",", ".")) if m else None
-
-
 def linhas_semana(checklist: Path) -> list[dict]:
-    """As linhas da tabela "Semana da conta" do checklist: semana, frente, cartão, pp."""
-    linhas, dentro = [], False
-    for l in checklist.read_text(encoding="utf-8").splitlines():
-        if l.startswith(CABECALHO):
-            dentro, cols = True, [c.strip().lower() for c in l.strip("|").split("|")]
-            continue
-        if dentro:
-            if not l.startswith("|"):
-                break
-            cel = [c.strip() for c in l.strip().strip("|").split("|")]
-            if set(cel[0]) <= set("-: "):
-                continue
-            r = dict(zip(cols, cel))
-            linhas.append({"semana": r.get("semana da conta", ""), "frente": r.get("frente", "").lower(),
-                           "cartao": r.get("cartão", ""), "pp": numero(r.get("pp", ""))})
-    return linhas
+    """As linhas da tabela "Semana da conta" do checklist: semana, frente, cartão, pp (o medido) e
+    pp_estimado, pelo leitor único (scripts/medida.py; insumo 139)."""
+    return medida.linhas_semana(checklist)
 
 
 def usado_na_semana(checklist: Path, semana: str | None) -> tuple[str, float, float, list[str]]:
@@ -91,18 +74,10 @@ def teste_de_modelo(d: dict) -> bool:
 
 
 def estimativa_dos_logs(logs: Path, agente: str, habilidade: str) -> tuple[int, str]:
-    """A última medida do mesmo agente com a mesma habilidade; sem medida, a do registro."""
-    ultima = None
-    for arq in sorted(logs.glob("*.jsonl")):
-        for l in arq.read_text(encoding="utf-8").splitlines():
-            if not l.strip():
-                continue
-            d = json.loads(l)
-            if teste_de_modelo(d):  # K-115a (D-051, D-053): o teste de modelo não é medida de produção
-                continue
-            if d.get("agente") == agente and d.get("habilidade") == habilidade and isinstance(d.get("tokens"), int):
-                if ultima is None or d.get("data_hora", "") >= ultima.get("data_hora", ""):
-                    ultima = d
+    """A última medida de lote novo do mesmo agente com a mesma habilidade; sem medida, a do registro."""
+    # pelo leitor único (scripts/medida.py): só o lote novo medido conta; o teste de modelo (K-115a; D-051,
+    # D-053), a retomada (insumo 43), o workflow (insumo 15), o 0 e o não medido (Bloco 3 do K-004) não
+    ultima = medida.ultima_medida(logs, agente, habilidade)
     if ultima:
         return ultima["tokens"], f"última medida de {agente}/{habilidade} ({ultima.get('data_hora', '')[:16]})"
     return ORC["estimativa_sem_medida"], f"{agente}/{habilidade} sem medida: estimativa_sem_medida"

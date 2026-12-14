@@ -1,0 +1,311 @@
+{
+ "habilidade": "clv02-relatorios (relatórios e medida: insumos 46, 63, 111, 136, 137, 139 e o Bloco 3 do K-004)",
+ "rodada": "A",
+ "casos": [
+  {
+   "nome": "tabela da conta: o medido e o estimado em campos próprios",
+   "espera": "passa",
+   "comando": [
+    "scripts/medida.py",
+    "semana",
+    "--checklist",
+    "testes/clv02-relatorios/medida/checklist.md"
+   ],
+   "saida_contem": "01/12–08/12/2026: medido 10,50 pp; estimado 12,00 pp",
+   "criterio": "insumo 139: uma só leitura da coluna pp; '5' e '2,5' são medidos (7,5), '~4 (estimado...)' e '8 (estimado; ...)' vão ao campo estimado (12), '—' fica sem pp"
+  },
+  {
+   "nome": "tabela da conta: célula de pp que não se lê reprova",
+   "espera": "reprova",
+   "comando": [
+    "scripts/medida.py",
+    "semana",
+    "--checklist",
+    "testes/clv02-relatorios/medida/checklist-ilegivel.md",
+    "--conferir"
+   ],
+   "saida_contem": "pp ilegível",
+   "criterio": "insumo 139: uma célula que não é número, estimado nem marca de vazio ('cinco') não some calada da soma"
+  },
+  {
+   "nome": "orcamento e relatorio_piloto leem a tabela pelo mesmo leitor",
+   "espera": "passa",
+   "comando": [
+    "scripts/medida.py",
+    "conferir-leitores",
+    "--checklist",
+    "testes/clv02-relatorios/medida/checklist.md"
+   ],
+   "saida_contem": "mesma leitura",
+   "criterio": "insumo 139: as duas leituras da tabela (a do orcamento.py e a do relatorio_piloto.py) dão os mesmos números, linha a linha"
+  },
+  {
+   "nome": "orcamento.py: a soma da semana só conta o medido",
+   "espera": "passa",
+   "comando": [
+    "scripts/orcamento.py",
+    "--a0",
+    "40",
+    "--checklist",
+    "testes/clv02-relatorios/medida/checklist.md",
+    "--estimativa",
+    "50000"
+   ],
+   "saida_contem": "desenvolvimento 7,50 pp; fora do projeto 3,00 pp",
+   "criterio": "insumo 139: no orcamento.py, só o medido soma (5 + 2,5 do desenvolvimento); o estimado fica fora com aviso"
+  },
+  {
+   "nome": "logs: uma medida por linha, sem dupla contagem",
+   "espera": "passa",
+   "comando": [
+    "scripts/medida.py",
+    "logs",
+    "--logs",
+    "testes/clv02-relatorios/medida/logs"
+   ],
+   "saida_contem": "produção 230.000 tokens; agregado do curador 250.000 (não soma)",
+   "criterio": "insumo 136: produção = linha própria do agente (100.000) + retomada (80.000) + consumo próprio do curador (50.000); o agregado do curador (250.000) não soma; workflow, não medido, 0, hook e teste de modelo à parte"
+  },
+  {
+   "nome": "logs: o workflow e o não medido aparecem como linhas sem número, nunca como 0",
+   "espera": "passa",
+   "comando": [
+    "scripts/medida.py",
+    "logs",
+    "--logs",
+    "testes/clv02-relatorios/medida/logs"
+   ],
+   "saida_contem": "workflow (outra conta, não soma): 1 linha(s); não medido: 1 linha(s)",
+   "criterio": "insumos 15 e 136 e Bloco 3 do K-004: a linha de workflow conta à parte, com a sua conta; a não medida é dita como tal"
+  },
+  {
+   "nome": "orcamento.py: a estimativa do lote não usa retomada, 0 nem não medido",
+   "espera": "passa",
+   "comando": [
+    "scripts/orcamento.py",
+    "--a0",
+    "37",
+    "--dev-usado",
+    "8",
+    "--projeto-usado",
+    "37",
+    "--logs",
+    "testes/clv02-relatorios/medida/logs",
+    "--agente",
+    "auditor",
+    "--habilidade",
+    "verificar-fundacao"
+   ],
+   "saida_contem": "100.000 tokens, última medida de auditor/verificar-fundacao",
+   "criterio": "insumo 43 e Bloco 3 do K-004: a última medida de lote novo do auditor é 100.000; a retomada (que inclui a releitura), a linha 0 e a de workflow não viram estimativa"
+  },
+  {
+   "nome": "log do curador sem consumo medido: null com motivo",
+   "espera": "passa",
+   "esquema": "log",
+   "entrada": "testes/clv02-relatorios/medida/log-curador-nao-medido.json",
+   "criterio": "Bloco 3 do K-004 (commit 031133d3): a sessão de outra LLM grava tokens null com 'nao_medido' e o motivo, em vez de 0"
+  },
+  {
+   "nome": "log não medido sem motivo reprova",
+   "espera": "reprova",
+   "esquema": "log",
+   "entrada": "testes/clv02-relatorios/medida/erro-log-nao-medido-sem-motivo.json",
+   "criterio": "Bloco 3 do K-004: null sem motivo continua recusado"
+  },
+  {
+   "nome": "log marcado não medido com número reprova",
+   "espera": "reprova",
+   "esquema": "log",
+   "entrada": "testes/clv02-relatorios/medida/erro-log-nao-medido-com-numero.json",
+   "criterio": "Bloco 3 do K-004: 'nao_medido' com tokens em número é contradição"
+  },
+  {
+   "nome": "Execução descartada marcada no log, IDs reemitidos ditos na marca",
+   "espera": "passa",
+   "comando": [
+    "scripts/conferir_execucoes.py",
+    "--logs",
+    "testes/clv02-relatorios/execucoes/logs-ok"
+   ],
+   "saida_contem": "1 Execução descartada (EX-900201); 0 ID reaproveitado",
+   "criterio": "insumo 46: a marca 'descarta' não apaga a linha; os IDs que outra Execução reemitiu antes da marca ficam ditos nela; atualizar depois o registro reemitido não é reaproveitamento"
+  },
+  {
+   "nome": "ID de Execução descartada reaproveitado por outra reprova",
+   "espera": "reprova",
+   "comando": [
+    "scripts/conferir_execucoes.py",
+    "--logs",
+    "testes/clv02-relatorios/execucoes/logs-reuso"
+   ],
+   "saida_contem": "RC-900001",
+   "criterio": "insumo 46: RC-900001 nasceu na Execução descartada e outra Execução o usou de novo sem a marca dizer"
+  },
+  {
+   "nome": "marca de descarte de Execução que não existe reprova",
+   "espera": "reprova",
+   "comando": [
+    "scripts/conferir_execucoes.py",
+    "--logs",
+    "testes/clv02-relatorios/execucoes/logs-marca-orfa"
+   ],
+   "saida_contem": "EX-900299",
+   "criterio": "insumo 46: a marca aponta para uma Execução que não está nos logs"
+  },
+  {
+   "nome": "os logs reais: as Execuções descartadas do K-107 marcadas, sem ID reaproveitado fora da marca",
+   "espera": "passa",
+   "comando": [
+    "scripts/conferir_execucoes.py"
+   ],
+   "saida_contem": "3 Execuções descartadas",
+   "criterio": "insumo 46: EX-0019, EX-0020 e EX-0028 marcadas no log; RC-0001 a RC-0008 e F-0004 a F-0008 reemitidos e ditos na marca"
+  },
+  {
+   "nome": "registrar_log.py recusa marca de Execução que não existe",
+   "espera": "reprova",
+   "comando": [
+    "scripts/registrar_log.py",
+    "testes/clv02-relatorios/execucoes/marca-inexistente.json",
+    "--simular"
+   ],
+   "saida_contem": "não está nos logs",
+   "criterio": "insumo 46: a linha que marca o descarte só entra se a Execução existir nos logs"
+  },
+  {
+   "nome": "relatório do lote pela Execução: conta as Entradas triadas pelo lote",
+   "espera": "passa",
+   "comando": [
+    "scripts/fila_curadoria.py",
+    "--raiz",
+    "testes/clv02-relatorios/raiz-lote",
+    "--quadro",
+    "testes/clv02-relatorios/raiz-lote/quadro.md",
+    "--execucao",
+    "EX-900020"
+   ],
+   "saida_contem": "Triadas neste lote: 3 (entraram na base 2, em quarentena 1)",
+   "criterio": "insumo 63: o lote EX-900020 triou três Entradas antigas (criadas por EX-900010): 2 entraram na base e 1 ficou em quarentena"
+  },
+  {
+   "nome": "relatório do lote pela data: a triagem do dia aparece",
+   "espera": "passa",
+   "comando": [
+    "scripts/fila_curadoria.py",
+    "--raiz",
+    "testes/clv02-relatorios/raiz-lote",
+    "--quadro",
+    "testes/clv02-relatorios/raiz-lote/quadro.md",
+    "--data",
+    "2026-10-29"
+   ],
+   "saida_contem": "Triadas neste lote: 3 (entraram na base 2, em quarentena 1)",
+   "criterio": "insumo 63: no dia da triagem, o relatório diz as 3 triadas e a Falta nova do dia, e não 0"
+  },
+  {
+   "nome": "relatório de lote de Execução que não está nos logs reprova na conferência",
+   "espera": "reprova",
+   "comando": [
+    "scripts/fila_curadoria.py",
+    "--raiz",
+    "testes/clv02-relatorios/raiz-lote",
+    "--quadro",
+    "testes/clv02-relatorios/raiz-lote/quadro.md",
+    "--execucao",
+    "EX-900099",
+    "--conferir"
+   ],
+   "saida_contem": "não está nos logs",
+   "criterio": "insumo 63: um lote que não existe não vira um relatório de zeros calado"
+  },
+  {
+   "nome": "relatório do lote 1 do K-109 no acervo real",
+   "espera": "passa",
+   "comando": [
+    "scripts/fila_curadoria.py",
+    "--execucao",
+    "EX-0046"
+   ],
+   "saida_contem": "Triadas neste lote: 15 (entraram na base 13, em quarentena 2)",
+   "criterio": "insumo 63: o caso que o curador completou à mão: 13 extraídas e 2 em quarentena (EN-0640 e EN-0694)"
+  },
+  {
+   "nome": "relatório do dia: rotinas à frente do main contando o commit da rodada",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-relatorios/teste_ramificacao.py"
+   ],
+   "saida_contem": "passa: 2 commits",
+   "criterio": "insumo 111: a rodada escreveu e ainda não fez o commit; o relatório diz 2 (o de ontem e o desta rodada)"
+  },
+  {
+   "nome": "relatório do dia: a contagem antiga diz um a menos",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-relatorios/teste_ramificacao.py",
+    "--antes"
+   ],
+   "saida_contem": "reprova",
+   "criterio": "insumo 111: sem o commit da rodada, a contagem diz 1 quando são 2 (o erro de 05/11)"
+  },
+  {
+   "nome": "estado dos Ambientes calculado dos Recortes e da agenda das rotinas",
+   "espera": "passa",
+   "comando": [
+    "scripts/estado_ambientes.py",
+    "--raiz",
+    "testes/clv02-relatorios/raiz-ambientes"
+   ],
+   "saida_contem": "AM-900001: monitoramento ativo, escavação minerando",
+   "criterio": "insumo 137: AM-900001 consultado pela rotina, com Recorte percorrido e outro interrompido por teto"
+  },
+  {
+   "nome": "estado dos Ambientes: desligado e todo percorrido",
+   "espera": "passa",
+   "comando": [
+    "scripts/estado_ambientes.py",
+    "--raiz",
+    "testes/clv02-relatorios/raiz-ambientes"
+   ],
+   "saida_contem": "AM-900002: monitoramento pausado, escavação exaurido",
+   "criterio": "insumo 137: AM-900002 fora da rotina depois de ter Recortes, todos percorridos ou lidos"
+  },
+  {
+   "nome": "estado dos Ambientes: o registro que diverge do calculado reprova",
+   "espera": "reprova",
+   "comando": [
+    "scripts/estado_ambientes.py",
+    "--raiz",
+    "testes/clv02-relatorios/raiz-ambientes",
+    "--conferir"
+   ],
+   "saida_contem": "AM-900001",
+   "criterio": "insumo 137: AM-900001 registrado 'não iniciado' e 'proposto' quando a rotina o consulta (o erro dos 69 ambientes)"
+  },
+  {
+   "nome": "estado dos Ambientes: o registro igual ao calculado passa",
+   "espera": "passa",
+   "comando": [
+    "scripts/estado_ambientes.py",
+    "--raiz",
+    "testes/clv02-relatorios/raiz-ambientes",
+    "--conferir",
+    "--so",
+    "AM-900003",
+    "AM-900004"
+   ],
+   "saida_contem": "2 Ambiente(s) conferido(s), 0 divergente(s)",
+   "criterio": "insumo 137: sem Recorte, 'proposto'; com Recorte ainda sem item visto, 'mapeando'"
+  },
+  {
+   "nome": "estado dos Ambientes no acervo real",
+   "espera": "passa",
+   "comando": [
+    "scripts/estado_ambientes.py"
+   ],
+   "saida_contem": "AM-0021: monitoramento ativo",
+   "criterio": "insumo 137: a BDTD (AM-0021), consultada pela rotina diária, sai como monitoramento ativo"
+  }
+ ]
+}
