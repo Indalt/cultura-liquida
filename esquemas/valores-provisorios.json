@@ -1,8 +1,8 @@
 {
   "$schema": "valores-provisorios.schema.json",
-  "versao": "0.5.0",
+  "versao": "0.6.0",
   "data": "2026-10-23",
-  "cartao": "K-104 (bloco 2 do brief de execuções); 0.2.0: K-005, D-040 (orcamento e parada_conversa_principal); 0.3.0: K-123, D-041 (normalizacao-0.2 e mu-lambda-0.2) e D-040 no orcamento.py (teto_semanal fora); 0.4.0: K-127, D-059 (cadencia_rotinas, ritmo_internet_archive e vistoria_casa saem dos scripts para cá, sem mudar valor; insumos 101, 102 e 135) 0.5.0: CLV02, frente regras (listas_triagem_fixa, pessoas_juncao, pessoas_codigo_provisorio, intervencao_humana; clv02/regras/REGRAS.md).",
+  "cartao": "K-104 (bloco 2 do brief de execuções); 0.2.0: K-005, D-040 (orcamento e parada_conversa_principal); 0.3.0: K-123, D-041 (normalizacao-0.2 e mu-lambda-0.2) e D-040 no orcamento.py (teto_semanal fora); 0.4.0: K-127, D-059 (cadencia_rotinas, ritmo_internet_archive e vistoria_casa saem dos scripts para cá, sem mudar valor; insumos 101, 102 e 135) 0.5.0: CLV02, frente regras (listas_triagem_fixa, pessoas_juncao, pessoas_codigo_provisorio, intervencao_humana; clv02/regras/REGRAS.md). 0.6.0: CLV02, frente legal (citacao_curta; licenca_acervo; fonte_no_git recalibrado pelo K-010 com o nome do autor da obra; clv02/decisoes/legal.md).",
   "descricao": "Registro único dos valores provisórios ([PROPOSTA]) que a execução usa (brief, bloco 2; Fundação l. 696). Esquemas e scripts leem daqui, sem cópia: os esquemas por $ref (resolvido por scripts/_comum.py), os scripts por carregar_valores(). Pela D-038, a 'estrutura' é fixada e não muda com a calibração; os 'valores' são provisórios e cada um diz a linha da Fundação que o permite, a decisão que o cobre, quem o usa e quando se calibra. Mudar um valor é versão nova deste arquivo e, quando o valor é uma regra, versão nova da regra (o campo versao_regra), que toda decisão automática grava na Execução.",
   "estrutura": {
     "base": "D-038 (estrutura fixada); Fundação §6, l. 620-641",
@@ -563,14 +563,42 @@
       "calibracao": "bloco 5 (Recorte e adaptadores) e bloco 10 (rotinas)"
     },
     "fonte_no_git": {
-      "valor": "A referência completa da Fonte vai sem nome de pessoa: título, instituição, ano, tipo e link permanente (DOI, handle ou URL). A autoria entra por código opaco (P-nnnn) só quando a linhagem ou a perspectiva pedirem.",
+      "valor": "A referência completa da Fonte vai sem nome de pessoa: título, instituição, ano, tipo e link permanente (DOI, handle ou URL), mais o nome do autor da obra como está impresso nela (referencia.autores), porque a citação só vale com o nome do autor e a origem (Lei 9.610/1998, art. 46, III) e o nome do autor citado não é dado pessoal a barrar (D-042). A pessoa citada na obra e a autoria como pessoa do acervo entram por código opaco (P-nnnn) só quando a linhagem ou a perspectiva pedirem.",
       "linha_fundacao": "l. 597, 615; §5.1",
-      "base": "D-034 (brief, bloco 2)",
+      "base": "D-034 (brief, bloco 2); D-042; recalibrado no CLV02, frente legal (clv02/decisoes/legal.md, Insumo 4)",
       "quem_usa": [
         "esquemas/fonte.schema.json",
-        "avaliador"
+        "avaliador",
+        "scripts/politica_publicacao.py"
       ],
-      "calibracao": "K-010 (decisões para publicar)"
+      "calibracao": "K-010 (decisões para publicar): feita no CLV02, frente legal (F-0025, K-204)"
+    },
+    "citacao_curta": {
+      "valor": {
+        "max_caracteres_trecho": 500,
+        "regra": "o Trecho (texto_exato) com mais caracteres que max_caracteres_trecho não sai no site nem fica no Git como citação: é cópia além da citação (D-042) e vai à pasta local; cada Trecho só aparece ligado à sua Proposição, nunca em lista de textos por obra (Lei 9.610/1998, art. 46, III e VIII; F-0003, insumo 85)"
+      },
+      "origem": "o maior Trecho do acervo em 14/12/2026 tinha 465 caracteres (scripts/politica_publicacao.py acervo); o limite fica acima dele com folga e abaixo de um parágrafo longo",
+      "linha_fundacao": "não fixado pela Fundação; §5.4 (citação) e D-042",
+      "base": "D-042; D-043 (3); CLV02, frente legal (clv02/decisoes/legal.md, Insumo 2)",
+      "quem_usa": [
+        "scripts/politica_publicacao.py"
+      ],
+      "calibracao": "provisório: a lei não dá número (art. 46, III: 'na medida justificada para o fim a atingir'); revê-se se uma fonte pedir trecho maior ou se o titular reclamar"
+    },
+    "licenca_acervo": {
+      "valor": {
+        "id": "CC-BY-4.0",
+        "camadas": "textos, fichas e dados estruturados do projeto sob CC BY 4.0; trechos de terceiros com a regra da própria fonte (citação curta, Lei 9.610, art. 46, III); a restrição comunitária vale acima de todas"
+      },
+      "origem": "Fundação §5.4 (Licenças, em camadas; 'não comercial' é vago) e §8 (Licença do acervo, antes do Passo 6); o projeto não cobra nem vende (princípio 14: grupos não são monetização)",
+      "linha_fundacao": "§5.4 (Licenças) e §8 (Licença do acervo)",
+      "base": "CLV02, frente legal (clv02/decisoes/legal.md, Insumo 1); esquemas/politica-publicacao.json, campo licenca",
+      "quem_usa": [
+        "esquemas/politica-publicacao.json",
+        "scripts/politica_publicacao.py"
+      ],
+      "calibracao": "provisório até Vicente confirmar a licença do acervo (Fundação §8, decisão dele); trocar aqui e no campo licenca da política, que o conferir exige SPDX"
     },
     "tabela_codigo_nome": {
       "valor": {

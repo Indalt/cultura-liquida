@@ -1,0 +1,19 @@
+{
+ "id": "CT-0001",
+ "titular": "P-0901",
+ "data": "2026-12-14",
+ "forma": "escrito",
+ "clausula_destacada": true,
+ "finalidades": [
+  "guardar o relato no acervo do Cultura Líquida como Evidência de uma CLB",
+  "publicar o relato no site do projeto com a atribuição escolhida"
+ ],
+ "forma_atribuicao": "pseudônimo",
+ "licenca_contribuicao": "CC-BY-4.0",
+ "aviso_privacidade": "privacidade-0.1",
+ "revogavel": true,
+ "dado_sensivel": true,
+ "crianca_ou_adolescente": false,
+ "conhecimento_tradicional": "nenhum",
+ "referencia_termo_local": "termo assinado na pasta local, fora do Git"
+}

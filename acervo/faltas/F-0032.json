@@ -17,10 +17,12 @@
   },
   "caminho_de_liberacao": {
     "guia": "G-lgpd-consentimento (rascunho em trilhas/2026-10-29_K-109/guias/; não circula antes de formulários e prazos conferidos)",
-    "estado": "não iniciado"
+    "estado": "liberado",
+    "data_estado": "2026-12-14",
+    "comprovante": "clv02/decisoes/legal.md, Insumo 5: liberada com condições, que o código impõe: a fala vem de documento público do Iphan feito para divulgação (LGPD, art. 7º, § 3º); no site a pessoa aparece só pelo papel, sem o código P-nnnn nem os campos antes e depois (art. 6º, III; esquemas/politica-publicacao.json, campos_proibidos); dado sensível e criança não saem (art. 11); retirada pelo canal do aviso (art. 18; clv02/legal/aviso-de-privacidade.md). Prova: scripts/politica_publicacao.py"
   },
   "criada_por": "juridico",
   "data": "2026-10-30",
-  "nota": "Triagem do K-110 (ato: guardar no Git público). O trecho da LGPD vem de esquemas/triagem-fixa.json (oficial, conferido antes); nesta chamada o planalto recusou a conexão. O Jurídico não autoriza nem diz que pode publicar.",
+  "nota": "Triagem do K-110 (ato: guardar no Git público). O trecho da LGPD vem de esquemas/triagem-fixa.json (oficial, conferido antes); nesta chamada o planalto recusou a conexão. O Jurídico não autoriza nem diz que pode publicar. CLV02, frente legal (14/12/2026): liberada com as condições do comprovante; se Vicente ler diferente, volta a 'não iniciado' e o site deixa de mostrar as falas das Fontes FO-0031 a FO-0034.",
   "id": "F-0032"
 }

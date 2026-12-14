@@ -1,0 +1,175 @@
+{
+ "versao": "publicacao-0.1",
+ "status_publicaveis": [
+  "publicada"
+ ],
+ "campos_proibidos": [
+  "nome_pessoa",
+  "nome_completo",
+  "apelido",
+  "email",
+  "telefone",
+  "celular",
+  "whatsapp",
+  "cpf",
+  "rg",
+  "endereco",
+  "perfil",
+  "idade",
+  "data_nascimento",
+  "ano_nascimento",
+  "parentesco",
+  "pessoa",
+  "titular",
+  "consentimento",
+  "referencia_termo",
+  "tabela_codigo_nome",
+  "juncao_fonte",
+  "caminho_local",
+  "detalhe_local",
+  "antes",
+  "depois"
+ ],
+ "licenca": {
+  "id": "CC BY 4.0",
+  "atribuicao": "Cultura Líquida (repositório Indalt/cultura-liquida), sob a licença CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): cite o projeto, a ficha e a data de acesso, e diga se houve mudanças. Os trechos de obras de terceiros não estão nesta licença: são citações com autor e origem e seguem a regra da própria fonte."
+ },
+ "aviso_legal": "O Cultura Líquida é documentação cultural, sem fins comerciais, sob a responsabilidade de uma pessoa natural. Os textos e dados próprios do projeto estão sob a licença CC BY 4.0. Os trechos de obras de terceiros são citações curtas, com autor e origem (Lei 9.610/1998, art. 46, III), e seguem a regra da própria fonte. Pessoas citadas aparecem só pelo papel, nunca pelo nome. Conhecimento tradicional de origem identificável não se publica em detalhe. Nada aqui é rótulo, norma técnica, selo de indicação geográfica, orientação jurídica ou sanitária, nem autorização para produzir ou vender bebida. Para pedir retirada ou correção, ou exercer os direitos da LGPD (art. 18): vicente@dacaatinga.com.br.",
+ "fontes_legais": [
+  {
+   "lei": "Lei 13.709/2018 (LGPD)",
+   "artigo": "art. 4º, I e II, b",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "lei": "Lei 13.709/2018 (LGPD)",
+   "artigo": "art. 5º, I, II, III e XI",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "lei": "Lei 13.709/2018 (LGPD)",
+   "artigo": "art. 6º, III",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "lei": "Lei 13.709/2018 (LGPD)",
+   "artigo": "art. 7º, §§ 3º, 4º e 7º",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "lei": "Lei 13.709/2018 (LGPD)",
+   "artigo": "art. 8º, caput, §§ 1º, 4º e 5º",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "lei": "Lei 13.709/2018 (LGPD)",
+   "artigo": "art. 9º, caput e I a VII",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "lei": "Lei 13.709/2018 (LGPD)",
+   "artigo": "art. 11, caput e I",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "lei": "Lei 13.709/2018 (LGPD)",
+   "artigo": "art. 12, caput",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "lei": "Lei 13.709/2018 (LGPD)",
+   "artigo": "art. 18, caput, I, II, III, IV, VI, VIII e IX",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  },
+  {
+   "lei": "Resolução CD/ANPD 2/2022",
+   "artigo": "arts. 2º, I, 4º e 11, § 1º",
+   "url": "https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-2-de-27-de-janeiro-de-2022"
+  },
+  {
+   "lei": "Lei 9.610/1998",
+   "artigo": "arts. 7º, II, e 8º, caput, I e IV",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+   "lei": "Lei 9.610/1998",
+   "artigo": "art. 24, II",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+   "lei": "Lei 9.610/1998",
+   "artigo": "arts. 4º, 29, 49 e 50",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+   "lei": "Lei 9.610/1998",
+   "artigo": "arts. 41 e 45, II",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+   "lei": "Lei 9.610/1998",
+   "artigo": "art. 46, caput, III e VIII",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+   "lei": "Lei 13.123/2015",
+   "artigo": "art. 2º, I, II, III, IX e X",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/L13123.htm"
+  },
+  {
+   "lei": "Lei 13.123/2015",
+   "artigo": "art. 8º, § 2º",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/L13123.htm"
+  },
+  {
+   "lei": "Lei 13.123/2015",
+   "artigo": "art. 9º, caput, § 1º e § 2º",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/L13123.htm"
+  },
+  {
+   "lei": "Lei 13.123/2015",
+   "artigo": "art. 10, II",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/L13123.htm"
+  },
+  {
+   "lei": "Lei 13.123/2015",
+   "artigo": "art. 12, caput, I e § 2º",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/L13123.htm"
+  },
+  {
+   "lei": "Decreto 3.551/2000",
+   "artigo": "arts. 1º, § 1º, I, e 6º, I e II",
+   "url": "https://www.planalto.gov.br/ccivil_03/decreto/d3551.htm"
+  },
+  {
+   "lei": "Decreto 5.753/2006 (Convenção da UNESCO de 2003)",
+   "artigo": "art. 13, d, ii",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/decreto/d5753.htm"
+  },
+  {
+   "lei": "Lei 8.918/1994",
+   "artigo": "art. 1º",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l8918.htm"
+  },
+  {
+   "lei": "Lei 9.279/1996",
+   "artigo": "arts. 176, 177 e 182",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l9279.htm"
+  },
+  {
+   "lei": "Lei 8.078/1990 (Código de Defesa do Consumidor)",
+   "artigo": "arts. 2º e 3º, § 2º",
+   "url": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm"
+  },
+  {
+   "lei": "Resolução CNS 510/2016",
+   "artigo": "art. 1º, parágrafo único, II, III e VIII",
+   "url": "https://www.gov.br/conselho-nacional-de-saude/pt-br/atos-normativos/resolucoes/2016/resolucao-no-510.pdf"
+  },
+  {
+   "lei": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "artigo": "resumo da licença (deed) e identificador SPDX",
+   "url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ ]
+}

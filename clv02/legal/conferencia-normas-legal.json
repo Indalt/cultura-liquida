@@ -1,0 +1,379 @@
+{
+  "data": "2026-12-14",
+  "quem": "frente legal do CLV02 (Claude Opus 5.5)",
+  "metodo": "Página oficial aberta pela ferramenta WebFetch (o curl direto a planalto.gov.br foi recusado pela rede da sessão, como na conferência da frente regras). A ferramenta devolve trechos curtos pela leitura de um modelo; os fragmentos abaixo são os devolvidos como literais. Nenhum dado pessoal nem nome de pessoa foi enviado nas buscas. Robô identificado; nenhuma barreira contornada. O que só foi resumido pela ferramenta, sem trecho literal, está em 'lido_sem_trecho' e não se cita como trecho.",
+  "regra": "publicacao-0.1",
+  "itens": [
+    {
+      "lei": "Lei 13.709/2018 (LGPD)",
+      "artigo": "art. 4º, I e II, b",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "Esta Lei não se aplica ao tratamento de dados pessoais:",
+        "realizado por pessoa natural para fins exclusivamente particulares e não econômicos;",
+        "realizado para fins exclusivamente:",
+        "acadêmicos, aplicando-se a esta hipótese os arts. 7º e 11 desta Lei;"
+      ],
+      "revogacao": "sem marca no caput e no inciso I; a redação antiga da alínea b ('acadêmicos;') aparece riscada, substituída (MP 869/2018); a vigente é a citada"
+    },
+    {
+      "lei": "Lei 13.709/2018 (LGPD)",
+      "artigo": "art. 5º, I, II, III e XI",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "I - dado pessoal: informação relacionada a pessoa natural identificada ou identificável;",
+        "dado pessoal sobre origem racial ou étnica, convicção religiosa, opinião política, filiação a sindicato",
+        "dado relativo a titular que não possa ser identificado, considerando a utilização de meios técnicos razoáveis",
+        "XI - anonimização: utilização de meios técnicos razoáveis e disponíveis no momento do tratamento,"
+      ],
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "Lei 13.709/2018 (LGPD)",
+      "artigo": "art. 6º, III",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "necessidade: limitação do tratamento ao mínimo necessário para a realização de suas finalidades"
+      ],
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "Lei 13.709/2018 (LGPD)",
+      "artigo": "art. 7º, §§ 3º, 4º e 7º",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "O tratamento de dados pessoais cujo acesso é público deve considerar a finalidade, a boa-fé e o interesse público",
+        "É dispensada a exigência do consentimento previsto no caput deste artigo para os dados tornados manifestamente",
+        "O tratamento posterior dos dados pessoais a que se referem os §§ 3º e 4º deste artigo poderá ser realizado"
+      ],
+      "lido_sem_trecho": "a parte final do § 3º (o interesse público que justificou a disponibilização) e do § 7º (novas finalidades com propósitos legítimos e específicos e direitos do titular preservados), resumidas pela ferramenta",
+      "revogacao": "sem marca; o § 7º traz a nota de inclusão pela Lei 13.853/2019"
+    },
+    {
+      "lei": "Lei 13.709/2018 (LGPD)",
+      "artigo": "art. 8º, caput, §§ 1º, 4º e 5º",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "O consentimento previsto no inciso I do art. 7º desta Lei deverá ser fornecido por escrito",
+        "Caso o consentimento seja fornecido por escrito, esse deverá constar de cláusula destacada",
+        "O consentimento deverá referir-se a finalidades determinadas, e as autorizações genéricas",
+        "O consentimento pode ser revogado a qualquer momento mediante manifestação expressa do titular"
+      ],
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "Lei 13.709/2018 (LGPD)",
+      "artigo": "art. 9º, caput e I a VII",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "O titular tem direito ao acesso facilitado às informações sobre o tratamento de seus dados",
+        "finalidade específica do tratamento;",
+        "forma e duração do tratamento, observados os segredos comercial e industrial;",
+        "identificação do controlador;",
+        "informações de contato do controlador;",
+        "informações acerca do uso compartilhado de dados pelo controlador e a finalidade;",
+        "responsabilidades dos agentes que realizarão o tratamento; e",
+        "direitos do titular, com menção explícita aos direitos contidos no art. 18 desta Lei."
+      ],
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "Lei 13.709/2018 (LGPD)",
+      "artigo": "art. 11, caput e I",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "O tratamento de dados pessoais sensíveis somente poderá ocorrer nas seguintes hipóteses:",
+        "quando o titular ou seu responsável legal consentir, de forma específica e destacada"
+      ],
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "Lei 13.709/2018 (LGPD)",
+      "artigo": "art. 12, caput",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "Os dados anonimizados não serão considerados dados pessoais para os fins desta Lei, salvo quando",
+        "utilizando exclusivamente meios próprios, ou quando, com esforços razoáveis, puder ser revertido."
+      ],
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "Lei 13.709/2018 (LGPD)",
+      "artigo": "art. 18, caput, I, II, III, IV, VI, VIII e IX",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "O titular dos dados pessoais tem direito a obter do controlador, em relação aos dados do titular",
+        "anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade",
+        "eliminação dos dados pessoais tratados com o consentimento do titular, exceto nas hipóteses",
+        "revogação do consentimento, nos termos do § 5º do art. 8º desta Lei.",
+        "confirmação da existência de tratamento;",
+        "acesso aos dados;",
+        "correção de dados incompletos, inexatos ou desatualizados;",
+        "informação sobre a possibilidade de não fornecer consentimento e sobre as consequências da negativa;"
+      ],
+      "revogacao": "sem marca nos incisos citados (o inciso V tem redação antiga riscada, não citado)"
+    },
+    {
+      "lei": "Resolução CD/ANPD 2/2022",
+      "artigo": "arts. 2º, I, 4º e 11, § 1º",
+      "url": "https://www.gov.br/anpd/pt-br/acesso-a-informacao/institucional/atos-normativos/regulamentacoes_anpd/resolucao-cd-anpd-no-2-de-27-de-janeiro-de-2022",
+      "resultado": "lido",
+      "fragmentos": [
+        "pessoas naturais e entes privados despersonalizados que realizam tratamento de dados pessoais",
+        "tratamento de dados pessoais que possa afetar significativamente interesses e direitos fundamentais dos titulares",
+        "utilização de dados pessoais sensíveis ou de dados pessoais de crianças, de adolescentes e de idosos",
+        "não são obrigados a indicar o encarregado pelo tratamento de dados pessoais",
+        "deve disponibilizar um canal de comunicação com o titular de dados"
+      ],
+      "revogacao": "a página diz que o texto foi alterado pela Resolução CD/ANPD 15/2024 (não lida)"
+    },
+    {
+      "lei": "Lei 9.610/1998",
+      "artigo": "arts. 7º, II, e 8º, caput, I e IV",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "as conferências, alocuções, sermões e outras obras da mesma natureza",
+        "Não são objeto de proteção como direitos autorais de que trata esta Lei:",
+        "as idéias, procedimentos normativos, sistemas, métodos, projetos ou conceitos matemáticos como tais",
+        "os textos de tratados ou convenções, leis, decretos, regulamentos, decisões judiciais e demais atos oficiais"
+      ],
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "Lei 9.610/1998",
+      "artigo": "art. 24, II",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "o de ter seu nome, pseudônimo ou sinal convencional indicado ou anunciado, como sendo o do autor"
+      ],
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "Lei 9.610/1998",
+      "artigo": "arts. 4º, 29, 49 e 50",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "Interpretam-se restritivamente os negócios jurídicos sobre os direitos autorais.",
+        "Depende de autorização prévia e expressa do autor a utilização da obra, por quaisquer modalidades, tais como:",
+        "Os direitos de autor poderão ser total ou parcialmente transferidos a terceiros",
+        "somente se admitirá transmissão total e definitiva dos direitos mediante estipulação contratual escrita;",
+        "A cessão total ou parcial dos direitos de autor, que se fará sempre por escrito, presume-se onerosa."
+      ],
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "Lei 9.610/1998",
+      "artigo": "arts. 41 e 45, II",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "Os direitos patrimoniais do autor perduram por setenta anos",
+        "as de autor desconhecido, ressalvada a proteção legal aos conhecimentos étnicos e tradicionais"
+      ],
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "Lei 9.610/1998",
+      "artigo": "art. 46, caput, III e VIII",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "Não constitui ofensa aos direitos autorais",
+        "a citação em livros, jornais, revistas ou qualquer outro meio de comunicação",
+        "a reprodução, em quaisquer obras, de pequenos trechos de obras preexistentes"
+      ],
+      "conferencia_anterior": "o inciso III inteiro, com 'indicando-se o nome do autor e a origem da obra', está em acervo/faltas/F-0025.json (norma, nível oficial, K-109)",
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "Lei 13.123/2015",
+      "artigo": "art. 2º, I, II, III, IX e X",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/L13123.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "I - patrimônio genético - informação de origem genética de espécies vegetais, animais, microbianas",
+        "informação ou prática de população indígena, comunidade tradicional ou agricultor tradicional sobre as propriedades ou usos",
+        "conhecimento tradicional associado de origem não identificável - conhecimento tradicional associado",
+        "em que não há a possibilidade de vincular a sua origem a, pelo menos, uma população indígena,",
+        "acesso ao conhecimento tradicional associado - pesquisa ou desenvolvimento tecnológico realizado sobre",
+        "conhecimento tradicional associado ao patrimônio genético que possibilite ou facilite o acesso",
+        "ao patrimônio genético, ainda que obtido de fontes secundárias tais como feiras, publicações,",
+        "X - pesquisa - atividade, experimental ou teórica, realizada sobre o patrimônio genético",
+        "ou conhecimento tradicional associado, com o objetivo de produzir novos conhecimentos,"
+      ],
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "Lei 13.123/2015",
+      "artigo": "art. 8º, § 2º",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/L13123.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "integra o patrimônio cultural brasileiro e poderá ser depositado em banco de dados"
+      ],
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "Lei 13.123/2015",
+      "artigo": "art. 9º, caput, § 1º e § 2º",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/L13123.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "O acesso ao conhecimento tradicional associado de origem identificável está condicionado",
+        "à obtenção do consentimento prévio informado.",
+        "A comprovação do consentimento prévio informado poderá ocorrer, a critério da população indígena",
+        "assinatura de termo de consentimento prévio;",
+        "registro audiovisual do consentimento;",
+        "parecer do órgão oficial competente; ou",
+        "adesão na forma prevista em protocolo comunitário.",
+        "O acesso a conhecimento tradicional associado de origem não identificável",
+        "independe de consentimento prévio informado."
+      ],
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "Lei 13.123/2015",
+      "artigo": "art. 10, II",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/L13123.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "ter indicada a origem do acesso ao conhecimento tradicional associado em todas as publicações"
+      ],
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "Lei 13.123/2015",
+      "artigo": "art. 12, caput, I e § 2º",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/L13123.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "Deverão ser cadastradas as seguintes atividades:",
+        "acesso ao patrimônio genético ou ao conhecimento tradicional associado dentro do País",
+        "O cadastramento deverá ser realizado previamente à remessa,",
+        "ou à comercialização do produto intermediário, ou à divulgação dos resultados,",
+        "finais ou parciais, em meios científicos ou de comunicação,"
+      ],
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "Decreto 3.551/2000",
+      "artigo": "arts. 1º, § 1º, I, e 6º, I e II",
+      "url": "https://www.planalto.gov.br/ccivil_03/decreto/d3551.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "Fica instituído o Registro de Bens Culturais de Natureza Imaterial que constituem patrimônio cultural brasileiro.",
+        "onde serão inscritos conhecimentos e modos de fazer enraizados no cotidiano das comunidades",
+        "ampla divulgação e promoção."
+      ],
+      "lido_sem_trecho": "a ferramenta disse que o decreto não traz restrição de divulgação nem de uso das informações dos bens registrados",
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "Decreto 5.753/2006 (Convenção da UNESCO de 2003)",
+      "artigo": "art. 13, d, ii",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/decreto/d5753.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "ii) garantir o acesso ao patrimônio cultural imaterial, respeitando ao mesmo tempo os costumes",
+        "que regem o acesso a determinados aspectos do referido patrimônio;"
+      ],
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "Lei 8.918/1994",
+      "artigo": "art. 1º",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l8918.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "É estabelecida, em todo o território nacional, a obrigatoriedade do registro,",
+        "da padronização, da classificação, da inspeção e da fiscalização da produção e do comércio de bebidas."
+      ],
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "Lei 9.279/1996",
+      "artigo": "arts. 176, 177 e 182",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9279.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "Constitui indicação geográfica a indicação de procedência ou a denominação de origem.",
+        "Considera-se indicação de procedência o nome geográfico de país, cidade, região ou localidade",
+        "O uso da indicação geográfica é restrito aos produtores e prestadores de serviço estabelecidos no local"
+      ],
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "INPI, ficha técnica da IG 'Piauí' (BR402012000004-7)",
+      "artigo": "espécie, produto e data",
+      "url": "https://www.gov.br/inpi/pt-br/servicos/indicacoes-geograficas/arquivos/fichas-tecnicas-de-indicacoes-geograficas/Piau.pdf",
+      "resultado": "lido",
+      "fragmentos": [
+        "( X ) IP",
+        "Suco de caju clarificado, engarrafado e cozido em banho-maria.",
+        "A região delimitada é a área definida pelo Estado do Piauí"
+      ],
+      "lido_sem_trecho": "data de concessão 26/08/2014 e requerente (entidade de produtores), dados pela ferramenta fora de aspas",
+      "revogacao": "não se aplica"
+    },
+    {
+      "lei": "Lei 8.078/1990 (Código de Defesa do Consumidor)",
+      "artigo": "arts. 2º e 3º, § 2º",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm",
+      "resultado": "lido",
+      "fragmentos": [
+        "Consumidor é toda pessoa física ou jurídica que adquire ou utiliza produto ou serviço como destinatário final.",
+        "Serviço é qualquer atividade fornecida no mercado de consumo, mediante remuneração,"
+      ],
+      "revogacao": "sem marca"
+    },
+    {
+      "lei": "Resolução CNS 510/2016",
+      "artigo": "art. 1º, parágrafo único, II, III e VIII",
+      "url": "https://www.gov.br/conselho-nacional-de-saude/pt-br/atos-normativos/resolucoes/2016/resolucao-no-510.pdf",
+      "resultado": "lido",
+      "fragmentos": [
+        "Esta Resolução dispõe sobre as normas aplicáveis a pesquisas em Ciências Humanas e Sociais",
+        "pesquisa que utilize informações de acesso público",
+        "pesquisa que utilize informações de domínio público;",
+        "atividade realizada com o intuito exclusivamente de educação, ensino ou treinamento"
+      ],
+      "lido_sem_trecho": "o texto do parágrafo único que diz que essas pesquisas não são registradas nem avaliadas pelo sistema CEP/CONEP veio resumido pela ferramenta",
+      "revogacao": "não informada no PDF"
+    },
+    {
+      "lei": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "artigo": "resumo da licença (deed) e identificador SPDX",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "resultado": "lido",
+      "fragmentos": [
+        "copy and redistribute the material in any medium or format for any purpose, even commercially.",
+        "You must give appropriate credit, provide a link to the license, and indicate if changes were made.",
+        "You do not have to comply with the license for elements of the material in the public domain",
+        "other rights such as publicity, privacy, or moral rights may limit how you use the material."
+      ],
+      "lido_sem_trecho": "identificador SPDX CC-BY-4.0, lido em https://spdx.org/licenses/CC-BY-4.0.html",
+      "revogacao": "não se aplica"
+    },
+    {
+      "lei": "Internet Archive, Terms of Use",
+      "artigo": "página dos termos",
+      "url": "https://archive.org/about/terms.php",
+      "resultado": "não lido",
+      "fragmentos": [],
+      "lido_sem_trecho": "a página devolveu só a casca de JavaScript ('Javascript is required for this site'); a política de acesso (https://help.archive.org/help/internet-archive-access-policy/, atualizada em 29/08/2023) remete aos termos nesse endereço e não trata de acesso automatizado; a página de robôs (https://archive.org/developers/bots.html) pede User-Agent descritivo e respeito ao 429, sem dizer o que é permitido",
+      "revogacao": "não se aplica"
+    }
+  ]
+}

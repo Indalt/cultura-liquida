@@ -1,0 +1,467 @@
+{
+  "habilidade": "questões legais do CLV02 (frente legal: K-010, K-201, K-203, K-204, K-205, K-206, K-208 e a parte LGPD do K-008)",
+  "rodada": "A",
+  "casos": [
+    {
+      "nome": "legal: a política de publicação está em ordem e cada fonte legal tem conferência na fonte oficial",
+      "espera": "passa",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "conferir"
+      ],
+      "criterio": "K-010: o contrato com a frente produto (esquemas/politica-publicacao.json) tem as seis chaves, a licença SPDX, o aviso curto e as normas conferidas",
+      "saida_contem": "em ordem"
+    },
+    {
+      "nome": "legal: política com chave a mais reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "conferir",
+        "--politica",
+        "testes/clv02-legal/politicas/chave-a-mais.json"
+      ],
+      "criterio": "o contrato com a frente produto tem exatamente as seis chaves",
+      "saida_contem": "chave"
+    },
+    {
+      "nome": "legal: fonte legal sem conferência na fonte oficial reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "conferir",
+        "--politica",
+        "testes/clv02-legal/politicas/fonte-sem-conferencia.json"
+      ],
+      "criterio": "não se afirma lei que não se leu (AGENTS.md: fato novo com URL e nível)",
+      "saida_contem": "sem conferência"
+    },
+    {
+      "nome": "legal: status publicável fora do eixo 5 reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "conferir",
+        "--politica",
+        "testes/clv02-legal/politicas/status-fora.json"
+      ],
+      "criterio": "os status vêm do eixo 5 (valor eixo5_estado_editorial)",
+      "saida_contem": "eixo 5"
+    },
+    {
+      "nome": "legal: licença sem identificador SPDX reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "conferir",
+        "--politica",
+        "testes/clv02-legal/politicas/licenca-nao-spdx.json"
+      ],
+      "criterio": "a licença do acervo é dita pelo identificador SPDX",
+      "saida_contem": "SPDX"
+    },
+    {
+      "nome": "legal: política sem o CPF entre os campos proibidos reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "conferir",
+        "--politica",
+        "testes/clv02-legal/politicas/sem-cpf.json"
+      ],
+      "criterio": "os campos de dado pessoal da regra 5 do brief e da LGPD, art. 5º, I, nunca saem",
+      "saida_contem": "cpf"
+    },
+    {
+      "nome": "legal: aviso legal longo reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "conferir",
+        "--politica",
+        "testes/clv02-legal/politicas/aviso-longo.json"
+      ],
+      "criterio": "o aviso legal é texto curto",
+      "saida_contem": "aviso"
+    },
+    {
+      "nome": "legal: trecho curto de Fonte com autor e origem sai",
+      "espera": "passa",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "registro",
+        "testes/clv02-legal/raiz/acervo/trechos/TR-9001.json",
+        "--raiz",
+        "testes/clv02-legal/raiz"
+      ],
+      "criterio": "Lei 9.610, art. 46, III: citação com autor e origem; a Falta liberada (F-9002) não barra",
+      "saida_contem": "publicável"
+    },
+    {
+      "nome": "legal: trecho de Fonte sem autor não sai",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "registro",
+        "testes/clv02-legal/raiz/acervo/trechos/TR-9002.json",
+        "--raiz",
+        "testes/clv02-legal/raiz"
+      ],
+      "criterio": "F-0025 (K-204): sem o nome do autor a citação não cumpre o art. 46, III",
+      "saida_contem": "autor"
+    },
+    {
+      "nome": "legal: trecho além da citação curta não sai",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "registro",
+        "testes/clv02-legal/raiz/acervo/trechos/TR-9003.json",
+        "--raiz",
+        "testes/clv02-legal/raiz"
+      ],
+      "criterio": "F-0003 (K-201) e D-042: cópia além da citação barra; limite no valor provisório citacao_curta",
+      "saida_contem": "citação curta"
+    },
+    {
+      "nome": "legal: registro marcado por Falta jurídica não liberada não sai",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "registro",
+        "testes/clv02-legal/raiz/acervo/trechos/TR-9004.json",
+        "--raiz",
+        "testes/clv02-legal/raiz"
+      ],
+      "criterio": "F-0024 e F-0033 (K-203, K-206): o que a Falta marca para publicar fica retido até a liberação",
+      "saida_contem": "F-9001"
+    },
+    {
+      "nome": "legal: Evidência com voz por papel e trecho com autor sai",
+      "espera": "passa",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "registro",
+        "testes/clv02-legal/raiz/acervo/evidencias/EV-9001.json",
+        "--raiz",
+        "testes/clv02-legal/raiz"
+      ],
+      "criterio": "a Evidência sai com o papel de quem fala e o trecho que passa",
+      "saida_contem": "publicável"
+    },
+    {
+      "nome": "legal: Evidência cujo trecho é de Fonte sem autor não sai",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "registro",
+        "testes/clv02-legal/raiz/acervo/evidencias/EV-9002.json",
+        "--raiz",
+        "testes/clv02-legal/raiz"
+      ],
+      "criterio": "a Evidência leva a regra do trecho que cita",
+      "saida_contem": "autor"
+    },
+    {
+      "nome": "legal: fala de pessoa citada só pelo papel sai",
+      "espera": "passa",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "registro",
+        "testes/clv02-legal/registros/voz-papel.json",
+        "--raiz",
+        "testes/clv02-legal/raiz"
+      ],
+      "criterio": "F-0032 (K-205): a fala publicada pelo Iphan sai pelo papel (LGPD, art. 7º, § 3º)",
+      "saida_contem": "publicável"
+    },
+    {
+      "nome": "legal: fala com código de pessoa sai sem o código (o site omite voz.pessoa)",
+      "espera": "passa",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "registro",
+        "testes/clv02-legal/registros/voz-pessoa.json",
+        "--raiz",
+        "testes/clv02-legal/raiz"
+      ],
+      "criterio": "F-0032 (K-205): no site a pessoa citada aparece só pelo papel; o código P-nnnn é campo proibido e o site o omite (LGPD, art. 6º, III)",
+      "saida_contem": "voz.pessoa"
+    },
+    {
+      "nome": "legal: dado sensível não sai",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "registro",
+        "testes/clv02-legal/registros/sensivel.json",
+        "--raiz",
+        "testes/clv02-legal/raiz"
+      ],
+      "criterio": "LGPD, art. 11: dado sensível só com consentimento específico e destacado",
+      "saida_contem": "sensível"
+    },
+    {
+      "nome": "legal: restrição comunitária barra a publicação",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "registro",
+        "testes/clv02-legal/registros/restricao-comunitaria.json",
+        "--raiz",
+        "testes/clv02-legal/raiz"
+      ],
+      "criterio": "Convenção de 2003, art. 13, d, ii (Decreto 5.753/2006): o costume que rege o acesso vale acima da licença",
+      "saida_contem": "restrição comunitária"
+    },
+    {
+      "nome": "legal: fala retirada não sai",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "registro",
+        "testes/clv02-legal/registros/retirada.json",
+        "--raiz",
+        "testes/clv02-legal/raiz"
+      ],
+      "criterio": "LGPD, art. 18, e §5.4 (pedido de retirada)",
+      "saida_contem": "retirada"
+    },
+    {
+      "nome": "legal: e-mail no texto não sai",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "registro",
+        "testes/clv02-legal/registros/email.json",
+        "--raiz",
+        "testes/clv02-legal/raiz"
+      ],
+      "criterio": "LGPD, art. 5º, I; regra 5 do brief (procurar_dado_pessoal)",
+      "saida_contem": "e-mail"
+    },
+    {
+      "nome": "legal: ficha em estado publicável sai",
+      "espera": "passa",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "clb",
+        "CL-9001",
+        "--raiz",
+        "testes/clv02-legal/raiz"
+      ],
+      "criterio": "K-010 e K-118: só fichas aprovadas (eixo 5 em ficha montada ou publicada)",
+      "saida_contem": "publicável"
+    },
+    {
+      "nome": "legal: candidata não sai",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "clb",
+        "CL-9002",
+        "--raiz",
+        "testes/clv02-legal/raiz"
+      ],
+      "criterio": "D-061 e D-039: as outras CLB seguem candidatas; candidata não se publica",
+      "saida_contem": "candidata"
+    },
+    {
+      "nome": "legal: ficha montada ainda não sai: só a que Vicente marcou como publicada",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "clb",
+        "CL-9003",
+        "--raiz",
+        "testes/clv02-legal/raiz"
+      ],
+      "criterio": "K-010: o site só publica fichas aprovadas (Fundação, l. 762); 'publicada' fica com Vicente, na decisão de publicar (valor eixo5_estado_editorial)",
+      "saida_contem": "não publicável"
+    },
+    {
+      "nome": "legal: Fonte sem autor aparece na conta de autoria",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "autoria",
+        "--raiz",
+        "testes/clv02-legal/raiz"
+      ],
+      "criterio": "F-0025 (K-204): a lista do que falta preencher para liberar",
+      "saida_contem": "FO-9002"
+    },
+    {
+      "nome": "legal: citação longa aparece na conferência do acervo",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "acervo",
+        "--raiz",
+        "testes/clv02-legal/raiz"
+      ],
+      "criterio": "F-0003 (K-201): o Git público é publicação; trecho além da citação curta reprova",
+      "saida_contem": "TR-9003"
+    },
+    {
+      "nome": "legal: contribuição com consentimento por escrito, finalidades determinadas e licença sai",
+      "espera": "passa",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "contribuicao",
+        "testes/clv02-legal/contribuicoes/ok.json"
+      ],
+      "criterio": "K-008 (LGPD e consentimento): art. 8º, caput, §§ 1º, 4º e 5º; Lei 9.610, art. 29",
+      "saida_contem": "em ordem"
+    },
+    {
+      "nome": "legal: contribuição com finalidade genérica reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "contribuicao",
+        "testes/clv02-legal/contribuicoes/finalidade-generica.json"
+      ],
+      "criterio": "LGPD, art. 8º, § 4º: autorização genérica é nula",
+      "saida_contem": "genérica"
+    },
+    {
+      "nome": "legal: contribuição com dado sensível sem consentimento destacado reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "contribuicao",
+        "testes/clv02-legal/contribuicoes/sensivel-sem-destaque.json"
+      ],
+      "criterio": "LGPD, art. 11, I",
+      "saida_contem": "destacad"
+    },
+    {
+      "nome": "legal: contribuição com dado sensível e consentimento destacado sai",
+      "espera": "passa",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "contribuicao",
+        "testes/clv02-legal/contribuicoes/sensivel-com-destaque.json"
+      ],
+      "criterio": "LGPD, art. 11, I",
+      "saida_contem": "em ordem"
+    },
+    {
+      "nome": "legal: conhecimento tradicional de origem identificável sem consentimento da comunidade reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "contribuicao",
+        "testes/clv02-legal/contribuicoes/ct-sem-comunidade.json"
+      ],
+      "criterio": "Lei 13.123, art. 9º, caput e § 1º: quem contribui não consente pela comunidade",
+      "saida_contem": "comunidade"
+    },
+    {
+      "nome": "legal: conhecimento tradicional com consentimento da comunidade sai",
+      "espera": "passa",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "contribuicao",
+        "testes/clv02-legal/contribuicoes/ct-com-comunidade.json"
+      ],
+      "criterio": "Lei 13.123, art. 9º, § 1º (protocolo comunitário, termo, registro audiovisual ou parecer)",
+      "saida_contem": "em ordem"
+    },
+    {
+      "nome": "legal: contribuição com e-mail no Git reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "contribuicao",
+        "testes/clv02-legal/contribuicoes/com-email.json"
+      ],
+      "criterio": "D-021: dado pessoal de terceiros nunca entra no Git; o termo fica fora",
+      "saida_contem": "email"
+    },
+    {
+      "nome": "legal: contribuição de criança ou adolescente reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "contribuicao",
+        "testes/clv02-legal/contribuicoes/crianca.json"
+      ],
+      "criterio": "§5.4: de crianças e adolescentes, nunca imagem, voz nem nome",
+      "saida_contem": "criança"
+    },
+    {
+      "nome": "legal: contribuição por cessão em vez de licença reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "contribuicao",
+        "testes/clv02-legal/contribuicoes/cessao.json"
+      ],
+      "criterio": "Lei 9.610, arts. 49 e 50: a cessão se presume onerosa e pede contrato; o projeto pede licença (art. 29)",
+      "saida_contem": "SPDX"
+    },
+    {
+      "nome": "legal: aviso de privacidade traz o que o art. 9º da LGPD pede",
+      "espera": "passa",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "privacidade",
+        "clv02/legal/aviso-de-privacidade.md"
+      ],
+      "criterio": "K-008: art. 9º, I a VII",
+      "saida_contem": "em ordem"
+    },
+    {
+      "nome": "legal: aviso de privacidade sem os direitos do titular reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "privacidade",
+        "testes/clv02-legal/aviso-incompleto.md"
+      ],
+      "criterio": "LGPD, art. 9º, VII",
+      "saida_contem": "direitos"
+    },
+    {
+      "nome": "legal: decisões da frente legal com precedente literal e fonte legal conferida",
+      "espera": "passa",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "decisoes",
+        "clv02/decisoes/legal.md"
+      ],
+      "criterio": "brief do CLV02: precedente literal; pedido da frente: fonte legal lida",
+      "saida_contem": "em ordem"
+    },
+    {
+      "nome": "legal: decisão com precedente que não está no arquivo reprova",
+      "espera": "reprova",
+      "comando": [
+        "scripts/politica_publicacao.py",
+        "decisoes",
+        "testes/clv02-legal/decisao-precedente-falso.md"
+      ],
+      "criterio": "o precedente é cópia exata do arquivo citado",
+      "saida_contem": "não está"
+    },
+    {
+      "nome": "legal: o guia dos termos do Internet Archive segue o contrato do guia de liberação",
+      "espera": "passa",
+      "esquema": "guia-liberacao",
+      "entrada": "trilhas/2026-12-14_CLV02-legal/guias/G-termos-internet-archive.json",
+      "criterio": "K-208: a F-0034 aponta um guia que existe, com os passos para a leitura humana dos termos"
+    },
+    {
+      "nome": "legal: a F-0034 aponta o guia que existe",
+      "espera": "passa",
+      "comando": [
+        "scripts/conferir_guias.py",
+        "acervo/faltas/F-0034.json"
+      ],
+      "criterio": "K-208 (F-0034 dizia 'a preparar')",
+      "saida_contem": "G-termos-internet-archive"
+    }
+  ]
+}

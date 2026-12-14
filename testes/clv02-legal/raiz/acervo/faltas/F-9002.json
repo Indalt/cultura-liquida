@@ -1,0 +1,17 @@
+{
+ "id": "F-9002",
+ "tipo": "impedimento_juridico",
+ "subtipo_juridico": "lgpd",
+ "vale_para": "publicar",
+ "o_que_falta": "fixture: Falta liberada que marca um Trecho",
+ "por_que": "fixture",
+ "onde_aparece": [
+  "acervo/trechos/TR-9001.json a TR-9001.json"
+ ],
+ "caminho_de_liberacao": {
+  "guia": "G-lgpd-consentimento",
+  "estado": "liberado"
+ },
+ "criada_por": "fixture",
+ "data": "2026-12-14"
+}

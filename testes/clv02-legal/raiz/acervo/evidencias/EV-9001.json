@@ -1,0 +1,18 @@
+{
+ "id": "EV-9001",
+ "trecho": "TR-9001",
+ "proposicao": "PR-9001",
+ "sentido": "a favor",
+ "voz": {
+  "tipo": "autor"
+ },
+ "protecao": {
+  "licenca": "não conferido",
+  "consentimento": "não se aplica",
+  "restricao_comunitaria": "nenhuma conhecida",
+  "precisao_lugar": "não se aplica",
+  "dado_sensivel": false,
+  "crianca_ou_adolescente": false,
+  "pedido_de_retirada": "nenhum"
+ }
+}

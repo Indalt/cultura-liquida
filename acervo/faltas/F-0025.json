@@ -23,7 +23,9 @@
   },
   "caminho_de_liberacao": {
     "guia": "G-licenca-lei-9610 (rascunho em trilhas/2026-10-29_K-109/guias/; não circula antes de formulários e prazos conferidos, l. 695)",
-    "estado": "não iniciado"
+    "estado": "em andamento",
+    "data_estado": "2026-12-14",
+    "comprovante": "clv02/decisoes/legal.md, Insumo 4: o nome do autor da obra entra na Fonte (campo referencia.autores, esquemas/fonte.schema.json; valor fonte_no_git recalibrado); a instituição só vale na obra de autoria institucional. Falta preencher o autor de cada Fonte (scripts/politica_publicacao.py autoria lista as que faltam); até lá o site não mostra Trecho de Fonte sem autor"
   },
   "criada_por": "juridico",
   "data": "2026-10-29",
