@@ -1,0 +1,3 @@
+{"id": "EX-0001", "agente": "avaliador", "habilidade": "extrair-evidencia", "tokens": 20000, "chamadas": 4, "saidas": [], "decisoes": []}
+{"id": "EX-0002", "agente": "avaliador", "habilidade": "extrair-evidencia", "tokens": 9000, "chamadas": 3, "saidas": [], "decisoes": []}
+{"id": "EX-0003", "agente": "auditor", "habilidade": "conferir-fato", "tokens": 5000, "chamadas": 2, "saidas": [], "decisoes": []}

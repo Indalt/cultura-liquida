@@ -35,6 +35,14 @@ de log, ou, nas linhas antigas sem o campo, a regra abaixo):
   - fora da medida: a linha mínima do hook SubagentStop (segurança), o teste de modelo (entrada_ref começando
     por "[teste de modelo]"; D-051, D-053) e as linhas de script, rotina e pessoa sem tokens.
 
+**Workflow × Agent** (`workflow-agent`; insumo 136): as linhas de agentes que rodaram num Workflow e guardam
+os dois números, o do agente (último turno do transcrito, com a saída, como o retorno do Agent) e, na frase
+literal "Workflow informou N", o total que o Workflow deu à passada. Por Workflow, a soma dos agentes contra
+o número do Workflow; a razão geral é a soma dos agentes sobre a soma dos Workflow. A razão só descreve a
+diferença (o Workflow não conta a saída do último turno; insumo 15): as linhas de Workflow continuam à parte,
+sem somar e sem virar estimativa. Com `--conferir`, reprova se o valor provisório `workflow_agent` do registro
+de valores não bate com a razão dos logs.
+
 **Estimativa do lote** (`estimativa`; D-040, diretriz 5): a última medida de lote novo do mesmo agente com a
 mesma habilidade; sem medida, `estimativa_sem_medida` do registro de valores (`orcamento`).
 
@@ -49,8 +57,10 @@ Uso:
     python scripts/medida.py estimativa --agente <a> --habilidade <h> [--logs <pasta>]
     python scripts/medida.py leitura --a0 <uso semanal %> [--janela <uso da janela de 5 h %>]
     python scripts/medida.py conferir-leitores [--checklist <md>]
+    python scripts/medida.py workflow-agent [--logs <pasta>] [--conferir]
 Código 0 = leu (em leitura: pode abrir o agente); 1 = com --conferir, célula ilegível; em leitura, a conta
-está na linha de 90% ou acima; em conferir-leitores, as leituras divergem.
+está na linha de 90% ou acima; em conferir-leitores, as leituras divergem; em workflow-agent, nenhum par ou,
+com --conferir, o valor provisório não bate.
 """
 from __future__ import annotations
 
@@ -207,6 +217,38 @@ def somar_logs(linhas: list[dict]) -> dict:
 
 
 # --- saída --------------------------------------------------------------------------------------------
+_WORKFLOW_INFORMOU = re.compile(r"Workflow informou (\d{1,3}(?:\.\d{3})*|\d+)")
+
+
+def pares_workflow(linhas: list[dict]) -> tuple[list[dict], int]:
+    """Por Workflow: a soma dos agentes e o número do Workflow (frase literal da linha). Devolve os pares e
+    quantas linhas de Workflow com número de agente não trazem o número do Workflow."""
+    por: dict[str, dict] = {}
+    sem = 0
+    for d in linhas:
+        wf, tok = d.get("workflow"), d.get("tokens")
+        if not wf or not isinstance(tok, int) or tok <= 0:
+            continue
+        nums = {int(m.group(1).replace(".", "")) for r in (d.get("resultados") or []) if isinstance(r, str)
+                for m in _WORKFLOW_INFORMOU.finditer(r)}
+        if len(nums) != 1:
+            sem += 1
+            continue
+        g = por.setdefault(wf, {"workflow": wf, "agentes": 0, "agent": 0, "numeros": set()})
+        g["agentes"] += 1
+        g["agent"] += tok
+        g["numeros"] |= nums
+    pares = []
+    for wf, g in sorted(por.items()):
+        if len(g["numeros"]) == 1:
+            n = g["numeros"].pop()
+            pares.append({"workflow": wf, "agentes": g["agentes"], "agent": g["agent"], "workflow_tokens": n,
+                          "razao": g["agent"] / n})
+        else:
+            sem += g["agentes"]
+    return pares, sem
+
+
 def milhar(n: int) -> str:
     return f"{n:,}".replace(",", ".")
 
@@ -252,7 +294,7 @@ def leitura(a0: float, janela: float | None) -> tuple[bool, list[str]]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("modo", choices=["semana", "logs", "estimativa", "leitura", "conferir-leitores"])
+    ap.add_argument("modo", choices=["semana", "logs", "estimativa", "leitura", "conferir-leitores", "workflow-agent"])
     ap.add_argument("--checklist", type=Path, default=CHECKLIST)
     ap.add_argument("--semana")
     ap.add_argument("--logs", type=Path, default=LOGS)
@@ -295,6 +337,28 @@ def main() -> int:
         print(f"- fora da medida: hook {g('hook', 'linhas')}, teste de modelo {g('teste', 'linhas')}, "
               f"script/rotina/pessoa sem consumo {g('sem_consumo', 'linhas')}")
         print(f"{VERSAO}: {sum(v['linhas'] for v in pm.values())} linha(s) lida(s)")
+        return 0
+
+    if a.modo == "workflow-agent":
+        pares, sem = pares_workflow(ler_logs(logs))
+        if not pares:
+            print(f"{VERSAO}: nenhum par Workflow × Agent nos logs; {sem} linha(s) de Workflow sem o número do Workflow")
+            return 1
+        v = lambda r: f"{r:.3f}".replace(".", ",")  # noqa: E731
+        for x in pares:
+            print(f"- {x['workflow']}: Agent {milhar(x['agent'])} ({x['agentes']} agente(s)) × Workflow "
+                  f"{milhar(x['workflow_tokens'])}; razão {v(x['razao'])}")
+        rs = [x["razao"] for x in pares]
+        geral = sum(x["agent"] for x in pares) / sum(x["workflow_tokens"] for x in pares)
+        print(f"{VERSAO}: {len(pares)} par(es); razão geral {v(geral)} (de {v(min(rs))} a {v(max(rs))}); "
+              f"{sem} linha(s) de Workflow sem o número do Workflow")
+        if a.conferir:
+            reg = carregar_valores()["valores"].get("workflow_agent", {}).get("valor", {})
+            if reg.get("razao") != round(geral, 3) or reg.get("pares") != len(pares):
+                print(f"NÃO BATE: o registro de valores (workflow_agent) diz razão {reg.get('razao')} em "
+                      f"{reg.get('pares')} par(es); os logs dão {round(geral, 3)} em {len(pares)}")
+                return 1
+            print("o registro de valores (workflow_agent) bate com os logs")
         return 0
 
     if a.modo == "estimativa":

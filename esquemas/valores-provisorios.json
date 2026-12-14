@@ -991,7 +991,24 @@
       "quem_usa": [
         "scripts/custo_por_parte.py"
       ],
-      "calibracao": "quando a rotina com IA rodar, pelo contador de tokens de entrada de cada chamada dividido pelos bytes enviados"
+      "calibracao": "quando a rotina com IA rodar, pelo contador de tokens de entrada de cada chamada dividido pelos bytes enviados; os logs de trilhas/logs/ não servem: guardam o total da execução (contexto acumulado), sem os tokens de entrada por chamada nem os bytes enviados (conferido no CLV02, frente trava, 14/12/2026)"
+    },
+    "workflow_agent": {
+      "valor": {
+        "razao": 1.131,
+        "pares": 4,
+        "faixa": [
+          1.107,
+          1.225
+        ],
+        "regra": "número do Agent (último turno do agente, com a saída) ≈ razão × número do Workflow (sem a saída do último turno; insumo 15); só descreve a diferença: as linhas de Workflow seguem à parte, sem somar e sem virar estimativa de lote"
+      },
+      "linha_fundacao": "não fixado pela Fundação",
+      "base": "medida-0.2 (14/12/2026, CLV02, frente trava); insumo 136; os 4 pares dos logs (passadas de 05/11 e 08/11/2026 com o número de cada agente e o que o Workflow informou): 552.183 tokens dos agentes sobre 488.202 do Workflow",
+      "quem_usa": [
+        "scripts/medida.py"
+      ],
+      "calibracao": "python3 scripts/medida.py workflow-agent --conferir: reprova se os logs ganharem par novo e o valor não for atualizado"
     }
   }
 }

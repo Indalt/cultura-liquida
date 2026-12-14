@@ -362,6 +362,92 @@
       ],
       "saida_contem": "em ordem",
       "criterio": "D-064: o tempo da aula é previsão; os 7 minutos da versão antiga das aulas não cabiam dez campos; o kit não fixa minuto"
+    },
+    {
+      "nome": "Workflow × Agent (insumo 136): os pares do mesmo Workflow somam os agentes contra o número do Workflow",
+      "espera": "passa",
+      "comando": [
+        "scripts/medida.py",
+        "workflow-agent",
+        "--logs",
+        "testes/clv02-trava/logs-workflow"
+      ],
+      "saida_contem": "- wf_aaa: Agent 110.000 (2 agente(s)) × Workflow 100.000; razão 1,100",
+      "criterio": "o número do Agent conta a saída do último turno; o do Workflow, não (insumo 15): a razão mede essa diferença"
+    },
+    {
+      "nome": "Workflow × Agent (insumo 136): a razão geral é a soma dos Agent sobre a soma dos Workflow",
+      "espera": "passa",
+      "comando": [
+        "scripts/medida.py",
+        "workflow-agent",
+        "--logs",
+        "testes/clv02-trava/logs-workflow"
+      ],
+      "saida_contem": "2 par(es); razão geral 1,120 (de 1,100 a 1,200); 1 linha(s) de Workflow sem o número do Workflow",
+      "criterio": "140.000 / 125.000 tokens; a linha sem o número fica contada à parte"
+    },
+    {
+      "nome": "Workflow × Agent (insumo 136): sem par, não inventa razão",
+      "espera": "reprova",
+      "comando": [
+        "scripts/medida.py",
+        "workflow-agent",
+        "--logs",
+        "testes/clv02-trava/logs-sem-par"
+      ],
+      "saida_contem": "nenhum par Workflow × Agent nos logs",
+      "criterio": "sem medida, a calibração não se faz"
+    },
+    {
+      "nome": "Workflow × Agent (insumo 136): nos logs do projeto, 4 pares, e o registro de valores guarda a mesma razão",
+      "espera": "passa",
+      "comando": [
+        "scripts/medida.py",
+        "workflow-agent",
+        "--conferir"
+      ],
+      "saida_contem": "4 par(es); razão geral 1,131 (de 1,107 a 1,225)",
+      "criterio": "as passadas de 05/11 e 08/11 com o número de cada agente e o do Workflow; --conferir reprova se o valor provisório não bate com a razão dos logs"
+    },
+    {
+      "nome": "custo por CLB (insumo 141): o total da execução se reparte pelas Evidências que ela criou, e cada Evidência vai à CLB da sua Proposição",
+      "espera": "passa",
+      "comando": [
+        "scripts/custo_por_parte.py",
+        "--raiz",
+        "testes/clv02-trava/raiz-custo-clb",
+        "--por",
+        "clb"
+      ],
+      "saida_contem": "- CL-0001: 19000 tokens, 2 Evidência(s) de 2 execução(ões); 9500 por Evidência",
+      "criterio": "EX-0001 (20.000) criou uma Evidência em cada CLB: 10.000 a cada; EX-0002 (9.000) criou uma na CL-0001"
+    },
+    {
+      "nome": "custo por CLB (insumo 141): o que não criou Evidência fica à parte, sem CLB",
+      "espera": "passa",
+      "comando": [
+        "scripts/custo_por_parte.py",
+        "--raiz",
+        "testes/clv02-trava/raiz-custo-clb",
+        "--por",
+        "clb"
+      ],
+      "saida_contem": "- sem CLB (execuções que não criaram Evidência): 5000 tokens em 1 execução(ões)",
+      "criterio": "nada some calado da conta"
+    },
+    {
+      "nome": "custo por parte (insumo 141): o bytes por token segue valor provisório, sem par medido nos logs",
+      "espera": "passa",
+      "comando": [
+        "scripts/custo_por_parte.py",
+        "--raiz",
+        "testes/clv02-trava/raiz-custo-clb",
+        "--por",
+        "clb"
+      ],
+      "saida_contem": "bytes_por_token=4.0, valor provisório",
+      "criterio": "os logs guardam o total da execução, não os tokens de entrada de cada chamada com os bytes enviados: não há como calibrar"
     }
   ]
 }

@@ -19,9 +19,14 @@ nessa ordem. Os tamanhos são os dos arquivos de hoje, não os do dia da
 execução. bytes_por_token vem do registro de valores (custo_por_parte).
 Por Evidência: o total da execução que criou Evidências (origem_registro.
 execucao = id do log) dividido pelo número delas.
+Por CLB (--por clb; custo-por-parte-0.2): cada Evidência leva a sua parte do
+total da execução que a criou e vai à CLB da sua Proposição; a execução que
+não criou Evidência fica à parte, "sem CLB". bytes_por_token segue valor
+provisório: os logs guardam o total da execução, não os tokens de entrada de
+cada chamada com os bytes enviados, e sem esse par não há calibração.
 
 Uso:
-  python3 scripts/custo_por_parte.py [--por agente|habilidade] [--json] [--raiz DIR]
+  python3 scripts/custo_por_parte.py [--por agente|habilidade|clb] [--json] [--raiz DIR]
 Sai 1 se não há execução com tokens nos logs.
 """
 from __future__ import annotations
@@ -35,7 +40,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comum import RAIZ, carregar_json  # noqa: E402
 
-VERSAO = "custo-por-parte-0.1"
+VERSAO = "custo-por-parte-0.2"
 
 
 def bytes_por_token(raiz: Path) -> float:
@@ -96,10 +101,39 @@ def por_evidencia(raiz: Path, exs: list[dict]) -> dict:
     return out
 
 
+def por_clb(raiz: Path, exs: list[dict]) -> tuple[dict, dict]:
+    """CLB → tokens, Evidências e execuções; e o que ficou sem CLB (execuções sem Evidência)."""
+    clb_de = {}
+    for p in glob.glob(str(raiz / "acervo" / "proposicoes" / "PR-*.json")):
+        d = carregar_json(Path(p))
+        clb_de[d.get("id")] = d.get("clb") or "sem CLB na Proposição"
+    evs: dict[str, list[str]] = {}
+    for p in glob.glob(str(raiz / "acervo" / "evidencias" / "EV-*.json")):
+        d = carregar_json(Path(p))
+        e = d.get("origem_registro", {}).get("execucao")
+        if e:
+            evs.setdefault(e, []).append(clb_de.get(d.get("proposicao"), "sem CLB na Proposição"))
+    out: dict[str, dict] = {}
+    sem = {"tokens": 0, "execucoes": 0}
+    for d in exs:
+        clbs = evs.get(d.get("id"))
+        if not clbs:
+            sem["tokens"] += int(d["tokens"])
+            sem["execucoes"] += 1
+            continue
+        parte = int(d["tokens"]) / len(clbs)
+        for c in set(clbs):
+            g = out.setdefault(c, {"tokens": 0.0, "evidencias": 0, "execucoes": 0})
+            g["tokens"] += parte * clbs.count(c)
+            g["evidencias"] += clbs.count(c)
+            g["execucoes"] += 1
+    return {c: {**g, "tokens": round(g["tokens"])} for c, g in sorted(out.items())}, sem
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--raiz", default=str(RAIZ))
-    ap.add_argument("--por", choices=["agente", "habilidade"], default="agente")
+    ap.add_argument("--por", choices=["agente", "habilidade", "clb"], default="agente")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     raiz = Path(a.raiz)
@@ -108,6 +142,19 @@ def main() -> int:
     if not exs:
         print("nenhuma execução com tokens nos logs", file=sys.stderr)
         return 1
+    if a.por == "clb":
+        clbs, sem = por_clb(raiz, exs)
+        if a.json:
+            print(json.dumps({"versao_regra": VERSAO, "bytes_por_token": bpt, "por": "clb", "clb": clbs,
+                              "sem_clb": sem}, ensure_ascii=False, indent=1))
+            return 0
+        print(f"{VERSAO} (estimativa; bytes_por_token={bpt}, valor provisório): {len(exs)} execução(ões) com tokens, "
+              f"{sum(int(d['tokens']) for d in exs)} tokens; por CLB, pelas Evidências que cada execução criou")
+        for c, g in clbs.items():
+            print(f"- {c}: {g['tokens']} tokens, {g['evidencias']} Evidência(s) de {g['execucoes']} execução(ões); "
+                  f"{round(g['tokens'] / g['evidencias'])} por Evidência")
+        print(f"- sem CLB (execuções que não criaram Evidência): {sem['tokens']} tokens em {sem['execucoes']} execução(ões)")
+        return 0
     grupos: dict[str, dict] = {}
     passaria = 0
     for d in exs:
