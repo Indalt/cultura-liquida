@@ -1,0 +1,532 @@
+{
+  "habilidade": "frente casa do CLV02 (insumos 61, 62, 94, 145, 146, 147)",
+  "rodada": "A",
+  "casos": [
+    {
+      "nome": "issue_link: Issue do dono com link e localizador entra pelo fluxo da caixa de entrada",
+      "espera": "passa",
+      "comando": [
+        "scripts/issue_link.py",
+        "--evento",
+        "testes/clv02-casa/issue/evento-ok.json",
+        "--executar",
+        "--simular",
+        "--raiz",
+        "testes/coleta/raiz"
+      ],
+      "criterio": "a Issue do dono, com o rótulo próprio, vira a mesma chamada do scripts/entrada_link.py (insumo 61; §5.4, l. 449)",
+      "saida_contem": "Entrada nova, canal link ou documento trazido por Vicente"
+    },
+    {
+      "nome": "issue_link: a chamada traduzida é a do entrada_link.py",
+      "espera": "passa",
+      "comando": [
+        "scripts/issue_link.py",
+        "--evento",
+        "testes/clv02-casa/issue/evento-ok.json",
+        "--executar",
+        "--simular",
+        "--raiz",
+        "testes/coleta/raiz"
+      ],
+      "criterio": "o script mostra a chamada que monta, para a trilha da Issue",
+      "saida_contem": "scripts/entrada_link.py --url https://hdl.handle.net/20.500.12733/1641178 --localizador resumo"
+    },
+    {
+      "nome": "issue_link: Issue de quem não é o dono",
+      "espera": "reprova",
+      "comando": [
+        "scripts/issue_link.py",
+        "--evento",
+        "testes/clv02-casa/issue/evento-outro-autor.json",
+        "--executar",
+        "--simular",
+        "--raiz",
+        "testes/coleta/raiz"
+      ],
+      "criterio": "só o dono abre a porta (author_association OWNER e remetente igual ao dono); fase 1 só com Vicente (D-026)",
+      "saida_contem": "só o dono do repositório"
+    },
+    {
+      "nome": "issue_link: Issue sem o rótulo próprio",
+      "espera": "reprova",
+      "comando": [
+        "scripts/issue_link.py",
+        "--evento",
+        "testes/clv02-casa/issue/evento-sem-rotulo.json",
+        "--executar",
+        "--simular",
+        "--raiz",
+        "testes/coleta/raiz"
+      ],
+      "criterio": "Issue comum não vira Entrada",
+      "saida_contem": "sem o rótulo entrada-link"
+    },
+    {
+      "nome": "issue_link: Issue sem localizador",
+      "espera": "reprova",
+      "comando": [
+        "scripts/issue_link.py",
+        "--evento",
+        "testes/clv02-casa/issue/evento-sem-localizador.json",
+        "--executar",
+        "--simular",
+        "--raiz",
+        "testes/coleta/raiz"
+      ],
+      "criterio": "o registro exige o localizador (l. 449), também pela Issue",
+      "saida_contem": "sem localizador"
+    },
+    {
+      "nome": "issue_link: Issue sem a confirmação de link público",
+      "espera": "reprova",
+      "comando": [
+        "scripts/issue_link.py",
+        "--evento",
+        "testes/clv02-casa/issue/evento-sem-confirmacao.json",
+        "--executar",
+        "--simular",
+        "--raiz",
+        "testes/coleta/raiz"
+      ],
+      "criterio": "apontar uma fonte pública (D-042) se separa de relatar um saber: sem a marca, nada entra",
+      "saida_contem": "link público"
+    },
+    {
+      "nome": "issue_link: link que não começa por http",
+      "espera": "reprova",
+      "comando": [
+        "scripts/issue_link.py",
+        "--evento",
+        "testes/clv02-casa/issue/evento-link-invalido.json",
+        "--executar",
+        "--simular",
+        "--raiz",
+        "testes/coleta/raiz"
+      ],
+      "criterio": "o link passa pelas mesmas checagens do entrada_link.py",
+      "saida_contem": "não começa por http"
+    },
+    {
+      "nome": "issue_link: o formulário da Issue tem os rótulos que o script lê",
+      "espera": "passa",
+      "comando": [
+        "scripts/issue_link.py",
+        "--formulario",
+        ".github/ISSUE_TEMPLATE/link-trazido.yml"
+      ],
+      "saida_contem": "formulário em dia",
+      "criterio": "o formulário e o leitor do corpo não se desencontram (o rótulo é a chave do campo)"
+    },
+    {
+      "nome": "issue_link: formulário sem o campo de localizador",
+      "espera": "reprova",
+      "comando": [
+        "scripts/issue_link.py",
+        "--formulario",
+        "testes/clv02-casa/issue/formulario-sem-localizador.yml"
+      ],
+      "saida_contem": "Localizador",
+      "criterio": "o campo que o script exige tem de existir no formulário"
+    },
+    {
+      "nome": "transcricao_oral: trecho localizado na transcrição WebVTT feita por IA dá a marca de tempo",
+      "espera": "passa",
+      "comando": [
+        "scripts/transcricao_oral.py",
+        "ligar",
+        "--transcricao",
+        "testes/clv02-casa/oral/fala-exemplo.vtt",
+        "--link",
+        "https://acervo.exemplo.org/depoimento/123",
+        "--trecho",
+        "punha a garrafa no banho-maria até a cor ficar de âmbar",
+        "--feita-por",
+        "ia",
+        "--ferramenta",
+        "ferramenta de exemplo"
+      ],
+      "saida_contem": "t=12.5,21",
+      "criterio": "o trecho da fala gravada fica localizável pelo link com t=início,fim (W3C Media Fragments; Fundação, l. 463 e 598)"
+    },
+    {
+      "nome": "transcricao_oral: transcrição por IA fica marcada, com o link da mídia no tempo",
+      "espera": "passa",
+      "comando": [
+        "scripts/transcricao_oral.py",
+        "ligar",
+        "--transcricao",
+        "testes/clv02-casa/oral/fala-exemplo.vtt",
+        "--link",
+        "https://acervo.exemplo.org/depoimento/123",
+        "--trecho",
+        "punha a garrafa no banho-maria até a cor ficar de âmbar",
+        "--feita-por",
+        "ia",
+        "--ferramenta",
+        "ferramenta de exemplo"
+      ],
+      "saida_contem": "https://acervo.exemplo.org/depoimento/123#t=12.5,21",
+      "criterio": "transcrição por IA entra marcada e com o link (l. 130, 598)"
+    },
+    {
+      "nome": "transcricao_oral: a pessoa aparece só pelo código",
+      "espera": "passa",
+      "comando": [
+        "scripts/transcricao_oral.py",
+        "ligar",
+        "--transcricao",
+        "testes/clv02-casa/oral/fala-exemplo.vtt",
+        "--link",
+        "https://acervo.exemplo.org/depoimento/123",
+        "--trecho",
+        "punha a garrafa no banho-maria até a cor ficar de âmbar",
+        "--feita-por",
+        "ia",
+        "--ferramenta",
+        "ferramenta de exemplo"
+      ],
+      "saida_contem": "falante: P-0001",
+      "criterio": "quem fala no trecho sai só por código (AGENTS.md: pessoa citada só por código)"
+    },
+    {
+      "nome": "transcricao_oral: transcrição à mão com marcas [hh:mm:ss] também se liga",
+      "espera": "reprova",
+      "comando": [
+        "scripts/transcricao_oral.py",
+        "ligar",
+        "--transcricao",
+        "testes/clv02-casa/oral/fala-exemplo.txt",
+        "--link",
+        "https://acervo.exemplo.org/depoimento/123",
+        "--trecho",
+        "punha a garrafa no banho-maria até a cor ficar de âmbar",
+        "--feita-por",
+        "pessoa"
+      ],
+      "saida_contem": "t=68,80",
+      "criterio": "transcrição de qualquer ferramenta, inclusive à mão, vira trecho localizável; feita por pessoa, a origem não está entre as do Trecho (l. 598): sai a Falta com caminho (código 2)"
+    },
+    {
+      "nome": "transcricao_oral: transcrição à mão sai com a Falta e o caminho",
+      "espera": "reprova",
+      "comando": [
+        "scripts/transcricao_oral.py",
+        "ligar",
+        "--transcricao",
+        "testes/clv02-casa/oral/fala-exemplo.txt",
+        "--link",
+        "https://acervo.exemplo.org/depoimento/123",
+        "--trecho",
+        "punha a garrafa no banho-maria até a cor ficar de âmbar",
+        "--feita-por",
+        "pessoa"
+      ],
+      "saida_contem": "caminho:",
+      "criterio": "a Falta diz o que falta e o caminho, sem completar (D-018)"
+    },
+    {
+      "nome": "transcricao_oral: falante marcado por papel em vez de código",
+      "espera": "reprova",
+      "comando": [
+        "scripts/transcricao_oral.py",
+        "ligar",
+        "--transcricao",
+        "testes/clv02-casa/oral/fala-com-nome.vtt",
+        "--link",
+        "https://acervo.exemplo.org/depoimento/123",
+        "--trecho",
+        "punha a garrafa no banho-maria até a cor ficar de âmbar",
+        "--feita-por",
+        "ia",
+        "--ferramenta",
+        "x"
+      ],
+      "saida_contem": "só por código",
+      "criterio": "nenhum falante sai por nome ou papel: o script recusa a transcrição"
+    },
+    {
+      "nome": "transcricao_oral: transcrição sem marca de tempo",
+      "espera": "reprova",
+      "comando": [
+        "scripts/transcricao_oral.py",
+        "ligar",
+        "--transcricao",
+        "testes/clv02-casa/oral/fala-sem-tempo.txt",
+        "--link",
+        "https://acervo.exemplo.org/depoimento/123",
+        "--trecho",
+        "punha a garrafa no banho-maria até a cor ficar de âmbar",
+        "--feita-por",
+        "ia",
+        "--ferramenta",
+        "x"
+      ],
+      "saida_contem": "marca de tempo",
+      "criterio": "sem tempo não há localizador t=início,fim"
+    },
+    {
+      "nome": "transcricao_oral: trecho que não está na transcrição",
+      "espera": "reprova",
+      "comando": [
+        "scripts/transcricao_oral.py",
+        "ligar",
+        "--transcricao",
+        "testes/clv02-casa/oral/fala-exemplo.vtt",
+        "--link",
+        "https://acervo.exemplo.org/depoimento/123",
+        "--trecho",
+        "a cajuína era vendida na feira toda semana",
+        "--feita-por",
+        "ia",
+        "--ferramenta",
+        "x"
+      ],
+      "saida_contem": "não verificável por máquina",
+      "criterio": "abaixo do limiar, o trecho vira Falta, dita e nunca completada"
+    },
+    {
+      "nome": "transcricao_oral: link que não é http",
+      "espera": "reprova",
+      "comando": [
+        "scripts/transcricao_oral.py",
+        "ligar",
+        "--transcricao",
+        "testes/clv02-casa/oral/fala-exemplo.vtt",
+        "--link",
+        "acervo/depoimento",
+        "--trecho",
+        "punha a garrafa no banho-maria até a cor ficar de âmbar",
+        "--feita-por",
+        "ia",
+        "--ferramenta",
+        "x"
+      ],
+      "saida_contem": "link",
+      "criterio": "o áudio nunca é republicado: entra o link (l. 463)"
+    },
+    {
+      "nome": "transcricao_oral: sem transcrição, a Falta com caminho",
+      "espera": "passa",
+      "comando": [
+        "scripts/transcricao_oral.py",
+        "falta",
+        "--link",
+        "https://acervo.exemplo.org/depoimento/123",
+        "--t",
+        "120,185"
+      ],
+      "saida_contem": "transcrever",
+      "criterio": "a oralidade gravada sem texto vira Falta com o caminho de transcrever com marca de tempo (insumo 62)"
+    },
+    {
+      "nome": "transcricao_oral: a Falta sem transcrição valida no esquema",
+      "espera": "passa",
+      "comando": [
+        "scripts/transcricao_oral.py",
+        "falta",
+        "--link",
+        "https://acervo.exemplo.org/depoimento/123"
+      ],
+      "saida_contem": "Falta válida",
+      "criterio": "a Falta segue falta.schema.json"
+    },
+    {
+      "nome": "transcricao_oral: o registro completo do Trecho valida no esquema",
+      "espera": "passa",
+      "comando": [
+        "scripts/transcricao_oral.py",
+        "ligar",
+        "--transcricao",
+        "testes/clv02-casa/oral/fala-exemplo.vtt",
+        "--link",
+        "https://acervo.exemplo.org/depoimento/123",
+        "--trecho",
+        "punha a garrafa no banho-maria até a cor ficar de âmbar",
+        "--feita-por",
+        "ia",
+        "--ferramenta",
+        "ferramenta de exemplo",
+        "--id",
+        "TR-900100",
+        "--id-fonte",
+        "FO-900100",
+        "--execucao",
+        "EX-900100",
+        "--protecao",
+        "{\"licenca\":\"não conferido\",\"consentimento\":\"não se aplica\",\"restricao_comunitaria\":\"nenhuma conhecida\",\"precisao_lugar\":\"não se aplica\",\"dado_sensivel\":false,\"crianca_ou_adolescente\":false,\"pedido_de_retirada\":\"nenhum\"}"
+      ],
+      "saida_contem": "estado: localizado",
+      "criterio": "o Trecho da fala gravada segue trecho.schema.json (origem marcada, link no tempo, proteção)"
+    },
+    {
+      "nome": "transcricao_oral: registro completo sem os campos de proteção",
+      "espera": "reprova",
+      "comando": [
+        "scripts/transcricao_oral.py",
+        "ligar",
+        "--transcricao",
+        "testes/clv02-casa/oral/fala-exemplo.vtt",
+        "--link",
+        "https://acervo.exemplo.org/depoimento/123",
+        "--trecho",
+        "punha a garrafa no banho-maria até a cor ficar de âmbar",
+        "--feita-por",
+        "ia",
+        "--ferramenta",
+        "ferramenta de exemplo",
+        "--id",
+        "TR-900100",
+        "--id-fonte",
+        "FO-900100",
+        "--execucao",
+        "EX-900100",
+        "--protecao",
+        "{\"licenca\":\"não conferido\"}"
+      ],
+      "saida_contem": "Trecho não valida",
+      "criterio": "o esquema do Trecho barra o registro sem proteção (l. 586)"
+    },
+    {
+      "nome": "K-127 (insumo 94): todo item sem uso vivo do inventário tem decisão na lista",
+      "espera": "passa",
+      "comando": [
+        "trilhas/2026-11-20_K-127/inventario.py",
+        "--conferir"
+      ],
+      "saida_contem": "lista fechada",
+      "criterio": "a limpeza para quando a lista acaba (D-059): o inventário de hoje não acha item sem uso vivo que a lista não decidiu"
+    },
+    {
+      "nome": "K-127 (insumo 94): lista sem a tabela de decisões",
+      "espera": "reprova",
+      "comando": [
+        "trilhas/2026-11-20_K-127/inventario.py",
+        "--conferir",
+        "--lista",
+        "testes/clv02-casa/fixtures/k127/lista-sem-decisoes.md"
+      ],
+      "saida_contem": "sem decisão na lista",
+      "criterio": "item sem uso vivo e sem decisão aparece, em vez de passar calado"
+    },
+    {
+      "nome": "glossário (insumo 145): cada nome com o que é e onde aparece, e 'insumo' sem ambiguidade",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-casa/conferir_glossario.py",
+        "GLOSSARIO.md"
+      ],
+      "saida_contem": "em ordem",
+      "criterio": "um glossário único na raiz; os caminhos citados existem; os dois sentidos de 'insumo' separados (D-062)"
+    },
+    {
+      "nome": "glossário (insumo 145): glossário com caminho que não existe e 'insumo' de um sentido só",
+      "espera": "reprova",
+      "comando": [
+        "testes/clv02-casa/conferir_glossario.py",
+        "testes/clv02-casa/fixtures/glossario/GLOSSARIO-ruim.md"
+      ],
+      "saida_contem": "não separa o eixo X",
+      "criterio": "o conferidor pega o glossário que diria o que não está na casa"
+    },
+    {
+      "nome": "kit de fonte primária (insumo 146): LGPD com o inciso do controlador (art. 5º, VI)",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-casa/conferir_texto.py",
+        "campo_de_acao/kit-fonte-primaria-cajuina.md",
+        "--contem",
+        "LGPD, art. 5º, VI",
+        "--nao-contem",
+        "LGPD, art. 5º, V,"
+      ],
+      "saida_contem": "em ordem",
+      "criterio": "conferido em planalto.gov.br: o inciso V define titular; o VI, controlador"
+    },
+    {
+      "nome": "kit de fonte primária (insumo 146): a licença pelo art. 49, sem misturar a cessão do art. 50",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-casa/conferir_texto.py",
+        "campo_de_acao/kit-fonte-primaria-cajuina.md",
+        "--contem",
+        "art. 49 da Lei 9.610",
+        "--nao-contem",
+        "arts. 49 e 50 da Lei 9.610"
+      ],
+      "saida_contem": "em ordem",
+      "criterio": "conferido em planalto.gov.br: o art. 49 trata da transferência, inclusive por licenciamento; o art. 50, da cessão, sempre por escrito e presumida onerosa"
+    },
+    {
+      "nome": "kit de fonte primária (insumo 146): primária ou secundária depende da pergunta",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-casa/conferir_texto.py",
+        "campo_de_acao/kit-fonte-primaria-cajuina.md",
+        "--contem",
+        "depende da pergunta",
+        "--contem",
+        "fonte direta"
+      ],
+      "saida_contem": "em ordem",
+      "criterio": "conferido num guia de biblioteca universitária: a mesma fonte pode ser primária num contexto e secundária noutro"
+    },
+    {
+      "nome": "kit de fonte primária (insumo 146): o texto da crítica ainda traz o inciso errado",
+      "espera": "reprova",
+      "comando": [
+        "testes/clv02-casa/conferir_texto.py",
+        "trilhas/planejamento/rodadas/2026-11-27_K-004/revisao-aulas/critica-llm-2-kit.md",
+        "--nao-contem",
+        "LGPD, art. 5º, V"
+      ],
+      "saida_contem": "sobra",
+      "criterio": "o conferidor pega o inciso que a crítica apontou (a trilha não se corrige; só o kit)"
+    },
+    {
+      "nome": "aula ao grande público (insumo 147): a ferramenta e a IA usadas como a ciência usaria, em tom humilde",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-casa/conferir_texto.py",
+        "campo_de_acao/aulas-cajuina/blocos/kit.md",
+        "--contem",
+        "Escolha 6: uma ferramenta, e a inteligência artificial usada como instrumento",
+        "--contem",
+        "Momento: A ferramenta e a inteligência artificial",
+        "--contem",
+        "Para cada uma das seis escolhas",
+        "--nao-contem",
+        "D-0",
+        "--nao-contem",
+        "K-1",
+        "--nao-contem",
+        "μ"
+      ],
+      "saida_contem": "em ordem",
+      "criterio": "a aula final do kit do professor fala de como a ferramenta age e de como a IA foi usada, sem códigos nem graus numéricos (D-063)"
+    },
+    {
+      "nome": "aula ao grande público (insumo 147): o kit montado das 5 aulas traz a aula nova",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-casa/conferir_texto.py",
+        "campo_de_acao/aulas-cajuina/5-aulas/kit-do-professor.md",
+        "--contem",
+        "Escolha 6: uma ferramenta, e a inteligência artificial usada como instrumento"
+      ],
+      "saida_contem": "em ordem",
+      "criterio": "o kit sai do scripts/montar_programa.py (o que um script faz, a IA não faz; D-063)"
+    },
+    {
+      "nome": "aula ao grande público (insumo 147): o programa da cajuína passa na conferência do montar_programa",
+      "espera": "passa",
+      "comando": [
+        "scripts/montar_programa.py",
+        "conferir",
+        "campo_de_acao/aulas-cajuina/programa.json"
+      ],
+      "saida_contem": "PASSA",
+      "criterio": "nenhuma marca fora do programa e nenhum dado pessoal no kit e nos blocos"
+    }
+  ]
+}

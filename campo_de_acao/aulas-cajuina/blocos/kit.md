@@ -72,6 +72,11 @@ Ao preparar aulas sobre uma bebida, a pergunta foi esta: como dizer o que se sab
 - **O método:** consentimento livre e esclarecido, como na ética em pesquisa: a pessoa sabe para que serve a conversa e decide se quer ser anotada. Enquanto não há consentimento, uma proteção provisória por código, que não apaga a autoria.
 - **O que ainda não se sabe:** se o código basta para a pessoa não ser reconhecida pelo contexto. Por isso as aulas são rascunho e não estão publicadas.
 
+## Escolha 6: uma ferramenta, e a inteligência artificial usada como instrumento
+- **O problema:** hoje se usa inteligência artificial em quase tudo, e ela escreve com segurança o que não leu; uma frase bem escrita pode não ter fonte nenhuma.
+- **O método:** usar a máquina como a ciência usa um instrumento, sempre com conferência. As fontes foram reunidas por uma ferramenta feita para isso, que procura em bibliotecas e acervos públicos, guarda de onde veio cada coisa e anota também o que não conseguiu olhar. O que tem resposta exata, como "este trecho está mesmo no documento?", é conferido por uma regra fixa, sem inteligência artificial. A inteligência artificial ajuda a ler e a propor; quem propõe não aprova: outra leitura confere, e o que sustenta um aviso passa por uma segunda leitura. Quando a ferramenta não consegue ler ou conferir uma coisa, ela diz que falta, e não completa. Nas aulas, cada frase sai de um material fechado: o que não está nas fontes reunidas não entra.
+- **O que ainda não se sabe:** se esse cuidado basta. É uma tentativa de usar a inteligência artificial do jeito que a ciência usaria, não um modelo para ninguém seguir, e os métodos são os mesmos das outras cinco escolhas, ao alcance de qualquer pessoa, com ou sem máquina.
+
 ## Um breve comentário sobre a didática
 As aulas não despejam a informação: partem de uma pergunta da turma, trazem frases curtas com a fonte à vista, pedem uma tarefa que cabe no tempo e fecham dizendo o que não se sabe. É uma aposta, não uma garantia: ainda não foi testada com turmas, e quem der as aulas é quem melhor sabe o que adaptar.
 
@@ -84,15 +89,27 @@ As aulas não despejam a informação: partem de uma pergunta da turma, trazem f
 **Como conduzir**
 - *A pergunta ao público.* Pergunte ao público: "Como você sabe o que sabe sobre uma bebida, uma comida ou um lugar?"
 
-## Momento: As cinco escolhas
+## Momento: As seis escolhas
 
 **O que precisa ser dito**
 - Cada escolha resolve um problema e tem o nome de um método que já existe.
 - Para cada escolha, dizemos também o que ainda não se sabe.
 
 **Como conduzir**
-- *Uma escolha de cada vez.* Para cada uma das cinco escolhas, diga o problema, o método e o que ainda não se sabe.
+- *Uma escolha de cada vez.* Para cada uma das seis escolhas, diga o problema, o método e o que ainda não se sabe.
 - *A pergunta sobre a própria área.* Ao fim de cada escolha, faça ao público uma pergunta sobre a sua própria área.
+
+## Momento: A ferramenta e a inteligência artificial
+
+**O que precisa ser dito**
+- As fontes foram reunidas e conferidas com a ajuda de uma ferramenta e de inteligência artificial, e cada passo da máquina tem conferência.
+- O que tem resposta exata se confere por regra fixa; o que a máquina não consegue conferir fica dito como falta.
+- Não é novidade nem modelo: é um jeito humilde de usar um instrumento que já está em toda parte.
+
+**Como conduzir**
+- *A pergunta ao público.* Pergunte: "Quando você usa uma inteligência artificial, como confere o que ela disse?"
+- *A sexta escolha.* Diga o problema, o método e o que ainda não se sabe da escolha 6.
+- *A frase sem fonte.* Peça a quem quiser um exemplo de resposta de máquina que parecia certa e não tinha de onde vir, e pergunte qual das seis escolhas teria ajudado.
 
 ## Momento: A conversa
 

@@ -64,7 +64,7 @@ LIMITES = {k: v for k, v in json.loads((RAIZ_PADRAO / "esquemas" / "valores-prov
 AGENDA = json.loads((RAIZ_PADRAO / "esquemas" / "valores-provisorios.json").read_text(encoding="utf-8"))["valores"]["agenda_github"]["valor"]
 
 ESPERADOS_RAIZ = {
-    "00_Fundacao_Cultura_Liquida.md", "AGENTS.md", "CLAUDE.md", "README.md", "RETOMAR.md", "requirements.txt",
+    "00_Fundacao_Cultura_Liquida.md", "AGENTS.md", "CLAUDE.md", "GLOSSARIO.md", "README.md", "RETOMAR.md", "requirements.txt",
     ".git", ".gitignore", ".gitattributes", ".githooks", ".github", ".claude", ".venv", ".env", ".vscode",
     "acervo", "ambientes", "campo_de_acao", "entrada", "esquemas", "grafo", "legado", "scripts", "testes", "trilhas", "wiki-local",
 }

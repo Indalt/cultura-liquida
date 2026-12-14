@@ -1,0 +1,52 @@
+# Porta sem terminal para o link trazido por Vicente (insumo 61; §5.4, canal da fase 1, l. 449).
+# Ao abrir a Issue com este formulário, o workflow entrada-link.yml registra o link pelo mesmo fluxo da
+# caixa de entrada (scripts/issue_link.py -> scripts/entrada_link.py) e o junta ao main pelo portão.
+# Só vale para o dono do repositório; Issue de outra conta não entra (fase 1 só com Vicente; D-026).
+# Os rótulos dos campos são lidos pelo scripts/issue_link.py: mudar um rótulo aqui pede mudar lá.
+name: Link trazido por Vicente
+description: Aponta uma fonte já publicada (link) para entrar na caixa de entrada do projeto.
+title: "Link: "
+labels: ["entrada-link"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Um link por Issue. Só fonte já publicada e aberta (sem cadastro, login ou chave; D-049).
+        Não escreva aqui nome, telefone, e-mail ou perfil de outra pessoa: o repositório é público (D-021).
+        Documento em arquivo não entra por aqui (o anexo da Issue é público); ele segue pela máquina.
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: O endereço permanente do item (handle, DOI ou a página do item), começando por http.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: localizador
+    attributes:
+      label: Localizador
+      description: Onde, no item, está o que interessa (página, seção, ou t=início,fim em segundos para áudio e vídeo).
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente
+      description: Opcional. O código do ambiente de busca de onde o link vem (AM-nnnn), se souber.
+    validations:
+      required: false
+  - type: textarea
+    id: nota
+    attributes:
+      label: Nota
+      description: Opcional. Uma linha sobre o que o item traz. Sem dado pessoal de ninguém.
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirmacao
+    attributes:
+      label: Confirmação
+      options:
+        - label: "É um link público: aponta uma fonte já publicada, não relata um saber meu nem de outra pessoa"
+          required: true

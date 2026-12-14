@@ -5,7 +5,12 @@ casos das habilidades, .claude/ (agentes e habilidades), ambientes/rotinas.json,
 README. A trilha (trilhas/, logs) não conta como uso vivo: é registro do caminho, que não se limpa.
 Saída: lista.md nesta pasta (uma linha por item: usado por; proposta fica / olhar). Não muda nada.
 Uso: python trilhas/2026-11-20_K-127/inventario.py   (PYTHONUTF8=1)
+     python trilhas/2026-11-20_K-127/inventario.py --saida <arquivo.md>   (grava noutro lugar; a lista.md
+         desta pasta tem, depois da parte gerada, a tabela de decisões, que a geração por cima apagaria)
+     python trilhas/2026-11-20_K-127/inventario.py --conferir [--lista <lista.md>]   (não grava nada:
+         reprova, código 1, se algum item sem uso vivo de hoje não tem linha na tabela de decisões; insumo 94)
 """
+import argparse
 import pathlib
 import re
 
@@ -39,7 +44,7 @@ def usos(alvo: pathlib.Path, nome: str) -> list[str]:
     return achados
 
 
-def main():
+def gerar():
     linhas = ["# Inventário do K-127 (D-059), por script, sem IA", "",
               "Gerado por `inventario.py`. 'Usado por' conta arquivos que citam o nome fora da trilha. "
               "Sem uso vivo = candidato a sair (fica no histórico do Git); a decisão de cada linha vai na lista do lote.", ""]
@@ -61,9 +66,33 @@ def main():
             linhas.append(f"| `{p.relative_to(RAIZ).as_posix()}` | {', '.join(u) or '—'} | {prop} |")
         linhas.append("")
     linhas += ["## Sem uso vivo", ""] + [f"- {s}" for s in sem_uso]
-    (PASTA / "lista.md").write_text("\n".join(linhas) + "\n", encoding="utf-8", newline="\n")
+    return linhas, sem_uso
+
+
+def conferir(lista: pathlib.Path, sem_uso: list[str]) -> int:
+    texto = lista.read_text(encoding="utf-8")
+    decisoes = texto.split("## Decisões por item", 1)[1] if "## Decisões por item" in texto else ""
+    faltam = [s.split(": ", 1)[1] for s in sem_uso if f"`{s.split(': ', 1)[1]}`" not in decisoes]
+    for f in faltam:
+        print(f"sem decisão na lista: {f} (sem uso vivo hoje)")
+    print(f"{len(sem_uso)} sem uso vivo; " + ("lista fechada: todos com decisão" if not faltam else f"{len(faltam)} sem decisão"))
+    return 1 if faltam else 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--saida", type=pathlib.Path, default=PASTA / "lista.md")
+    ap.add_argument("--conferir", action="store_true")
+    ap.add_argument("--lista", type=pathlib.Path, default=PASTA / "lista.md")
+    a = ap.parse_args()
+    linhas, sem_uso = gerar()
+    if a.conferir:
+        lista = a.lista if a.lista.is_absolute() else RAIZ / a.lista
+        return conferir(lista, sem_uso)
+    a.saida.write_text("\n".join(linhas) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(sem_uso)} sem uso vivo"); print("\n".join(sem_uso))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
