@@ -1,0 +1,21 @@
+{
+ "versao": "exemplo-0.1 (testes)",
+ "status_publicaveis": [
+  "publicada"
+ ],
+ "campos_proibidos": [
+  "consentimento",
+  "nota"
+ ],
+ "licenca": {
+  "id": "CC-BY-4.0",
+  "atribuicao": "Cultura Líquida (exemplo dos testes)"
+ },
+ "fontes_legais": [
+  {
+   "lei": "Lei 9.610/1998 (exemplo)",
+   "artigo": "art. 46",
+   "url": "https://exemplo.invalid/lei"
+  }
+ ]
+}

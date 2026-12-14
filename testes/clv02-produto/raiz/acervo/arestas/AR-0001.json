@@ -1,0 +1,20 @@
+{
+ "id": "AR-0001",
+ "de": "EL-0001",
+ "para": "EL-0002",
+ "tipo": "sequência de etapas",
+ "tensao": false,
+ "proposicoes": [
+  "PR-0001"
+ ],
+ "z": "décadas de 1940 e 1950",
+ "w": "CP-0001",
+ "mu": 1.0,
+ "lambda": 0.0,
+ "estado": "verdadeiro",
+ "origem_registro": {
+  "criado_por": "teste (clv02-produto)",
+  "data": "2026-12-14",
+  "execucao": "EX-0001"
+ }
+}

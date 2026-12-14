@@ -1,0 +1,15 @@
+{
+ "id": "TE-0002",
+ "conceito": "outra bebida de exemplo",
+ "designacoes": [
+  {
+   "forma": "bebida retida"
+  }
+ ],
+ "estado": "candidato",
+ "origem_registro": {
+  "criado_por": "teste (clv02-produto)",
+  "data": "2026-12-14",
+  "execucao": "EX-0001"
+ }
+}

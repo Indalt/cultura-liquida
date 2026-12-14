@@ -1,0 +1,22 @@
+{
+ "id": "PR-0004",
+ "clb": "CL-0001",
+ "atributo": "insumo",
+ "valor": "a resina também vai ao filtro",
+ "periodo": {
+  "referido": "décadas de 1940 e 1950"
+ },
+ "evidencias": [
+  "EV-0005"
+ ],
+ "mu": 1.0,
+ "lambda": 0.0,
+ "estado": "verdadeiro",
+ "versao_regra": "mu-lambda-0.2",
+ "sustenta_aviso_saude_politica": false,
+ "origem_registro": {
+  "criado_por": "teste (clv02-produto)",
+  "data": "2026-12-14",
+  "execucao": "EX-0001"
+ }
+}

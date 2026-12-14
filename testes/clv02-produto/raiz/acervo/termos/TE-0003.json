@@ -1,0 +1,15 @@
+{
+ "id": "TE-0003",
+ "conceito": "bebida de exemplo sem marca",
+ "designacoes": [
+  {
+   "forma": "bebida sem marca"
+  }
+ ],
+ "estado": "candidato",
+ "origem_registro": {
+  "criado_por": "teste (clv02-produto)",
+  "data": "2026-12-14",
+  "execucao": "EX-0001"
+ }
+}

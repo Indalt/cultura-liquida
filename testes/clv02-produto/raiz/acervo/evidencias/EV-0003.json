@@ -1,0 +1,30 @@
+{
+ "id": "EV-0003",
+ "trecho": "TR-0003",
+ "proposicao": "PR-0002",
+ "sentido": "divergente",
+ "voz": {
+  "tipo": "autor",
+  "papel": "autor"
+ },
+ "lugares": {
+  "pratica": "LU-0001",
+  "publicacao": "LU-0001",
+  "pesquisa": "LU-0001"
+ },
+ "estado": "conferida",
+ "protecao": {
+  "licenca": "não conferido",
+  "consentimento": "não se aplica",
+  "restricao_comunitaria": "nenhuma conhecida",
+  "precisao_lugar": "não se aplica",
+  "dado_sensivel": false,
+  "crianca_ou_adolescente": false,
+  "pedido_de_retirada": "nenhum"
+ },
+ "origem_registro": {
+  "criado_por": "teste (clv02-produto)",
+  "data": "2026-12-14",
+  "execucao": "EX-0001"
+ }
+}

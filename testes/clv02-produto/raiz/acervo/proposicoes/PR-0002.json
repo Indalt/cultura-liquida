@@ -1,0 +1,23 @@
+{
+ "id": "PR-0002",
+ "clb": "CL-0001",
+ "atributo": "processo e modo de fazer",
+ "valor": "o caju não recebe água",
+ "periodo": {
+  "referido": "décadas de 1940 e 1950"
+ },
+ "evidencias": [
+  "EV-0002",
+  "EV-0003"
+ ],
+ "mu": 0.5,
+ "lambda": 0.5,
+ "estado": "inconsistente",
+ "versao_regra": "mu-lambda-0.2",
+ "sustenta_aviso_saude_politica": false,
+ "origem_registro": {
+  "criado_por": "teste (clv02-produto)",
+  "data": "2026-12-14",
+  "execucao": "EX-0001"
+ }
+}

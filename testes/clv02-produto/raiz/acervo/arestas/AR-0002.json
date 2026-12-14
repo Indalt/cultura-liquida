@@ -1,0 +1,21 @@
+{
+ "id": "AR-0002",
+ "de": "EL-0002",
+ "para": "EL-0003",
+ "tipo": "variante de composição (resina no filtro)",
+ "tensao": true,
+ "proposicoes": [
+  "PR-0003",
+  "PR-0004"
+ ],
+ "z": "anos 2000",
+ "w": "CP-0001",
+ "mu": 0.5,
+ "lambda": 0.5,
+ "estado": "inconsistente",
+ "origem_registro": {
+  "criado_por": "teste (clv02-produto)",
+  "data": "2026-12-14",
+  "execucao": "EX-0001"
+ }
+}

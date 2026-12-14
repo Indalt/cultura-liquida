@@ -20,6 +20,7 @@ ESQUEMA_POR_PREFIXO = {
     "TR": "trecho", "EV": "evidencia", "PR": "proposicao", "CL": "clb", "EL": "elemento",
     "IN": "insumo-x", "PC": "processo", "CP": "compreensao-local", "TF": "transformacao",
     "AR": "aresta", "TE": "termo", "LU": "lugar", "F": "falta", "P": "pessoa",
+    "IL": "ilustracao",  # a ilustração técnica (§5.8, Passo 8; CLV02, frente produto, K-120)
 }
 PASTAS_ACERVO = ["ambientes", "entrada", "acervo"]
 RE_ID = re.compile(r"^([A-Z]{1,2})-([0-9]{4,})$")

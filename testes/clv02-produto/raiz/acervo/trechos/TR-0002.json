@@ -1,0 +1,12 @@
+{
+ "id": "TR-0002",
+ "fonte": "FO-0001",
+ "texto_exato": "não se põe água no caju",
+ "localizador": "p. 2",
+ "estado": "localizado",
+ "origem_registro": {
+  "criado_por": "teste (clv02-produto)",
+  "data": "2026-12-14",
+  "execucao": "EX-0001"
+ }
+}
