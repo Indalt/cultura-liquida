@@ -1,5 +1,5 @@
 {
-  "habilidade": "CLV02, frente trava: regra 0.2 da pré-triagem ligada, orcamento.py descontinuado, peso do contexto, marca 'sem termo', kit do educador, custo por resultado",
+  "habilidade": "CLV02, frente trava: regra 0.2 da pré-triagem ligada, a conta antiga em pp fora do uso, peso do contexto, marca 'sem termo', kit do educador, custo por resultado",
   "rodada": "A",
   "casos": [
     {
@@ -83,6 +83,116 @@
       ],
       "saida_contem": "nenhuma forma, descritor nem palavra da família do insumo de CO-0001",
       "criterio": "a família não abre a porta para tudo: palavra que não começa pela forma do Termo de insumo não faz seguir"
+    },
+    {
+      "nome": "orçamento: nenhum arquivo vivo chama o script da conta antiga",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-trava/conferir_sem_orcamento.py"
+      ],
+      "saida_contem": "nenhum uso vivo do script da conta antiga",
+      "criterio": "fala 14 de Vicente e D-060: o script da conta antiga saiu do uso (fica no histórico do Git, como o resumo_coleta.py no K-127); scripts, agentes, habilidades, workflows, casos e regras não o chamam"
+    },
+    {
+      "nome": "orçamento: uma pasta com o script e uma regra que manda rodá-lo reprova",
+      "espera": "reprova",
+      "comando": [
+        "testes/clv02-trava/conferir_sem_orcamento.py",
+        "--raiz",
+        "testes/clv02-trava/raiz-com-orcamento"
+      ],
+      "saida_contem": "2 uso(s) vivo(s)",
+      "criterio": "o erro que a conferência pega: o arquivo ainda em scripts/ e uma regra que manda rodá-lo"
+    },
+    {
+      "nome": "leitura oficial: abaixo da linha de 90%, pode abrir o agente",
+      "espera": "passa",
+      "comando": [
+        "scripts/medida.py",
+        "leitura",
+        "--a0",
+        "40",
+        "--janela",
+        "30"
+      ],
+      "saida_contem": "PODE abrir o agente",
+      "criterio": "só a leitura oficial limita (26/11): com A0 abaixo de 90% e a janela abaixo de 70%, nada impede o lote; nenhum número estimado entra"
+    },
+    {
+      "nome": "leitura oficial: acima de 90% manda parar",
+      "espera": "reprova",
+      "comando": [
+        "scripts/medida.py",
+        "leitura",
+        "--a0",
+        "93"
+      ],
+      "saida_contem": "a conta nunca passa de 90%",
+      "criterio": "D-040: a conta nunca acima de 90%"
+    },
+    {
+      "nome": "leitura oficial: a janela de 5 h acima de 70% pede um lote só, sem parar",
+      "espera": "passa",
+      "comando": [
+        "scripts/medida.py",
+        "leitura",
+        "--a0",
+        "50",
+        "--janela",
+        "71"
+      ],
+      "saida_contem": "só um lote",
+      "criterio": "D-040: acima de 70% da janela de 5 h, um lote e a conversa fecha; a leitura semanal abaixo de 90% deixa abrir esse lote"
+    },
+    {
+      "nome": "relatório do dia: a semana da conta pelo leitor único, sem o teto suspenso",
+      "espera": "passa",
+      "comando": [
+        "scripts/relatorio_dia.py"
+      ],
+      "saida_contem": "pelo leitor medida-0.2 (os tetos de 50 e 60 pp estão suspensos desde 14/11)",
+      "criterio": "o relatório do dia deixou de ler a tabela pelo script da conta antiga e não mostra mais o teto de 50 pp como limite"
+    },
+    {
+      "nome": "peso do contexto: AGENTS.md e CLAUDE.md abaixo do limite da vistoria, com as decisões e os modelos em ordem",
+      "espera": "passa",
+      "comando": [
+        "scripts/manutencao.py",
+        "--olhar",
+        "contexto,decisoes,harness",
+        "--estrito"
+      ],
+      "saida_contem": "0 a arrumar",
+      "criterio": "o limite de 24.000 caracteres (registro, vistoria_casa) e, ao mesmo tempo, toda decisão com a linha de essência e a tabela dos agentes batendo com o frontmatter: enxugar não tirou regra"
+    },
+    {
+      "nome": "peso do contexto: o AGENTS.md e o CLAUDE.md de antes passavam do limite",
+      "espera": "reprova",
+      "comando": [
+        "scripts/manutencao.py",
+        "--raiz",
+        "testes/clv02-trava/raiz-contexto-inchado",
+        "--olhar",
+        "contexto",
+        "--estrito"
+      ],
+      "saida_contem": "somam 24673 caracteres",
+      "criterio": "o erro que a vistoria pega: os dois arquivos como estavam antes desta frente (24.673 caracteres)"
+    },
+    {
+      "nome": "peso do contexto: o texto que saiu do AGENTS.md e do CLAUDE.md está no arquivo apontado",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-casa/conferir_texto.py",
+        "trilhas/2026-12-14_clv02-trava/texto-movido-do-agents.md",
+        "--contem",
+        "## A seção \"Orçamento\" até 14/12/2026",
+        "--contem",
+        "Antes de cada agente, a conta da conversa (brief, seção 0) por `scripts/",
+        "--contem",
+        "- A proteção do `main` (desde 05/11/2026)"
+      ],
+      "criterio": "o texto sai do contexto mas não se perde: fica, sem mudança, no arquivo para onde o AGENTS.md e o CLAUDE.md apontam"
     }
   ]
 }

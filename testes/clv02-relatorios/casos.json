@@ -37,22 +37,19 @@
     "testes/clv02-relatorios/medida/checklist.md"
    ],
    "saida_contem": "mesma leitura",
-   "criterio": "insumo 139: as duas leituras da tabela (a do orcamento.py e a do relatorio_piloto.py) dão os mesmos números, linha a linha"
+   "criterio": "insumo 139: as duas leituras da tabela (a do relatório do dia, pelo medida.py, e a do relatorio_piloto.py) dão os mesmos números, linha a linha"
   },
   {
-   "nome": "orcamento.py: a soma da semana só conta o medido",
+   "nome": "medida.py: a soma da semana só conta o medido",
    "espera": "passa",
    "comando": [
-    "scripts/orcamento.py",
-    "--a0",
-    "40",
+    "scripts/medida.py",
+    "semana",
     "--checklist",
-    "testes/clv02-relatorios/medida/checklist.md",
-    "--estimativa",
-    "50000"
+    "testes/clv02-relatorios/medida/checklist.md"
    ],
-   "saida_contem": "desenvolvimento 7,50 pp; fora do projeto 3,00 pp",
-   "criterio": "insumo 139: no orcamento.py, só o medido soma (5 + 2,5 do desenvolvimento); o estimado fica fora com aviso"
+   "saida_contem": "- desenvolvimento: medido 7,50 pp; estimado 8,00 pp\n- fora do projeto: medido 3,00 pp",
+   "criterio": "insumo 139: no leitor único (medida.py, que ficou com a soma da semana quando a conta antiga saiu), só o medido soma (5 + 2,5 do desenvolvimento); o estimado fica à parte"
   },
   {
    "nome": "logs: uma medida por linha, sem dupla contagem",
@@ -79,16 +76,11 @@
    "criterio": "insumos 15 e 136 e Bloco 3 do K-004: a linha de workflow conta à parte, com a sua conta; a não medida é dita como tal"
   },
   {
-   "nome": "orcamento.py: a estimativa do lote não usa retomada, 0 nem não medido",
+   "nome": "medida.py: a estimativa do lote não usa retomada, 0 nem não medido",
    "espera": "passa",
    "comando": [
-    "scripts/orcamento.py",
-    "--a0",
-    "37",
-    "--dev-usado",
-    "8",
-    "--projeto-usado",
-    "37",
+    "scripts/medida.py",
+    "estimativa",
     "--logs",
     "testes/clv02-relatorios/medida/logs",
     "--agente",

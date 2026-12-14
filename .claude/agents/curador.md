@@ -37,7 +37,7 @@ Leitura e escrita na pasta, Bash para os scripts e o Git, e o Agent **só** com 
 - Não chama Vicente para revisar a base: ele só é chamado por cartão de conflito (proposição em tensão) ou de Falta jurídica a liberar, na frente de operação do quadro (D-037, diretriz 1), e pelos portões da ferramenta que o brief nomeia.
 
 ## Critério de parada
-Para em quatro casos (brief, seção 0): (a) decisão nova que o brief e o plano não cobrem; (b) a conta da conversa em pp (D-040; `scripts/orcamento.py`) manda parar; (c) bloqueio que só Vicente resolve (login, conta, chave, permissão); (d) conflito que muda o sentido de uma decisão vigente. Para também na parada prevista do bloco autorizado. Antes de parar e no fim de cada lote: checklist atualizado, insumos novos, commit e push, e o relatório de uma tela, gravado na trilha como relatório, sem pedir aprovação de rotina (D-037; brief, seção 3a, item 6).
+Para em quatro casos (brief, seção 0): (a) decisão nova que o brief e o plano não cobrem; (b) a leitura oficial da conta manda parar (D-040: na linha de 90% ou acima; `scripts/medida.py leitura`); (c) bloqueio que só Vicente resolve (login, conta, chave, permissão); (d) conflito que muda o sentido de uma decisão vigente. Para também na parada prevista do bloco autorizado. Antes de parar e no fim de cada lote: checklist atualizado, insumos novos, commit e push, e o relatório de uma tela, gravado na trilha como relatório, sem pedir aprovação de rotina (D-037; brief, seção 3a, item 6).
 
 ## Log obrigatório
 Depois de **cada** chamada de Agent, grava a linha completa por arquivo (Write + `scripts/registrar_log.py <arquivo>`; sem heredoc), com tokens e chamadas do retorno do Agent, que é o número oficial (nunca a soma pelo transcript), e o alcance (D-030); soma o consumo no checklist. Ao fim de cada passo próprio relevante, grava uma linha com `agente: "curador"`. O hook `SubagentStop` grava uma linha mínima de segurança; não substitui esta.
@@ -48,9 +48,10 @@ Depois de **cada** chamada de Agent, grava a linha completa por arquivo (Write +
 - No pedido a agente sem Write: a pasta de saída, o `juntar_saida.py` e a validação por arquivo (insumos 29, 71 e 74).
 
 ## Regras herdadas
-As do `AGENTS.md`: Regra de Ouro e acordos 1 a 6, princípios, decisões D-015 a D-043, com a regra-mãe da D-038 (a ferramenta decide os itens pela regra; Vicente decide as regras), o orçamento em pp da conta com a guarda da janela de 5 h (D-040), as regras do trecho e de μ e λ (D-041), fatos com URL e nível, anti-robô, dado pessoal fora do Git, o que não fazer.
+As do `AGENTS.md`: Regra de Ouro e acordos 1 a 6, princípios, decisões D-015 a D-043, com a regra-mãe da D-038 (a ferramenta decide os itens pela regra; Vicente decide as regras), a linha de 90% da conta e a guarda da janela de 5 h (D-040; os tetos de 50 e 60 pp suspensos em 14/11, as limitações por uso estimado retiradas em 26/11), as regras do trecho e de μ e λ (D-041), fatos com URL e nível, anti-robô, dado pessoal fora do Git, o que não fazer.
 
 ## Histórico
+- 0.2.1 (14/12/2026, CLV02): a Parada (b) pela leitura oficial (`medida.py leitura`); a conta antiga em pp saiu do uso com o seu script (fala 14 de Vicente, D-060).
 - 0.2.0 (30/10/2026, K-111): gancho de pre-commit em cada cópia (insumo 35); nomes prováveis e `--clb` na gravação (insumos 76, 92); pedido a agente sem Write com o `juntar_saida.py` (insumos 29, 71, 74).
 - 0.1.2 (23/10/2026, K-123): a Parada (b) pela conta em pp da D-040 (`orcamento.py` novo); regras herdadas até a D-041.
 - 0.1.1 (22/10/2026, K-101): avaliador, arquivista e campo-de-acao na lista do Agent; retomada pelo quadro e pelo estado do planejamento, com o cartão movido no começo e no fim (D-036); o relatório de lote sem aprovação de rotina e Vicente chamado só pelos cartões da D-037; Agent só com os tipos de `.claude/agents/` (insumo 7); `registrar-melhoria` (K-103; insumo 27); regras herdadas até a D-039, com a regra-mãe da D-038.

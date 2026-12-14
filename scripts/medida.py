@@ -1,9 +1,13 @@
 """Leitor único da medida de consumo: as linhas de log (tokens) e a tabela "Semana da conta" do checklist
 do piloto (pp). Sem IA; não grava nada.
 
-O `orcamento.py` (a conta antes de abrir um agente), o `relatorio_piloto.py` (os números do piloto) e o
-`relatorio_dia.py` (o consumo da semana) leem por aqui, para que a mesma linha não se conte de dois modos
-(insumos 15, 43, 136 e 139; Bloco 3 do K-004).
+O `relatorio_piloto.py` (os números do piloto) e o `relatorio_dia.py` (o consumo da semana) leem por aqui,
+para que a mesma linha não se conte de dois modos (insumos 15, 43, 136 e 139; Bloco 3 do K-004). Desde a
+medida-0.2 (CLV02, frente trava), o que restava da conta antes de abrir um agente também está aqui: a
+estimativa do lote pelos logs (`estimativa`) e a leitura oficial da conta (`leitura`). A conta em pp com os
+tetos do projeto e do desenvolvimento saiu do uso com o antigo script da conta (no histórico do Git desde o
+CLV02): Vicente suspendeu os tetos de 50 e 60 pp em 14/11/2026 e retirou as limitações por uso estimado em
+26/11/2026 (só a leitura oficial limita).
 
 **Tabela "Semana da conta"** (coluna pp; insumo 139). Cada célula se lê uma vez só, em três campos:
   - `medido`: a célula só com o número ("5", "2,5", "12.5");
@@ -11,8 +15,7 @@ O `orcamento.py` (a conta antes de abrir um agente), o `relatorio_piloto.py` (os
     ("~4 (estimado: ...)", "8 (estimado; ...)"); também a coluna própria "pp estimado", se a tabela a tiver;
   - sem pp: "—", "-", "a informar", "em curso", "não lido" e a célula vazia.
   Qualquer outra coisa é "ilegível" e vira aviso (com `--conferir`, reprova): nada some calado da soma.
-  A soma da semana (`orcamento.py`) usa só o medido; o estimado fica à parte, como já fazia a 0.2 do
-  `relatorio_piloto.py`.
+  A soma da semana usa só o medido; o estimado fica à parte, como já fazia a 0.2 do `relatorio_piloto.py`.
 
 **Linhas de log** (tokens; insumos 15, 43 e 136). Cada linha tem uma só medida (o campo `medida` do esquema
 de log, ou, nas linhas antigas sem o campo, a regra abaixo):
@@ -32,11 +35,22 @@ de log, ou, nas linhas antigas sem o campo, a regra abaixo):
   - fora da medida: a linha mínima do hook SubagentStop (segurança), o teste de modelo (entrada_ref começando
     por "[teste de modelo]"; D-051, D-053) e as linhas de script, rotina e pessoa sem tokens.
 
+**Estimativa do lote** (`estimativa`; D-040, diretriz 5): a última medida de lote novo do mesmo agente com a
+mesma habilidade; sem medida, `estimativa_sem_medida` do registro de valores (`orcamento`).
+
+**Leitura oficial da conta** (`leitura`; D-040 e a fala de 26/11): A0, o uso semanal lido ao abrir, e o uso da
+janela de 5 h. Na linha da conta (`linha_conta_pct`, 90%) ou acima, não se abre agente: a conta nunca passa
+de 90%. Com a janela acima de `janela_5h_lote_unico_pct` (70%), só um lote, e a conversa fecha com o estado
+salvo. Nenhum número estimado entra nessa decisão.
+
 Uso:
     python scripts/medida.py semana [--checklist <md>] [--semana <semana>] [--conferir]
     python scripts/medida.py logs [--logs <pasta>]
+    python scripts/medida.py estimativa --agente <a> --habilidade <h> [--logs <pasta>]
+    python scripts/medida.py leitura --a0 <uso semanal %> [--janela <uso da janela de 5 h %>]
     python scripts/medida.py conferir-leitores [--checklist <md>]
-Código 0 = leu; 1 = com --conferir, célula ilegível; em conferir-leitores, as leituras divergem.
+Código 0 = leu (em leitura: pode abrir o agente); 1 = com --conferir, célula ilegível; em leitura, a conta
+está na linha de 90% ou acima; em conferir-leitores, as leituras divergem.
 """
 from __future__ import annotations
 
@@ -48,9 +62,9 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _comum import RAIZ  # noqa: E402
+from _comum import RAIZ, carregar_valores  # noqa: E402
 
-VERSAO = "medida-0.1"
+VERSAO = "medida-0.2"
 CHECKLIST = RAIZ / "trilhas" / "2026-10-17_execucao-piloto.md"
 LOGS = RAIZ / "trilhas" / "logs"
 CABECALHO = "| Semana da conta |"
@@ -206,18 +220,47 @@ def _leitura_piloto(checklist: Path) -> list[tuple]:
     return relatorio_piloto.leitura_semana(checklist)
 
 
-def _leitura_orcamento(checklist: Path) -> list[tuple]:
-    import orcamento  # a leitura que a conta antes do agente faz da tabela
-    return [(l["semana"], l["frente"], l["pp"]) for l in orcamento.linhas_semana(checklist)]
+def _leitura_medida(checklist: Path) -> list[tuple]:
+    """A leitura deste leitor, a que o relatório do dia usa para a soma da semana."""
+    return [(l["semana"], l["frente"], l["pp"]) for l in linhas_semana(checklist)]
+
+
+def _orcamento() -> dict:
+    """O valor `orcamento` do registro de valores provisórios (estimativa sem medida, linha da conta, janela)."""
+    return carregar_valores()["valores"]["orcamento"]["valor"]
+
+
+def estimativa(pasta: Path, agente: str, habilidade: str) -> tuple[int, str]:
+    """A última medida de lote novo do mesmo agente com a mesma habilidade; sem medida, a do registro."""
+    ultima = ultima_medida(pasta, agente, habilidade)
+    if ultima:
+        return ultima["tokens"], f"última medida de {agente}/{habilidade} ({ultima.get('data_hora', '')[:16]})"
+    return _orcamento()["estimativa_sem_medida"], f"{agente}/{habilidade} sem medida: estimativa_sem_medida"
+
+
+def leitura(a0: float, janela: float | None) -> tuple[bool, list[str]]:
+    """A leitura oficial ao abrir: (pode abrir o agente, linhas a dizer)."""
+    orc = _orcamento()
+    linha, lote = orc["linha_conta_pct"], orc["janela_5h_lote_unico_pct"]
+    pode = a0 < linha
+    ls = [f"uso semanal da conta (A0) {fmt(a0)}%: " + (f"abaixo da linha da conta de {linha}%" if pode else
+          f"na linha da conta de {linha}% ou acima: a conta nunca passa de {linha}%")]
+    if janela is not None and janela > lote:
+        ls.append(f"janela de 5 h em {fmt(janela)}% (acima de {lote}%): só um lote, e a conversa fecha com o estado salvo")
+    return pode, ls
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("modo", choices=["semana", "logs", "conferir-leitores"])
+    ap.add_argument("modo", choices=["semana", "logs", "estimativa", "leitura", "conferir-leitores"])
     ap.add_argument("--checklist", type=Path, default=CHECKLIST)
     ap.add_argument("--semana")
     ap.add_argument("--logs", type=Path, default=LOGS)
     ap.add_argument("--conferir", action="store_true")
+    ap.add_argument("--agente")
+    ap.add_argument("--habilidade")
+    ap.add_argument("--a0", type=float, help="uso semanal da conta ao abrir (%%), a leitura oficial")
+    ap.add_argument("--janela", type=float, help="uso da janela de 5 h ao abrir (%%), a leitura oficial")
     a = ap.parse_args()
     chk = a.checklist if a.checklist.is_absolute() else RAIZ / a.checklist
     logs = a.logs if a.logs.is_absolute() else RAIZ / a.logs
@@ -254,11 +297,28 @@ def main() -> int:
         print(f"{VERSAO}: {sum(v['linhas'] for v in pm.values())} linha(s) lida(s)")
         return 0
 
-    # conferir-leitores: os dois scripts que leem a tabela dão o mesmo, linha a linha
-    p, o = _leitura_piloto(chk), _leitura_orcamento(chk)
-    dif = [f"linha {i + 1}: piloto {x} × orçamento {y}" for i, (x, y) in enumerate(zip(p, o)) if x != y]
+    if a.modo == "estimativa":
+        if not (a.agente and a.habilidade):
+            ap.error("estimativa pede --agente e --habilidade")
+        n, origem = estimativa(logs, a.agente, a.habilidade)
+        print(f"estimativa do lote: {milhar(n)} tokens, {origem}")
+        print(f"{VERSAO}: a estimativa não decide se o agente abre (só a leitura oficial limita)")
+        return 0
+
+    if a.modo == "leitura":
+        if a.a0 is None:
+            ap.error("leitura pede --a0 (o uso semanal lido ao abrir)")
+        pode, ls = leitura(a.a0, a.janela)
+        for x in ls:
+            print(x)
+        print(f"{VERSAO}: " + ("PODE abrir o agente" if pode else "PARAR: a conta está na linha; salvar o estado, commit e push"))
+        return 0 if pode else 1
+
+    # conferir-leitores: o relatório do piloto e este leitor dão o mesmo, linha a linha
+    p, o = _leitura_piloto(chk), _leitura_medida(chk)
+    dif = [f"linha {i + 1}: piloto {x} × medida {y}" for i, (x, y) in enumerate(zip(p, o)) if x != y]
     if len(p) != len(o):
-        dif.append(f"{len(p)} linha(s) no piloto × {len(o)} no orçamento")
+        dif.append(f"{len(p)} linha(s) no piloto × {len(o)} na medida")
     for x in dif:
         print(f"- {x}")
     print(f"{VERSAO}: " + ("mesma leitura" if not dif else f"{len(dif)} divergência(s)")
