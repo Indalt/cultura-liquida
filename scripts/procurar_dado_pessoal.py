@@ -66,6 +66,8 @@ PADROES = [
 FIXTURES_COM_DADO_FICTICIO = {
     ".claude/skills/executar-brief/exemplos/erro-log-com-email.json",
     ".claude/skills/registrar-melhoria/exemplos/erro-dado-pessoal.json",
+    # a triagem de contribuição de fora recusa o e-mail fictício (K-008; CLV02, frente planejamento)
+    "testes/clv02-planejamento/contribuicao/erro-dado-pessoal.json",
 }
 
 EXT_ARQUIVO = re.compile(r"\.(md|json|jsonl|py|txt|csv|yml|yaml|html)$", re.I)

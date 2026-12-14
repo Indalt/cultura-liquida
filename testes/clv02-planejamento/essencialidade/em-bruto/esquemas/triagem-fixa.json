@@ -1,0 +1,13 @@
+{
+  "versao_regra": "triagem-exemplo",
+  "casos": {
+    "descricao": "exemplo",
+    "obra_oficial": {
+      "norma": "Lei 9.610/1998, art. 8º (exemplo)"
+    }
+  },
+  "avisos": {
+    "aviso_exemplo": "um aviso sem norma"
+  },
+  "fora_do_script": {}
+}

@@ -1,0 +1,6 @@
+{
+  "tipo": "pedido",
+  "alvo": "K-006",
+  "texto": "Um pedido qualquer.",
+  "origem": "formulário de issue (exemplo sintético)"
+}

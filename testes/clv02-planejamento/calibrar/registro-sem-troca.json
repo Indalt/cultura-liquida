@@ -1,0 +1,156 @@
+{
+  "versao": "exemplo",
+  "valores": {
+    "orcamento": {
+      "valor": {
+        "conversa_principal_pp": 2,
+        "pp_por_100mil_tokens": 1.0,
+        "estimativa_sem_medida": 96520
+      },
+      "linha_fundacao": "exemplo sintético",
+      "base": "exemplo sintético",
+      "quem_usa": [
+        "scripts/calibrar_numeros.py"
+      ],
+      "calibracao": "exemplo",
+      "medida": {
+        "conversa_principal_pp": {
+          "versao_regra": "calibrar-numeros-0.1",
+          "data": "2026-12-14",
+          "situacao": "medido",
+          "valor_medido": 3.0,
+          "troca": true,
+          "fonte": "trilhas/2026-10-17_execucao-piloto.md, tabela 'Semana da conta': 3 conversa(s) de desenvolvimento com A0, A1, pp e tokens lidos",
+          "motivo": "ajuste com resíduo máximo 0,00 pp, dentro do erro da leitura",
+          "comando": "python3 scripts/calibrar_numeros.py --conferir"
+        },
+        "pp_por_100mil_tokens": {
+          "versao_regra": "calibrar-numeros-0.1",
+          "data": "2026-12-14",
+          "situacao": "medido",
+          "valor_medido": 1.0,
+          "troca": true,
+          "fonte": "trilhas/2026-10-17_execucao-piloto.md, tabela 'Semana da conta': 3 conversa(s) de desenvolvimento com A0, A1, pp e tokens lidos",
+          "motivo": "ajuste com resíduo máximo 0,00 pp, dentro do erro da leitura",
+          "comando": "python3 scripts/calibrar_numeros.py --conferir"
+        },
+        "estimativa_sem_medida": {
+          "versao_regra": "calibrar-numeros-0.1",
+          "data": "2026-12-14",
+          "situacao": "medido",
+          "valor_medido": 90000,
+          "troca": false,
+          "fonte": "trilhas/logs/*.jsonl: 2 lote(s) novo(s) de agentes do projeto em Sonnet (de 80000 a 100000 tokens)",
+          "motivo": "medido, sem troca: o valor só serve ao orcamento.py, em descontinuação, e o caso travado 'estimativa sem medida: 96.520' (executar-brief) o espera; trocar pede a confirmação de Vicente na trava (D-059)",
+          "comando": "python3 scripts/calibrar_numeros.py --conferir"
+        }
+      }
+    },
+    "lote_rotina_ia": {
+      "valor": {
+        "lote": 16
+      },
+      "linha_fundacao": "exemplo sintético",
+      "base": "exemplo sintético",
+      "quem_usa": [
+        "scripts/calibrar_numeros.py"
+      ],
+      "calibracao": "exemplo"
+    },
+    "lote_maquina": {
+      "valor": 16,
+      "linha_fundacao": "exemplo sintético",
+      "base": "exemplo sintético",
+      "quem_usa": [
+        "scripts/calibrar_numeros.py"
+      ],
+      "calibracao": "exemplo",
+      "medida": {
+        "versao_regra": "calibrar-numeros-0.1",
+        "data": "2026-12-14",
+        "situacao": "medido",
+        "valor_medido": 16,
+        "troca": true,
+        "fonte": "esquemas/valores-provisorios.json, lote_rotina_ia: a regra dimensionar-0.1 sobre o custo medido do avaliador e do auditor (lote_rotina_ia.medido)",
+        "motivo": "o lote que o custo medido por lote dá; a conversão de tokens em pp segue provisória (orcamento.pp_por_100mil_tokens)",
+        "comando": "python3 scripts/calibrar_numeros.py --conferir"
+      }
+    },
+    "amostra_sorteada": {
+      "valor": {
+        "itens": 15
+      },
+      "linha_fundacao": "exemplo sintético",
+      "base": "exemplo sintético",
+      "quem_usa": [
+        "scripts/calibrar_numeros.py"
+      ],
+      "calibracao": "exemplo",
+      "medida": {
+        "itens": {
+          "versao_regra": "calibrar-numeros-0.1",
+          "data": "2026-12-14",
+          "situacao": "sem medida",
+          "valor_medido": null,
+          "troca": false,
+          "fonte": "trilhas/logs/*.jsonl: 1 leitura(s) de amostra pelo auditor com tokens medidos",
+          "motivo": "mede-se o custo de cada leitura, não o tamanho: nenhuma regra do projeto tira o tamanho da amostra do custo nem dos achados; o valor fica provisório",
+          "comando": "python3 scripts/calibrar_numeros.py --conferir",
+          "piso": {
+            "leituras": 1,
+            "tokens_min": 50000,
+            "tokens_max": 50000
+          }
+        }
+      }
+    },
+    "fila_curadoria": {
+      "valor": {
+        "cartoes_por_semana": 15
+      },
+      "linha_fundacao": "exemplo sintético",
+      "base": "exemplo sintético",
+      "quem_usa": [
+        "scripts/calibrar_numeros.py"
+      ],
+      "calibracao": "exemplo",
+      "medida": {
+        "cartoes_por_semana": {
+          "versao_regra": "calibrar-numeros-0.1",
+          "data": "2026-12-14",
+          "situacao": "sem medida",
+          "valor_medido": null,
+          "troca": false,
+          "fonte": "trilhas/2026-10-17_execucao-piloto.md, tabela 'Horas de Vicente'",
+          "motivo": "1 de 2 semana(s) com horas medidas: sem horas por cartão, os 15 cartões por semana ficam provisórios (insumo 138)",
+          "comando": "python3 scripts/calibrar_numeros.py --conferir",
+          "piso": {
+            "semanas_na_tabela": 2,
+            "semanas_com_horas": 1
+          }
+        }
+      }
+    },
+    "escala_valencias": {
+      "valor": {
+        "versao_regra": "valencias-0.1"
+      },
+      "linha_fundacao": "exemplo sintético",
+      "base": "exemplo sintético",
+      "quem_usa": [
+        "scripts/calibrar_numeros.py"
+      ],
+      "calibracao": "exemplo",
+      "medida": {
+        "versao_regra": "calibrar-numeros-0.1",
+        "data": "2026-12-14",
+        "situacao": "sem medida",
+        "valor_medido": null,
+        "troca": false,
+        "fonte": "esquemas/valores-provisorios.json, escala_valencias.calibracao",
+        "motivo": "nenhuma linha de log mede a escala; o próprio registro a calibra no Passo 5, com as Entradas triadas, que esta passada não lê",
+        "comando": "python3 scripts/calibrar_numeros.py --conferir"
+      }
+    }
+  }
+}

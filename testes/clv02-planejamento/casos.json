@@ -1,0 +1,427 @@
+{
+ "habilidade": "clv02-planejamento (K-005 3ª passada, K-006 e insumo 18, K-007, K-008 sem a parte legal, K-009, K-207)",
+ "rodada": "A",
+ "casos": [
+  {
+   "nome": "calibrar: o registro do projeto bate com a medida dos logs e do checklist",
+   "espera": "passa",
+   "comando": [
+    "scripts/calibrar_numeros.py",
+    "--conferir"
+   ],
+   "saida_contem": "o registro bate com a medida",
+   "criterio": "K-005, 3ª passada: cada número da D-038 e do registro tem o bloco 'medida' (situação, valor medido ou piso, fonte, comando) e, onde a medida troca, o valor é o medido"
+  },
+  {
+   "nome": "calibrar: reta exata troca m e k pela medida",
+   "espera": "passa",
+   "comando": [
+    "scripts/calibrar_numeros.py",
+    "--checklist",
+    "testes/clv02-planejamento/calibrar/checklist-linear.md",
+    "--logs",
+    "testes/clv02-planejamento/calibrar/logs",
+    "--registro",
+    "testes/clv02-planejamento/calibrar/registro-sem-medida.json"
+   ],
+   "saida_contem": "orcamento.conversa_principal_pp: registro 2; medido 3.0 (troca)",
+   "criterio": "K-005: três conversas de desenvolvimento em reta exata (pp = 3 + 1 × tokens/100 mil) cabem no ±1 pp da leitura, o critério da 1ª passada: m vira o medido"
+  },
+  {
+   "nome": "calibrar: medida que não cabe no erro da leitura mantém o provisório e diz o piso",
+   "espera": "passa",
+   "comando": [
+    "scripts/calibrar_numeros.py",
+    "--checklist",
+    "testes/clv02-planejamento/calibrar/checklist-ruido.md",
+    "--logs",
+    "testes/clv02-planejamento/calibrar/logs",
+    "--registro",
+    "testes/clv02-planejamento/calibrar/registro-sem-medida.json"
+   ],
+   "saida_contem": "piso medido: 2,00 pp",
+   "criterio": "K-005: resíduo acima de 1 pp não troca o valor; o piso é o menor pp de conversa de desenvolvimento sem agentes"
+  },
+  {
+   "nome": "calibrar: estimativa sem medida é a média dos lotes Sonnet dos agentes do projeto",
+   "espera": "passa",
+   "comando": [
+    "scripts/calibrar_numeros.py",
+    "--checklist",
+    "testes/clv02-planejamento/calibrar/checklist-linear.md",
+    "--logs",
+    "testes/clv02-planejamento/calibrar/logs",
+    "--registro",
+    "testes/clv02-planejamento/calibrar/registro-sem-medida.json"
+   ],
+   "saida_contem": "orcamento.estimativa_sem_medida: registro 96520; medido 90000",
+   "criterio": "K-005: a média dos lotes novos em Sonnet dos agentes de .claude/agents (80 mil e 100 mil); a linha de amostra em Opus, a do hook sem tokens e a do agente de fora não entram; medido sem troca (caso travado)"
+  },
+  {
+   "nome": "calibrar: registro sem o bloco de medida reprova",
+   "espera": "reprova",
+   "comando": [
+    "scripts/calibrar_numeros.py",
+    "--checklist",
+    "testes/clv02-planejamento/calibrar/checklist-linear.md",
+    "--logs",
+    "testes/clv02-planejamento/calibrar/logs",
+    "--registro",
+    "testes/clv02-planejamento/calibrar/registro-sem-medida.json",
+    "--conferir"
+   ],
+   "saida_contem": "sem o bloco 'medida' no registro",
+   "criterio": "K-005: número sem bloco de medida não passa calado"
+  },
+  {
+   "nome": "calibrar: valor que a medida troca e o registro não trocou reprova",
+   "espera": "reprova",
+   "comando": [
+    "scripts/calibrar_numeros.py",
+    "--checklist",
+    "testes/clv02-planejamento/calibrar/checklist-linear.md",
+    "--logs",
+    "testes/clv02-planejamento/calibrar/logs",
+    "--registro",
+    "testes/clv02-planejamento/calibrar/registro-sem-troca.json",
+    "--conferir"
+   ],
+   "saida_contem": "o valor do registro (2) não é o medido (3.0)",
+   "criterio": "K-005: com o bloco gravado mas o valor provisório de volta, o --conferir acusa"
+  },
+  {
+   "nome": "melhorias: o agente e as habilidades do ciclo têm a estrutura do projeto",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-planejamento/conferir_melhorias.py"
+   ],
+   "saida_contem": "conferir-melhorias: confere",
+   "criterio": "K-006: melhorias.md com cabeçalho completo e as cinco habilidades; cada SKILL.md com as seções do formato, exemplos/ e ao menos um passo com script existente; todo scripts/x.py citado existe"
+  },
+  {
+   "nome": "melhorias: habilidade esquecida e script inexistente reprovam",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-planejamento/conferir_melhorias.py",
+    "--claude",
+    "testes/clv02-planejamento/claude-erro"
+   ],
+   "saida_contem": "cita scripts/medir_tudo.py, que não existe",
+   "criterio": "K-006: a lista de habilidades sem triar-contribuicao e um passo que aponta script que não existe são acusados"
+  },
+  {
+   "nome": "quadro: o quadro e o mapa do projeto conferem",
+   "espera": "passa",
+   "comando": [
+    "scripts/conferir_quadro.py"
+   ],
+   "saida_contem": ": confere",
+   "criterio": "insumo 18 (K-006): cartões únicos, cada K da seção 6 do mapa no quadro, tabela de insumos e título da seção 6 em sincronia"
+  },
+  {
+   "nome": "quadro: raiz sintética confere, com sub-cartão valendo pelo cartão-mãe",
+   "espera": "passa",
+   "comando": [
+    "scripts/conferir_quadro.py",
+    "--raiz",
+    "testes/clv02-planejamento/raiz"
+   ],
+   "saida_contem": "3 cartão(ões), insumos até 2: confere",
+   "criterio": "insumo 18: K-115 no mapa vale por K-115a no quadro"
+  },
+  {
+   "nome": "quadro: cartão repetido reprova",
+   "espera": "reprova",
+   "comando": [
+    "scripts/conferir_quadro.py",
+    "--raiz",
+    "testes/clv02-planejamento/quadro-erro"
+   ],
+   "saida_contem": "cartão K-006 aparece 2 vezes no quadro",
+   "criterio": "insumo 18: cada cartão aparece uma vez"
+  },
+  {
+   "nome": "quadro: mapa que aponta cartão ausente e título fora de sincronia reprovam",
+   "espera": "reprova",
+   "comando": [
+    "scripts/conferir_quadro.py",
+    "--raiz",
+    "testes/clv02-planejamento/quadro-erro"
+   ],
+   "saida_contem": "fora de sincronia: a tabela de insumos vai até 2 e o título da seção 6 do mapa até 3",
+   "criterio": "insumo 18: a sincronia que a registrar-melhoria exige para gravar"
+  },
+  {
+   "nome": "tarefa: cartão aberto vira tarefa com modelo, esforço e a última medida",
+   "espera": "passa",
+   "comando": [
+    "scripts/preparar_tarefa.py",
+    "--raiz",
+    "testes/clv02-planejamento/raiz",
+    "--cartao",
+    "K-006",
+    "--agente",
+    "exemplo",
+    "--habilidade",
+    "medir-custo",
+    "--logs",
+    "testes/clv02-planejamento/calibrar/logs"
+   ],
+   "saida_contem": "estimativa do lote: 42.000 tokens, a última medida de exemplo/medir-custo",
+   "criterio": "K-006 (preparar-tarefa): o cartão, os insumos do mapa, o modelo e o esforço do frontmatter e a estimativa pela última medida do mesmo agente e habilidade"
+  },
+  {
+   "nome": "tarefa: cartão concluído não vira tarefa",
+   "espera": "reprova",
+   "comando": [
+    "scripts/preparar_tarefa.py",
+    "--raiz",
+    "testes/clv02-planejamento/raiz",
+    "--cartao",
+    "K-001"
+   ],
+   "saida_contem": "está em 'Concluído': não vira tarefa",
+   "criterio": "K-006 (preparar-tarefa): cartão concluído ou encerrado reprova"
+  },
+  {
+   "nome": "tarefa: agente que não existe reprova",
+   "espera": "reprova",
+   "comando": [
+    "scripts/preparar_tarefa.py",
+    "--raiz",
+    "testes/clv02-planejamento/raiz",
+    "--cartao",
+    "K-006",
+    "--agente",
+    "inexistente"
+   ],
+   "saida_contem": "o agente inexistente não existe",
+   "criterio": "K-006 (preparar-tarefa): a tarefa não aponta agente que não está em .claude/agents/"
+  },
+  {
+   "nome": "gatilho: as três condições atendem e a fase 2 abre",
+   "espera": "passa",
+   "comando": [
+    "scripts/gatilho_fase2.py",
+    "--raiz",
+    "testes/clv02-planejamento/raiz",
+    "--falhar"
+   ],
+   "saida_contem": "o gatilho da fase 2 está aberto",
+   "criterio": "K-007 (Fundação l. 676-679): CL-0001 em 'ficha montada' com a ficha no disco, 4 semanas de 1,5 a 3 h, e as três decisões do degrau 2 VIGENTES e confirmadas"
+  },
+  {
+   "nome": "gatilho: semana acima de 3 h reprova",
+   "espera": "reprova",
+   "comando": [
+    "scripts/gatilho_fase2.py",
+    "--raiz",
+    "testes/clv02-planejamento/raiz",
+    "--checklist",
+    "testes/clv02-planejamento/gatilho/checklist-horas-acima.md",
+    "--falhar"
+   ],
+   "saida_contem": "semana(s) acima de 3 h: 24–30/11 (4 h)",
+   "criterio": "K-007: as horas reais têm de caber em 1 a 3 h por semana (D-016)"
+  },
+  {
+   "nome": "gatilho: semana sem horas medidas reprova",
+   "espera": "reprova",
+   "comando": [
+    "scripts/gatilho_fase2.py",
+    "--raiz",
+    "testes/clv02-planejamento/raiz",
+    "--checklist",
+    "testes/clv02-planejamento/gatilho/checklist-sem-horas.md",
+    "--falhar"
+   ],
+   "saida_contem": "não medida",
+   "criterio": "K-007: 4 semanas seguidas medidas; 'não informado' não conta como medida"
+  },
+  {
+   "nome": "gatilho: decisão do degrau 2 sem a confirmação de Vicente reprova",
+   "espera": "reprova",
+   "comando": [
+    "scripts/gatilho_fase2.py",
+    "--raiz",
+    "testes/clv02-planejamento/raiz",
+    "--decisoes",
+    "testes/clv02-planejamento/decisoes-sem-confirmacao",
+    "--falhar"
+   ],
+   "saida_contem": "D-902 não está VIGENTE e confirmada por Vicente",
+   "criterio": "K-007: as decisões do degrau 2 valem só VIGENTES e confirmadas"
+  },
+  {
+   "nome": "gatilho: sem o caso-piloto no acervo, fechado",
+   "espera": "reprova",
+   "comando": [
+    "scripts/gatilho_fase2.py",
+    "--raiz",
+    "testes/clv02-planejamento/raiz-fechada",
+    "--falhar"
+   ],
+   "saida_contem": "CL-0001 não está no acervo",
+   "criterio": "K-007: a condição 1 pede a CLB do caso-piloto no acervo"
+  },
+  {
+   "nome": "gatilho: lê o projeto e diz o estado",
+   "espera": "passa",
+   "comando": [
+    "scripts/gatilho_fase2.py"
+   ],
+   "saida_contem": "gatilho-fase2-0.1: o gatilho da fase 2 está",
+   "criterio": "K-007: sem --falhar, o script só diz o estado de cada condição, com o motivo"
+  },
+  {
+   "nome": "contribuição: com o gatilho aberto, vira insumo proposto válido",
+   "espera": "passa",
+   "comando": [
+    "scripts/triar_contribuicao.py",
+    "testes/clv02-planejamento/contribuicao/ok.json",
+    "--raiz",
+    "testes/clv02-planejamento/raiz"
+   ],
+   "saida_contem": "insumo proposto (K-006)",
+   "criterio": "K-008: tipo conhecido, sem dado pessoal, alvo no quadro; o insumo proposto passa no esquema de insumo"
+  },
+  {
+   "nome": "contribuição: sem alvo vai a definir pelo planejamento",
+   "espera": "passa",
+   "comando": [
+    "scripts/triar_contribuicao.py",
+    "testes/clv02-planejamento/contribuicao/sem-alvo.json",
+    "--raiz",
+    "testes/clv02-planejamento/raiz"
+   ],
+   "saida_contem": "insumo proposto (a definir pelo planejamento)",
+   "criterio": "K-008: contribuição sem alvo não se perde"
+  },
+  {
+   "nome": "contribuição: com o gatilho fechado, recusa",
+   "espera": "reprova",
+   "comando": [
+    "scripts/triar_contribuicao.py",
+    "testes/clv02-planejamento/contribuicao/ok.json",
+    "--raiz",
+    "testes/clv02-planejamento/raiz-fechada"
+   ],
+   "saida_contem": "a fase 1 não recebe contribuições externas",
+   "criterio": "K-008 (Fundação l. 442): na fase 1 nenhuma contribuição de fora entra"
+  },
+  {
+   "nome": "contribuição: dado pessoal recusa",
+   "espera": "reprova",
+   "comando": [
+    "scripts/triar_contribuicao.py",
+    "testes/clv02-planejamento/contribuicao/erro-dado-pessoal.json",
+    "--raiz",
+    "testes/clv02-planejamento/raiz"
+   ],
+   "saida_contem": "dado pessoal na contribuição (e-mail)",
+   "criterio": "K-008: os mesmos padrões do pre-commit; o repositório é público"
+  },
+  {
+   "nome": "contribuição: alvo que não existe recusa",
+   "espera": "reprova",
+   "comando": [
+    "scripts/triar_contribuicao.py",
+    "testes/clv02-planejamento/contribuicao/alvo-inexistente.json",
+    "--raiz",
+    "testes/clv02-planejamento/raiz"
+   ],
+   "saida_contem": "o alvo 'K-999' não existe",
+   "criterio": "K-008: o alvo é cartão do quadro ou insumo da tabela"
+  },
+  {
+   "nome": "contribuição: tipo fora da lista recusa",
+   "espera": "reprova",
+   "comando": [
+    "scripts/triar_contribuicao.py",
+    "testes/clv02-planejamento/contribuicao/tipo-errado.json",
+    "--raiz",
+    "testes/clv02-planejamento/raiz"
+   ],
+   "saida_contem": "tipo 'pedido' fora de",
+   "criterio": "K-008: só melhoria, fonte ou correção"
+  },
+  {
+   "nome": "essencialidade: a fila do projeto se monta e toda barreira tem porquê e caminho",
+   "espera": "passa",
+   "comando": [
+    "scripts/essencialidade.py"
+   ],
+   "saida_contem": "regra(s) na fila; a revisão",
+   "criterio": "K-009 (D-025): organização, triagem fixa e barreiras jurídicas numa fila; nenhuma barreira sem porquê ou caminho"
+  },
+  {
+   "nome": "essencialidade: sem Entrada em bruto, a revisão pode abrir",
+   "espera": "passa",
+   "comando": [
+    "scripts/essencialidade.py",
+    "--raiz",
+    "testes/clv02-planejamento/essencialidade/aberta",
+    "--falhar"
+   ],
+   "saida_contem": "6 regra(s) na fila; a revisão pode abrir",
+   "criterio": "K-009: gatilho = nenhuma Entrada em 'bruto' (lê só o campo de estado); a regra que cita norma é marcada"
+  },
+  {
+   "nome": "essencialidade: Entrada em bruto segura a revisão",
+   "espera": "reprova",
+   "comando": [
+    "scripts/essencialidade.py",
+    "--raiz",
+    "testes/clv02-planejamento/essencialidade/em-bruto",
+    "--falhar"
+   ],
+   "saida_contem": "1 de 1 Entrada(s) ainda em bruto",
+   "criterio": "K-009: a revisão é depois das coletas e verificações da fase 1 (Fundação l. 681)"
+  },
+  {
+   "nome": "essencialidade: barreira sem caminho de liberação reprova",
+   "espera": "reprova",
+   "comando": [
+    "scripts/essencialidade.py",
+    "--raiz",
+    "testes/clv02-planejamento/essencialidade/barreira-sem-caminho"
+   ],
+   "saida_contem": "barreira sem porquê ou sem caminho de liberação: F-0901",
+   "criterio": "K-009 (D-025): toda barreira traz porquê e caminho"
+  },
+  {
+   "nome": "CLB candidatas: a lista do projeto se lê inteira",
+   "espera": "passa",
+   "comando": [
+    "scripts/fila_clb_candidatas.py",
+    "--conferir"
+   ],
+   "saida_contem": "0 linha(s) que não se leem",
+   "criterio": "K-207: nenhuma linha da lista some da fila"
+  },
+  {
+   "nome": "CLB candidatas: com CL primeiro, depois mais Entradas, depois o nome",
+   "espera": "passa",
+   "comando": [
+    "scripts/fila_clb_candidatas.py",
+    "--arquivo",
+    "testes/clv02-planejamento/clb/lista-ok.md",
+    "--conferir"
+   ],
+   "saida_contem": "3. sem CL: \"alfa\", 2 Entrada(s)",
+   "criterio": "K-207: a ordem da regra fila-clb-candidatas-0.1 (CL-0009, gama com 5, alfa e beta com 2, pelo nome)"
+  },
+  {
+   "nome": "CLB candidatas: linha que não se lê reprova",
+   "espera": "reprova",
+   "comando": [
+    "scripts/fila_clb_candidatas.py",
+    "--arquivo",
+    "testes/clv02-planejamento/clb/lista-ilegivel.md",
+    "--conferir"
+   ],
+   "saida_contem": "linha que não se lê: l. 7",
+   "criterio": "K-207: a linha fora do formato não some calada"
+  }
+ ]
+}

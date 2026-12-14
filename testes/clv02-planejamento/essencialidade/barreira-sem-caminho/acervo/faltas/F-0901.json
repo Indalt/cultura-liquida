@@ -1,0 +1,8 @@
+{
+  "id": "F-0901",
+  "tipo": "impedimento_juridico",
+  "o_que_falta": "licença de uso da imagem (exemplo sintético)",
+  "por_que": "a imagem tem autor identificado e não há licença (exemplo)",
+  "norma": "Lei 9.610/1998, art. 29",
+  "caminho_de_liberacao": {}
+}

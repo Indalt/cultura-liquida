@@ -1,0 +1,33 @@
+{
+  "versao": "exemplo",
+  "valores": {
+    "essencialidade": {
+      "valor": {
+        "versao_regra": "essencialidade-0.1",
+        "abre_quando": "nenhuma Entrada no eixo 1 em 'bruto' (as coletas da fase 1 lidas e verificadas)",
+        "norma": "\\b(Lei|Decreto|Resolução|Res\\.|Constituição|CF|Convenção|LGPD|Portaria|Instrução Normativa)\\b",
+        "regra": "A revisão de essencialidade (D-025; Fundação l. 681) lista, numa fila só, as regras de organização (valores deste registro), as listas da triagem jurídica fixa (esquemas/triagem-fixa.json) e as barreiras jurídicas (Faltas impedimento_juridico). Cada linha diz se cita norma (padrão 'norma' na base, na linha da Fundação ou na própria Falta): a que cita norma é obrigação legal possível e nunca sai sem a leitura da norma; as outras são candidatas a revisão. A fila só abre quando 'abre_quando' vale; antes, o script diz quanto falta."
+      },
+      "linha_fundacao": "l. 681 (revisão de essencialidade [VIGENTE], D-025)",
+      "base": "D-025; K-009",
+      "quem_usa": [
+        "scripts/essencialidade.py"
+      ],
+      "calibracao": "na própria revisão, depois das coletas e verificações da fase 1"
+    },
+    "limiar_exemplo": {
+      "valor": 3,
+      "linha_fundacao": "exemplo sintético",
+      "base": "exemplo sintético, sem norma",
+      "quem_usa": [],
+      "calibracao": "exemplo"
+    },
+    "prazo_exemplo": {
+      "valor": 70,
+      "linha_fundacao": "exemplo sintético",
+      "base": "Lei 9.610/1998, art. 41 (exemplo sintético)",
+      "quem_usa": [],
+      "calibracao": "exemplo"
+    }
+  }
+}
