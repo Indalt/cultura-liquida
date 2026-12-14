@@ -22,8 +22,11 @@ cajucultura, cajus): a planta, a cultura, o plural e os derivados que se nomeiam
 de formação de palavra, sem lista: as palavras não se escrevem em lugar nenhum, e o motivo diz qual bateu.
 O Termo de bebida não ganha família (a bebida se nomeia pelo Termo e pelas variantes, D-039). Derivado
 com nome próprio que não começa pela forma (LCC, cardanol) só entra quando o acervo o registra como
-Insumo (X) ou Termo, de baixo para cima. `avaliar_com_familia()` aplica a 0.2; `avaliar()` segue a 0.1,
-que é a que o `recorte.py` chama até a troca (ver `clv02/decisoes/achar.md`, insumo 58).
+Insumo (X) ou Termo, de baixo para cima. `avaliar_com_familia()` aplica a 0.2; `avaliar()`, a 0.1.
+
+A regra **em uso** é a 0.2 (`VERSAO_CORRENTE`, `avaliar_corrente()`; ligada no CLV02, `clv02/decisoes/trava.md`,
+insumo 58): é a que o `recorte.py` e o `reavaliar_pegadas.py` chamam. A pegada gravada com a 0.1 reabre
+pela 0.2 quando o `reavaliar_pegadas.py` roda (a pegada reabre se a regra mudar, D-045).
 
 Medida (sem IA, só leitura): `python scripts/pretriagem.py --medir [--raiz <pasta>]` conta, nas Entradas
 (título e citação do resumo) e nos Trechos do acervo, as palavras da família de cada Termo de insumo e as
@@ -46,6 +49,7 @@ from gerar_termo import formas  # noqa: E402
 
 VERSAO = "pretriagem-0.1"
 VERSAO_FAMILIA = "pretriagem-0.2"
+VERSAO_CORRENTE = VERSAO_FAMILIA  # a regra em uso na coleta e na reabertura das pegadas (insumo 58)
 FORA = "fora do escopo pela regra"
 SEGUE = "segue"
 CITACAO_MAX = 240
@@ -147,6 +151,11 @@ def avaliar_com_familia(raiz: Path, titulo: str | None, resumo: str | None, cons
                     return out
     r["motivo"] = r["motivo"].replace("nenhuma forma nem descritor", "nenhuma forma, descritor nem palavra da família do insumo")
     return r
+
+
+def avaliar_corrente(raiz: Path, titulo: str | None, resumo: str | None, consultas: list[str]) -> dict:
+    """A regra em uso (VERSAO_CORRENTE): o que o recorte e a reabertura das pegadas chamam."""
+    return avaliar_com_familia(raiz, titulo, resumo, consultas)
 
 
 def medir(raiz: Path) -> dict:

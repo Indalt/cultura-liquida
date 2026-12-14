@@ -1,0 +1,88 @@
+{
+  "habilidade": "CLV02, frente trava: regra 0.2 da pré-triagem ligada, orcamento.py descontinuado, peso do contexto, marca 'sem termo', kit do educador, custo por resultado",
+  "rodada": "A",
+  "casos": [
+    {
+      "nome": "insumo 58: o recorte usa a regra pretriagem-0.2 e o item com caju só no assunto fica como pegada",
+      "espera": "passa",
+      "comando": [
+        "scripts/recorte.py",
+        "--ambiente",
+        "AM-0029",
+        "--consulta",
+        "CO-0001,CO-0002",
+        "--simular",
+        "--raiz",
+        "testes/coleta/raiz",
+        "--fixtures",
+        "testes/clv02-trava/oai-familia"
+      ],
+      "saida_contem": "1 item(ns) só como pegada: fora do escopo pela regra (pretriagem-0.2)",
+      "criterio": "a regra ligada no recorte é a 0.2: o registro com caju só no assunto (título sem forma nem família) fica fora, com a versão nova; o registro 'Cajuína.' segue na Consulta do caju pela família do insumo no título"
+    },
+    {
+      "nome": "insumo 58: na Consulta do caju, o título 'Cajuína.' agora segue pela família do insumo",
+      "espera": "passa",
+      "comando": [
+        "scripts/recorte.py",
+        "--ambiente",
+        "AM-0029",
+        "--consulta",
+        "CO-0001",
+        "--simular",
+        "--raiz",
+        "testes/coleta/raiz",
+        "--fixtures",
+        "testes/clv02-trava/oai-familia"
+      ],
+      "saida_contem": "CO-0001 todo: percorrido pela busca; colhido 19 de 19; 4 Entrada(s) nova(s)",
+      "criterio": "com a 0.1 eram 3 Entradas na Consulta do caju; a 0.2 faz seguir o título com palavra que começa pela forma do Termo de insumo"
+    },
+    {
+      "nome": "insumo 58: a pegada gravada com a 0.1 reabre pela 0.2, com o mesmo EN-nnnn",
+      "espera": "passa",
+      "comando": [
+        "scripts/reavaliar_pegadas.py",
+        "--em-copia",
+        "--raiz",
+        "testes/clv02-trava/raiz-reabrir-familia",
+        "--cache",
+        "testes/clv02-trava/cache-reabrir-familia"
+      ],
+      "saida_contem": "EN-0009 reaberta em RC-0001: família do insumo 'cajueiro' (de 'caju', TE-0001) no título (CO-0001)",
+      "criterio": "a pegada reabre se a regra mudar (D-045): a do cajueiro volta a Entrada; a do título sem nada da família continua fora, com a regra nova"
+    },
+    {
+      "nome": "insumo 58: a pegada sem nada da família continua fora e passa a dizer a regra nova",
+      "espera": "passa",
+      "comando": [
+        "scripts/reavaliar_pegadas.py",
+        "--em-copia",
+        "--raiz",
+        "testes/clv02-trava/raiz-reabrir-familia",
+        "--cache",
+        "testes/clv02-trava/cache-reabrir-familia"
+      ],
+      "saida_contem": "1 pegada(s) reaberta(s) como Entrada; 1 continuam fora, com a regra pretriagem-0.2",
+      "criterio": "nada se apaga: a pegada que continua fora fica, com o motivo e a versão da regra em uso"
+    },
+    {
+      "nome": "insumo 58: pela regra em uso, o título sem forma nem família fica fora",
+      "espera": "reprova",
+      "comando": [
+        "scripts/pretriagem.py",
+        "--raiz",
+        "testes/clv02-trava/raiz-reabrir-familia",
+        "--avaliar",
+        "--consulta",
+        "CO-0001",
+        "--titulo",
+        "A feira do bairro",
+        "--resumo",
+        ""
+      ],
+      "saida_contem": "nenhuma forma, descritor nem palavra da família do insumo de CO-0001",
+      "criterio": "a família não abre a porta para tudo: palavra que não começa pela forma do Termo de insumo não faz seguir"
+    }
+  ]
+}

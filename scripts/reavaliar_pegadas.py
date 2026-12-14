@@ -59,14 +59,14 @@ def main() -> int:
     mudados: set[str] = set()
     for rc, linhas in peg.por_recorte.items():
         for p in linhas:
-            if p["triagem"] != pretriagem.FORA or (p["versao_regra"] == pretriagem.VERSAO and not a.forcar):
+            if p["triagem"] != pretriagem.FORA or (p["versao_regra"] == pretriagem.VERSAO_CORRENTE and not a.forcar):
                 continue
             m = cache.get(p["identificador"])
             if not m or rc not in recortes:
                 sem_meta += 1
                 continue
             r = recortes[rc]
-            tri = pretriagem.avaliar(raiz, m.get("titulo"), m.get("resumo"), [r["consulta"]])
+            tri = pretriagem.avaliar_corrente(raiz, m.get("titulo"), m.get("resumo"), [r["consulta"]])
             if tri["estado"] == pretriagem.SEGUE:
                 ja = ind.achar(p["identificador"], p["link"])
                 extra = {} if ja else {"titulo": " ".join((m.get("titulo") or "").split()),
@@ -75,7 +75,7 @@ def main() -> int:
                                        "citacao_resumo": tri.get("citacao"), "wayback": p.get("wayback")}
                 en, _ = deduplicar.registrar(
                     ind, identificador=p["identificador"], url=p["link"], canal="monitoramento e escavação",
-                    origem=ex.origem("scripts/reavaliar_pegadas.py", pretriagem.VERSAO), ambiente=r["ambiente"],
+                    origem=ex.origem("scripts/reavaliar_pegadas.py", pretriagem.VERSAO_CORRENTE), ambiente=r["ambiente"],
                     recorte=rc, gravar=gravar, id_=p.get("entrada") or peg.en_por_identificador.get(p["identificador"]), extra=extra)
                 p.update(triagem=pretriagem.SEGUE, motivo=tri["motivo"], versao_regra=tri["versao_regra"], entrada=en)
                 peg.ligar(p["identificador"], en, gravar=False)
@@ -88,10 +88,10 @@ def main() -> int:
     if gravar:
         for rc in mudados:
             peg.reescrever(rc)
-    ex.resultados.insert(0, f"{reabertas} pegada(s) reaberta(s) como Entrada; {mantidas} continuam fora, com a regra {pretriagem.VERSAO}; "
+    ex.resultados.insert(0, f"{reabertas} pegada(s) reaberta(s) como Entrada; {mantidas} continuam fora, com a regra {pretriagem.VERSAO_CORRENTE}; "
                          f"{sem_meta} sem metadados no cache, como estavam")
     ex.decisoes.append({"item": "reabertura das pegadas fora do escopo", "decisao": "aceito",
-                        "motivo": f"regra {pretriagem.VERSAO} (D-045)", "versao_regra": pretriagem.VERSAO})
+                        "motivo": f"regra {pretriagem.VERSAO_CORRENTE} (D-045)", "versao_regra": pretriagem.VERSAO_CORRENTE})
     ex.olhado.append(f"{peg.total()} pegada(s) em {len(peg.por_recorte)} Recorte(s); cache com {len(cache)} registro(s)")
     if sem_meta:
         ex.fora.append(f"{sem_meta} pegada(s) sem metadados no cache: não relidas")
