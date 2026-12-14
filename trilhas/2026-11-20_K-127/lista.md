@@ -149,7 +149,18 @@ Gerado por `inventario.py`. 'Usado por' conta arquivos que citam o nome fora da 
 | cabeçalho de agente ou habilidade que não carrega | checagem por script na suíte | insumo 105 | 3 |
 | números provisórios em scripts | vão ao registro de valores, sem mudar valor | insumos 101, 102 e 135 | 4 |
 | relatórios que não dizem a verdade | consertar | insumos 137, 111, 63 e 46 | 5 |
+| `trilhas/2026-11-20_K-127/inventario.py` | ganha `--conferir` (não grava; reprova se item sem uso vivo não tem linha nesta tabela) e `--saida` | rodar o inventário por cima desta lista apagava esta tabela; a conferência dá o pronto-quando da limpeza (insumo 94) por script | 6 |
 | texto das decisões no AGENTS.md; quando a vistoria roda sozinha; `campo_de_acao/` na raiz; lugar do K-126 | proposto a Vicente, não aplicado | só Vicente decide (D-059, item 4) | — |
 
 ## Depois (o que surgiu no caminho; sem explorar)
 
+- (14/12/2026, lote 6, insumo 94) A vistoria (`scripts/manutencao.py`) olha como "a olhar" citações a caminhos fora da pasta (`.venv/Scripts/python.exe` nas habilidades consulta, ficha-de-acesso e registrar-termo e no CLAUDE.md; `legado/`, `wiki-local/` e `impressao/`, que ficam fora do Git de propósito; e `campo_de_acao/aulas-caju/` no RETOMAR.md, pasta que passou a `aulas-cajuina/`). Não é código sem uso: são referências de texto; o RETOMAR.md e o CLAUDE.md são só de Vicente e da sessão principal.
+- (14/12/2026, lote 6) Na raiz há itens que a vistoria não espera (`CLV02.md`, `clv02/`, `contratos/`, `testes_clv02/`, `Jogo/`): vieram do CLV02 e de pedido de Vicente; não estão no inventário e não saem pela limpeza.
+
+## Lote 6 (14/12/2026, CLV02, frente casa): a limpeza do insumo 94 pelo inventário
+
+- **O que se fez:** o inventário rodou de novo (`inventario.py --saida`, fora desta pasta) e foi comparado linha a linha com a lista de 20/11. Novos desde então, todos com uso vivo: `scripts/checar_cabecalhos.py` (lote 3), `scripts/conferir_coleta.py` (CLV02), `scripts/montar_programa.py` e `.claude/skills/planejar-aulas` (D-063). Saiu da lista o `scripts/resumo_coleta.py` (lote 2, commit c16feab3). Único item sem uso vivo: `scripts/relatorio_piloto.py`, que tem decisão desde o lote 2 (fica, para o K-007).
+- **O que saiu do código:** nada. A regra do insumo 94 é tirar só o que o inventário marcou, e a lista acabou (D-059, item 4: para quando a lista acaba). Busca por código comentado e por TODO/FIXME em `scripts/`: nenhum; nenhum arquivo temporário versionado (`git ls-files`).
+- **O que mudou:** `inventario.py` ganhou `--conferir` e `--saida`, sem mudar a geração padrão. Casos em `testes/clv02-casa/casos.json` (passa com esta lista; reprova com uma lista sem a tabela de decisões).
+- **Pronto quando:** `python trilhas/2026-11-20_K-127/inventario.py --conferir` diz "lista fechada"; a suíte com FALHA 0.
+- **Fora deste lote:** o lote 5 (relatórios que não dizem a verdade: insumos 137, 111, 63 e 46), de outra frente; a releitura independente (D-038: quem fez não confere); o que a lista marcou como só de Vicente.

@@ -386,6 +386,28 @@
       ],
       "saida_contem": "Trecho não valida",
       "criterio": "o esquema do Trecho barra o registro sem proteção (l. 586)"
+    },
+    {
+      "nome": "K-127 (insumo 94): todo item sem uso vivo do inventário tem decisão na lista",
+      "espera": "passa",
+      "comando": [
+        "trilhas/2026-11-20_K-127/inventario.py",
+        "--conferir"
+      ],
+      "saida_contem": "lista fechada",
+      "criterio": "a limpeza para quando a lista acaba (D-059): o inventário de hoje não acha item sem uso vivo que a lista não decidiu"
+    },
+    {
+      "nome": "K-127 (insumo 94): lista sem a tabela de decisões",
+      "espera": "reprova",
+      "comando": [
+        "trilhas/2026-11-20_K-127/inventario.py",
+        "--conferir",
+        "--lista",
+        "testes/clv02-casa/fixtures/k127/lista-sem-decisoes.md"
+      ],
+      "saida_contem": "sem decisão na lista",
+      "criterio": "item sem uso vivo e sem decisão aparece, em vez de passar calado"
     }
   ]
 }

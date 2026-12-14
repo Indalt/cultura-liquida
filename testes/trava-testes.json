@@ -151,6 +151,8 @@
   "testes/cabecalhos/casos.json::cabeçalhos do projeto carregam": "51cf192ed52f7a4e",
   "testes/cabecalhos/casos.json::dois-pontos sem aspas": "2446ce2c4ae1f858",
   "testes/cabecalhos/casos.json::name diferente da pasta": "145f696f5d1533b4",
+  "testes/clv02-casa/casos.json::K-127 (insumo 94): lista sem a tabela de decisões": "8ff22d9341a15c9c",
+  "testes/clv02-casa/casos.json::K-127 (insumo 94): todo item sem uso vivo do inventário tem decisão na lista": "0ae1965b2d358fa6",
   "testes/clv02-casa/casos.json::issue_link: Issue de quem não é o dono": "ba415165c534882b",
   "testes/clv02-casa/casos.json::issue_link: Issue do dono com link e localizador entra pelo fluxo da caixa de entrada": "94e6d820e8c25f9a",
   "testes/clv02-casa/casos.json::issue_link: Issue sem a confirmação de link público": "dcfe55dfc85200ca",
