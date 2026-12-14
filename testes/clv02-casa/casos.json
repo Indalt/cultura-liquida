@@ -398,15 +398,17 @@
       "criterio": "a limpeza para quando a lista acaba (D-059): o inventário de hoje não acha item sem uso vivo que a lista não decidiu"
     },
     {
-      "nome": "K-127 (insumo 94): lista sem a tabela de decisões",
+      "nome": "K-127 (insumo 94): lista sem decisão para script solto (árvore de teste)",
       "espera": "reprova",
       "comando": [
         "trilhas/2026-11-20_K-127/inventario.py",
         "--conferir",
+        "--raiz",
+        "testes/clv02-casa/fixtures/k127/raiz",
         "--lista",
-        "testes/clv02-casa/fixtures/k127/lista-sem-decisoes.md"
+        "lista.md"
       ],
-      "saida_contem": "sem decisão na lista",
+      "saida_contem": "sem decisão na lista: scripts/solto.py",
       "criterio": "item sem uso vivo e sem decisão aparece, em vez de passar calado"
     },
     {

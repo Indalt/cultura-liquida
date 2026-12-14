@@ -13,8 +13,11 @@ Uso: python trilhas/2026-11-20_K-127/inventario.py   (PYTHONUTF8=1)
 import argparse
 import pathlib
 import re
+import sys
 
-RAIZ = pathlib.Path(__file__).resolve().parents[2]
+_RAIZ_REPO = pathlib.Path(__file__).resolve().parents[2]
+# --raiz <pasta> (relativa à raiz do repositório): conferir outra árvore, como a dos testes, sem depender do estado do dia
+RAIZ = (_RAIZ_REPO / sys.argv[sys.argv.index("--raiz") + 1]).resolve() if "--raiz" in sys.argv[:-1] else _RAIZ_REPO
 PASTA = pathlib.Path(__file__).resolve().parent
 LUGARES = {
     "workflows": list((RAIZ / ".github" / "workflows").glob("*.yml")),
@@ -83,6 +86,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--saida", type=pathlib.Path, default=PASTA / "lista.md")
     ap.add_argument("--conferir", action="store_true")
+    ap.add_argument("--raiz", help="outra árvore, relativa à raiz do repositório (testes)")
     ap.add_argument("--lista", type=pathlib.Path, default=PASTA / "lista.md")
     a = ap.parse_args()
     linhas, sem_uso = gerar()

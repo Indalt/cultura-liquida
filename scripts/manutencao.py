@@ -67,6 +67,10 @@ ESPERADOS_RAIZ = {
     "00_Fundacao_Cultura_Liquida.md", "AGENTS.md", "CLAUDE.md", "GLOSSARIO.md", "README.md", "RETOMAR.md", "requirements.txt",
     ".git", ".gitignore", ".gitattributes", ".githooks", ".github", ".claude", ".venv", ".env", ".vscode",
     "acervo", "ambientes", "campo_de_acao", "entrada", "esquemas", "grafo", "legado", "scripts", "testes", "trilhas", "wiki-local",
+    # CLV02 (14/12/2026): o leia-me da versão, o relatório e as decisões, o contrato em Lean e o teste dele
+    "CLV02.md", "clv02", "contratos", "testes_clv02",
+    "Jogo",  # o protótipo do jogo, no Git a pedido de Vicente (commit 6f18058e)
+    ".saida-testes",  # saída da suíte, no .gitignore
 }
 RAMIFICACOES_FIXAS = {"origin/main", "origin/HEAD", "origin/rotinas"}
 # Caminhos citados de propósito como coisa que não existe ou que fica fora da pasta
