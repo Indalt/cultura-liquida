@@ -2,7 +2,7 @@
 
 **Versão 0.3 · 14/12/2026** (fixture mínima do modo da versão 0.3)
 
-Legenda: buscar `#### Pn`. Marcadores: [VIGENTE] [PROPOSTA] [PENDENTE] [ABERTO] [ADIADO]. Uma Falta. O ponto de alavancagem do domínio pela leitura de Meadows.
+Legenda: buscar `#### Pn`. Marcadores: [VIGENTE] [PROPOSTA] [PENDENTE] [ABERTO] [ADIADO]. Uma Falta. O ponto de alavancagem do domínio.
 
 ## 2. Princípios
 

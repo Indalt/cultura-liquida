@@ -286,7 +286,7 @@
   "testes/clv02-fundacao/casos.json::checar_fundacao: mapa com item sem trecho no texto": "a2de00f8fa66c287",
   "testes/clv02-fundacao/casos.json::checar_fundacao: mapa com trecho fora da seção": "09aea6e3e443d3ba",
   "testes/clv02-fundacao/casos.json::checar_fundacao: referência não conferida usada como apoio": "ae8a55c69dc963e0",
-  "testes/clv02-fundacao/casos.json::checar_fundacao: v0.3 com linguagem de método": "f887bfa174f45942",
+  "testes/clv02-fundacao/casos.json::checar_fundacao: v0.3 com linguagem de método": "73416c3995e59241",
   "testes/clv02-fundacao/casos.json::checar_fundacao: v0.3 com o quadro lógico sem um dos cinco lugares": "5998f98e9d655bfb",
   "testes/clv02-fundacao/casos.json::checar_fundacao: v0.3 com onze fundamentos": "1ad80a777f664d24",
   "testes/clv02-fundacao/casos.json::checar_fundacao: v0.3 sem a D-063": "46b2711199b79ffb",
