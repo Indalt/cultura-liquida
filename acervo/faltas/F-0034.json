@@ -12,7 +12,7 @@
   },
   "vale_para": "agora",
   "caminho_de_liberacao": {
-    "guia": "G-termos-internet-archive (a preparar)",
+    "guia": "G-termos-internet-archive (trilhas/2026-12-14_CLV02-legal/guias/)",
     "estado": "não iniciado"
   },
   "onde_aparece": [
@@ -22,7 +22,7 @@
   ],
   "criada_por": "juridico (triagem-juridica, K-112)",
   "data": "2026-11-05",
-  "nota": "Triagem do juridico no K-112 (trilhas/2026-11-04_K-112/triagem-fontes.json, item AM-0007). Liga-se à F-0005 (os termos sobre o Save Page Now, também não lidos). Enquanto aberta, o AM-0007 fica fora da rotina e o ler_fonte.py não consulta cópia (wayback.falta_que_barra); a saída é Vicente ler os termos no navegador, cartão de Falta jurídica a liberar (D-037).",
+  "nota": "Triagem do juridico no K-112 (trilhas/2026-11-04_K-112/triagem-fontes.json, item AM-0007). Liga-se à F-0005 (os termos sobre o Save Page Now, também não lidos). Enquanto aberta, o AM-0007 fica fora da rotina e o ler_fonte.py não consulta cópia (wayback.falta_que_barra); a saída é Vicente ler os termos no navegador, cartão de Falta jurídica a liberar (D-037). CLV02, frente legal (14/12/2026): a página dos termos foi aberta de novo e continua só com JavaScript (clv02/legal/conferencia-normas-legal.json); o guia diz como uma pessoa lê os termos no navegador e registra a leitura. Ato pronto para Vicente em clv02/legal/atos-vicente.md.",
   "origem_registro": {
     "criado_por": "juridico (triagem-juridica 0.2.0), gravada pelo curador",
     "data": "2026-11-05",

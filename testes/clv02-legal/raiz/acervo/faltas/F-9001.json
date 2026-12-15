@@ -1,0 +1,17 @@
+{
+ "id": "F-9001",
+ "tipo": "impedimento_juridico",
+ "subtipo_juridico": "conhecimento_tradicional",
+ "vale_para": "publicar",
+ "o_que_falta": "fixture: Falta não liberada que marca um Trecho",
+ "por_que": "fixture",
+ "onde_aparece": [
+  "acervo/trechos/TR-9004.json"
+ ],
+ "caminho_de_liberacao": {
+  "guia": "G-sisgen-lei-13123",
+  "estado": "não iniciado"
+ },
+ "criada_por": "fixture",
+ "data": "2026-12-14"
+}

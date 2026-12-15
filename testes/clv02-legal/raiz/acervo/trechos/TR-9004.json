@@ -1,0 +1,15 @@
+{
+ "id": "TR-9004",
+ "fonte": "FO-9001",
+ "texto_exato": "a bebida era servida nas festas da cidade",
+ "localizador": "p. 9",
+ "protecao": {
+  "licenca": "não conferido",
+  "consentimento": "não se aplica",
+  "restricao_comunitaria": "nenhuma conhecida",
+  "precisao_lugar": "não se aplica",
+  "dado_sensivel": false,
+  "crianca_ou_adolescente": false,
+  "pedido_de_retirada": "nenhum"
+ }
+}

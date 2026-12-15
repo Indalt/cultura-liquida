@@ -1,0 +1,18 @@
+{
+ "id": "CT-0001",
+ "titular": "P-0901",
+ "data": "2026-12-14",
+ "forma": "escrito",
+ "clausula_destacada": true,
+ "finalidades": [
+  "qualquer uso que o projeto quiser"
+ ],
+ "forma_atribuicao": "pseudônimo",
+ "licenca_contribuicao": "CC-BY-4.0",
+ "aviso_privacidade": "privacidade-0.1",
+ "revogavel": true,
+ "dado_sensivel": false,
+ "crianca_ou_adolescente": false,
+ "conhecimento_tradicional": "nenhum",
+ "referencia_termo_local": "termo assinado na pasta local, fora do Git"
+}

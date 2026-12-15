@@ -1,0 +1,75 @@
+{
+  "id": "G-termos-internet-archive",
+  "titulo": "Leitura dos Terms of Use do Internet Archive para o acesso automatizado (F-0034)",
+  "por_que_barrado": [
+    {
+      "explicacao": "A F-0034 barra agora a busca de metadados por script diário (AM-0007) e a consulta automática da cópia arquivada, porque não se pode descartar proibição expressa de acesso automatizado sem ler os termos (D-042: a proibição expressa nos termos de uso barra agora). A página dos termos abre só com JavaScript e o robô do projeto não a lê; a releitura de 14/12/2026 deu o mesmo resultado.",
+      "norma": "Internet Archive, Terms of Use",
+      "trecho": "Javascript is required for this site",
+      "url": "https://archive.org/about/terms.php",
+      "nivel": "oficial"
+    },
+    {
+      "explicacao": "A página do próprio Internet Archive sobre robôs pede identificação e respeito ao limite de ritmo, mas não diz o que os termos permitem; ela não substitui os termos.",
+      "norma": "Internet Archive, Bots, LLMs, and Automated Access",
+      "trecho": "All automated requests to archive.org must include a descriptive User-Agent header",
+      "url": "https://archive.org/developers/bots.html",
+      "nivel": "oficial"
+    }
+  ],
+  "o_que_destravaria": [
+    "Uma pessoa lê os Terms of Use no navegador e registra, com cópia literal, o que eles dizem sobre acesso automatizado, raspagem, uso de API e uso dos metadados.",
+    "Se os termos não proíbem o acesso identificado e no ritmo da página de robôs: a F-0034 passa a 'liberado', com o registro da leitura como comprovante, e a AM-0007 volta à rotina (valor ritmo_internet_archive).",
+    "Se proíbem: a F-0034 fica mantida com o porquê, e a AM-0007 e a consulta de cópia saem de vez da rotina."
+  ],
+  "quem_pode_fazer": {
+    "texto": "Vicente, ou quem ele indicar, num navegador comum. Não precisa de cadastro nem de conta no Internet Archive. O juridico não autoriza (D-020): a leitura e a decisão são de Vicente.",
+    "nivel": "não conferido"
+  },
+  "passos": [
+    {
+      "n": 1,
+      "o_que_fazer": "Abrir a página dos termos no navegador e ler o texto inteiro.",
+      "onde": "archive.org, Terms of Use",
+      "nivel": "oficial",
+      "url": "https://archive.org/about/terms.php"
+    },
+    {
+      "n": 2,
+      "o_que_fazer": "Copiar, entre aspas e sem resumo, cada passagem sobre acesso automatizado, robôs, raspagem, API, limite de uso e uso dos metadados, e anotar a data da página.",
+      "onde": "o próprio texto dos termos",
+      "como_preencher": "um arquivo novo trilhas/AAAA-MM-DD_K-208/leitura-termos-ia.md, com a URL, a data da leitura e as passagens; sem nome de pessoa",
+      "nivel": "oficial",
+      "url": "https://archive.org/about/terms.php"
+    },
+    {
+      "n": 3,
+      "o_que_fazer": "Conferir se o robô do projeto já cumpre a página de robôs: User-Agent descritivo e parada ao receber 429.",
+      "onde": "página de robôs do Internet Archive; valor ritmo_internet_archive em esquemas/valores-provisorios.json",
+      "nivel": "oficial",
+      "url": "https://archive.org/developers/bots.html"
+    },
+    {
+      "n": 4,
+      "o_que_fazer": "Decidir: liberar (sem proibição) ou manter (com proibição). Gravar no caminho_de_liberacao da F-0034 o estado, a data e o comprovante (o arquivo do passo 2).",
+      "onde": "acervo/faltas/F-0034.json",
+      "nivel": "não conferido"
+    }
+  ],
+  "documentos": [
+    "a cópia literal das passagens dos termos, com URL e data (passo 2)"
+  ],
+  "exige_profissional": false,
+  "limites": [
+    "Este guia não autoriza o acesso nem diz que ele é permitido: só diz como ler e registrar.",
+    "Não se contorna a página com outro serviço, cópia em cache ou robô que execute JavaScript.",
+    "A F-0005 (Save Page Now) depende da mesma leitura; a captura nova segue fora do piloto pela D-043."
+  ],
+  "nao_conferido": [
+    "o texto dos Terms of Use (a página só abre com JavaScript)",
+    "se há termos próprios da API de metadados ou da Availability API"
+  ],
+  "estado": "não iniciado",
+  "versao": "0.1.0",
+  "data": "2026-12-14"
+}
