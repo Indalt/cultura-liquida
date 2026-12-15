@@ -69,6 +69,8 @@ FIXTURES_COM_DADO_FICTICIO = {
     # política de publicação (CLV02, frente legal): o e-mail fictício prova que a publicação e a contribuição o recusam
     "testes/clv02-legal/registros/email.json",
     "testes/clv02-legal/contribuicoes/com-email.json",
+    # a triagem de contribuição de fora recusa o e-mail fictício (K-008; CLV02, frente planejamento)
+    "testes/clv02-planejamento/contribuicao/erro-dado-pessoal.json",
 }
 
 EXT_ARQUIVO = re.compile(r"\.(md|json|jsonl|py|txt|csv|yml|yaml|html)$", re.I)

@@ -1,0 +1,30 @@
+{
+  "versao": "exemplo",
+  "valores": {
+    "gatilho_fase2": {
+      "valor": {
+        "versao_regra": "gatilho-fase2-0.1",
+        "clb_piloto": "CL-0001",
+        "estados_ficha": [
+          "ficha montada",
+          "publicada"
+        ],
+        "semanas": 4,
+        "teto_horas_semana": 3,
+        "degrau2": {
+          "licenca": "D-901",
+          "aviso_privacidade": "D-902",
+          "canal_titular": "D-903"
+        },
+        "regra": "A fase 2 abre com as três condições juntas (Fundação l. 676-679). (1) A CLB do caso-piloto tem a ficha no estado editorial 'ficha montada' ou 'publicada' e o arquivo da ficha existe. (2) As últimas 'semanas' linhas da tabela 'Horas de Vicente' do checklist do piloto têm horas medidas (scripts/medida.py, horas_semanas) e nenhuma passa do teto de 'teto_horas_semana' (o 3 de 'caber em 1 a 3 h', D-016); semana sem horas é 'não medida', nunca 'atende'. (3) Cada decisão do degrau 2 do §5.4 (licença, aviso de privacidade, canal com o titular) aponta para uma D-nnn de trilhas/decisoes/ VIGENTE e confirmada por Vicente; null é 'não tomada'. Só as três 'atende' abrem; a ferramenta só diz o estado, não abre nada sozinha."
+      },
+      "linha_fundacao": "l. 676-679 (gatilho [PROPOSTA]); l. 666 (1 a 3 h); l. 442 (a fase 1 não recebe contribuições externas)",
+      "base": "D-034 (o [PROPOSTA] vira valor provisório usado); D-016; D-026; K-007",
+      "quem_usa": [
+        "scripts/gatilho_fase2.py",
+        "scripts/triar_contribuicao.py"
+      ],
+      "calibracao": "as decisões do degrau 2 entram em degrau2 quando o K-010 e a frente legal as registrarem; o teto de horas segue a D-016"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "versao": "exemplo",
+  "valores": {
+    "orcamento": {
+      "valor": {
+        "conversa_principal_pp": 2,
+        "pp_por_100mil_tokens": 1.6,
+        "estimativa_sem_medida": 96520
+      },
+      "linha_fundacao": "exemplo sintético",
+      "base": "exemplo sintético",
+      "quem_usa": [
+        "scripts/calibrar_numeros.py"
+      ],
+      "calibracao": "exemplo"
+    },
+    "lote_rotina_ia": {
+      "valor": {
+        "lote": 16
+      },
+      "linha_fundacao": "exemplo sintético",
+      "base": "exemplo sintético",
+      "quem_usa": [
+        "scripts/calibrar_numeros.py"
+      ],
+      "calibracao": "exemplo"
+    },
+    "lote_maquina": {
+      "valor": 15,
+      "linha_fundacao": "exemplo sintético",
+      "base": "exemplo sintético",
+      "quem_usa": [
+        "scripts/calibrar_numeros.py"
+      ],
+      "calibracao": "exemplo"
+    },
+    "amostra_sorteada": {
+      "valor": {
+        "itens": 15
+      },
+      "linha_fundacao": "exemplo sintético",
+      "base": "exemplo sintético",
+      "quem_usa": [
+        "scripts/calibrar_numeros.py"
+      ],
+      "calibracao": "exemplo"
+    },
+    "fila_curadoria": {
+      "valor": {
+        "cartoes_por_semana": 15
+      },
+      "linha_fundacao": "exemplo sintético",
+      "base": "exemplo sintético",
+      "quem_usa": [
+        "scripts/calibrar_numeros.py"
+      ],
+      "calibracao": "exemplo"
+    },
+    "escala_valencias": {
+      "valor": {
+        "versao_regra": "valencias-0.1"
+      },
+      "linha_fundacao": "exemplo sintético",
+      "base": "exemplo sintético",
+      "quem_usa": [
+        "scripts/calibrar_numeros.py"
+      ],
+      "calibracao": "exemplo"
+    }
+  }
+}

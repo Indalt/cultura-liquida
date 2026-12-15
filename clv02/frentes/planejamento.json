@@ -1,0 +1,105 @@
+[
+ {
+  "item": "K-005 — 3ª passada: números da D-038 e do registro calibrados pela medida",
+  "estado": "parcial",
+  "o_que_foi_feito": "scripts/calibrar_numeros.py lê os logs e o checklist só pelo medida.py (novos: tokens, A0 e A1 da 'Semana da conta'; tabela 'Horas de Vicente') e grava um bloco 'medida' em 7 números do registro (0.6.0). Trocado pela medida: lote_maquina 15 → 16 (lote_rotina_ia, dimensionar-0.1). Medido sem troca: estimativa_sem_medida, 100.728 tokens. Sem medida, provisórios com piso: conversa_principal_pp (ajuste com resíduo de 16,78 pp, acima do ±1 pp; piso 2,00 pp), pp_por_100mil_tokens, amostra (2 leituras, 76.033 a 86.715 tokens), fila da curadoria (0 de 2 semanas com horas), valências (Passo 5).",
+  "prova": {
+   "arquivos": [
+    "scripts/calibrar_numeros.py",
+    "scripts/medida.py",
+    "esquemas/valores-provisorios.json",
+    "testes/clv02-planejamento/casos.json",
+    "testes/clv02-planejamento/calibrar/"
+   ],
+   "comando": "python3 scripts/calibrar_numeros.py --conferir"
+  },
+  "falta": "Medida que separe a conversa principal dos agentes (A0 e A1 por conversa, com menos conversas abertas ao mesmo tempo) para calibrar m e k; horas de Vicente por semana (bloco 13) para a fila; o ritmo refeito com essas medidas.",
+  "para_o_orquestrador": "Trocar orcamento.estimativa_sem_medida de 96.520 para 100.728 muda o caso travado do orcamento.py em .claude/skills/executar-brief/exemplos/casos.json ('96.520 tokens, rastreador/consulta sem medida'); fica para a confirmação da trava junto com a descontinuação do orcamento.py. No quadro, o cartão K-005 pode registrar a 3ª passada feita (clv02/decisoes/planejamento.md) e o que falta."
+ },
+ {
+  "item": "K-006 — agente de melhorias e as habilidades consolidar, medir-custo e preparar-tarefa (com o insumo 18)",
+  "estado": "resolvido",
+  "o_que_foi_feito": ".claude/agents/melhorias.md (Sonnet 5.5 alto, D-027) com as habilidades registrar-melhoria, consolidar-para-planejamento, medir-custo, preparar-tarefa e triar-contribuicao; quatro SKILL.md novas no formato do projeto, cada uma com exemplos/ e passos que chamam scripts existentes; scripts/preparar_tarefa.py e scripts/conferir_quadro.py (insumo 18: cartões únicos, mapa no quadro, sincronia de insumos; no projeto: 51 cartões, insumos até 148, confere). testes/clv02-planejamento/conferir_melhorias.py confere a estrutura e que todo script citado existe.",
+  "prova": {
+   "arquivos": [
+    ".claude/agents/melhorias.md",
+    ".claude/skills/consolidar-para-planejamento/SKILL.md",
+    ".claude/skills/medir-custo/SKILL.md",
+    ".claude/skills/preparar-tarefa/SKILL.md",
+    ".claude/skills/triar-contribuicao/SKILL.md",
+    "scripts/preparar_tarefa.py",
+    "scripts/conferir_quadro.py",
+    "testes/clv02-planejamento/conferir_melhorias.py",
+    "testes/clv02-planejamento/casos.json"
+   ],
+   "comando": "python3 testes/clv02-planejamento/conferir_melhorias.py && python3 scripts/conferir_quadro.py"
+  },
+  "falta": "O modelo de cada tarefa do agente por teste (D-027), quando houver medida.",
+  "para_o_orquestrador": "AGENTS.md: acrescentar a linha do agente melhorias na tabela de agentes (modelo claude-sonnet-5-5, esforço alto; habilidades registrar-melhoria, consolidar-para-planejamento, medir-custo, preparar-tarefa, triar-contribuicao); a manutenção acusa 'agente melhorias fora da tabela do AGENTS.md'. Quadro: K-006 pode ir a Concluído e o insumo 18 marcar o conferir_quadro.py."
+ },
+ {
+  "item": "K-007 — conferir o gatilho da fase 2",
+  "estado": "resolvido",
+  "o_que_foi_feito": "Regra gatilho_fase2 (gatilho-fase2-0.1) no registro, das três condições da Fundação l. 676-679, e scripts/gatilho_fase2.py, que diz cada condição com o motivo. No projeto hoje: condição 1 atende (CL-0001 em 'ficha montada'); condição 2 não medida (0 de 2 semanas com horas); condição 3 não atende (licença, aviso de privacidade e canal com o titular não tomados). O gatilho está fechado.",
+  "prova": {
+   "arquivos": [
+    "scripts/gatilho_fase2.py",
+    "esquemas/valores-provisorios.json",
+    "testes/clv02-planejamento/casos.json",
+    "testes/clv02-planejamento/raiz/",
+    "testes/clv02-planejamento/gatilho/",
+    "testes/clv02-planejamento/decisoes-sem-confirmacao/",
+    "testes/clv02-planejamento/raiz-fechada/"
+   ],
+   "comando": "python3 scripts/gatilho_fase2.py --raiz testes/clv02-planejamento/raiz --falhar"
+  },
+  "falta": "Para abrir a fase 2: 4 semanas seguidas de horas medidas até 3 h na tabela 'Horas de Vicente' e as três decisões do degrau 2 (frente legal / K-010) gravadas e apontadas em gatilho_fase2.degrau2.",
+  "para_o_orquestrador": "Quando a frente legal ou o K-010 gravar as D-nnn de licença, aviso de privacidade e canal com o titular, preencher gatilho_fase2.degrau2 no registro. Quadro: K-007 pode citar scripts/gatilho_fase2.py como a avaliação e dizer o que falta."
+ },
+ {
+  "item": "K-008 — contribuição de outras pessoas na fase 2 (parte de código, sem LGPD e consentimento)",
+  "estado": "parcial",
+  "o_que_foi_feito": "scripts/triar_contribuicao.py (triar-contribuicao-0.1) e a habilidade triar-contribuicao: recusa com o gatilho fechado (Fundação l. 442), recusa tipo fora de melhoria/fonte/correção, recusa dado pessoal (padrões do pre-commit), confere o alvo no quadro ou na tabela de insumos e devolve o insumo proposto validado no esquema de insumo, para quem não o propôs gravar.",
+  "prova": {
+   "arquivos": [
+    "scripts/triar_contribuicao.py",
+    ".claude/skills/triar-contribuicao/SKILL.md",
+    "scripts/procurar_dado_pessoal.py",
+    "testes/clv02-planejamento/contribuicao/",
+    "testes/clv02-planejamento/casos.json"
+   ],
+   "comando": "python3 scripts/triar_contribuicao.py testes/clv02-planejamento/contribuicao/ok.json --raiz testes/clv02-planejamento/raiz"
+  },
+  "falta": "Os formulários de issue e o quadro público (abririam um canal na fase 1), quem não usa GitHub, tokens próprios, entrevistas (P48); LGPD, consentimento e dados pessoais dos canais são da frente legal."
+ },
+ {
+  "item": "K-009 — revisão de essencialidade",
+  "estado": "parcial",
+  "o_que_foi_feito": "Fila e critério prontos: scripts/essencialidade.py (essencialidade-0.1) junta 56 regras (39 de organização, 11 da triagem fixa, 6 barreiras jurídicas), marca as que citam norma e reprova barreira sem porquê ou caminho; o gatilho (nenhuma Entrada em 'bruto', lido só pelo campo de estado) está fechado: 3.173 de 3.207 Entradas em bruto.",
+  "prova": {
+   "arquivos": [
+    "scripts/essencialidade.py",
+    "esquemas/valores-provisorios.json",
+    "testes/clv02-planejamento/essencialidade/",
+    "testes/clv02-planejamento/casos.json"
+   ],
+   "comando": "python3 scripts/essencialidade.py"
+  },
+  "falta": "A revisão em si, depois das coletas e verificações da fase 1 (Fundação l. 681)."
+ },
+ {
+  "item": "K-207 — lista das CLB candidatas de outro termo",
+  "estado": "parcial",
+  "o_que_foi_feito": "Fila e critério prontos para o pipeline: scripts/fila_clb_candidatas.py (fila-clb-candidatas-0.1) lê trilhas/planejamento/clb-candidatas.md e ordena (com CL primeiro, depois mais Entradas, depois o nome) com o próximo passo de cada uma; hoje 27 candidatas, 3 com CL, 0 linhas ilegíveis. Nenhuma Entrada lida, nenhuma busca.",
+  "prova": {
+   "arquivos": [
+    "scripts/fila_clb_candidatas.py",
+    "esquemas/valores-provisorios.json",
+    "testes/clv02-planejamento/clb/",
+    "testes/clv02-planejamento/casos.json"
+   ],
+   "comando": "python3 scripts/fila_clb_candidatas.py --conferir"
+  },
+  "falta": "Ver cada candidata (leitura do trecho e busca), pelo pipeline do projeto quando rodar."
+ }
+]

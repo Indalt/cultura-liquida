@@ -51,6 +51,14 @@ janela de 5 h. Na linha da conta (`linha_conta_pct`, 90%) ou acima, não se abre
 de 90%. Com a janela acima de `janela_5h_lote_unico_pct` (70%), só um lote, e a conversa fecha com o estado
 salvo. Nenhum número estimado entra nessa decisão.
 
+**Leituras acrescentadas no CLV02 (frente planejamento, 3ª passada do K-005)**, que não mudam as de antes:
+  - em cada linha da tabela "Semana da conta", `a0`, `a1` (o número lido, ou None) e `tokens` (a coluna
+    "Tokens de agentes": o número sozinho ou seguido de um parêntese sem soma; "—", célula vazia ou soma com
+    "+" dão None, porque não dizem um número só);
+  - `horas_semanas()`: a tabela "Horas de Vicente" (bloco 13), uma linha por semana, com o total de horas só
+    quando todas as colunas de horas têm número ou "—" (sem atividade, 0) e ao menos uma tem número; o resto
+    ("não informado", "não registrado") é semana sem medida.
+
 Uso:
     python scripts/medida.py semana [--checklist <md>] [--semana <semana>] [--conferir]
     python scripts/medida.py logs [--logs <pasta>]
@@ -107,6 +115,23 @@ def ler_pp(celula: str | None) -> dict:
     return r
 
 
+_NUM_PT = r"\d{1,3}(?:\.\d{3})+|\d+"  # 1.064.272 ou 0
+
+
+def ler_tokens(celula: str | None) -> int | None:
+    """A coluna "Tokens de agentes": o número, sozinho ou com um parêntese que não soma outra parcela."""
+    c = (celula or "").strip()
+    m = re.fullmatch(rf"({_NUM_PT})(?:\s*\((?P<nota>.*)\))?", c)
+    if not m or "+" in (m.group("nota") or ""):
+        return None
+    return int(m.group(1).replace(".", ""))
+
+
+def _leitura(celula: str | None) -> float | None:
+    c = (celula or "").strip()
+    return _float(c) if re.fullmatch(_NUM, c) else None
+
+
 def linhas_semana(checklist: Path) -> list[dict]:
     """As linhas da tabela "Semana da conta": semana, frente, cartão, pp (o medido), pp_estimado, a célula."""
     linhas, dentro, cols = [], False, []
@@ -127,8 +152,36 @@ def linhas_semana(checklist: Path) -> list[dict]:
                 pp["estimado"] = est["medido"] if est["medido"] is not None else est["estimado"]
             linhas.append({"semana": r.get("semana da conta", ""), "frente": r.get("frente", "").lower(),
                            "cartao": r.get("cartão", ""), "pp": pp["medido"], "pp_estimado": pp["estimado"],
-                           "sem_pp": pp["vazio"], "ilegivel": pp["ilegivel"], "celula": r.get("pp", "")})
+                           "sem_pp": pp["vazio"], "ilegivel": pp["ilegivel"], "celula": r.get("pp", ""),
+                           "a0": _leitura(r.get("a0 (%)")), "a1": _leitura(r.get("a1 (%)")),
+                           "tokens": ler_tokens(r.get("tokens de agentes"))})
     return linhas
+
+
+CABECALHO_HORAS = "| Semana | Revisões (h)"
+
+
+def horas_semanas(checklist: Path) -> list[dict]:
+    """A tabela "Horas de Vicente": semana, total de horas (None = semana sem medida) e as células lidas."""
+    out, dentro, cols = [], False, []
+    for l in checklist.read_text(encoding="utf-8").splitlines():
+        if l.startswith(CABECALHO_HORAS):
+            dentro, cols = True, [c.strip() for c in l.strip().strip("|").split("|")]
+            continue
+        if dentro:
+            if not l.startswith("|"):
+                break
+            cel = [c.strip() for c in l.strip().strip("|").split("|")]
+            if set(cel[0]) <= set("-: "):
+                continue
+            r = dict(zip(cols, cel))
+            horas = {k: v for k, v in r.items() if k.endswith("(h)")}
+            nums = [_leitura(v) for v in horas.values()]
+            vazias = [v.strip() in ("—", "-", "–") for v in horas.values()]
+            medida = all(n is not None or z for n, z in zip(nums, vazias)) and any(n is not None for n in nums)
+            out.append({"semana": r.get("Semana", ""), "total_h": sum(n or 0 for n in nums) if medida else None,
+                        "celulas": horas})
+    return out
 
 
 def soma_semana(linhas: list[dict], semana: str) -> dict:

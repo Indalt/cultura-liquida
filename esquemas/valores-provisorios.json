@@ -1,8 +1,8 @@
 {
   "$schema": "valores-provisorios.schema.json",
-  "versao": "0.6.0",
+  "versao": "0.7.0",
   "data": "2026-10-23",
-  "cartao": "K-104 (bloco 2 do brief de execuções); 0.2.0: K-005, D-040 (orcamento e parada_conversa_principal); 0.3.0: K-123, D-041 (normalizacao-0.2 e mu-lambda-0.2) e D-040 no orcamento.py (teto_semanal fora); 0.4.0: K-127, D-059 (cadencia_rotinas, ritmo_internet_archive e vistoria_casa saem dos scripts para cá, sem mudar valor; insumos 101, 102 e 135) 0.5.0: CLV02, frente regras (listas_triagem_fixa, pessoas_juncao, pessoas_codigo_provisorio, intervencao_humana; clv02/regras/REGRAS.md). 0.6.0: CLV02, frente legal (citacao_curta; licenca_acervo; fonte_no_git recalibrado pelo K-010 com o nome do autor da obra; clv02/decisoes/legal.md).",
+  "cartao": "K-104 (bloco 2 do brief de execuções); 0.2.0: K-005, D-040 (orcamento e parada_conversa_principal); 0.3.0: K-123, D-041 (normalizacao-0.2 e mu-lambda-0.2) e D-040 no orcamento.py (teto_semanal fora); 0.4.0: K-127, D-059 (cadencia_rotinas, ritmo_internet_archive e vistoria_casa saem dos scripts para cá, sem mudar valor; insumos 101, 102 e 135) 0.5.0: CLV02, frente regras (listas_triagem_fixa, pessoas_juncao, pessoas_codigo_provisorio, intervencao_humana; clv02/regras/REGRAS.md). 0.6.0: CLV02, frente legal (citacao_curta; licenca_acervo; fonte_no_git recalibrado pelo K-010 com o nome do autor da obra; clv02/decisoes/legal.md). 0.7.0: CLV02, frente planejamento (K-005, 3ª passada: o bloco medida em orcamento, lote_maquina, amostra_sorteada, fila_curadoria e escala_valencias, por scripts/calibrar_numeros.py, e o lote_maquina trocado pelo medido; K-007: gatilho_fase2; K-009: essencialidade; K-207: fila_clb_candidatas; clv02/decisoes/planejamento.md).",
   "descricao": "Registro único dos valores provisórios ([PROPOSTA]) que a execução usa (brief, bloco 2; Fundação l. 696). Esquemas e scripts leem daqui, sem cópia: os esquemas por $ref (resolvido por scripts/_comum.py), os scripts por carregar_valores(). Pela D-038, a 'estrutura' é fixada e não muda com a calibração; os 'valores' são provisórios e cada um diz a linha da Fundação que o permite, a decisão que o cobre, quem o usa e quando se calibra. Mudar um valor é versão nova deste arquivo e, quando o valor é uma regra, versão nova da regra (o campo versao_regra), que toda decisão automática grava na Execução.",
   "estrutura": {
     "base": "D-038 (estrutura fixada); Fundação §6, l. 620-641",
@@ -148,7 +148,17 @@
         "avaliador (extrair-evidencia)",
         "esquemas/entrada.schema.json"
       ],
-      "calibracao": "Passo 5, com as Entradas triadas no piloto; os números até o K-005"
+      "calibracao": "Passo 5, com as Entradas triadas no piloto; os números até o K-005",
+      "medida": {
+        "versao_regra": "calibrar-numeros-0.1",
+        "data": "2026-12-14",
+        "situacao": "sem medida",
+        "valor_medido": null,
+        "troca": false,
+        "fonte": "esquemas/valores-provisorios.json, escala_valencias.calibracao",
+        "motivo": "nenhuma linha de log mede a escala; o próprio registro a calibra no Passo 5, com as Entradas triadas, que esta passada não lê",
+        "comando": "python3 scripts/calibrar_numeros.py --conferir"
+      }
     },
     "saida_quarentena": {
       "valor": {
@@ -451,7 +461,7 @@
       "calibracao": "bloco 8, com a primeira ficha"
     },
     "lote_maquina": {
-      "valor": 15,
+      "valor": 16,
       "unidade": "itens por rodada de máquina; nunca teto de coleta (D-016)",
       "linha_fundacao": "l. 498 (P94)",
       "base": "D-034",
@@ -459,7 +469,17 @@
         "avaliador",
         "rotinas"
       ],
-      "calibracao": "K-005, com o custo medido por lote"
+      "calibracao": "K-005, com o custo medido por lote",
+      "medida": {
+        "versao_regra": "calibrar-numeros-0.1",
+        "data": "2026-12-14",
+        "situacao": "medido",
+        "valor_medido": 16,
+        "troca": true,
+        "fonte": "esquemas/valores-provisorios.json, lote_rotina_ia: a regra dimensionar-0.1 sobre o custo medido do avaliador e do auditor (lote_rotina_ia.medido)",
+        "motivo": "o lote que o custo medido por lote dá; a conversão de tokens em pp segue provisória (orcamento.pp_por_100mil_tokens)",
+        "comando": "python3 scripts/calibrar_numeros.py --conferir"
+      }
     },
     "fila_curadoria": {
       "valor": {
@@ -472,7 +492,23 @@
         "scripts/relatorio_dia.py (bloco 5)",
         "rotinas (bloco 10)"
       ],
-      "calibracao": "K-005, com as horas medidas no bloco 13"
+      "calibracao": "K-005, com as horas medidas no bloco 13",
+      "medida": {
+        "cartoes_por_semana": {
+          "versao_regra": "calibrar-numeros-0.1",
+          "data": "2026-12-14",
+          "situacao": "sem medida",
+          "valor_medido": null,
+          "troca": false,
+          "fonte": "trilhas/2026-10-17_execucao-piloto.md, tabela 'Horas de Vicente'",
+          "motivo": "0 de 2 semana(s) com horas medidas: sem horas por cartão, os 15 cartões por semana ficam provisórios (insumo 138)",
+          "comando": "python3 scripts/calibrar_numeros.py --conferir",
+          "piso": {
+            "semanas_na_tabela": 2,
+            "semanas_com_horas": 0
+          }
+        }
+      }
     },
     "amostra_sorteada": {
       "valor": {
@@ -486,7 +522,24 @@
         "auditor",
         "scripts/rotina_ia.py amostra (amostra-0.3: o universo é o que o lote gravou; insumo 70)"
       ],
-      "calibracao": "K-005, com o custo medido e o que as amostras acharem"
+      "calibracao": "K-005, com o custo medido e o que as amostras acharem",
+      "medida": {
+        "itens": {
+          "versao_regra": "calibrar-numeros-0.1",
+          "data": "2026-12-14",
+          "situacao": "sem medida",
+          "valor_medido": null,
+          "troca": false,
+          "fonte": "trilhas/logs/*.jsonl: 2 leitura(s) de amostra pelo auditor com tokens medidos",
+          "motivo": "mede-se o custo de cada leitura, não o tamanho: nenhuma regra do projeto tira o tamanho da amostra do custo nem dos achados; o valor fica provisório",
+          "comando": "python3 scripts/calibrar_numeros.py --conferir",
+          "piso": {
+            "leituras": 2,
+            "tokens_min": 76033,
+            "tokens_max": 86715
+          }
+        }
+      }
     },
     "medida_rotinas": {
       "valor": {
@@ -536,7 +589,40 @@
         "scripts/medida.py (estimativa e leitura: estimativa_sem_medida, linha_conta_pct e janela_5h_lote_unico_pct; desde o CLV02, quando a conta em pp do K-123 saiu do uso com o seu script)",
         "scripts/rotina_ia.py (dimensionar e medir: conversa_principal_pp e pp_por_100mil_tokens)"
       ],
-      "calibracao": "conversa_principal_pp e pp_por_100mil_tokens a cada conversa de desenvolvimento medida (calcular_ritmo.py do K-005); a 3ª passada do K-005, depois do K-110; o teto de manutenção, no K-002"
+      "calibracao": "conversa_principal_pp e pp_por_100mil_tokens a cada conversa de desenvolvimento medida (calcular_ritmo.py do K-005); a 3ª passada do K-005, depois do K-110; o teto de manutenção, no K-002",
+      "medida": {
+        "conversa_principal_pp": {
+          "versao_regra": "calibrar-numeros-0.1",
+          "data": "2026-12-14",
+          "situacao": "sem medida",
+          "valor_medido": null,
+          "troca": false,
+          "fonte": "trilhas/2026-10-17_execucao-piloto.md, tabela 'Semana da conta': 17 conversa(s) de desenvolvimento com A0, A1, pp e tokens lidos",
+          "motivo": "o ajuste não cabe no erro da leitura (resíduo máximo 16,78 pp > 1,00): a medida não separa a conversa dos agentes; o valor fica provisório; piso medido: 2,00 pp, o menor pp de 4 conversa(s) de desenvolvimento sem agentes",
+          "comando": "python3 scripts/calibrar_numeros.py --conferir",
+          "piso": 2.0
+        },
+        "pp_por_100mil_tokens": {
+          "versao_regra": "calibrar-numeros-0.1",
+          "data": "2026-12-14",
+          "situacao": "sem medida",
+          "valor_medido": null,
+          "troca": false,
+          "fonte": "trilhas/2026-10-17_execucao-piloto.md, tabela 'Semana da conta': 17 conversa(s) de desenvolvimento com A0, A1, pp e tokens lidos",
+          "motivo": "o ajuste não cabe no erro da leitura (resíduo máximo 16,78 pp > 1,00): a medida não separa a conversa dos agentes; o valor fica provisório",
+          "comando": "python3 scripts/calibrar_numeros.py --conferir"
+        },
+        "estimativa_sem_medida": {
+          "versao_regra": "calibrar-numeros-0.1",
+          "data": "2026-12-14",
+          "situacao": "medido",
+          "valor_medido": 100728,
+          "troca": false,
+          "fonte": "trilhas/logs/*.jsonl: 55 lote(s) novo(s) de agentes do projeto em Sonnet (de 31342 a 212245 tokens)",
+          "motivo": "medido, sem troca: o valor só serve ao orcamento.py, em descontinuação, e o caso travado 'estimativa sem medida: 96.520' (executar-brief) o espera; trocar pede a confirmação de Vicente na trava (D-059)",
+          "comando": "python3 scripts/calibrar_numeros.py --conferir"
+        }
+      }
     },
     "estados_busca": {
       "valor": {
@@ -1037,6 +1123,66 @@
         "scripts/medida.py"
       ],
       "calibracao": "python3 scripts/medida.py workflow-agent --conferir: reprova se os logs ganharem par novo e o valor não for atualizado"
+    },
+    "fila_clb_candidatas": {
+      "valor": {
+        "versao_regra": "fila-clb-candidatas-0.1",
+        "ordem": [
+          "a CLB candidata já registrada (CL-nnnn com Termo) antes do nome sem Termo",
+          "depois, o maior número de Entradas que citam o nome",
+          "no empate, o nome em ordem alfabética"
+        ],
+        "proximo_passo": {
+          "com_cl": "atestar o Termo candidato com as variantes das fontes e refazer a varredura das menções (arquivista; insumo 91)",
+          "sem_cl": "ler o trecho na Entrada para o Termo candidato nascer dele (D-039), pela leitura do pipeline"
+        },
+        "regra": "Uma linha por CLB candidata de trilhas/planejamento/clb-candidatas.md, na ordem acima, com o próximo passo; nenhuma linha some: a que o script não lê reprova o --conferir. Baixa prioridade, sem chamar Vicente (K-207); a leitura e a busca são do pipeline do projeto, quando ligado."
+      },
+      "linha_fundacao": "não fixado pela Fundação (D-037, diretriz 4; D-039)",
+      "base": "D-037; D-039; K-207; insumo 91",
+      "quem_usa": [
+        "scripts/fila_clb_candidatas.py"
+      ],
+      "calibracao": "provisório: a ordem se revê quando o pipeline de leitura medir quantas candidatas viram CLB"
+    },
+    "essencialidade": {
+      "valor": {
+        "versao_regra": "essencialidade-0.1",
+        "abre_quando": "nenhuma Entrada no eixo 1 em 'bruto' (as coletas da fase 1 lidas e verificadas)",
+        "norma": "\\b(Lei|Decreto|Resolução|Res\\.|Constituição|CF|Convenção|LGPD|Portaria|Instrução Normativa)\\b",
+        "regra": "A revisão de essencialidade (D-025; Fundação l. 681) lista, numa fila só, as regras de organização (valores deste registro), as listas da triagem jurídica fixa (esquemas/triagem-fixa.json) e as barreiras jurídicas (Faltas impedimento_juridico). Cada linha diz se cita norma (padrão 'norma' na base, na linha da Fundação ou na própria Falta): a que cita norma é obrigação legal possível e nunca sai sem a leitura da norma; as outras são candidatas a revisão. A fila só abre quando 'abre_quando' vale; antes, o script diz quanto falta."
+      },
+      "linha_fundacao": "l. 681 (revisão de essencialidade [VIGENTE], D-025)",
+      "base": "D-025; K-009",
+      "quem_usa": [
+        "scripts/essencialidade.py"
+      ],
+      "calibracao": "na própria revisão, depois das coletas e verificações da fase 1"
+    },
+    "gatilho_fase2": {
+      "valor": {
+        "versao_regra": "gatilho-fase2-0.1",
+        "clb_piloto": "CL-0001",
+        "estados_ficha": [
+          "ficha montada",
+          "publicada"
+        ],
+        "semanas": 4,
+        "teto_horas_semana": 3,
+        "degrau2": {
+          "licenca": null,
+          "aviso_privacidade": null,
+          "canal_titular": null
+        },
+        "regra": "A fase 2 abre com as três condições juntas (Fundação l. 676-679). (1) A CLB do caso-piloto tem a ficha no estado editorial 'ficha montada' ou 'publicada' e o arquivo da ficha existe. (2) As últimas 'semanas' linhas da tabela 'Horas de Vicente' do checklist do piloto têm horas medidas (scripts/medida.py, horas_semanas) e nenhuma passa do teto de 'teto_horas_semana' (o 3 de 'caber em 1 a 3 h', D-016); semana sem horas é 'não medida', nunca 'atende'. (3) Cada decisão do degrau 2 do §5.4 (licença, aviso de privacidade, canal com o titular) aponta para uma D-nnn de trilhas/decisoes/ VIGENTE e confirmada por Vicente; null é 'não tomada'. Só as três 'atende' abrem; a ferramenta só diz o estado, não abre nada sozinha."
+      },
+      "linha_fundacao": "l. 676-679 (gatilho [PROPOSTA]); l. 666 (1 a 3 h); l. 442 (a fase 1 não recebe contribuições externas)",
+      "base": "D-034 (o [PROPOSTA] vira valor provisório usado); D-016; D-026; K-007",
+      "quem_usa": [
+        "scripts/gatilho_fase2.py",
+        "scripts/triar_contribuicao.py"
+      ],
+      "calibracao": "as decisões do degrau 2 entram em degrau2 quando o K-010 e a frente legal as registrarem; o teto de horas segue a D-016"
     }
   }
 }

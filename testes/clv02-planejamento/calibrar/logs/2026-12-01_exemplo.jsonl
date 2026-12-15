@@ -1,0 +1,5 @@
+{"data_hora": "2026-12-01T10:00:00-03:00", "agente": "auditor", "habilidade": "verificar-fundacao", "modelo": "claude-sonnet-5-5", "tokens": 80000, "chamadas": 10, "nota": "exemplo sintético (CLV02 planejamento)"}
+{"data_hora": "2026-12-02T10:00:00-03:00", "agente": "redator", "habilidade": "redigir-ficha", "modelo": "claude-sonnet-5-5", "tokens": 100000, "chamadas": 12, "nota": "exemplo sintético (CLV02 planejamento)"}
+{"data_hora": "2026-12-03T10:00:00-03:00", "agente": "auditor", "habilidade": "ler-amostra", "modelo": "claude-opus-5-5", "entrada_ref": "trilhas/amostras/AM-exemplo.md", "tokens": 50000, "chamadas": 6, "nota": "exemplo sintético: leitura de amostra"}
+{"data_hora": "2026-12-03T11:00:00-03:00", "agente": "auditor", "habilidade": "n/a", "tokens": null, "chamadas": null, "nota": "linha mínima do hook: não conta"}
+{"data_hora": "2026-12-04T10:00:00-03:00", "agente": "exemplo", "habilidade": "medir-custo", "modelo": "claude-sonnet-5-5", "tokens": 42000, "chamadas": 5, "nota": "exemplo sintético: agente de fora de .claude/agents do projeto"}
