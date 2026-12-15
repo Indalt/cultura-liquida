@@ -8,7 +8,12 @@
       "regra": "R-SEMTERMO (clb-sem-termo-0.1)",
       "o_que_falta": "gravar no acervo a decisão 'sem termo' de uma Proposição (sair da conta da CLB sem ir à outra): a PR-0412 segue na CL-0001 no acervo",
       "por_que": "a Proposição não tem campo para 'sem termo' e a conta de μ e λ (scripts/calcular_mu_lambda.py, fora_da_conta) não lê essa marca; mudar o esquema da Proposição e a conta passa da regra à mudança de contrato",
-      "onde_se_resolve": "a frente que cuida da conta de μ e λ e do esquema da Proposição; até lá, scripts/clb_sem_termo.py diz a decisão e a declaração fica em clv02/regras/declaracao-contexto-outra-clb.json"
+      "onde_se_resolve": "a frente que cuida da conta de μ e λ e do esquema da Proposição; até lá, scripts/clb_sem_termo.py diz a decisão e a declaração fica em clv02/regras/declaracao-contexto-outra-clb.json",
+      "fechada": {
+        "data": "2026-12-15",
+        "como": "CLV02, segunda leva, frente trava: o esquema da Proposição ganhou a marca 'sem termo', scripts/calcular_mu_lambda.py a tira da conta da CLB e scripts/clb_sem_termo.py --marcar a grava; a PR-0412 está marcada (clv02/decisoes/trava.md, insumo 97)",
+        "prova": "python3 scripts/clb_sem_termo.py clv02/regras/declaracao-contexto-outra-clb.json --conferir-marca && python3 scripts/calcular_mu_lambda.py --conferir --sem-grafo"
+      }
     },
     {
       "id": "L-PES-1",

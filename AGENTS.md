@@ -110,6 +110,7 @@ O texto inteiro: D-030 em diante em `trilhas/decisoes/D-nnn.json`; D-015 a D-029
 | rastreador | ambientes, fichas de acesso, consultas, pegadas | ficha-de-acesso, consulta | Sonnet 5.5, alto (testar Haiku) |
 | avaliador | valências, quarentena, evidência com trecho literal | extrair-evidencia | Haiku 5.5, alto (K-115a) |
 | arquivista | termos, fichas, grafo 4D | registrar-termo, montar-ficha, gerar-grafo | Sonnet 5.5, alto |
+| melhorias | ciclo execução → insumo → planejamento → tarefa (K-006) | registrar-melhoria, consolidar-para-planejamento, medir-custo, preparar-tarefa, triar-contribuicao | Sonnet 5.5, alto |
 | campo-de-acao | ferramentas de ação sob demanda | kit-fonte-primaria | Sonnet 5.5, alto |
 
 Os modelos são provisórios até os testes do bloco 12 do brief de execuções (D-027).

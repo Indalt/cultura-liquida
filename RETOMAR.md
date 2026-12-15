@@ -1,5 +1,10 @@
 # RETOMAR — reunião do K-004 (D-046, D-061)
 
+**Bastão (D-060, 15/12/2026, Claude Code, CLV02, segunda leva):** cartões em `Fazendo`: **K-121** e **K-004**.
+- **Pedido de Vicente (14/12, 23:27):** só a leitura das 2.544 Entradas fica de fora; as leituras e buscas com IA ficam para o pipeline do projeto; as questões legais, pela leitura das leis e das regras éticas do projeto e de fora; o resto não depende dele.
+- **Feito (Claude Code em Opus 5.5; sem IA paga, agendas desligadas):** seis frentes e a junção. Insumos 58, 97, 136 e 146 resolvidos; `scripts/orcamento.py` fora do uso (leitor único `scripts/medida.py`), com os 11 casos travados mudados confirmados por Vicente em 14/12 (`testes/confirmacoes-testes.jsonl`); AGENTS.md + CLAUDE.md abaixo de 24.000 caracteres; política de publicação (`esquemas/politica-publicacao.json`) e Faltas jurídicas (`clv02/decisoes/legal.md`); K-006, K-007, K-119, K-122, K-201 e K-205 resolvidos; a Fundação v0.3 escrita e conferida por script, à espera da leitura de Vicente. A lista inteira, item por item, em `clv02/TRILHAS.md`.
+- **Próximo:** os atos de Vicente em `clv02/legal/atos-vicente.md` e a leitura da Fundação v0.3 (`trilhas/2026-12-14_fundacao-v0.3/leitura-vicente.md`); depois dela, o AGENTS.md passa a citar a v0.3 (V-34). Ligar a leitura em bruto (`leitura_em_bruto.ligada`) quando Vicente quiser o gasto de IA.
+
 **Bastão (D-060, 14/12/2026, Claude Code, CLV02: trilhas, K-004 e backlog):** cartões em `Fazendo`: **K-121** e **K-004**.
 - **Feito (Claude Code em Opus 5.5; sem IA paga, agendas desligadas):** as seis frentes do CLV02 e a junção. Dos 38 itens abertos do backlog, 29 resolvidos com prova e 9 em parte; o O1 e o O2 do Sprint 2 decididos pelo precedente (`clv02/decisoes/juncao.md`); a lista inteira em `clv02/TRILHAS.md`.
 - **Estado:** a suíte com os casos novos de `testes/clv02-*/`, 0 FALHA; a trava em ordem com os casos novos gravados; nenhum caso travado mudado.

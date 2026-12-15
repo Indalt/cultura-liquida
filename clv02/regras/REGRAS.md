@@ -58,7 +58,7 @@ Origem: insumo 128; valor `tabela_codigo_nome`; D-032.
    a. o trecho nomeia um Termo da CLB (ou um Termo relacionado que não é de outra CLB, como o insumo): **fica**;
    b. o trecho nomeia o Termo da CLB que o contexto aponta: **vai a ela** (D-039);
    c. o trecho não nomeia termo: **sem termo**: sai da conta da CLB sem ir à outra, e fica visível.
-3. Aplica: `scripts/clb_sem_termo.py` (regra `clb-sem-termo-0.1`). A PR-0412, pela declaração em `clv02/regras/declaracao-contexto-outra-clb.json`, dá "sem termo". Gravar a marca no acervo é a lacuna L-SEMTERMO-1.
+3. Aplica: `scripts/clb_sem_termo.py` (regra `clb-sem-termo-0.1`). A PR-0412, pela declaração em `clv02/regras/declaracao-contexto-outra-clb.json`, dá "sem termo". A marca se grava no acervo com `scripts/clb_sem_termo.py --marcar` e a conta de μ e λ a respeita (a lacuna L-SEMTERMO-1 fechou na segunda leva do CLV02; a PR-0412 está marcada).
 
 Origem: insumo 97; K-111 (a5-31 a a5-34); D-039.
 
