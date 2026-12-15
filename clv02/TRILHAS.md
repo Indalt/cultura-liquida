@@ -11,7 +11,7 @@ a prova. As decisões tomadas pelo precedente do projeto estão em `clv02/deciso
 
 **Limites do CLV02, que valem para todas as linhas:** nada rodou com IA paga e nenhuma Entrada foi lida; as
 agendas seguem desligadas (commit c737699e); o repositório original `indalt/cultura-liquida` não foi tocado; nenhum
-dado da base foi apagado; na segunda leva, 11 casos travados mudaram (o insumo 58 e a saída do `orcamento.py`), conferidos pelo orquestrador e confirmados por Vicente. As leituras e buscas com IA ficam para quando o projeto rodar pelo próprio
+dado da base foi apagado; na segunda leva, 11 casos travados mudaram (o insumo 58 e a saída do `orcamento.py`), conferidos pelo orquestrador e confirmados por Vicente; no fechamento, mais um, o exemplo do teste de linguagem de método da Fundação, também confirmado por ele. As leituras e buscas com IA ficam para quando o projeto rodar pelo próprio
 pipeline, como Vicente definiu em 14/12/2026.
 
 **As duas levas:** a primeira (14/12) resolveu 29 dos 38 itens do backlog. A segunda (15/12), depois que Vicente
