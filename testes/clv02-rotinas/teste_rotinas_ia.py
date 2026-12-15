@@ -167,12 +167,12 @@ def casa_com_agenda(t: Path, agenda_ligada: bool, dias_humano: int, dias_rotina:
     escrever(r / ".github" / "workflows" / "rotinas.yml", f"name: rotinas\non:\n{cron}  workflow_dispatch: {{}}\njobs: {{}}")
     git(r, "init", "-q", "-b", "main")
     git(r, "add", "-A")
-    quando = (datetime.now() - timedelta(days=dias_humano)).strftime("%Y-%m-%dT12:00:00")
+    quando = (datetime.now() - timedelta(days=dias_humano, hours=1)).strftime("%Y-%m-%dT%H:%M:%S")
     git(r, "commit", "-qm", "Muda a ficha", env={"GIT_AUTHOR_DATE": quando, "GIT_COMMITTER_DATE": quando})
     if dias_rotina is not None:
         escrever(r / "trilhas" / "relatorios" / "x.md", "x")
         git(r, "add", "-A")
-        quando = (datetime.now() - timedelta(days=dias_rotina)).strftime("%Y-%m-%dT12:00:00")
+        quando = (datetime.now() - timedelta(days=dias_rotina, hours=1)).strftime("%Y-%m-%dT%H:%M:%S")
         git(r, "commit", "-qm", "Rotina diária de 2026-12-13 (camada 1, sem IA; portão: passa)",
             env={"GIT_AUTHOR_DATE": quando, "GIT_COMMITTER_DATE": quando})
     return r

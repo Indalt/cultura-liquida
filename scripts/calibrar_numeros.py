@@ -102,9 +102,9 @@ def medir(logs: Path, checklist: Path, registro: dict, agentes: Path) -> list[di
                 "situacao": "medido" if lotes else "sem medida", "valor_medido": media, "troca": False,
                 "fonte": f"trilhas/logs/*.jsonl: {len(lotes)} lote(s) novo(s) de agentes do projeto em Sonnet "
                          f"(de {min(lotes) if lotes else '—'} a {max(lotes) if lotes else '—'} tokens)",
-                "motivo": ("medido, sem troca: o valor só serve ao orcamento.py, em descontinuação, e o caso travado "
-                           "'estimativa sem medida: 96.520' (executar-brief) o espera; trocar pede a confirmação de "
-                           "Vicente na trava (D-059)")})
+                "motivo": ("medido, sem troca: o valor serve à estimativa do lote sem medida (medida.py estimativa), e o caso "
+                           "travado 'estimativa sem medida: 96.520' (executar-brief) o espera; trocar pede a confirmação "
+                           "na trava (D-059)")})
     # 3. o lote de máquina (dimensionar-0.1 sobre o custo medido)
     lr = v.get("lote_rotina_ia", {})
     lote = lr.get("valor", {}).get("lote")
