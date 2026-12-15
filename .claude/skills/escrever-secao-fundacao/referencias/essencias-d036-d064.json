@@ -1,0 +1,261 @@
+{
+ "fonte": "trilhas/decisoes/D-036.json a D-064.json (essências confirmadas por Vicente; a da D-057 vale como registro histórico, substituída pela D-061)",
+ "uso": "Complemento do essencias.json para a versão 0.3 da Fundação (V-35). Fica em arquivo separado porque o essencias.json é citado por casos travados (D-059): juntar os dois pede a confirmação da trava. Cada D-nnn escrita na Fundação deve conter todos os termos_chave (busca sem acento e sem diferença de maiúsculas).",
+ "essencias": [
+  {
+   "id": "D-036",
+   "essencia": "O projeto se organiza em três frentes. (1) Planejamento de melhorias: função contínua, exercida por sessões curtas e periódicas que leem a memória do planejamento em arquivos (trilhas/planejamento/, insumos, decisões, Fundação), em vez de depender da memória de uma conversa; tem ferramentas e teto de custo próprios. (2) Desenvolvimento: sessões na IDE, uma tarefa por vez, para construir e corrigir a ferramenta. (3) Operação: a ferramenta trabalha sem depender de sessões (coleta, recebe, organiza, gera grafos e propõe por rotinas e automações), e Vicente acompanha sem precisar da IDE. As três frentes seguem a lógica kanban (A fazer, Fazendo, Concluído): cada sessão leva um cartão até Concluído, e na operação os agentes movem os cartões. Na fase 2, o quadro pode servir de porta para quem quiser contribuir.",
+   "termos_chave": [
+    "três frentes",
+    "quadro"
+   ]
+  },
+  {
+   "id": "D-037",
+   "essencia": "É uma base de conhecimento, e ela não passa por revisão de rotina. A revisão humana só acontece quando uma das dimensões acusa conflito sobre o que está na base (uma proposição em tensão) ou quando uma Falta jurídica pede liberação; isso faz parte da trilha de melhorias da aplicação. A amostra sorteada passa a auditar a ferramenta, não a base. Quem olha a base pode sugerir CLB novas ou mais conhecimento sobre uma CLB: pesquisadores, produtores, indústrias, quem convive com as comunidades, as próprias comunidades e seus membros, associações. As buscas e escavações também percebem essas sugestões. As diretrizes de admissão seguem valendo (contra o revisionismo, contra a história de uma pessoa só, contra CLB sem lastro histórico, cultural ou antropológico), com a ressalva de que o relato de uma pessoa pode testemunhar outras CLB sem querer. Um script simples, sem IA, checa essas menções incidentais durante o processamento normal de cada CLB, sem prioridade.",
+   "termos_chave": [
+    "revisão de rotina",
+    "conflito",
+    "Falta jurídica",
+    "amostra sorteada"
+   ]
+  },
+  {
+   "id": "D-038",
+   "essencia": "Regra-mãe: a ferramenta decide os itens pela regra; Vicente decide as regras. Com ela, Vicente aprova os padrões dos quatro pontos em aberto do K-003 (A-04, a amostra; A-05, a quarentena; A-09 b, a CLB nova vinda de Entrada; A-10, a junção das ramificações das rotinas) e as leituras propostas: no cartão de conflito, Vicente confere a leitura, nunca a prática; o que sustenta aviso, saúde ou política passa todo pelo auditor, fora da amostra; a fila de cartões (A-03); o trecho abaixo do limiar como Falta (A-06). O kit e a F-0003 ficam para o K-114. A estrutura fica fixada agora: os estados do modelo (candidata, quarentena com selo, eixos), a versão da regra gravada em toda decisão automática e 'quem propõe não aprova', com o papel trocável. Os números são provisórios até o K-005.",
+   "termos_chave": [
+    "decide os itens pela regra",
+    "decide as regras",
+    "quem propõe não aprova",
+    "versão da regra"
+   ]
+  },
+  {
+   "id": "D-039",
+   "essencia": "A CLB se identifica pelo termo enquanto ele não for ambíguo; os lugares, os grupos e os períodos são dados que as fontes mostram, e um termo ambíguo se desdobra em mais de uma CLB. Nenhuma fonte é fonte de verdade única, nem a institucional: o registro do IPHAN é uma fonte com perspectiva institucional que fala sobre a CLB. A valência não dá peso a uma fonte por ser institucional: mede lastro, trecho localizado e voz. Vale para o piloto e para todas as CLB: no piloto, todas as situações da cajuína que as fontes mostrarem fazem parte dele, e só CLB de outro termo viram candidatas.",
+   "termos_chave": [
+    "termo",
+    "ambíguo",
+    "nenhuma fonte",
+    "candidata"
+   ]
+  },
+  {
+   "id": "D-040",
+   "essencia": "O ritmo do piloto se mede em pontos percentuais (pp) do limite semanal da conta, como o K-005 propôs, com estes valores: o projeto usa até 60 pp por semana, somadas as três frentes; o desenvolvimento, até 50 pp; o planejamento, o resto; e o projeto não leva a conta acima de 90%. Os limites por conversa sobem: a conversa não para antes do teto, e a guarda passa a ser não perder trabalho, com commit e push a cada lote e a janela de 5 h informada por Vicente ao abrir; acima de 70% dela, só um lote, e a conversa fecha com o estado salvo. No início da operação autônoma (fim do K-113), o teto volta a um valor de manutenção, fixado no K-002. Muda-se só o que está em vigor.",
+   "termos_chave": [
+    "pontos percentuais",
+    "60 pp",
+    "90%"
+   ]
+  },
+  {
+   "id": "D-041",
+   "essencia": "Regras dos insumos 36 e 34. No localizar_trecho.py, as palavras de negação e de sentido contrário têm de bater exatamente, e a tolerância de semelhança vale só para OCR e grafia. Em μ e λ só conta a Evidência com trecho localizado e leitura fiel; a divergente ou não localizada fica visível, como Falta ou pendência, mas fora da conta; cada linhagem conta uma vez, e a que tiver Evidência a favor e divergente vira tensão interna sinalizada, sem pesar dos dois lados. As regras têm versão (D-038) e recalculam por script quando mudam.",
+   "termos_chave": [
+    "negação",
+    "trecho localizado",
+    "linhagem"
+   ]
+  },
+  {
+   "id": "D-042",
+   "essencia": "O juridico reflete antes de agir. Ler, localizar e linkar informação pública e acessível, e citar trecho curto com autor e origem, não gera Falta: é regra de precaução de Vicente, não parecer de licitude. A Falta fica para o que a regra aponta, e cada uma diz se barra agora ou só a publicação.",
+   "termos_chave": [
+    "precaução",
+    "trecho curto",
+    "barra agora"
+   ]
+  },
+  {
+   "id": "D-043",
+   "essencia": "No piloto, o Wayback só registra a captura que já existe; nenhuma captura nova é pedida. A fonte sem captura fica com link, trecho, hash e data, e uma Falta 'sem cópia arquivada', dita. A captura nova volta no K-010. Para o repositório público vale o padrão da F-0003: links, localizadores, citações curtas, fatos e metadados.",
+   "termos_chave": [
+    "captura que já existe",
+    "sem cópia arquivada"
+   ]
+  },
+  {
+   "id": "D-044",
+   "essencia": "Fonte que hoje está na via humana por bloqueio de robô pode passar a um adaptador quando o juridico confere que os termos de uso não proíbem acesso automatizado e um teste mostra um host oficial do mesmo serviço sem desafio. Usar esse host não é contorno: não se resolve desafio, não se esconde que é robô e se para no primeiro desafio. É regra de precaução de Vicente, não garantia jurídica. Vicente faz pela via humana só o que sobrar.",
+   "termos_chave": [
+    "via humana",
+    "termos de uso",
+    "primeiro desafio"
+   ]
+  },
+  {
+   "id": "D-045",
+   "essencia": "A guarda das Entradas em escala se resolve no sub-cartão K-108b, fora da numeração, antes do K-109: três camadas (a pegada compacta de todo item visto; a Entrada de trabalho só do que passa na pré-triagem ou fica em quarentena; o bruto fora do Git), pré-triagem por regra e sem IA na coleta, um arquivo por Recorte, alarme de tamanho e migração das Entradas atuais sem refundar.",
+   "termos_chave": [
+    "três camadas",
+    "pré-triagem",
+    "bruto fora do Git"
+   ]
+  },
+  {
+   "id": "D-046",
+   "essencia": "O planejamento decide com tudo reunido: os cartões novos nascem numa reunião só, ao fim do desenvolvimento do piloto (depois do K-116), com os insumos guardados e o relatório do piloto; até lá, o que surge só se anota.",
+   "termos_chave": [
+    "reunião só",
+    "cartões novos"
+   ]
+  },
+  {
+   "id": "D-047",
+   "essencia": "Leitura de Vicente sobre a cajuína, diante da Lei 13.123/2015. As fontes mostram o saber da cajuína como público e difundido há muito tempo, mudado ao longo da história, com a origem discutida pelas fontes (pode estar no Ceará); nenhuma o atribui hoje a um povo indígena, a uma comunidade tradicional ou a um agricultor tradicional como detentores. Por isso, ele não é tratado como conhecimento tradicional associado (art. 2º, II). O projeto descreve a prática a partir de fontes públicas e não pesquisa o patrimônio genético do caju; por isso, o trabalho dele não é tratado como acesso (art. 2º, IX). O detalhe da cajuína fica no Git, e a Falta de conhecimento tradicional dela se libera por esta leitura. No K-110, outra CLB recebe a mesma leitura só quando as regras de termos, de ambiguidade e de tradição, aplicadas pela ferramenta e pelo juridico, a mostrarem do mesmo tipo; as demais seguem as regras vigentes. É regra de precaução de Vicente, não parecer sobre a licitude.",
+   "termos_chave": [
+    "cajuína",
+    "conhecimento tradicional associado",
+    "acesso"
+   ]
+  },
+  {
+   "id": "D-048",
+   "essencia": "As rotinas sem IA rodam todo dia, numa nuvem (hoje, o GitHub) até haver um servidor dedicado, sem depender do ambiente de desenvolvimento e de planejamento. Cada fonte é consultada no ritmo que aceita e que rende novidade, medido pela ferramenta, e a rotina só grava quando há novidade. A ferramenta junta o que as rotinas gravaram quando as checagens passam, sem esperar Vicente, que acompanha pelo relatório do dia. E a ferramenta torna acessível às rotinas o que hoje não está: abre todo local de busca que for possível abrir pelas vias permitidas, incluindo o BCR, e dá a elas as ações e a nuvem de que precisam, sem contornar proteção. O Internet Archive serve só para consulta, que não pede cadastro: o projeto não registra nada nele, nem conta nem cópia nova.",
+   "termos_chave": [
+    "todo dia",
+    "relatório do dia",
+    "Internet Archive"
+   ]
+  },
+  {
+   "id": "D-049",
+   "essencia": "Até haver financiamento, o projeto não acessa as fontes que pedem intervenção humana para o acesso, como o cadastro. As rotinas configuram só o que é público, gratuito e aberto aos robôs. O que fica sem acesso não se descarta: é colocado como passo para melhoria.",
+   "termos_chave": [
+    "financiamento",
+    "cadastro",
+    "passo para melhoria"
+   ]
+  },
+  {
+   "id": "D-050",
+   "essencia": "A IA da operação é a rotina do Claude Code, na assinatura de Vicente. A ferramenta, com as suas automatizações, usa no máximo 20% do limite semanal da conta e 50% de cada janela de 5 horas; deve custar menos, e, se custar mais, o trabalho automatizado é calibrado até caber, com os usos medidos como métrica. A rotina com IA roda às quintas, e Vicente pode disparar rodadas a mais. A configuração das frentes fica como está, a cadência e o teto do planejamento também, e a junção do trabalho da rotina com IA é a mais conveniente para o funcionamento da ferramenta. Vicente espera que a ferramenta acumule CLB e cumpra as funções para as quais foi criada.",
+   "termos_chave": [
+    "rotina do Claude",
+    "20%"
+   ]
+  },
+  {
+   "id": "D-051",
+   "essencia": "O K-115 roda antes de o K-112 fechar, desde que antecipá-lo não implique nos outros cartões.",
+   "termos_chave": [
+    "K-115",
+    "antes de o K-112 fechar"
+   ]
+  },
+  {
+   "id": "D-052",
+   "essencia": "O K-112 não encurta os 7 dias e avança mesmo que algumas fontes não sejam consultadas por não estarem automatizadas: fecha com as fontes que estiverem automatizadas até lá, e as outras ficam documentadas, sem segurar o cartão.",
+   "termos_chave": [
+    "K-112",
+    "automatizadas"
+   ]
+  },
+  {
+   "id": "D-053",
+   "essencia": "O K-115 fica completo, com as onze habilidades, mas dividido em três cartões ao longo das semanas, por agente: o K-115a (avaliador, arquivista e a triagem jurídica, com a base do teste), o K-115b (juridico e rastreador) e o K-115c (auditor, redator e o fecho). A ordem é K-115a, K-113, K-115b, K-114, K-115c e K-116.",
+   "termos_chave": [
+    "K-115a",
+    "K-115b",
+    "K-115c"
+   ]
+  },
+  {
+   "id": "D-054",
+   "essencia": "A IA da automatização (as rotinas da operação) passa a ser a API do Gemini, com a chave de Vicente; o Claude fica só para a construção e a manutenção, nas sessões abertas por Vicente. O modelo das rotinas é o gemini-4-hydrogen nas tarefas de esforço parecido com as que o Claude testou, e o gemini-4-argon só no raciocínio avançado; o gemini-4-carbon nunca entra. O teto é de 1 milhão de tokens de entrada e 2 milhões de saída por semana, medido pelo texto enviado e recebido; se não der, Vicente é avisado.",
+   "termos_chave": [
+    "API do Gemini"
+   ]
+  },
+  {
+   "id": "D-055",
+   "essencia": "A chave do Gemini está no nível gratuito, e o gemini-4-argon não tem cota nele. A parte do argon não é pesada e fica com o Claude Opus 5.5, esforço médio, numa rotina automatizada que roda na ordem: primeiro o Gemini propõe, depois o Claude faz a segunda leitura, e então o portão decide.",
+   "termos_chave": [
+    "nível gratuito",
+    "segunda leitura",
+    "portão"
+   ]
+  },
+  {
+   "id": "D-056",
+   "essencia": "O piloto se entrega com o kit (K-114) e o relatório (K-116). O K-125, o K-115b e o K-115c ficam estacionados, com o estado salvo, e vão à reunião do K-004; o teste de modelo do kit sai do K-114. Até haver financiamento, a IA da operação é a rotina do Claude do K-113, nos tetos da D-050; o Gemini volta com cota paga. O rigor (trecho localizado, validador, portão, segunda leitura, triagem jurídica, logs) fica como está. A primeira execução em escala é da operação, depois da entrega.",
+   "termos_chave": [
+    "kit",
+    "relatório",
+    "estacionados"
+   ]
+  },
+  {
+   "id": "D-057",
+   "essencia": "Antes da nova versão da Fundação, o piloto termina com as três CLB que a ferramenta já achou pela regra além da cajuína, e com nada além delas: vinho de caju, mocororó e a bebida que a Embrapa chama 'caoi ou caoim'. Elas passam, com as 7 Entradas que as citam, por tudo o que a ferramenta oferece hoje, com IA: Evidências e Proposições, Termo (o nome pela regra de termos, com as formas das fontes e a de Vicente, 'caium'), CLB, ficha com os quatro critérios de prática cultural, Educação, grafo 4D e wiki local. Num cartão próprio, em conversas de trabalho, sem rotina, com a marca de piloto e sem verificação nem teste: o resultado sai como proposta, não como conhecimento aprovado. O detalhe de saber indígena fica na pasta local, fora do Git.",
+   "termos_chave": [
+    "substituída pela D-061"
+   ]
+  },
+  {
+   "id": "D-058",
+   "essencia": "Na correção da ferramenta, a lista do que foi anotado se limpa antes de virar fila: sai o que é repetido e o que não é problema de fato para a ferramenta cumprir o que promete. Só com a lista limpa se monta a fila do que é preciso fazer, e só depois a ferramenta é liberada para as automatizações.",
+   "termos_chave": [
+    "lista",
+    "fila",
+    "automatizações"
+   ]
+  },
+  {
+   "id": "D-059",
+   "essencia": "Limpar e arrumar a ferramenta é o primeiro passo da correção: fica o que serve à forma final, pelo caminho mais simples, e a casa passa a dizer a verdade sobre si mesma. A limpeza tem lista fechada e hora de parar, e nenhum conserto pode criar problema novo. Os testes guardam isso: quando uma mudança faz um teste deixar de passar, ela só entra depois de verificada e confirmada.",
+   "termos_chave": [
+    "limpeza",
+    "teste",
+    "confirmada"
+   ]
+  },
+  {
+   "id": "D-060",
+   "essencia": "O Antigravity (Gemini) e o Claude Code passam a operar juntos o projeto de forma estritamente sequencial (um por vez, sem paralelismo), lendo diretamente o AGENTS.md e os agentes e habilidades em .claude/, sem criar espelho .agents/ nem GEMINI.md na raiz. As duas LLMs conversam e passam o bastão por registro explícito em RETOMAR.md e em trilhas/. Habilidades e agentes podem ser incluídos ou ajustados em .claude/ para resolver problemas contextuais que scripts Python não resolvem, sem adaptar o scripts/orcamento.py (que permanece intacto até ser descontinuado quando o Claude retornar) e sem quebrar a suíte nem a trava de testes. A triagem de viabilidade fecha antes da reunião do K-004, levando a síntese pronta; o projeto paralelo clb coleta fica para os próximos passos.",
+   "termos_chave": [
+    "Antigravity",
+    "sequencial"
+   ]
+  },
+  {
+   "id": "D-061",
+   "essencia": "Decisão consolidada do Passo 2 do K-011: o piloto encerra-se na cajuína conforme entregue em 14/11 (D-056), sem executar o K-126 (substituindo a D-057), e o coletado de outras CLB fica como candidatas (D-039) para o momento das buscas e assimilação. Linguagem ilustrativa e exemplos usados para explicar ficam apenas no texto explicativo e nunca entram no sistema, nos códigos, nas listas fixas, nas ferramentas, nos valores, nos testes nem no escopo (operacionalizando a D-017). Abre-se o cartão K-011 antes do K-004 (exceção à D-046) e assentam-se os fundamentos do sistema: os 11 atos de base.md dão conta no momento (lista aberta); o rigor é não dizer mais do que as fontes permitem, separando voz da atribuição (lógica comum) e voz própria; regimes de saber são situados e a ferramenta não precisa de lógica não clássica nova; μ, λ e o Para-analisador são descrição documental de linhagens, não a lógica do sistema nem veredito; cultura muda no tempo (modelo de identidade fixa em tensão com a lei); uma lógica não clássica pode valer além da ferramenta nos cinco lugares de base.md §4, sempre declarada como viés; e os vieses entram como observação nas fichas. Mantém-se a D-060 sem exceções novas às regras vigentes até a próxima Fundação (K-004), com diálogo sequencial entre Antigravity e Claude Code no K-004 e o K-127 cumprindo só sua lista fechada sem segurar o K-004.",
+   "termos_chave": [
+    "cajuína",
+    "candidatas",
+    "exemplos",
+    "fundamentos"
+   ]
+  },
+  {
+   "id": "D-062",
+   "essencia": "Não existe fim da linha: a Cultura Líquida tem de funcionar com rigor sem esperar o fim das pendências. Ela é uma ferramenta modular (um núcleo com módulos acoplados) e o trabalho anda em sprints; o K-004 torna a ferramenta viável (coleta verificada, organização e planos de aula) e programa o resto como sprints e módulos. O backlog (o que antes se chamava 'o que falta' ou 'insumos') fica isolado e não se esquece, e só entra num sprint quando impede um objetivo, salvo o que é obrigação legal ou barra agora. Fecham-se os três [ABERTO] da D-061 e o destino dos insumos 143 e 144; o [ABERTO] da D-058 só se decide depois do sprint em curso e da auditoria.",
+   "termos_chave": [
+    "módulo",
+    "sprint",
+    "backlog",
+    "quadro lógico",
+    "vieses estruturais"
+   ]
+  },
+  {
+   "id": "D-063",
+   "essencia": "As aulas do campo de ação ensinam a bebida e a ciência com que se conhece a bebida; o sistema Cultura Líquida não é assunto delas. Quem produz as aulas tem de saber fazer aula: o agente do campo de ação responde por todo o campo de ação e carrega uma habilidade para cada ação. O programa de aulas se apresenta de forma breve na abertura da aula 1, para encantar; o kit do professor explica o programa ao professor e termina numa aula para o grande público sobre como o programa foi feito com base nas ciências. Nas instruções de geração vai a regra, nunca as palavras de Vicente. O programa é da CLB, com qualquer número de aulas, e se adapta a qualquer público e educador. O que um script pode fazer, o script faz; a IA só escreve, a partir de um material fechado, e o script barra o que não está no acervo. O guia de salvaguarda fica em revisão.",
+   "termos_chave": [
+    "aulas",
+    "a bebida e a ciência",
+    "kit do professor"
+   ]
+  },
+  {
+   "id": "D-064",
+   "essencia": "O tempo da aula é previsão, não cronômetro: serve para organizar, gerir e submeter o plano, e na sala é elástico. A aula leva uma só previsão, a da aula inteira, e a soma das partes não se confere. A abertura do programa, que a D-063 punha em no máximo 15 minutos, também é previsão. Os momentos da aula se dividem por assunto, e cada um começa pelo que precisa ser dito. No plano de aula vai só o que é preciso para a aula acontecer, sem orientação sobre o sistema. As aulas também saem em HTML e PDF, para imprimir ou enviar, porque nem todo educador lida com .md.",
+   "termos_chave": [
+    "previsão",
+    "HTML e PDF"
+   ]
+  }
+ ]
+}

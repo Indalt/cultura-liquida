@@ -1,0 +1,200 @@
+{
+  "habilidade": "frente fundacao do CLV02 (K-004, blocos 9 e 10: escrever e conferir a Fundação v0.3)",
+  "rodada": "A",
+  "casos": [
+    {
+      "nome": "checar_fundacao: a Fundação v0.3 passa inteira (estrutura, D-015 a D-064, fundamentos, quadro lógico, vieses, essências, mapa V-01 a V-39 e referências)",
+      "espera": "passa",
+      "comando": [
+        "scripts/checar_fundacao.py",
+        "00_Fundacao_Cultura_Liquida.md",
+        "--essencias",
+        ".claude/skills/escrever-secao-fundacao/referencias/essencias.json",
+        "--essencias",
+        ".claude/skills/escrever-secao-fundacao/referencias/essencias-d036-d064.json",
+        "--falas",
+        ".claude/skills/escrever-secao-fundacao/referencias/falas.json",
+        "--mapa",
+        "trilhas/2026-12-14_fundacao-v0.3/mapa-v.json",
+        "--referencias",
+        "trilhas/2026-12-14_fundacao-v0.3/referencias.json"
+      ],
+      "saida_contem": "\"versao\": \"0.3\"",
+      "criterio": "bloco 10 do K-004: a Fundação escrita passa na conferência por script, com cada V da proxima-versao.md apontado por um trecho dentro da seção que ele muda"
+    },
+    {
+      "nome": "checar_fundacao: a v0.2 gravada continua passando na conferência da v0.2",
+      "espera": "passa",
+      "comando": [
+        "scripts/checar_fundacao.py",
+        "--commit",
+        "116cc532"
+      ],
+      "saida_contem": "\"versao\": \"0.2\"",
+      "criterio": "o modo da versão 0.3 não muda o que se confere numa v0.2 (a v0.2 fica no histórico, commit 116cc532)"
+    },
+    {
+      "nome": "checar_fundacao: fixture mínima da v0.3 passa",
+      "espera": "passa",
+      "comando": [
+        "scripts/checar_fundacao.py",
+        "testes/clv02-fundacao/fixtures/v03-minima.md",
+        "--mapa",
+        "testes/clv02-fundacao/fixtures/mapa-ok.json",
+        "--referencias",
+        "testes/clv02-fundacao/fixtures/referencias.json"
+      ],
+      "saida_contem": "\"versao\": \"0.3\"",
+      "criterio": "o que a v0.3 exige, no menor texto que o cumpre"
+    },
+    {
+      "nome": "checar_fundacao: v0.3 sem a D-063",
+      "espera": "reprova",
+      "comando": [
+        "scripts/checar_fundacao.py",
+        "testes/clv02-fundacao/fixtures/v03-sem-d063.md"
+      ],
+      "saida_contem": "decisão D-063 ausente",
+      "criterio": "a v0.3 volta a cobrar no texto as decisões até a D-064 (V-28, V-35)"
+    },
+    {
+      "nome": "checar_fundacao: v0.3 com onze fundamentos",
+      "espera": "reprova",
+      "comando": [
+        "scripts/checar_fundacao.py",
+        "testes/clv02-fundacao/fixtures/v03-onze-fundamentos.md"
+      ],
+      "saida_contem": "fundamento 12 ausente",
+      "criterio": "os doze fundamentos entram todos (bloco 9; D-061, D-062)"
+    },
+    {
+      "nome": "checar_fundacao: v0.3 com o quadro lógico sem um dos cinco lugares",
+      "espera": "reprova",
+      "comando": [
+        "scripts/checar_fundacao.py",
+        "testes/clv02-fundacao/fixtures/v03-sem-lugar.md"
+      ],
+      "saida_contem": "normas em conflito",
+      "criterio": "o quadro lógico da voz própria se declara nos cinco lugares (D-062, item 4 i)"
+    },
+    {
+      "nome": "checar_fundacao: v0.3 sem o viés da máquina na página fixa",
+      "espera": "reprova",
+      "comando": [
+        "scripts/checar_fundacao.py",
+        "testes/clv02-fundacao/fixtures/v03-sem-vies-da-maquina.md"
+      ],
+      "saida_contem": "viés 'Da máquina' ausente",
+      "criterio": "a página fixa traz todos os vieses estruturais (D-062, item 4 ii)"
+    },
+    {
+      "nome": "checar_fundacao: v0.3 com linguagem de método",
+      "espera": "reprova",
+      "comando": [
+        "scripts/checar_fundacao.py",
+        "testes/clv02-fundacao/fixtures/v03-jargao.md"
+      ],
+      "saida_contem": "linguagem de método",
+      "criterio": "o texto usa a língua do domínio, sem nomes de método"
+    },
+    {
+      "nome": "checar_fundacao: referência não conferida usada como apoio",
+      "espera": "reprova",
+      "comando": [
+        "scripts/checar_fundacao.py",
+        "testes/clv02-fundacao/fixtures/v03-referencia-nao-conferida-usada.md",
+        "--referencias",
+        "testes/clv02-fundacao/fixtures/referencias.json"
+      ],
+      "saida_contem": "Autor Fantasma (1999)",
+      "criterio": "a referência que não se conferiu fica só no Anexo C, marcada, e não sustenta afirmação no texto"
+    },
+    {
+      "nome": "checar_fundacao: mapa com item sem trecho no texto",
+      "espera": "reprova",
+      "comando": [
+        "scripts/checar_fundacao.py",
+        "testes/clv02-fundacao/fixtures/v03-minima.md",
+        "--mapa",
+        "testes/clv02-fundacao/fixtures/mapa-ancora-ausente.json"
+      ],
+      "saida_contem": "V-99",
+      "criterio": "cada item da lista da próxima versão aponta um trecho que existe"
+    },
+    {
+      "nome": "checar_fundacao: mapa com trecho fora da seção",
+      "espera": "reprova",
+      "comando": [
+        "scripts/checar_fundacao.py",
+        "testes/clv02-fundacao/fixtures/v03-minima.md",
+        "--mapa",
+        "testes/clv02-fundacao/fixtures/mapa-secao-errada.json"
+      ],
+      "saida_contem": "V-02",
+      "criterio": "o trecho fica na seção que o item manda mudar, não em qualquer lugar"
+    },
+    {
+      "nome": "checar_fundacao: essências das D-036 a D-064 cobradas",
+      "espera": "reprova",
+      "comando": [
+        "scripts/checar_fundacao.py",
+        "testes/clv02-fundacao/fixtures/v03-minima.md",
+        "--so-essencias",
+        "--essencias",
+        ".claude/skills/escrever-secao-fundacao/referencias/essencias-d036-d064.json"
+      ],
+      "saida_contem": "D-036: faltam termos",
+      "criterio": "V-35: as essências das decisões novas têm termos-chave, e a linha que só diz o número não passa"
+    },
+    {
+      "nome": "comparar_anexos: os Anexos A e B da v0.3 são os da v0.2",
+      "espera": "passa",
+      "comando": [
+        "scripts/comparar_anexos.py",
+        "--commit",
+        "116cc532"
+      ],
+      "saida_contem": "IDÊNTICO",
+      "criterio": "ritual da versão (V-01): Anexos A e B intactos, também contra a versão que a v0.3 substitui"
+    },
+    {
+      "nome": "comparar_anexos: Anexo A alterado",
+      "espera": "reprova",
+      "comando": [
+        "scripts/comparar_anexos.py",
+        "--arquivo",
+        "testes/clv02-fundacao/fixtures/anexo-a-alterado.md",
+        "--base",
+        "00_Fundacao_Cultura_Liquida.md",
+        "--commit",
+        "116cc532"
+      ],
+      "saida_contem": "DIFERENTE",
+      "criterio": "um Anexo A diferente do gravado reprova"
+    },
+    {
+      "nome": "gerar_anexo_e: o Anexo E da v0.3 é o de ambientes/",
+      "espera": "passa",
+      "comando": [
+        "scripts/gerar_anexo_e.py",
+        "--de-ambientes",
+        "--conferir",
+        "00_Fundacao_Cultura_Liquida.md"
+      ],
+      "saida_contem": "69 ambientes",
+      "criterio": "V-33: o Anexo E se gera do registro de ambientes, um por linha, com código e nome"
+    },
+    {
+      "nome": "gerar_anexo_e: Anexo E sem um ambiente",
+      "espera": "reprova",
+      "comando": [
+        "scripts/gerar_anexo_e.py",
+        "--de-ambientes",
+        "--conferir",
+        "testes/clv02-fundacao/fixtures/anexo-e-sem-um.md"
+      ],
+      "saida_contem": "falta AM-0069",
+      "criterio": "tabela que perdeu um ambiente reprova"
+    }
+  ]
+}

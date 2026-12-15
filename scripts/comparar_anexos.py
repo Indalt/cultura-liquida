@@ -5,7 +5,9 @@ arquivo atual com o mesmo trecho em `git show <commit>:<arquivo>`. Normaliza os 
 linha (CRLF -> LF), porque a cópia de trabalho usa CRLF.
 
 Uso:
-    python scripts/comparar_anexos.py [--arquivo 00_Fundacao_Cultura_Liquida.md] [--commit e868a98]
+    python scripts/comparar_anexos.py [--arquivo 00_Fundacao_Cultura_Liquida.md] [--commit e868a98] [--base <caminho no commit>]
+--base: o caminho do arquivo dentro do commit, quando não é o mesmo de --arquivo (ex.: conferir uma cópia
+ou um trecho contra a Fundação gravada; v0.3, bloco 10 do K-004).
 Código 0 = idêntico; 1 = diferente ou trecho não encontrado (mostra as primeiras diferenças).
 """
 from __future__ import annotations
@@ -36,11 +38,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--arquivo", default=ARQUIVO)
     ap.add_argument("--commit", default=COMMIT_BASE)
+    ap.add_argument("--base", help="caminho do arquivo no commit (padrão: o mesmo de --arquivo)")
     a = ap.parse_args()
     atual = (RAIZ / a.arquivo).read_text(encoding="utf-8")
-    r = subprocess.run(["git", "show", f"{a.commit}:{a.arquivo}"], cwd=RAIZ, capture_output=True)
+    base_rel = a.base or a.arquivo
+    r = subprocess.run(["git", "show", f"{a.commit}:{base_rel}"], cwd=RAIZ, capture_output=True)
     if r.returncode != 0:
-        print(f"ERRO: git show {a.commit}:{a.arquivo} falhou: {r.stderr.decode('utf-8', 'replace').strip()}")
+        print(f"ERRO: git show {a.commit}:{base_rel} falhou: {r.stderr.decode('utf-8', 'replace').strip()}")
         return 1
     base = r.stdout.decode("utf-8")
     ta, tb = trecho_anexos(atual), trecho_anexos(base)

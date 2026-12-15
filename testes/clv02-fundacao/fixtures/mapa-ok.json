@@ -1,0 +1,5 @@
+{"nota": "Fixture: cada item da lista aponta o trecho que o aplica, dentro da seção certa.",
+ "itens": [
+  {"v": "V-01", "secao": "### 2.1", "ancora": "Fundamento 12"},
+  {"v": "V-02", "secao": "## 9.", "ancora": "D-064"}
+ ]}

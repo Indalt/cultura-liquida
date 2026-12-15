@@ -1,0 +1,5 @@
+{"nota": "Fixture: o V-99 aponta um trecho que não existe.",
+ "itens": [
+  {"v": "V-01", "secao": "### 2.1", "ancora": "Fundamento 12"},
+  {"v": "V-99", "secao": "## 9.", "ancora": "trecho que não está no texto"}
+ ]}
