@@ -1,0 +1,8 @@
+{
+ "url": "https://hemeroteca-exemplo.org/doc/2",
+ "status": 403,
+ "headers": {
+  "Cf-Mitigated": "challenge"
+ },
+ "corpo": "Just a moment..."
+}

@@ -1,0 +1,27 @@
+{
+  "entities": {
+    "Q999999994": {
+      "id": "Q999999994",
+      "labels": {
+        "pt": {
+          "language": "pt",
+          "value": "fruto exemplo"
+        }
+      },
+      "aliases": {},
+      "claims": {
+        "P31": [
+          {
+            "mainsnak": {
+              "datavalue": {
+                "value": {
+                  "id": "Q4167410"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

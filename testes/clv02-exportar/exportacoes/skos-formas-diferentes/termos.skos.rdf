@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:dct="http://purl.org/dc/terms/" xmlns:prov="http://www.w3.org/ns/prov#">
+  <rdf:Description rdf:about="https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+    <dct:title xml:lang="pt-BR">Termos do Cultura Líquida</dct:title>
+    <skos:editorialNote xml:lang="pt-BR">gerado por scripts/exportar.py (exportar-0.1) a partir de acervo/termos/</skos:editorialNote>
+    <skos:hasTopConcept rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0001.json"/>
+    <skos:hasTopConcept rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0002.json"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0001.json">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/"/>
+    <skos:notation>TE-0001</skos:notation>
+    <skos:prefLabel xml:lang="pt">bebida exemplo</skos:prefLabel>
+    <skos:altLabel xml:lang="pt">bebida de teste</skos:altLabel>
+    <skos:prefLabel xml:lang="en">example drink</skos:prefLabel>
+    <skos:altLabel xml:lang="und">bebida-exemplo</skos:altLabel>
+    <skos:hiddenLabel xml:lang="und">bebida exenplo</skos:hiddenLabel>
+    <skos:note xml:lang="pt-BR">Bebida de exemplo para o teste das exportações (conceito montado das abonações).</skos:note>
+    <skos:editorialNote xml:lang="pt-BR">estado: atestado</skos:editorialNote>
+    <skos:related rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0002.json"/>
+    <dct:source rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0001.json"/>
+    <dct:source rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/evidencias/EV-0002.json"/>
+    <skos:topConceptOf rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0002.json">
+    <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+    <skos:inScheme rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/"/>
+    <skos:notation>TE-0002</skos:notation>
+    <skos:prefLabel xml:lang="und">fruto exemplo alterado</skos:prefLabel>
+    <skos:note xml:lang="pt-BR">Insumo de exemplo.</skos:note>
+    <skos:editorialNote xml:lang="pt-BR">estado: candidato</skos:editorialNote>
+    <skos:related rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0001.json"/>
+    <skos:closeMatch rdf:resource="http://www.wikidata.org/entity/Q999999991"/>
+    <skos:topConceptOf rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/"/>
+  </rdf:Description>
+</rdf:RDF>

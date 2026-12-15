@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "termo.schema.json",
   "title": "Termo (entrada terminológica)",
-  "description": "Termo do §6 (l. 613) e princípio 2 (l. 103). Estrutura compatível com TBX (ISO 30042) e exportável para SKOS (Anexo C, F-13, não conferido): conceito ~ entrada de conceito do TBX e skos:Concept; designacoes ~ termos da entrada, agrupados por língua (langSec), e skos:prefLabel/altLabel com a etiqueta de língua; definicao ~ skos:definition; relacoes ~ skos:broader/narrower/related. Nasce candidato e vira atestado com a primeira abonação cujo trecho foi localizado (o validar_acervo.py confere a localização). Os campos de origem (l. 587) sempre; os de proteção (l. 586) obrigatórios nos contratos que tocam pessoa, comunidade ou texto de terceiro por natureza e permitidos em todos, para o registro que os tocar. Retirada (l. 585): com retirado = true, só id, origem e fundido_em, sem o conteúdo. Nenhum campo a mais (additionalProperties: false). Valores provisórios por $ref a esquemas/valores-provisorios.json. Versão 0.2.0 (23/10/2026, K-106, insumo 30): cada designação é um objeto com a forma e, quando a fonte a der, a língua (BCP 47) e de onde ela veio; a variante ganha os mesmos dois campos; sem língua dada, a exportação usa 'und' e nada se infere. Versão 0.1.0 (22/10/2026, K-104).",
+  "description": "Termo do §6 (l. 613) e princípio 2 (l. 103). Estrutura compatível com TBX (ISO 30042) e exportável para SKOS (Anexo C, F-13, não conferido): conceito ~ entrada de conceito do TBX e skos:Concept; designacoes ~ termos da entrada, agrupados por língua (langSec), e skos:prefLabel/altLabel com a etiqueta de língua; definicao ~ skos:definition; relacoes ~ skos:broader/narrower/related. Nasce candidato e vira atestado com a primeira abonação cujo trecho foi localizado (o validar_acervo.py confere a localização). Os campos de origem (l. 587) sempre; os de proteção (l. 586) obrigatórios nos contratos que tocam pessoa, comunidade ou texto de terceiro por natureza e permitidos em todos, para o registro que os tocar. Retirada (l. 585): com retirado = true, só id, origem e fundido_em, sem o conteúdo. Nenhum campo a mais (additionalProperties: false). Valores provisórios por $ref a esquemas/valores-provisorios.json. Versão 0.3.0 (14/12/2026, K-122, CLV02): o campo opcional wikidata, a ponte com a Wikidata (só o QID aceito pela regra wikidata-ponte-0.1 de scripts/exportar.py, exportado como skos:closeMatch; nunca abonação nem estado). Versão 0.2.0 (23/10/2026, K-106, insumo 30): cada designação é um objeto com a forma e, quando a fonte a der, a língua (BCP 47) e de onde ela veio; a variante ganha os mesmos dois campos; sem língua dada, a exportação usa 'und' e nada se infere. Versão 0.1.0 (22/10/2026, K-104).",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -171,6 +171,45 @@
     },
     "do_legado": {
       "type": "boolean"
+    },
+    "wikidata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "qid",
+        "relacao",
+        "forma_que_bateu",
+        "lingua_wikidata",
+        "data_conferencia",
+        "versao_regra"
+      ],
+      "properties": {
+        "qid": {
+          "type": "string",
+          "pattern": "^Q[1-9][0-9]*$"
+        },
+        "relacao": {
+          "const": "closeMatch",
+          "description": "nome igual não prova conceito igual (D-039): sempre correspondência próxima"
+        },
+        "forma_que_bateu": {
+          "type": "string",
+          "minLength": 1,
+          "description": "a designação ou variante do Termo igual ao rótulo ou nome alternativo da entidade"
+        },
+        "lingua_wikidata": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data_conferencia": {
+          "$ref": "comum.schema.json#/$defs/data"
+        },
+        "versao_regra": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "ponte com a Wikidata (Fundação l. 438: semente de termos candidatos, nunca de abonações); gravada só por scripts/exportar.py wikidata"
     },
     "protecao": {
       "$ref": "comum.schema.json#/$defs/protecao"

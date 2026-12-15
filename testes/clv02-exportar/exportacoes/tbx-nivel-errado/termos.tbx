@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://raw.githubusercontent.com/LTAC-Global/TBX_Core_RNG/master/TBXcoreStructV03.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="https://raw.githubusercontent.com/LTAC-Global/TBX-Basic_dialect/master/DCA/TBX-Basic_DCA.sch" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<tbx type="TBX-Basic" style="dca" xml:lang="pt-BR" xmlns="urn:iso:std:iso:30042:ed-2">
+  <tbxHeader>
+    <fileDesc>
+      <sourceDesc>
+        <p>Termos do Cultura Líquida, gerados por scripts/exportar.py (exportar-0.1) a partir de acervo/termos/. Sem a língua dada pela fonte, a seção de língua é 'und'. As formas de busca não são termos e não entram.</p>
+      </sourceDesc>
+    </fileDesc>
+  </tbxHeader>
+  <text>
+    <body>
+      <conceptEntry id="TE-0001">
+        <note>Bebida de exemplo para o teste das exportações (conceito montado das abonações).</note>
+        <note>estado: atestado</note>
+        <admin type="source">EV-0001</admin>
+        <admin type="source">EV-0002</admin>
+        <ref type="crossReference" target="TE-0002">relacionado</ref>
+        <xref type="externalCrossReference" target="https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0001.json">registro no acervo</xref>
+        <transacGrp>
+          <transac type="transactionType">origination</transac>
+          <date>2026-12-14</date>
+          <transacNote type="responsibility">arquivista (registrar-termo 0.1.1)</transacNote>
+        </transacGrp>
+        <langSec xml:lang="pt">
+          <termSec>
+            <term>bebida exemplo</term>
+            <termNote type="administrativeStatus">preferredTerm-admn-sts</termNote>
+          </termSec>
+          <termSec>
+            <term>bebida de teste</term>
+            <termNote type="administrativeStatus">admittedTerm-admn-sts</termNote>
+          </termSec>
+        </langSec>
+        <langSec xml:lang="en">
+          <termSec>
+            <term>example drink</term>
+            <termNote type="administrativeStatus">preferredTerm-admn-sts</termNote>
+          </termSec>
+        </langSec>
+        <langSec xml:lang="und">
+          <termSec>
+            <term>bebida-exemplo</term>
+            <termNote type="administrativeStatus">admittedTerm-admn-sts</termNote>
+            <termNote type="termType">variant</termNote>
+            <note>variação: grafia com hífen</note>
+            <admin type="source">EV-0001</admin>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+      <conceptEntry id="TE-0002">
+        <note>Insumo de exemplo.</note>
+        <note>estado: candidato</note>
+        <ref type="crossReference" target="TE-0001">relacionado</ref>
+        <xref type="externalCrossReference" target="https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0002.json">registro no acervo</xref>
+        <xref type="externalCrossReference" target="http://www.wikidata.org/entity/Q999999991">Wikidata (correspondência próxima)</xref>
+        <transacGrp>
+          <transac type="transactionType">origination</transac>
+          <date>2026-12-14</date>
+          <transacNote type="responsibility">arquivista (registrar-termo 0.1.1)</transacNote>
+        </transacGrp>
+        <langSec xml:lang="und">
+          <termSec>
+            <term>fruto exemplo</term>
+            <descrip type="definition">definição no lugar errado</descrip>
+            <termNote type="administrativeStatus">preferredTerm-admn-sts</termNote>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+    </body>
+  </text>
+</tbx>

@@ -1,0 +1,42 @@
+[
+  {
+    "item": "K-122",
+    "estado": "resolvido",
+    "o_que_foi_feito": "scripts/exportar.py (biblioteca padrão, sem rede) gera do acervo, em grafo/exportacoes/, o vocabulário dos Termos em SKOS (Turtle, RDF/XML, JSON-LD), a terminologia em TBX-Basic (TBX v3, ISO 30042, estilo dca) e a proveniência de Fontes, Trechos, Evidências e Proposições em PROV-O (Turtle, RDF/XML, JSON-LD); a conferência estrutural (XML que abre, três formas com as mesmas triplas, regras S13, S14 e S27 do SKOS, tipos e níveis do Schematron oficial do TBX-Basic, todo conceito com rótulo, toda designação com língua, toda Evidência com Trecho, pessoa só por código, nenhum dado pessoal) roda antes de gravar e na suíte. Ponte com a Wikidata: campo opcional wikidata no Termo (esquema 0.3.0, sempre skos:closeMatch, nunca abonação) e regra wikidata-ponte-0.1 em exportar.py wikidata, aplicada ao JSON da entidade sem buscar nada; o acervo não tem QID hoje. Retrato de 14/12/2026: 5 conceitos; PROV com 34 Fontes, 520 Trechos, 520 Evidências, 427 Proposições e 34 pessoas só por código.",
+    "prova": {
+      "arquivos": [
+        "scripts/exportar.py",
+        "grafo/exportacoes/",
+        "esquemas/termo.schema.json",
+        "esquemas/valores-provisorios.json",
+        "testes/clv02-exportar/casos.json",
+        "clv02/decisoes/exportar.md"
+      ],
+      "comando": "python3 scripts/exportar.py conferir --pasta grafo/exportacoes && python3 scripts/exportar.py gerar --simular --raiz . && python3 scripts/rodar_testes.py | grep 'exportar'"
+    },
+    "falta": "Na primeira leitura do pipeline: conferir na própria Wikidata o QID da classe de página de desambiguação (Q4167410, hoje 'não conferido') e o endereço do espaço de entidades; rodar o validador RNG/Schematron oficial do TBX quando houver ferramenta com XSLT 2 (as regras usadas estão reescritas na conferência). O endereço-base dos IRIs depende de o repositório seguir em github.com/Indalt/cultura-liquida (valor provisório).",
+    "para_o_orquestrador": "Quadro e insumos: K-122 resolvido no CLV02 (frente exportar): exportações SKOS, TBX e PROV em grafo/exportacoes/ por scripts/exportar.py, com conferência na suíte; ponte com a Wikidata (campo wikidata no Termo, esquema 0.3.0, regra wikidata-ponte-0.1, sem busca). grafo/exportacoes/ é um retrato: refazer com 'python3 scripts/exportar.py gerar' depois de mudanças no acervo (a suíte não exige que o retrato acompanhe, para não travar a rotina). Dois valores provisórios novos: exportacoes e legado_ambiente."
+  },
+  {
+    "item": "K-117",
+    "estado": "parcial",
+    "o_que_foi_feito": "O legado entra como um ambiente do Registro (valor provisório legado_ambiente, a partir do [PROPOSTA] da Fundação l. 153). scripts/legado.py faz por script, sem IA e sem gravar na pasta do legado: inventário de 100% dos arquivos (tamanho, hash, texto dos .docx, links; planilhas com dado pessoal contadas e nunca abertas; saída só fora do Git em legado-etapa-a/), reconciliação verbetes × bebidas do Feed, teste de todos os links pelo mesmo cliente e conferência da coleta (anti-robô fica 'barrado ao robô', cópia arquivada só por captura existente), semear (o ambiente do legado com ficha de acesso tirada do inventário, Termos candidatos com do_legado, ambientes 'proposto' para os hosts citados; tudo validado pelo esquema e sem sobrescrever), amostra sorteada com semente registrada e conferível, selo NAO_VERIFICADO para o resto, e o relatório calculado (itens, links, amostra, sustentam e quarentena por motivo, quando houver veredictos). semear_ambientes.py --conferir passou a contar só os ambientes do Anexo E, para o Registro poder crescer no Passo 3. Tudo provado em dados de exemplo.",
+    "prova": {
+      "arquivos": [
+        "scripts/legado.py",
+        "scripts/semear_ambientes.py",
+        "esquemas/valores-provisorios.json",
+        ".gitignore",
+        "scripts/manutencao.py",
+        "testes/clv02-exportar/legado-exemplo/",
+        "testes/clv02-exportar/links-respostas/",
+        "testes/clv02-exportar/legado-amostra/",
+        "testes/clv02-exportar/casos.json",
+        "clv02/decisoes/exportar.md"
+      ],
+      "comando": "python3 scripts/rodar_testes.py | grep 'legado'"
+    },
+    "falta": "A pasta legado/ não existe nesta cópia: rodar a Etapa A de verdade na máquina que a tem (legado.py inventario --saida legado-etapa-a, reconciliar, links, semear e depois semear --gravar, amostra, relatorio), conferindo se os nomes das pastas Wiki_Glossario e Feed_Mestre_Rastreabilidade_Completa_69 batem com o legado real (se não, muda o valor provisório); recuperar a régua de 4 filtros da P14 do texto convertido; a Etapa B (leitura com IA da amostra) fica para o pipeline do projeto.",
+    "para_o_orquestrador": "Quadro e insumos: K-117 parcial no CLV02 (frente exportar): mecanismo das Etapas A e B pronto e testado em dados de exemplo (scripts/legado.py, valor provisório legado_ambiente); falta rodar na máquina com legado/, recuperar a régua de 4 filtros da P14 e a leitura com IA da amostra. legado-etapa-a/ entrou no .gitignore e na lista da vistoria (scripts/manutencao.py)."
+  }
+]

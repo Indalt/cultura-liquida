@@ -1,0 +1,514 @@
+{
+  "habilidade": "frente exportar do CLV02 (K-117 e K-122)",
+  "rodada": "A",
+  "casos": [
+    {
+      "nome": "exportar: as exportações gravadas passam na conferência",
+      "espera": "passa",
+      "comando": [
+        "scripts/exportar.py",
+        "conferir",
+        "--pasta",
+        "grafo/exportacoes"
+      ],
+      "criterio": "K-122: SKOS, TBX e PROV gravados em grafo/exportacoes são válidos (a atualização com o acervo é o gerar)",
+      "saida_contem": "exportações em ordem"
+    },
+    {
+      "nome": "exportar: o acervo de agora gera exportações válidas",
+      "espera": "passa",
+      "comando": [
+        "scripts/exportar.py",
+        "gerar",
+        "--simular",
+        "--raiz",
+        "."
+      ],
+      "criterio": "o acervo real passa pela mesma conferência, sem gravar",
+      "saida_contem": "conceitos SKOS e entradas TBX"
+    },
+    {
+      "nome": "exportar: acervo de exemplo gera SKOS, TBX e PROV válidos",
+      "espera": "passa",
+      "comando": [
+        "scripts/exportar.py",
+        "gerar",
+        "--simular",
+        "--raiz",
+        "testes/clv02-exportar/raiz"
+      ],
+      "criterio": "o Termo retirado fica fora; dois conceitos, uma Fonte, dois Trechos, duas Evidências e uma Proposição",
+      "saida_contem": "2 conceitos SKOS e entradas TBX; PROV com 1 Fontes, 2 Trechos, 2 Evidências e 1 Proposições"
+    },
+    {
+      "nome": "exportar: relação para Termo que não existe",
+      "espera": "reprova",
+      "comando": [
+        "scripts/exportar.py",
+        "gerar",
+        "--simular",
+        "--raiz",
+        "testes/clv02-exportar/raiz-relacao-quebrada"
+      ],
+      "criterio": "o vocabulário não aponta para conceito ausente; nada é gravado",
+      "saida_contem": "para conceito que não existe"
+    },
+    {
+      "nome": "exportar: variante igual à designação preferida na mesma língua",
+      "espera": "reprova",
+      "comando": [
+        "scripts/exportar.py",
+        "gerar",
+        "--simular",
+        "--raiz",
+        "testes/clv02-exportar/raiz-rotulo-repetido"
+      ],
+      "criterio": "SKOS S13: prefLabel, altLabel e hiddenLabel são disjuntos",
+      "saida_contem": "S13"
+    },
+    {
+      "nome": "exportar: arquivos de exemplo corretos passam",
+      "espera": "passa",
+      "comando": [
+        "scripts/exportar.py",
+        "conferir",
+        "--pasta",
+        "testes/clv02-exportar/exportacoes/ok"
+      ],
+      "criterio": "as três formas do SKOS e do PROV têm as mesmas triplas; o TBX segue o dialeto TBX-Basic",
+      "saida_contem": "exportações em ordem"
+    },
+    {
+      "nome": "exportar: dois prefLabel na mesma língua",
+      "espera": "reprova",
+      "comando": [
+        "scripts/exportar.py",
+        "conferir",
+        "--pasta",
+        "testes/clv02-exportar/exportacoes/skos-dois-pref"
+      ],
+      "criterio": "SKOS S14: no máximo um prefLabel por etiqueta de língua",
+      "saida_contem": "S14"
+    },
+    {
+      "nome": "exportar: Turtle e RDF/XML com triplas diferentes",
+      "espera": "reprova",
+      "comando": [
+        "scripts/exportar.py",
+        "conferir",
+        "--pasta",
+        "testes/clv02-exportar/exportacoes/skos-formas-diferentes"
+      ],
+      "criterio": "as três formas de um vocabulário dizem a mesma coisa",
+      "saida_contem": "triplas diferentes"
+    },
+    {
+      "nome": "exportar: TBX que não abre",
+      "espera": "reprova",
+      "comando": [
+        "scripts/exportar.py",
+        "conferir",
+        "--pasta",
+        "testes/clv02-exportar/exportacoes/tbx-quebrado"
+      ],
+      "criterio": "parse do XML do TBX",
+      "saida_contem": "XML que não abre"
+    },
+    {
+      "nome": "exportar: termSec sem term",
+      "espera": "reprova",
+      "comando": [
+        "scripts/exportar.py",
+        "conferir",
+        "--pasta",
+        "testes/clv02-exportar/exportacoes/tbx-sem-term"
+      ],
+      "criterio": "todo termSec do TBX tem term",
+      "saida_contem": "sem term"
+    },
+    {
+      "nome": "exportar: definição no nível errado do TBX",
+      "espera": "reprova",
+      "comando": [
+        "scripts/exportar.py",
+        "conferir",
+        "--pasta",
+        "testes/clv02-exportar/exportacoes/tbx-nivel-errado"
+      ],
+      "criterio": "os níveis do dialeto TBX-Basic (Schematron oficial do dialeto, v1.2.1)",
+      "saida_contem": "só o admite em"
+    },
+    {
+      "nome": "exportar: pessoa sem código na proveniência",
+      "espera": "reprova",
+      "comando": [
+        "scripts/exportar.py",
+        "conferir",
+        "--pasta",
+        "testes/clv02-exportar/exportacoes/prov-pessoa-sem-codigo"
+      ],
+      "criterio": "pessoa citada só por código (P-nnnn)",
+      "saida_contem": "não é código"
+    },
+    {
+      "nome": "exportar: Evidência sem Trecho na proveniência",
+      "espera": "reprova",
+      "comando": [
+        "scripts/exportar.py",
+        "conferir",
+        "--pasta",
+        "testes/clv02-exportar/exportacoes/prov-evidencia-sem-trecho"
+      ],
+      "criterio": "toda Evidência deriva de um Trecho que está no arquivo",
+      "saida_contem": "sem Trecho existente"
+    },
+    {
+      "nome": "exportar: Wikidata com rótulo igual à designação é aceito",
+      "espera": "passa",
+      "comando": [
+        "scripts/exportar.py",
+        "wikidata",
+        "--termo",
+        "testes/clv02-exportar/wikidata/termo.json",
+        "--entidade",
+        "testes/clv02-exportar/wikidata/entidade-igual.json",
+        "--data",
+        "2026-12-14"
+      ],
+      "criterio": "o QID entra como closeMatch, com a forma que bateu (regra wikidata-ponte-0.1)",
+      "saida_contem": "\"relacao\": \"closeMatch\""
+    },
+    {
+      "nome": "exportar: Wikidata com nome alternativo igual é aceito",
+      "espera": "passa",
+      "comando": [
+        "scripts/exportar.py",
+        "wikidata",
+        "--termo",
+        "testes/clv02-exportar/wikidata/termo.json",
+        "--entidade",
+        "testes/clv02-exportar/wikidata/entidade-alias.json",
+        "--data",
+        "2026-12-14"
+      ],
+      "criterio": "o nome alternativo também vale",
+      "saida_contem": "aceito"
+    },
+    {
+      "nome": "exportar: Wikidata com rótulo diferente é recusado",
+      "espera": "reprova",
+      "comando": [
+        "scripts/exportar.py",
+        "wikidata",
+        "--termo",
+        "testes/clv02-exportar/wikidata/termo.json",
+        "--entidade",
+        "testes/clv02-exportar/wikidata/entidade-outra.json"
+      ],
+      "criterio": "sem nome igual, não há ponte",
+      "saida_contem": "recusado"
+    },
+    {
+      "nome": "exportar: página de desambiguação da Wikidata é recusada",
+      "espera": "reprova",
+      "comando": [
+        "scripts/exportar.py",
+        "wikidata",
+        "--termo",
+        "testes/clv02-exportar/wikidata/termo.json",
+        "--entidade",
+        "testes/clv02-exportar/wikidata/entidade-desambiguacao.json"
+      ],
+      "criterio": "nome ambíguo não se liga (D-039)",
+      "saida_contem": "desambiguação"
+    },
+    {
+      "nome": "exportar: QID fora da forma é recusado",
+      "espera": "reprova",
+      "comando": [
+        "scripts/exportar.py",
+        "wikidata",
+        "--termo",
+        "testes/clv02-exportar/wikidata/termo.json",
+        "--entidade",
+        "testes/clv02-exportar/wikidata/entidade-qid-ruim.json"
+      ],
+      "criterio": "QID é Q seguido de número",
+      "saida_contem": "fora da forma"
+    },
+    {
+      "nome": "exportar: Wikidata em outra língua que a do Termo é recusado",
+      "espera": "reprova",
+      "comando": [
+        "scripts/exportar.py",
+        "wikidata",
+        "--termo",
+        "testes/clv02-exportar/wikidata/termo-lingua.json",
+        "--entidade",
+        "testes/clv02-exportar/wikidata/entidade-lingua-outra.json"
+      ],
+      "criterio": "quando o Termo dá a língua, o rótulo tem de ser da mesma língua",
+      "saida_contem": "recusado"
+    },
+    {
+      "nome": "termo 0.3.0: o campo wikidata valida",
+      "espera": "passa",
+      "esquema": "termo",
+      "entrada": "testes/clv02-exportar/raiz/acervo/termos/TE-0002.json",
+      "criterio": "a ponte com a Wikidata no contrato do Termo"
+    },
+    {
+      "nome": "termo 0.3.0: wikidata com exactMatch reprova",
+      "espera": "reprova",
+      "esquema": "termo",
+      "entrada": "testes/clv02-exportar/esquema/termo-exactmatch.json",
+      "criterio": "a ligação é sempre closeMatch"
+    },
+    {
+      "nome": "legado: inventário de 100% dos arquivos, sem abrir a planilha com dado pessoal",
+      "espera": "passa",
+      "comando": [
+        "scripts/legado.py",
+        "inventario",
+        "--pasta",
+        "testes/clv02-exportar/legado-exemplo",
+        "--tambem-nao-abrir",
+        "Planilha_Pessoas_*"
+      ],
+      "criterio": "Etapa A: todo arquivo contado com hash; .docx viram texto; a planilha de pessoas é contada e nunca aberta",
+      "saida_contem": "7 arquivos; 5 lidos; 1 não abertos (dado pessoal); 4 links externos"
+    },
+    {
+      "nome": "legado: o .pdf é contado e não convertido",
+      "espera": "passa",
+      "comando": [
+        "scripts/legado.py",
+        "inventario",
+        "--pasta",
+        "testes/clv02-exportar/legado-exemplo",
+        "--tambem-nao-abrir",
+        "Planilha_Pessoas_*"
+      ],
+      "criterio": "o que o script não converte fica dito, com o caminho da leitura",
+      "saida_contem": "estudo-exemplo.pdf: contado"
+    },
+    {
+      "nome": "legado: pasta do legado ausente",
+      "espera": "reprova",
+      "comando": [
+        "scripts/legado.py",
+        "inventario",
+        "--pasta",
+        "testes/clv02-exportar/nao-existe"
+      ],
+      "criterio": "sem legado/ na máquina, nada roda e o motivo é dito",
+      "saida_contem": "não existe"
+    },
+    {
+      "nome": "legado: saída dentro do repositório público",
+      "espera": "reprova",
+      "comando": [
+        "scripts/legado.py",
+        "inventario",
+        "--pasta",
+        "testes/clv02-exportar/legado-exemplo",
+        "--saida",
+        "testes/clv02-exportar/saida-proibida",
+        "--tambem-nao-abrir",
+        "Planilha_Pessoas_*"
+      ],
+      "criterio": "o conteúdo do legado nunca vai ao Git (D-021)",
+      "saida_contem": "dentro do repositório público"
+    },
+    {
+      "nome": "legado: verbetes × bebidas do Feed",
+      "espera": "passa",
+      "comando": [
+        "scripts/legado.py",
+        "reconciliar",
+        "--pasta",
+        "testes/clv02-exportar/legado-exemplo"
+      ],
+      "criterio": "reconcilia os nomes sem diferença de caixa e acento, com as contagens declaradas na Fundação",
+      "saida_contem": "2 em ambos, 1 só nos verbetes, 1 só no Feed"
+    },
+    {
+      "nome": "legado: links testados, com a cópia arquivada só do que não abre e não barra robô",
+      "espera": "passa",
+      "comando": [
+        "scripts/legado.py",
+        "links",
+        "--pasta",
+        "testes/clv02-exportar/legado-exemplo",
+        "--fixtures",
+        "testes/clv02-exportar/links-respostas",
+        "--raiz",
+        "testes/clv02-exportar/raiz"
+      ],
+      "criterio": "abrem? há cópia arquivada? Proteção anti-robô não se contorna",
+      "saida_contem": "abre: 2; barrado ao robô: 1; quebrado: 1"
+    },
+    {
+      "nome": "legado: o legado vira ambiente do Registro, com ficha de acesso",
+      "espera": "passa",
+      "comando": [
+        "scripts/legado.py",
+        "semear",
+        "--pasta",
+        "testes/clv02-exportar/legado-exemplo",
+        "--raiz",
+        "testes/clv02-exportar/raiz",
+        "--data",
+        "2026-12-14",
+        "--tambem-nao-abrir",
+        "Planilha_Pessoas_*"
+      ],
+      "criterio": "o próprio legado entra uma vez no Registro de Ambientes (§5.2), validado pelo esquema",
+      "saida_contem": "gravaria ambientes/AM-0001.json: Legado do projeto"
+    },
+    {
+      "nome": "legado: nomes do legado viram Termos candidatos e hosts citados viram ambientes propostos",
+      "espera": "passa",
+      "comando": [
+        "scripts/legado.py",
+        "semear",
+        "--pasta",
+        "testes/clv02-exportar/legado-exemplo",
+        "--raiz",
+        "testes/clv02-exportar/raiz",
+        "--data",
+        "2026-12-14",
+        "--tambem-nao-abrir",
+        "Planilha_Pessoas_*"
+      ],
+      "criterio": "Semear (l. 733): termos como candidatos com do_legado; links do próprio legado não viram fonte",
+      "saida_contem": "4 Termos candidatos do legado e 4 ambientes novos"
+    },
+    {
+      "nome": "legado: nome que já é forma de Termo do acervo não se repete",
+      "espera": "passa",
+      "comando": [
+        "scripts/legado.py",
+        "semear",
+        "--pasta",
+        "testes/clv02-exportar/legado-exemplo",
+        "--raiz",
+        ".",
+        "--data",
+        "2026-12-14",
+        "--tambem-nao-abrir",
+        "Planilha_Pessoas_*"
+      ],
+      "criterio": "a cajuína já é o TE-0002 do acervo",
+      "saida_contem": "'cajuína' já é forma de TE-0002"
+    },
+    {
+      "nome": "legado: a amostra bate com a semente",
+      "espera": "passa",
+      "comando": [
+        "scripts/legado.py",
+        "amostra",
+        "--conferir",
+        "testes/clv02-exportar/legado-amostra/amostra-ok.json"
+      ],
+      "criterio": "Etapa B: sorteio com semente registrada, refeito por script",
+      "saida_contem": "a amostra bate com a semente 7"
+    },
+    {
+      "nome": "legado: amostra adulterada",
+      "espera": "reprova",
+      "comando": [
+        "scripts/legado.py",
+        "amostra",
+        "--conferir",
+        "testes/clv02-exportar/legado-amostra/amostra-adulterada.json"
+      ],
+      "criterio": "a amostra só vale pelo sorteio",
+      "saida_contem": "NÃO BATE"
+    },
+    {
+      "nome": "legado: relatório calculado com a leitura da amostra",
+      "espera": "passa",
+      "comando": [
+        "scripts/legado.py",
+        "relatorio",
+        "--pasta",
+        "testes/clv02-exportar/legado-exemplo",
+        "--semente",
+        "7",
+        "--veredictos",
+        "testes/clv02-exportar/legado-amostra/veredictos-ok.json",
+        "--fixtures",
+        "testes/clv02-exportar/links-respostas",
+        "--raiz",
+        "testes/clv02-exportar/raiz",
+        "--tambem-nao-abrir",
+        "Planilha_Pessoas_*"
+      ],
+      "criterio": "pronto quando: quantos itens, quantos links abrem, quantos sustentam e quantos em quarentena, e por quê",
+      "saida_contem": "\"em_quarentena\": 2"
+    },
+    {
+      "nome": "legado: relatório sem a leitura deixa a amostra pendente",
+      "espera": "passa",
+      "comando": [
+        "scripts/legado.py",
+        "relatorio",
+        "--pasta",
+        "testes/clv02-exportar/legado-exemplo",
+        "--semente",
+        "7",
+        "--tambem-nao-abrir",
+        "Planilha_Pessoas_*"
+      ],
+      "criterio": "a Etapa B usa IA e fica para o pipeline; o relatório diz isso",
+      "saida_contem": "pendente"
+    },
+    {
+      "nome": "legado: veredicto de item fora da amostra",
+      "espera": "reprova",
+      "comando": [
+        "scripts/legado.py",
+        "relatorio",
+        "--pasta",
+        "testes/clv02-exportar/legado-exemplo",
+        "--semente",
+        "7",
+        "--veredictos",
+        "testes/clv02-exportar/legado-amostra/veredictos-fora-da-amostra.json",
+        "--tambem-nao-abrir",
+        "Planilha_Pessoas_*"
+      ],
+      "criterio": "só se conta a leitura do que foi sorteado",
+      "saida_contem": "fora da amostra sorteada"
+    },
+    {
+      "nome": "legado: quarentena sem motivo",
+      "espera": "reprova",
+      "comando": [
+        "scripts/legado.py",
+        "relatorio",
+        "--pasta",
+        "testes/clv02-exportar/legado-exemplo",
+        "--semente",
+        "7",
+        "--veredictos",
+        "testes/clv02-exportar/legado-amostra/veredictos-quarentena-sem-motivo.json",
+        "--tambem-nao-abrir",
+        "Planilha_Pessoas_*"
+      ],
+      "criterio": "nada é descartado: o que não se verifica fica em quarentena, com o motivo",
+      "saida_contem": "sem motivo"
+    },
+    {
+      "nome": "semear_ambientes: os ambientes do Passo 3 não contam contra o Anexo E",
+      "espera": "passa",
+      "comando": [
+        "scripts/semear_ambientes.py",
+        "--conferir"
+      ],
+      "criterio": "o Registro cresce com o legado e as fontes citadas (l. 733) sem quebrar a conferência do Anexo E",
+      "saida_contem": "69 ambientes do Anexo E"
+    }
+  ]
+}

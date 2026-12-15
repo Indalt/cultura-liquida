@@ -1,0 +1,32 @@
+{
+  "id": "FO-0001",
+  "referencia": {
+    "titulo": "Documento de exemplo",
+    "instituicao": "Instituição de exemplo",
+    "ano": "2020",
+    "tipo": "artigo",
+    "link_permanente": "https://exemplo.org/doc/1"
+  },
+  "tipo_evidencia": "escrito publicado, de arquivo ou oficial",
+  "data_fonte": "2020",
+  "url": "https://exemplo.org/doc/1",
+  "wayback": "não consultado",
+  "data_acesso": "2026-12-14",
+  "perspectiva": "academia",
+  "deriva_de": [],
+  "entrada": "EN-0001",
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "origem_registro": {
+    "criado_por": "scripts/gravar_extracao.py (gravar-extracao-0.2)",
+    "data": "2026-12-14",
+    "execucao": "EX-0002"
+  }
+}

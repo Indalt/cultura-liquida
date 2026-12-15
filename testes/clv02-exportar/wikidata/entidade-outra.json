@@ -1,0 +1,15 @@
+{
+  "entities": {
+    "Q999999993": {
+      "id": "Q999999993",
+      "labels": {
+        "pt": {
+          "language": "pt",
+          "value": "outra coisa"
+        }
+      },
+      "aliases": {},
+      "claims": {}
+    }
+  }
+}

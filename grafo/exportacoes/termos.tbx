@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://raw.githubusercontent.com/LTAC-Global/TBX_Core_RNG/master/TBXcoreStructV03.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="https://raw.githubusercontent.com/LTAC-Global/TBX-Basic_dialect/master/DCA/TBX-Basic_DCA.sch" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<tbx type="TBX-Basic" style="dca" xml:lang="pt-BR" xmlns="urn:iso:std:iso:30042:ed-2">
+  <tbxHeader>
+    <fileDesc>
+      <sourceDesc>
+        <p>Termos do Cultura Líquida, gerados por scripts/exportar.py (exportar-0.1) a partir de acervo/termos/. Sem a língua dada pela fonte, a seção de língua é 'und'. As formas de busca não são termos e não entram.</p>
+      </sourceDesc>
+    </fileDesc>
+  </tbxHeader>
+  <text>
+    <body>
+      <conceptEntry id="TE-0001">
+        <note>O caju (Anacardium occidentale): do pedúnculo, pseudofruto carnoso e suculento (EV-0066), fazem-se sucos, doces, geleias, cajuína e refrigerante (EV-0050); a cajuína é dita forma consagrada de aproveitar o pedúnculo (EV-0036); o mesmo fruto dá a castanha, beneficiada em amêndoas (EV-0045). O nome vem do tupi acá-iu, conhecido desde o tempo dos indígenas (EV-0035). Nas fontes do Piauí, o caju ideal para a cajuína é o mais doce, evitando-se o 'caju clonado' (EV-0171), e as produtoras contam que passaram a plantar pé de caju nos quintais quando viram que a cajuína era boa (EV-0318). Conceito montado só das abonações; o termo é amplo e cobre insumo de várias bebidas e produtos.</note>
+        <note>estado: atestado</note>
+        <admin type="source">EV-0035</admin>
+        <admin type="source">EV-0066</admin>
+        <admin type="source">EV-0050</admin>
+        <admin type="source">EV-0036</admin>
+        <admin type="source">EV-0171</admin>
+        <admin type="source">EV-0318</admin>
+        <admin type="source">EV-0045</admin>
+        <admin type="source">EV-0028</admin>
+        <ref type="crossReference" target="TE-0002">relacionado</ref>
+        <xref type="externalCrossReference" target="https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0001.json">registro no acervo</xref>
+        <transacGrp>
+          <transac type="transactionType">origination</transac>
+          <date>2026-10-23</date>
+          <transacNote type="responsibility">arquivista (registrar-termo 0.1.1, K-106)</transacNote>
+        </transacGrp>
+        <langSec xml:lang="und">
+          <termSec>
+            <term>caju</term>
+            <termNote type="administrativeStatus">preferredTerm-admn-sts</termNote>
+          </termSec>
+          <termSec>
+            <term>acá-iu</term>
+            <termNote type="administrativeStatus">admittedTerm-admn-sts</termNote>
+            <termNote type="termType">variant</termNote>
+            <note>variação: forma de origem (étimo tupi dado pela fonte)</note>
+            <admin type="source">EV-0035</admin>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+      <conceptEntry id="TE-0002">
+        <note>Bebida obtida do suco clarificado do pedúnculo (a 'maçã' ou pseudofruto) do caju, esterilizada no interior do recipiente: as fontes a descrevem como não fermentada e não diluída (EV-0028), engarrafada e cozida em banho-maria até tomar cor âmbar, sem açúcar adicionado nem conservantes (EV-0034; EV-0001). É dita muito tradicional no Nordeste (EV-0036) e, no Piauí, aparece ligada aos rituais de hospitalidade das famílias proprietárias de terras (EV-0084), e quem a faz a diz 'própria do Piauí' e que 'nos representa' (EV-0192). Conceito montado só das abonações; a descrição varia entre as fontes (por exemplo, a fonte técnica dá 'sem adição de açúcar', outras falam em 'açúcares do próprio suco'): as variações ficam como dado.</note>
+        <note>estado: atestado</note>
+        <admin type="source">EV-0001</admin>
+        <admin type="source">EV-0034</admin>
+        <admin type="source">EV-0028</admin>
+        <admin type="source">EV-0036</admin>
+        <admin type="source">EV-0084</admin>
+        <admin type="source">EV-0409</admin>
+        <admin type="source">EV-0192</admin>
+        <admin type="source">EV-0051</admin>
+        <admin type="source">EV-0158</admin>
+        <ref type="crossReference" target="TE-0001">relacionado</ref>
+        <xref type="externalCrossReference" target="https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0002.json">registro no acervo</xref>
+        <transacGrp>
+          <transac type="transactionType">origination</transac>
+          <date>2026-10-23</date>
+          <transacNote type="responsibility">arquivista (registrar-termo 0.1.1, K-106)</transacNote>
+        </transacGrp>
+        <langSec xml:lang="und">
+          <termSec>
+            <term>cajuína</term>
+            <termNote type="administrativeStatus">preferredTerm-admn-sts</termNote>
+          </termSec>
+          <termSec>
+            <term>suco de caju clarificado</term>
+            <termNote type="administrativeStatus">admittedTerm-admn-sts</termNote>
+            <termNote type="termType">variant</termNote>
+            <note>variação: sinônimo técnico (registro técnico-normativo, nome do produto em norma citada pelas fontes)</note>
+            <admin type="source">EV-0028</admin>
+            <admin type="source">EV-0051</admin>
+          </termSec>
+          <termSec>
+            <term>mocororó</term>
+            <termNote type="administrativeStatus">admittedTerm-admn-sts</termNote>
+            <termNote type="termType">variant</termNote>
+            <note>variação: designação local, de alguns produtores do Piauí, para a cajuína crua (o suco clarificado e cortado, antes de ir ao fogo), no período das fontes (2009–2014); termo ambíguo (D-039): em outra CLB nomeia a bebida fermentada ritual dos Tremembé, e esse sentido não entra neste Termo</note>
+            <admin type="source">EV-0158</admin>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+      <conceptEntry id="TE-0003">
+        <note>bebida fermentada do caju que as fontes chamam vinho de caju</note>
+        <note>estado: candidato</note>
+        <xref type="externalCrossReference" target="https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0003.json">registro no acervo</xref>
+        <transacGrp>
+          <transac type="transactionType">origination</transac>
+          <date>2026-10-30</date>
+          <transacNote type="responsibility">scripts/mencoes_incidentais.py (mencoes-0.1)</transacNote>
+        </transacGrp>
+        <langSec xml:lang="und">
+          <termSec>
+            <term>vinho de caju</term>
+            <termNote type="administrativeStatus">preferredTerm-admn-sts</termNote>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+      <conceptEntry id="TE-0004">
+        <note>bebida fermentada de caju que o registro do Iphan atribui ao povo Tremembé; o detalhe fica na pasta local (D-043, 3; F-0033)</note>
+        <note>estado: candidato</note>
+        <ref type="crossReference" target="TE-0002">relacionado</ref>
+        <xref type="externalCrossReference" target="https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0004.json">registro no acervo</xref>
+        <transacGrp>
+          <transac type="transactionType">origination</transac>
+          <date>2026-10-30</date>
+          <transacNote type="responsibility">scripts/mencoes_incidentais.py (mencoes-0.1)</transacNote>
+        </transacGrp>
+        <langSec xml:lang="und">
+          <termSec>
+            <term>mocororó</term>
+            <termNote type="administrativeStatus">preferredTerm-admn-sts</termNote>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+      <conceptEntry id="TE-0005">
+        <note>bebida fermentada de caju que a fonte atribui aos nativos, usada em comemorações e ocasiões especiais (a fonte também a chama caoim)</note>
+        <note>estado: candidato</note>
+        <xref type="externalCrossReference" target="https://github.com/Indalt/cultura-liquida/blob/main/acervo/termos/TE-0005.json">registro no acervo</xref>
+        <transacGrp>
+          <transac type="transactionType">origination</transac>
+          <date>2026-10-30</date>
+          <transacNote type="responsibility">scripts/mencoes_incidentais.py (mencoes-0.1)</transacNote>
+        </transacGrp>
+        <langSec xml:lang="und">
+          <termSec>
+            <term>caoi</term>
+            <termNote type="administrativeStatus">preferredTerm-admn-sts</termNote>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+    </body>
+  </text>
+</tbx>
