@@ -20,7 +20,7 @@ futuros e as questões legais, estas pela leitura das leis e das regras éticas 
 (`clv02/decisoes/legal.md`, cada decisão com a lei, o artigo e o endereço oficial lido).
 
 **Os motivos de uma linha ficar aberta ou em parte:** (a) gasta IA com leitura ou busca, que fica para o pipeline
-do projeto; (b) pede a confirmação de Vicente na trava (D-059); (c) depende de uma configuração do GitHub que só o
+do projeto; (b) pedia a confirmação de Vicente na trava (D-059), que ele deu em 14/12 para os 11 casos, e por isso nenhuma linha ficou; (c) depende de uma configuração do GitHub que só o
 dono do repositório liga; (d) é trabalho que só faz sentido depois de a fase 1 rodar (D-062: item do backlog só
 entra quando impede um objetivo); (e) pede um ato em nome de Vicente, como cadastro, consentimento, leitura de
 termos num navegador ou a aprovação de um texto (a lista está em `clv02/legal/atos-vicente.md`).
@@ -143,5 +143,5 @@ Resolvido com prova: 33 dos 38 itens do backlog (mais o 67, os logs com 0 e a sa
 1, 2, 3 (menos o 132), 4, 7 e 8 do K-004, o O1 e o O2 do Sprint 2, o que estava aberto do K-127 e os cartões
 K-006, K-007, K-119, K-122, K-201 e K-205. Em parte: 5 itens do backlog, os blocos 6, 9 e 10, o O3 e os cartões da
 seção 4 marcados assim. Abertos: o bloco 5 (K-125, K-115b e K-115c), que precisa de ensaios pagos de modelo. Cada
-linha em parte ou aberta diz o motivo, e os motivos são só cinco: leitura com IA, a trava, o GitHub, depois da
+linha em parte ou aberta diz o motivo, e os motivos são só quatro: leitura com IA, o GitHub, depois da
 fase 1, ou um ato de Vicente.
