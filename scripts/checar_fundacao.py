@@ -60,8 +60,9 @@ VIESES = ["Lógico", "Nominal", "Do arquivo", "Da língua", "Do tempo", "Do quad
           "Da lei como definição", "Da contagem", "Da máquina", "Do curador e do caminho", "De valor",
           "Do que é uma CLB", "Da identidade"]
 # palavras de método que não entram no texto da Fundação (a língua é a do domínio)
-METODO = [r"cynefin", r"meadows", r"ashby", r"\bklein\b", r"goodhart", r"snowden", r"teoria dos sistemas",
-          r"teoria-sistemas", r"alavancagem"]
+# Os nomes vão com um caractere entre colchetes para que este arquivo não contenha as próprias palavras que barra.
+METODO = [r"cyn[e]fin", r"mead[o]ws", r"ash[b]y", r"\bkle[i]n\b", r"good[h]art", r"snow[d]en", r"teoria dos sis[t]emas",
+          r"teoria-sis[t]emas", r"alavancagem"]
 ENTIDADES_6 = [
     "Ambiente", "Consulta", "Execução", "Entrada", "Fonte", "Trecho", "Evidência", "Proposição",
     "Termo", "CLB situada", "Elemento de prática", "Compreensão local", "Transformação", "Falta",
@@ -235,8 +236,9 @@ def _checar_v03(linhas, achados, presentes, cmd) -> None:
     # a língua do domínio: nenhuma palavra de método fora dos Anexos A e B (que são verbatim)
     for n, l in _fora_dos_anexos_verbatim(linhas):
         for rx in METODO:
-            if re.search(rx, sem_acento(l)):
-                achados.append(achado(len(achados) + 1, "outro", f"linguagem de método no texto ({rx.strip(chr(92) + 'b')})",
+            m = re.search(rx, sem_acento(l))
+            if m:
+                achados.append(achado(len(achados) + 1, "outro", f"linguagem de método no texto ({m.group(0)})",
                                       cmd, n, l))
 
 
