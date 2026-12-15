@@ -1,0 +1,20 @@
+{
+ "id": "EL-0002",
+ "clb": "CL-0001",
+ "x": [
+  "IN-0001"
+ ],
+ "y": [
+  "PC-0002"
+ ],
+ "z": "décadas de 1940 e 1950",
+ "w": "F-0001",
+ "proposicoes": [
+  "PR-0003"
+ ],
+ "origem_registro": {
+  "criado_por": "teste (clv02-produto)",
+  "data": "2026-12-14",
+  "execucao": "EX-0001"
+ }
+}

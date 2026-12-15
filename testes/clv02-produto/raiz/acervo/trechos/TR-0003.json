@@ -1,0 +1,12 @@
+{
+ "id": "TR-0003",
+ "fonte": "FO-0001",
+ "texto_exato": "aqui se põe um pouco de água no caju",
+ "localizador": "p. 3",
+ "estado": "localizado",
+ "origem_registro": {
+  "criado_por": "teste (clv02-produto)",
+  "data": "2026-12-14",
+  "execucao": "EX-0001"
+ }
+}

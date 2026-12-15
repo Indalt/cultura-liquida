@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="80" viewBox="0 0 240 80">
+<rect x="4" y="20" width="90" height="40" fill="none" stroke="#333"/><text x="12" y="45" font-size="12">cortar o suco</text>
+<line x1="94" y1="40" x2="140" y2="40" stroke="#333"/>
+<rect x="140" y="20" width="90" height="40" fill="none" stroke="#333"/><text x="148" y="45" font-size="12">filtrar o suco</text>
+</svg>

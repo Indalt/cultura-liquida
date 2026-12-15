@@ -1,0 +1,30 @@
+{
+ "id": "IL-0001",
+ "clb": "CL-0001",
+ "arquivo": "IL-0001.svg",
+ "sha256": "161fa534de2910ddb5cd71ad5f09d06a8513d762728d6f3049ecd4f268b3a681",
+ "legenda": "As duas etapas, cortar e filtrar o suco, como a ficha as dá.",
+ "origem": {
+  "tipo": "gerada dos dados da ficha",
+  "descricao": "desenho de duas etapas feito à mão para os testes, das Proposições PR-0001 e PR-0003",
+  "autor": "P-0001",
+  "licenca": {
+   "id": "CC-BY-4.0",
+   "atribuicao": "Cultura Líquida"
+  }
+ },
+ "validacao": {
+  "estado": "conferida contra a ficha",
+  "conferida_contra": [
+   "PR-0001",
+   "PR-0003"
+  ],
+  "conferida_por": "auditor",
+  "data": "2026-12-14"
+ },
+ "origem_registro": {
+  "criado_por": "teste (clv02-produto)",
+  "data": "2026-12-14",
+  "execucao": "EX-0001"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "EL-0004",
+ "clb": "CL-0002",
+ "x": [
+  "IN-0001"
+ ],
+ "y": [
+  "PC-0001"
+ ],
+ "z": "anos 2000",
+ "w": "F-0001",
+ "proposicoes": [
+  "PR-0005"
+ ],
+ "origem_registro": {
+  "criado_por": "teste (clv02-produto)",
+  "data": "2026-12-14",
+  "execucao": "EX-0001"
+ }
+}

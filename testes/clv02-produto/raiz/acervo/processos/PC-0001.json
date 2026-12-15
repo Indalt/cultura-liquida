@@ -1,0 +1,13 @@
+{
+ "id": "PC-0001",
+ "nome": "cortar o suco",
+ "proposicoes": [
+  "PR-0001",
+  "PR-0002"
+ ],
+ "origem_registro": {
+  "criado_por": "teste (clv02-produto)",
+  "data": "2026-12-14",
+  "execucao": "EX-0001"
+ }
+}

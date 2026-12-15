@@ -1,0 +1,65 @@
+[
+  {
+    "item": "K-118",
+    "estado": "parcial",
+    "o_que_foi_feito": "scripts/site_publico.py gera o site estático do acervo (biblioteca padrão), lendo a política por --politica e recusando sem ela ou com chave faltando/a mais; só saem fichas com estado do título em status_publicaveis que passam na checagem das fichas; campos_proibidos e comentários não saem; licença, aviso legal, fontes legais e versão da política em toda página; política de conteúdo sem recurso de fora; dados abertos em dados/CL.json; saída fora do Git (site-publico/ no .gitignore); --conferir relê o site contra a política. Testado com a cópia de exemplo da política e gerado e conferido sobre o acervo real (CL-0001) com uma cópia temporária da política.",
+    "prova": {
+      "arquivos": [
+        "scripts/site_publico.py",
+        "testes/clv02-produto/casos.json",
+        "testes/clv02-produto/teste_produto.py",
+        "testes/clv02-produto/politica-exemplo.json",
+        ".gitignore"
+      ],
+      "comando": "python3 testes/clv02-produto/teste_produto.py site-gera && python3 testes/clv02-produto/teste_produto.py site-ficha-retida && python3 testes/clv02-produto/teste_produto.py site-campo-proibido && python3 testes/clv02-produto/teste_produto.py site-licenca-aviso && python3 testes/clv02-produto/teste_produto.py site-sem-rede"
+    },
+    "falta": "A publicação sozinha a cada mudança (hospedagem e automação) não foi feita: o AGENTS.md diz 'Não publicar site.' e 'publicada' fica com Vicente (K-010). A política real (esquemas/politica-publicacao.json) vem da frente legal e não foi usada aqui; falta rodar o gerador e o --conferir com ela depois da junção. O glossário clicável dentro do texto da ficha não foi feito.",
+    "para_o_orquestrador": [
+      "status_publicaveis da política da frente legal precisa usar os nomes do eixo 5 (candidata, admitida, ficha em montagem, ficha montada, publicada), que é o que o gerador lê no título da ficha ('— estado: <valor>'); hoje a CL-0001 está 'ficha montada', então com status_publicaveis só ['publicada'] nenhuma ficha real sai.",
+      "Depois da junção com a frente legal: python3 scripts/site_publico.py --saida <pasta fora do repo> e python3 scripts/site_publico.py --conferir <pasta>.",
+      ".gitignore ganhou a linha site-publico/ (saída gerada, não se versiona)."
+    ]
+  },
+  {
+    "item": "K-119",
+    "estado": "resolvido",
+    "o_que_foi_feito": "scripts/vista_grafo.py gera do grafo existente (grafo/nos.json, grafo/arestas.json e acervo) uma página HTML com SVG estático, sem script nem rede: nós por Y×Z com cor pela W, arestas por μ e λ com as de tensão em destaque; tensões lado a lado com cada Evidência e trecho; matriz X×Y com 'não observada' onde não há Evidência conferida de trecho localizado; linha do tempo Z e lista por W; clique do nó à Proposição na ficha e da ficha (no site) ao nó. --conferir reprova vista mexida à mão. Sobre o acervo real: 72 nós, 24 arestas, tensões PR-0065, PR-0401, AR-0018 e AR-0024, 6 células 'não observada'.",
+    "prova": {
+      "arquivos": [
+        "scripts/vista_grafo.py",
+        "testes/clv02-produto/casos.json",
+        "testes/clv02-produto/teste_produto.py",
+        "testes/clv02-produto/raiz/grafo/nos.json",
+        "testes/clv02-produto/raiz/grafo/arestas.json"
+      ],
+      "comando": "python3 scripts/vista_grafo.py --clb CL-0001 --saida /tmp/g.html && python3 scripts/vista_grafo.py --clb CL-0001 --conferir /tmp/g.html"
+    },
+    "falta": "",
+    "para_o_orquestrador": [
+      "A rede de nomes e um desenho em mais dimensões ficam para depois; a vista é estática, os filtros W aparecem como lista por W."
+    ]
+  },
+  {
+    "item": "K-120",
+    "estado": "parcial",
+    "o_que_foi_feito": "Regra de entrada definida: arquivo acervo/ilustracoes/IL-nnnn.<svg|png|jpg|jpeg|webp> com registro IL-nnnn.json (esquemas/ilustracao.schema.json; prefixo IL em valores-provisorios e em scripts/_acervo.py) com CLB, sha256, legenda, origem (tipo, autor só por código, licença, Fonte se reproduz, modelo se IA) e validação. scripts/ilustracoes.py barra imagem sem registro, sem origem, sem licença, autor fora do código, IA sem modelo, sha256 trocado, acima do tamanho, SVG com script ou recurso de fora, conferida pelo próprio autor ou contra Proposição de outra CLB; validar_acervo.py (item 15) chama a mesma conferência; o site só mostra a 'conferida contra a ficha', com a origem na legenda. Valor provisório ilustracao_tecnica (formatos, 200 KB). Nenhuma imagem gerada.",
+    "prova": {
+      "arquivos": [
+        "scripts/ilustracoes.py",
+        "esquemas/ilustracao.schema.json",
+        "esquemas/valores-provisorios.json",
+        "scripts/_acervo.py",
+        "scripts/validar_acervo.py",
+        "testes/clv02-produto/casos.json",
+        "testes/clv02-produto/raiz/acervo/ilustracoes/IL-0001.json"
+      ],
+      "comando": "python3 scripts/ilustracoes.py --raiz testes/clv02-produto/raiz && ! python3 testes/clv02-produto/teste_produto.py erro-ilustracao-sem-origem && python3 scripts/validar_acervo.py"
+    },
+    "falta": "Nenhuma ilustração real da CL-0001 entrou (a ficha segue com a Falta da ilustração); o gerador de desenho técnico a partir dos dados da ficha não foi feito e o cartão diz 'dono a definir'. O limite de 200 KB é provisório, sem medida.",
+    "para_o_orquestrador": [
+      "esquemas/valores-provisorios.json mudou (prefixo IL e o valor ilustracao_tecnica) sem subir a versão do cabeçalho; pode conflitar com outras frentes na junção.",
+      "scripts/validar_acervo.py ganhou o item 15 (ilustrações) e scripts/_acervo.py o prefixo IL.",
+      "Definir o dono do K-120 e se a primeira ilustração será desenho gerado dos dados da ficha."
+    ]
+  }
+]

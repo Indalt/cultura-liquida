@@ -29,6 +29,9 @@ Confere, em ambientes/, entrada/ e acervo/ (pasta ausente não é erro; l. 723):
   14. (acervo-0.4, K-111) a camada Educação (acervo/fichas/educacao/*.md; insumo 80): cada item de
       lista das seções de conteúdo termina com a marca da Proposição; cada habilidade da BNCC com o
       código, o texto literal entre aspas e a página do PDF oficial (checar_educacao).
+  15. (CLV02, frente produto, K-120) as ilustrações (acervo/ilustracoes/): cada imagem com o registro de
+      origem ao lado, o sha256 batendo, o autor só por código, a licença, e a conferência contra a ficha por
+      outro papel e contra Proposições da própria CLB (scripts/ilustracoes.py; o esquema já é o item 1).
 A Falta sem valor e a Falta jurídica com norma e caminho são do falta.schema.json (item 1).
 
 Uso:
@@ -286,6 +289,9 @@ def validar(raiz: Path) -> list[str]:
             erros += [f"{arq.relative_to(raiz)}: {e}" for e in checar_ficha(arq, indice, padrao)]
         for arq in sorted((fichas / "educacao").glob("*.md")):
             erros += [f"{arq.relative_to(raiz)}: {e}" for e in checar_educacao(arq, indice, padrao)]
+    # item 15 (K-120): as ilustrações e os arquivos delas
+    from ilustracoes import checar as checar_ilustracoes
+    erros += checar_ilustracoes(raiz, indice, esquema=False)[0]
     return erros
 
 

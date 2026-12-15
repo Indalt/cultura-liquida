@@ -1,0 +1,13 @@
+{
+ "id": "CP-0001",
+ "designacao_local": "o corte",
+ "evidencias": [
+  "EV-0001",
+  "EV-0002"
+ ],
+ "origem_registro": {
+  "criado_por": "teste (clv02-produto)",
+  "data": "2026-12-14",
+  "execucao": "EX-0001"
+ }
+}

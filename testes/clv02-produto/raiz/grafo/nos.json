@@ -1,0 +1,71 @@
+{
+ "gerado_por": "teste (clv02-produto)",
+ "versao_regra": "mu-lambda-0.2",
+ "nos": [
+  {
+   "id": "EL-0001",
+   "clb": "CL-0001",
+   "x": [
+    "IN-0001"
+   ],
+   "y": [
+    "PC-0001"
+   ],
+   "z": "décadas de 1940 e 1950",
+   "w": "CP-0001",
+   "w_estado": "captada",
+   "proposicoes": [
+    "PR-0001",
+    "PR-0002"
+   ]
+  },
+  {
+   "id": "EL-0002",
+   "clb": "CL-0001",
+   "x": [
+    "IN-0001"
+   ],
+   "y": [
+    "PC-0002"
+   ],
+   "z": "décadas de 1940 e 1950",
+   "w": "F-0001",
+   "w_estado": "paracompleto",
+   "proposicoes": [
+    "PR-0003"
+   ]
+  },
+  {
+   "id": "EL-0003",
+   "clb": "CL-0001",
+   "x": [
+    "IN-0002"
+   ],
+   "y": [
+    "PC-0002"
+   ],
+   "z": "anos 2000",
+   "w": "CP-0001",
+   "w_estado": "captada",
+   "proposicoes": [
+    "PR-0004"
+   ]
+  },
+  {
+   "id": "EL-0004",
+   "clb": "CL-0002",
+   "x": [
+    "IN-0001"
+   ],
+   "y": [
+    "PC-0001"
+   ],
+   "z": "anos 2000",
+   "w": "F-0001",
+   "w_estado": "paracompleto",
+   "proposicoes": [
+    "PR-0005"
+   ]
+  }
+ ]
+}

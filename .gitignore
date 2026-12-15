@@ -23,3 +23,6 @@ wiki-local/
 
 # HTML e PDF das aulas, gerados por scripts/montar_programa.py pdf (D-064)
 campo_de_acao/**/impressao/
+
+# Site público gerado por scripts/site_publico.py com dados do acervo (K-118): não se versiona
+site-publico/

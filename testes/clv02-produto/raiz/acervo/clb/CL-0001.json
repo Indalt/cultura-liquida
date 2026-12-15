@@ -1,0 +1,12 @@
+{
+ "id": "CL-0001",
+ "termo": "TE-0001",
+ "termos": [
+  "TE-0001"
+ ],
+ "origem_registro": {
+  "criado_por": "teste (clv02-produto)",
+  "data": "2026-12-14",
+  "execucao": "EX-0001"
+ }
+}

@@ -314,7 +314,8 @@
           "TE": "Termo",
           "LU": "Lugar",
           "F": "Falta",
-          "P": "Pessoa"
+          "P": "Pessoa",
+          "IL": "Ilustração técnica"
         },
         "padroes": {
           "AM": {
@@ -396,6 +397,10 @@
           "P": {
             "type": "string",
             "pattern": "^P-[0-9]{4,}$"
+          },
+          "IL": {
+            "type": "string",
+            "pattern": "^IL-[0-9]{4,}$"
           }
         }
       },
@@ -1183,6 +1188,47 @@
         "scripts/triar_contribuicao.py"
       ],
       "calibracao": "as decisões do degrau 2 entram em degrau2 quando o K-010 e a frente legal as registrarem; o teto de horas segue a D-016"
+    },
+    "ilustracao_tecnica": {
+      "valor": {
+        "versao_regra": "ilustracao-0.1",
+        "formatos": [
+          "svg",
+          "png",
+          "jpg",
+          "jpeg",
+          "webp"
+        ],
+        "tamanho_max_bytes": 204800,
+        "tipos_origem": {
+          "enum": [
+            "gerada dos dados da ficha",
+            "desenho de pessoa",
+            "reprodução de fonte",
+            "IA"
+          ]
+        },
+        "estados_validacao": {
+          "enum": [
+            "não conferida",
+            "conferida contra a ficha",
+            "diverge da ficha"
+          ]
+        },
+        "autor": {
+          "type": "string",
+          "pattern": "^(P-[0-9]{4,}|scripts/[^ ]+.*|agente [a-z-]+.*|autor da fonte FO-[0-9]{4,})$"
+        },
+        "regra": "a ilustração entra como arquivo acervo/ilustracoes/IL-nnnn.<formato> e registro IL-nnnn.json ao lado: origem (tipo, o que e como, autor só por código, licença; a fonte quando reproduz uma Fonte; o modelo quando é IA), o sha256 do arquivo e a validação; só sai no site a 'conferida contra a ficha', conferida por outro papel que não o autor, contra Proposições da própria CLB; SVG sem script nem recurso de fora; o tamanho máximo diz a baixa resolução"
+      },
+      "linha_fundacao": "§5.8 (l. 553-557; [PROPOSTA]: legenda de origem e status de validação); Passo 8 (l. 775-776)",
+      "base": "D-014 (desenho técnico de baixa resolução); D-034 (o [PROPOSTA] vira valor provisório usado); D-038 (quem propõe não aprova); frente produto do CLV02 (K-120)",
+      "quem_usa": [
+        "esquemas/ilustracao.schema.json",
+        "scripts/ilustracoes.py",
+        "scripts/site_publico.py"
+      ],
+      "calibracao": "o tamanho máximo e os formatos, quando a primeira ilustração real entrar (o tamanho de 200 KB é de partida, sem medida no projeto)"
     }
   }
 }

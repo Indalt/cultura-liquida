@@ -1,0 +1,372 @@
+{
+ "habilidade": "clv02-produto (K-118 site público, K-119 vista do grafo 4D, K-120 ilustrações)",
+ "rodada": "A",
+ "casos": [
+  {
+   "nome": "K-118 site: o gerador faz o site de exemplo",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "site-gera"
+   ],
+   "criterio": "com a política de exemplo, saem o índice, a ficha publicável, o estilo local e os dados abertos"
+  },
+  {
+   "nome": "K-118 site: ficha fora de status_publicaveis não sai",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "site-ficha-retida"
+   ],
+   "criterio": "a ficha em 'ficha montada', com a política que só publica 'publicada', não aparece em página nenhuma, nem nos dados; o relatório diz o motivo"
+  },
+  {
+   "nome": "K-118 site: ficha com frase sem marca de Proposição não sai",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "site-frase-sem-marca"
+   ],
+   "criterio": "o Passo 6 pede que o validador reprove frase factual sem marca: a ficha que não passa no checar_ficha fica fora, com o motivo"
+  },
+  {
+   "nome": "K-118 site: campo proibido não sai",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "site-campo-proibido"
+   ],
+   "criterio": "o campo da lista campos_proibidos sai dos dados abertos, da tabela de Proposições e da linha rotulada da ficha; comentários internos não saem; o resto do registro sai"
+  },
+  {
+   "nome": "K-118 site: licença e aviso em toda página",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "site-licenca-aviso"
+   ],
+   "criterio": "toda página traz a licença (id e atribuição), o aviso legal, a versão da política e as fontes legais"
+  },
+  {
+   "nome": "K-118 site: sem recurso de fora",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "site-sem-rede"
+   ],
+   "criterio": "nenhuma página carrega script, estilo, imagem ou fonte de outro endereço; todas trazem a política de conteúdo do navegador"
+  },
+  {
+   "nome": "K-118 site: o site gerado passa na conferência",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "site-conferir"
+   ],
+   "criterio": "a conferência (--conferir) relê o site pronto contra a política, sem confiar no gerador"
+  },
+  {
+   "nome": "K-118 site: a conferência reprova página sem aviso legal",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "erro-pagina-sem-licenca"
+   ],
+   "criterio": "o erro que a conferência pega: uma página sem o aviso legal",
+   "saida_contem": "sem o aviso legal"
+  },
+  {
+   "nome": "K-118 site: a conferência reprova dado aberto com campo proibido",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "erro-dado-com-campo-proibido"
+   ],
+   "criterio": "o erro que a conferência pega: chave proibida nos dados abertos",
+   "saida_contem": "campo proibido"
+  },
+  {
+   "nome": "K-118 site: a conferência reprova página que carrega recurso de fora",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "erro-pagina-com-recurso-externo"
+   ],
+   "criterio": "o erro que a conferência pega: script de outro endereço",
+   "saida_contem": "recurso de fora"
+  },
+  {
+   "nome": "K-118 site: sem a política de publicação, o gerador recusa",
+   "espera": "reprova",
+   "comando": [
+    "scripts/site_publico.py",
+    "--raiz",
+    "testes/clv02-produto/raiz",
+    "--politica",
+    "testes/clv02-produto/nao-existe.json",
+    "--saida",
+    "/tmp/clv02-produto-sem-politica"
+   ],
+   "saida_contem": "política de publicação não encontrada",
+   "criterio": "sem o arquivo da política (o padrão é esquemas/politica-publicacao.json, da frente legal), nada se gera"
+  },
+  {
+   "nome": "K-118 site: política sem uma das chaves, o gerador recusa",
+   "espera": "reprova",
+   "comando": [
+    "scripts/site_publico.py",
+    "--raiz",
+    "testes/clv02-produto/raiz",
+    "--politica",
+    "testes/clv02-produto/politica-incompleta.json",
+    "--saida",
+    "/tmp/clv02-produto-pol-incompleta"
+   ],
+   "saida_contem": "falta a chave 'aviso_legal'",
+   "criterio": "a política precisa das seis chaves; sem o aviso legal, nada se gera"
+  },
+  {
+   "nome": "K-118 site: saída dentro do repositório, fora de site-publico/, recusada",
+   "espera": "reprova",
+   "comando": [
+    "scripts/site_publico.py",
+    "--raiz",
+    "testes/clv02-produto/raiz",
+    "--politica",
+    "testes/clv02-produto/politica-exemplo.json",
+    "--saida",
+    "acervo/site-gerado"
+   ],
+   "saida_contem": "fora do Git",
+   "criterio": "o site gerado com dados do acervo não se versiona: dentro do repositório, só na pasta site-publico/, que o .gitignore deixa fora"
+  },
+  {
+   "nome": "K-118 site: a ficha real vira página e passa na conferência",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "site-acervo-real"
+   ],
+   "criterio": "o acervo de verdade, com uma cópia da política que publica 'ficha montada' (só para o teste): a CL-0001 vira página com a vista do grafo e passa na conferência e na checagem de rede"
+  },
+  {
+   "nome": "K-119 grafo: a vista sai dos dados do grafo",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "grafo-gera"
+   ],
+   "criterio": "SVG gerado de grafo/nos.json e arestas.json, só a CLB pedida, com X, Y, Z e W"
+  },
+  {
+   "nome": "K-119 grafo: tensões lado a lado",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "grafo-tensao"
+   ],
+   "criterio": "a Proposição com Evidência a favor e divergente no mesmo lugar, e a aresta de tensão, aparecem com os dois lados juntos, cada um com sua Evidência (Passo 7)"
+  },
+  {
+   "nome": "K-119 grafo: 'não observada' na matriz X×Y",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "grafo-nao-observada"
+   ],
+   "criterio": "a célula sem Evidência conferida (vazia ou só com Evidência não conferida) diz 'não observada' e não vira Falta (Passo 7)"
+  },
+  {
+   "nome": "K-119 grafo: o clique da ficha ao grafo e de volta",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "grafo-clique"
+   ],
+   "criterio": "no site, a ficha leva ao nó (grafo-CL-0001.html#EL-0001) e o nó leva à Proposição na ficha (CL-0001.html#PR-0001)"
+  },
+  {
+   "nome": "K-119 grafo: sem recurso de fora",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "grafo-sem-rede"
+   ],
+   "criterio": "a vista é HTML e SVG estáticos, sem script nem recurso de outro endereço"
+  },
+  {
+   "nome": "K-119 grafo: a vista bate com os dados",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "grafo-conferir"
+   ],
+   "criterio": "a conferência relê a vista e compara nós e arestas com grafo/"
+  },
+  {
+   "nome": "K-119 grafo: vista editada à mão reprova",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "erro-grafo-editado-a-mao"
+   ],
+   "criterio": "o erro que a conferência pega: um nó tirado do desenho à mão (a vista é leitura dos dados, nunca desenho feito à mão)",
+   "saida_contem": "não bate com grafo/"
+  },
+  {
+   "nome": "K-119 grafo: CLB sem grafo reprova",
+   "espera": "reprova",
+   "comando": [
+    "scripts/vista_grafo.py",
+    "--raiz",
+    "testes/clv02-produto/raiz",
+    "--clb",
+    "CL-0999",
+    "--saida",
+    "/tmp/clv02-produto-cl0999.html"
+   ],
+   "saida_contem": "CLB não encontrada",
+   "criterio": "não se inventa vista para CLB que não existe"
+  },
+  {
+   "nome": "K-119 grafo: a vista do grafo real",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "grafo-acervo-real"
+   ],
+   "criterio": "a vista da CL-0001 a partir de grafo/ do acervo: todos os nós com âncora, células 'não observada' e a conferência passando"
+  },
+  {
+   "nome": "K-120 ilustração: a de exemplo passa",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "ilustracao-valida"
+   ],
+   "criterio": "arquivo com metadado: origem (tipo, descrição, autor por código, licença), sha256 batendo e conferência contra a ficha por outro papel"
+  },
+  {
+   "nome": "K-120 ilustração: arquivo sem metadado reprova",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "erro-ilustracao-sem-metadado"
+   ],
+   "criterio": "imagem posta na pasta sem o registro de origem",
+   "saida_contem": "sem o registro de origem"
+  },
+  {
+   "nome": "K-120 ilustração: sem origem reprova",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "erro-ilustracao-sem-origem"
+   ],
+   "criterio": "registro sem o bloco origem",
+   "saida_contem": "sem a origem"
+  },
+  {
+   "nome": "K-120 ilustração: autor com nome reprova",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "erro-ilustracao-autor-com-nome"
+   ],
+   "criterio": "pessoa só por código (P-nnnn): nome de pessoa no autor reprova",
+   "saida_contem": "autor fora do formato"
+  },
+  {
+   "nome": "K-120 ilustração: arquivo trocado reprova",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "erro-ilustracao-arquivo-trocado"
+   ],
+   "criterio": "o sha256 do registro não bate com o arquivo",
+   "saida_contem": "sha256"
+  },
+  {
+   "nome": "K-120 ilustração: conferida por quem fez reprova",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "erro-ilustracao-conferida-por-quem-fez"
+   ],
+   "criterio": "quem propõe não aprova: a conferência é de outro papel",
+   "saida_contem": "quem propõe não aprova"
+  },
+  {
+   "nome": "K-120 ilustração: conferida contra Proposição de outra CLB reprova",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "erro-ilustracao-conferida-contra-outra-clb"
+   ],
+   "criterio": "a conferência é contra a ficha da própria CLB",
+   "saida_contem": "de outra CLB"
+  },
+  {
+   "nome": "K-120 ilustração: IA sem o modelo dito reprova",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "erro-ilustracao-ia-sem-modelo"
+   ],
+   "criterio": "a origem por IA diz o modelo (a legenda diz 'IA', §5.8)",
+   "saida_contem": "sem o modelo"
+  },
+  {
+   "nome": "K-120 ilustração: sem licença reprova",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "erro-ilustracao-sem-licenca"
+   ],
+   "criterio": "toda ilustração diz a licença",
+   "saida_contem": "sem a licença"
+  },
+  {
+   "nome": "K-120 ilustração: o validador do acervo barra a sem origem",
+   "espera": "reprova",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "erro-validar-acervo-ilustracao-sem-origem"
+   ],
+   "criterio": "validar_acervo.py lê o registro IL pelo esquema e pela conferência das ilustrações",
+   "saida_contem": "IL-0001"
+  },
+  {
+   "nome": "K-120 ilustração: esquema aceita a de exemplo",
+   "espera": "passa",
+   "esquema": "ilustracao",
+   "entrada": "testes/clv02-produto/raiz/acervo/ilustracoes/IL-0001.json",
+   "criterio": "o contrato da ilustração com origem, legenda e validação"
+  },
+  {
+   "nome": "K-120 ilustração: esquema reprova sem origem",
+   "espera": "reprova",
+   "esquema": "ilustracao",
+   "entrada": "testes/clv02-produto/esquema/IL-sem-origem.json",
+   "criterio": "origem é obrigatória no contrato"
+  },
+  {
+   "nome": "K-120 ilustração: entra no site com a origem dita",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "site-ilustracao"
+   ],
+   "criterio": "a ilustração conferida aparece na ficha, com a legenda de origem, o autor por código, a licença e a conferência"
+  },
+  {
+   "nome": "K-120 ilustração: não conferida fica fora do site",
+   "espera": "passa",
+   "comando": [
+    "testes/clv02-produto/teste_produto.py",
+    "site-ilustracao-nao-conferida-fica-fora"
+   ],
+   "criterio": "Passo 8: só a ilustração conferida contra a ficha sai; o relatório diz a que ficou fora"
+  }
+ ]
+}
