@@ -10,16 +10,24 @@ K-111): o nome não se infere do contexto.
   - o trecho nomeia uma forma do Termo da CLB que o contexto aponta: vai a ela (D-039);
   - o trecho não nomeia termo: "sem termo": sai da conta da CLB sem ir à outra; a Proposição fica
     visível, como a Evidência separada sem termo.
-O script não grava: diz a decisão por Proposição. Gravar "sem termo" no acervo pede a marca na conta de
-μ e λ (lacuna L-SEMTERMO-1 de clv02/regras/lacunas.json).
+Sem opção, o script não grava: diz a decisão por Proposição. A marca "sem termo" no acervo (campo
+sem_termo da Proposição: regra, CLB que o contexto aponta e base) é lida pela conta de μ e λ
+(calcular_mu_lambda.py: as Evidências ficam em fora_da_conta da Aresta) e pelo montar_grafo.py (fora
+do grafo da CLB); era a lacuna L-SEMTERMO-1 de clv02/regras/lacunas.json.
+  --marcar          grava a marca nas Proposições decididas "sem termo" (só acrescenta o campo; não
+                    mexe em μ, λ, CLB nem Evidências);
+  --conferir-marca  reprova se uma Proposição decidida "sem termo" está sem a marca, ou se a marca
+                    gravada diz outra coisa.
 
 Uso:
-    python scripts/clb_sem_termo.py <declaracao.json> [--raiz <pasta>]
-Código 0 = todas as Proposições decididas; 1 = declaração sem base, Proposição ou CLB que não existe.
+    python scripts/clb_sem_termo.py <declaracao.json> [--raiz <pasta>] [--marcar | --conferir-marca]
+Código 0 = todas as Proposições decididas; 1 = declaração sem base, Proposição ou CLB que não existe,
+ou (com --conferir-marca) marca que falta ou não bate.
 """
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -65,10 +73,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("declaracao", type=Path)
     ap.add_argument("--raiz", type=Path, default=RAIZ)
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument("--marcar", action="store_true", help="grava a marca sem_termo nas Proposições decididas 'sem termo'")
+    g.add_argument("--conferir-marca", action="store_true", help="reprova se a marca falta ou não bate com a decisão")
     a = ap.parse_args()
     raiz = a.raiz if a.raiz.is_absolute() else RAIZ / a.raiz
     dec = carregar_json(a.declaracao if a.declaracao.is_absolute() else RAIZ / a.declaracao)
-    indice, _, _ = carregar_acervo(raiz)
+    indice, onde, _ = carregar_acervo(raiz)
     erros, conta = [], {"fica": 0, "vai": 0, "sem termo": 0}
     for d in dec.get("declaracoes", []):
         pr_id, outra = d.get("proposicao", ""), d.get("contexto_aponta", "")
@@ -98,6 +109,18 @@ def main() -> int:
             conta["sem termo"] += 1
             print(f"{pr_id}: sem termo: sai da conta da {clb} sem ir à {outra} (o trecho não nomeia termo; "
                   "o nome não se infere do contexto; fica visível, como a Evidência separada sem termo)")
+            marca = {"regra": REGRA, "contexto_aponta": outra, "base": str(d["base"]).strip()}
+            if a.marcar and pr.get("sem_termo") != marca:
+                pr["sem_termo"] = marca
+                onde[pr_id][0].write_text(json.dumps(pr, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                print(f"{pr_id}: marca sem termo gravada em {onde[pr_id][0].relative_to(raiz)}")
+            elif a.conferir_marca:
+                if not pr.get("sem_termo"):
+                    erros.append(f"{pr_id}: sem termo, sem a marca no acervo (gravar com --marcar)")
+                elif pr["sem_termo"] != marca:
+                    erros.append(f"{pr_id}: a marca gravada não bate com a decisão ({pr['sem_termo']} ≠ {marca})")
+                else:
+                    print(f"{pr_id}: marca sem termo gravada (contexto aponta {outra})")
     for e in erros:
         print(f"REPROVA: {e}")
     print(f"{REGRA}: {conta['fica']} fica(m), {conta['vai']} vai(ão) à outra CLB, {conta['sem termo']} sem termo; "

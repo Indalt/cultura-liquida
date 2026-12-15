@@ -6,7 +6,8 @@ estado a cada página (cursor, total informado e visto, saturação, erros, pró
 - **Pré-triagem por regra, na coleta** (D-045; `pretriagem.py`): todo item achado deixa a sua pegada
   no arquivo do Recorte (`ambientes/pegadas/RC-nnnn.jsonl`, uma linha por item; `guarda.py`). Segue
   para a Entrada (`deduplicar.py`: uma por item, com os Recortes de origem; l. 435) o item que já é
-  Entrada ou que traz no título ou no resumo uma forma ou um descritor da Consulta; o resto fica só
+  Entrada ou que traz no título ou no resumo uma forma ou um descritor da Consulta ou, numa Consulta de
+  Termo de insumo, uma palavra da família do insumo (regra pretriagem-0.2, insumo 58); o resto fica só
   como pegada, "fora do escopo pela regra", com a versão da regra, e reabre com o mesmo EN-nnnn, se
   tinha um, quando seguir.
 - **Resposta saturada** (o total passa do limite da fonte): divide a janela do período em duas e
@@ -279,15 +280,15 @@ def entradas(reg: Registro, r: dict, itens: list[dict]) -> tuple[int, int]:
                      "identificador": it["identificador"], "link": it["url"], "data": date.today().isoformat(),
                      "hash": it.get("hash"), "triagem": pretriagem.FORA,
                      "motivo": f"Entrada retirada ({en_ret}): o item não volta pela coleta (l. 585; insumo 49)",
-                     "versao_regra": pretriagem.VERSAO, "entrada": en_ret}
+                     "versao_regra": pretriagem.VERSAO_CORRENTE, "entrada": en_ret}
             if peg.acrescentar(r["id"], linha, gravar=reg.gravar):
                 reg.retirados += 1
             continue
         ja = reg.indice.achar(it["identificador"], it["url"])
         if ja:
-            tri = {"estado": pretriagem.SEGUE, "motivo": f"já é Entrada ({ja[1]['id']})", "versao_regra": pretriagem.VERSAO}
+            tri = {"estado": pretriagem.SEGUE, "motivo": f"já é Entrada ({ja[1]['id']})", "versao_regra": pretriagem.VERSAO_CORRENTE}
         else:
-            tri = pretriagem.avaliar(reg.raiz, it.get("titulo"), it.get("resumo"), [r["consulta"]])
+            tri = pretriagem.avaliar_corrente(reg.raiz, it.get("titulo"), it.get("resumo"), [r["consulta"]])
         en = peg.en_por_identificador.get(it["identificador"])
         nova = False
         if tri["estado"] == pretriagem.SEGUE:
@@ -469,7 +470,7 @@ def main() -> int:
             restam -= rodar_busca(reg, cli, mod, cfg, a.ambiente, co, a.periodo, teto, resumo, -(-restam // (len(cos) - i)))
     ex.resultados = resumo + ex.resultados
     if reg.fora:
-        ex.resultados.append(f"{reg.fora} item(ns) só como pegada: {pretriagem.FORA} ({pretriagem.VERSAO})")
+        ex.resultados.append(f"{reg.fora} item(ns) só como pegada: {pretriagem.FORA} ({pretriagem.VERSAO_CORRENTE})")
     if reg.retirados:
         ex.resultados.append(f"{reg.retirados} item(ns) retirado(s): fica(m) só como pegada, sem Entrada nova (insumo 49)")
     ex.olhado.append(f"{cli.pedidos} pedido(s) HTTP, robots.txt incluído, robô identificado, 1 por segundo")

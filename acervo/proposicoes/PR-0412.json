@@ -19,5 +19,10 @@
   },
   "estado": "intermediário",
   "versao_regra": "mu-lambda-0.2",
-  "estado_detalhe": "quase-verdadeiro tendendo ao paracompleto"
+  "estado_detalhe": "quase-verdadeiro tendendo ao paracompleto",
+  "sem_termo": {
+    "regra": "clb-sem-termo-0.1",
+    "contexto_aponta": "CL-0003",
+    "base": "trilhas/insumos-planejamento.md, insumo 97: \"o trecho ('persiste até hoje no Ceará e Rio Grande do Norte') não nomeia bebida nem termo, e o que diz que é outra CLB está no contexto, na pasta local (F-0033)\"; insumo 89: \"as PR-0402, PR-0411 e PR-0412 (o mocororó e o uso ritual dos Tremembé)\""
+  }
 }

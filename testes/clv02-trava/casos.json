@@ -1,0 +1,453 @@
+{
+  "habilidade": "CLV02, frente trava: regra 0.2 da pré-triagem ligada, a conta antiga em pp fora do uso, peso do contexto, marca 'sem termo', kit do educador, custo por resultado",
+  "rodada": "A",
+  "casos": [
+    {
+      "nome": "insumo 58: o recorte usa a regra pretriagem-0.2 e o item com caju só no assunto fica como pegada",
+      "espera": "passa",
+      "comando": [
+        "scripts/recorte.py",
+        "--ambiente",
+        "AM-0029",
+        "--consulta",
+        "CO-0001,CO-0002",
+        "--simular",
+        "--raiz",
+        "testes/coleta/raiz",
+        "--fixtures",
+        "testes/clv02-trava/oai-familia"
+      ],
+      "saida_contem": "1 item(ns) só como pegada: fora do escopo pela regra (pretriagem-0.2)",
+      "criterio": "a regra ligada no recorte é a 0.2: o registro com caju só no assunto (título sem forma nem família) fica fora, com a versão nova; o registro 'Cajuína.' segue na Consulta do caju pela família do insumo no título"
+    },
+    {
+      "nome": "insumo 58: na Consulta do caju, o título 'Cajuína.' agora segue pela família do insumo",
+      "espera": "passa",
+      "comando": [
+        "scripts/recorte.py",
+        "--ambiente",
+        "AM-0029",
+        "--consulta",
+        "CO-0001",
+        "--simular",
+        "--raiz",
+        "testes/coleta/raiz",
+        "--fixtures",
+        "testes/clv02-trava/oai-familia"
+      ],
+      "saida_contem": "CO-0001 todo: percorrido pela busca; colhido 19 de 19; 4 Entrada(s) nova(s)",
+      "criterio": "com a 0.1 eram 3 Entradas na Consulta do caju; a 0.2 faz seguir o título com palavra que começa pela forma do Termo de insumo"
+    },
+    {
+      "nome": "insumo 58: a pegada gravada com a 0.1 reabre pela 0.2, com o mesmo EN-nnnn",
+      "espera": "passa",
+      "comando": [
+        "scripts/reavaliar_pegadas.py",
+        "--em-copia",
+        "--raiz",
+        "testes/clv02-trava/raiz-reabrir-familia",
+        "--cache",
+        "testes/clv02-trava/cache-reabrir-familia"
+      ],
+      "saida_contem": "EN-0009 reaberta em RC-0001: família do insumo 'cajueiro' (de 'caju', TE-0001) no título (CO-0001)",
+      "criterio": "a pegada reabre se a regra mudar (D-045): a do cajueiro volta a Entrada; a do título sem nada da família continua fora, com a regra nova"
+    },
+    {
+      "nome": "insumo 58: a pegada sem nada da família continua fora e passa a dizer a regra nova",
+      "espera": "passa",
+      "comando": [
+        "scripts/reavaliar_pegadas.py",
+        "--em-copia",
+        "--raiz",
+        "testes/clv02-trava/raiz-reabrir-familia",
+        "--cache",
+        "testes/clv02-trava/cache-reabrir-familia"
+      ],
+      "saida_contem": "1 pegada(s) reaberta(s) como Entrada; 1 continuam fora, com a regra pretriagem-0.2",
+      "criterio": "nada se apaga: a pegada que continua fora fica, com o motivo e a versão da regra em uso"
+    },
+    {
+      "nome": "insumo 58: pela regra em uso, o título sem forma nem família fica fora",
+      "espera": "reprova",
+      "comando": [
+        "scripts/pretriagem.py",
+        "--raiz",
+        "testes/clv02-trava/raiz-reabrir-familia",
+        "--avaliar",
+        "--consulta",
+        "CO-0001",
+        "--titulo",
+        "A feira do bairro",
+        "--resumo",
+        ""
+      ],
+      "saida_contem": "nenhuma forma, descritor nem palavra da família do insumo de CO-0001",
+      "criterio": "a família não abre a porta para tudo: palavra que não começa pela forma do Termo de insumo não faz seguir"
+    },
+    {
+      "nome": "orçamento: nenhum arquivo vivo chama o script da conta antiga",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-trava/conferir_sem_orcamento.py"
+      ],
+      "saida_contem": "nenhum uso vivo do script da conta antiga",
+      "criterio": "fala 14 de Vicente e D-060: o script da conta antiga saiu do uso (fica no histórico do Git, como o resumo_coleta.py no K-127); scripts, agentes, habilidades, workflows, casos e regras não o chamam"
+    },
+    {
+      "nome": "orçamento: uma pasta com o script e uma regra que manda rodá-lo reprova",
+      "espera": "reprova",
+      "comando": [
+        "testes/clv02-trava/conferir_sem_orcamento.py",
+        "--raiz",
+        "testes/clv02-trava/raiz-com-orcamento"
+      ],
+      "saida_contem": "2 uso(s) vivo(s)",
+      "criterio": "o erro que a conferência pega: o arquivo ainda em scripts/ e uma regra que manda rodá-lo"
+    },
+    {
+      "nome": "leitura oficial: abaixo da linha de 90%, pode abrir o agente",
+      "espera": "passa",
+      "comando": [
+        "scripts/medida.py",
+        "leitura",
+        "--a0",
+        "40",
+        "--janela",
+        "30"
+      ],
+      "saida_contem": "PODE abrir o agente",
+      "criterio": "só a leitura oficial limita (26/11): com A0 abaixo de 90% e a janela abaixo de 70%, nada impede o lote; nenhum número estimado entra"
+    },
+    {
+      "nome": "leitura oficial: acima de 90% manda parar",
+      "espera": "reprova",
+      "comando": [
+        "scripts/medida.py",
+        "leitura",
+        "--a0",
+        "93"
+      ],
+      "saida_contem": "a conta nunca passa de 90%",
+      "criterio": "D-040: a conta nunca acima de 90%"
+    },
+    {
+      "nome": "leitura oficial: a janela de 5 h acima de 70% pede um lote só, sem parar",
+      "espera": "passa",
+      "comando": [
+        "scripts/medida.py",
+        "leitura",
+        "--a0",
+        "50",
+        "--janela",
+        "71"
+      ],
+      "saida_contem": "só um lote",
+      "criterio": "D-040: acima de 70% da janela de 5 h, um lote e a conversa fecha; a leitura semanal abaixo de 90% deixa abrir esse lote"
+    },
+    {
+      "nome": "relatório do dia: a semana da conta pelo leitor único, sem o teto suspenso",
+      "espera": "passa",
+      "comando": [
+        "scripts/relatorio_dia.py"
+      ],
+      "saida_contem": "pelo leitor medida-0.2 (os tetos de 50 e 60 pp estão suspensos desde 14/11)",
+      "criterio": "o relatório do dia deixou de ler a tabela pelo script da conta antiga e não mostra mais o teto de 50 pp como limite"
+    },
+    {
+      "nome": "peso do contexto: AGENTS.md e CLAUDE.md abaixo do limite da vistoria, com as decisões e os modelos em ordem",
+      "espera": "passa",
+      "comando": [
+        "scripts/manutencao.py",
+        "--olhar",
+        "contexto,decisoes,harness",
+        "--estrito"
+      ],
+      "saida_contem": "0 a arrumar",
+      "criterio": "o limite de 24.000 caracteres (registro, vistoria_casa) e, ao mesmo tempo, toda decisão com a linha de essência e a tabela dos agentes batendo com o frontmatter: enxugar não tirou regra"
+    },
+    {
+      "nome": "peso do contexto: o AGENTS.md e o CLAUDE.md de antes passavam do limite",
+      "espera": "reprova",
+      "comando": [
+        "scripts/manutencao.py",
+        "--raiz",
+        "testes/clv02-trava/raiz-contexto-inchado",
+        "--olhar",
+        "contexto",
+        "--estrito"
+      ],
+      "saida_contem": "somam 24673 caracteres",
+      "criterio": "o erro que a vistoria pega: os dois arquivos como estavam antes desta frente (24.673 caracteres)"
+    },
+    {
+      "nome": "peso do contexto: o texto que saiu do AGENTS.md e do CLAUDE.md está no arquivo apontado",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-casa/conferir_texto.py",
+        "trilhas/2026-12-14_clv02-trava/texto-movido-do-agents.md",
+        "--contem",
+        "## A seção \"Orçamento\" até 14/12/2026",
+        "--contem",
+        "Antes de cada agente, a conta da conversa (brief, seção 0) por `scripts/",
+        "--contem",
+        "- A proteção do `main` (desde 05/11/2026)"
+      ],
+      "criterio": "o texto sai do contexto mas não se perde: fica, sem mudança, no arquivo para onde o AGENTS.md e o CLAUDE.md apontam"
+    },
+    {
+      "nome": "sem termo: a Proposição leva a marca com a regra, a CLB que o contexto aponta e onde se leu",
+      "espera": "passa",
+      "esquema": "proposicao",
+      "entrada": "testes/clv02-trava/proposicao-sem-termo.json",
+      "criterio": "insumo 97 (L-SEMTERMO-1): a decisão 'sem termo' do clb_sem_termo.py fica gravada na Proposição"
+    },
+    {
+      "nome": "sem termo: a marca sem a base do contexto reprova",
+      "espera": "reprova",
+      "esquema": "proposicao",
+      "entrada": "testes/clv02-trava/erro-proposicao-sem-termo-sem-base.json",
+      "criterio": "quem lê o contexto diz onde leu (R-SEMTERMO, passo 1); sem base a marca não vale"
+    },
+    {
+      "nome": "sem termo: a Evidência da Proposição sem termo fica visível e fora da conta da Aresta",
+      "espera": "passa",
+      "comando": [
+        "scripts/calcular_mu_lambda.py",
+        "--raiz",
+        "testes/clv02-trava/acervo-sem-termo-conta",
+        "--sem-grafo"
+      ],
+      "saida_contem": "  fora da conta: EV-900005 (Proposição PR-900003 sem termo (clb-sem-termo-0.1): fora da conta da CL-900001)",
+      "criterio": "insumo 97: a Proposição sem termo sai da conta da CLB sem ir à outra e fica visível, como a Evidência de leitura divergente (D-041)"
+    },
+    {
+      "nome": "sem termo: a Aresta não pesa a Evidência divergente da Proposição sem termo",
+      "espera": "passa",
+      "comando": [
+        "scripts/calcular_mu_lambda.py",
+        "--raiz",
+        "testes/clv02-trava/acervo-sem-termo-conta",
+        "--sem-grafo"
+      ],
+      "saida_contem": "AR-900001: μ=1.0 λ=0.0 Dc=1.0 Dct=0.0 verdadeiro · linhagens 2 a favor, 0 divergentes",
+      "criterio": "sem a marca, a linhagem da Fonte 3 contaria como divergente (λ=0.5); com a marca, não conta"
+    },
+    {
+      "nome": "sem termo: a Proposição marcada diz que está fora da conta da CLB",
+      "espera": "passa",
+      "comando": [
+        "scripts/calcular_mu_lambda.py",
+        "--raiz",
+        "testes/clv02-trava/acervo-sem-termo-conta",
+        "--sem-grafo"
+      ],
+      "saida_contem": "  sem termo: fora da conta da CL-900001 (o contexto aponta a CL-900002; clb-sem-termo-0.1)",
+      "criterio": "a Proposição fica visível com os seus μ e λ, e a linha diz que ela não entra na conta da CLB"
+    },
+    {
+      "nome": "sem termo: o recálculo bate com o gravado no acervo de teste",
+      "espera": "passa",
+      "comando": [
+        "scripts/calcular_mu_lambda.py",
+        "--raiz",
+        "testes/clv02-trava/acervo-sem-termo-conta",
+        "--sem-grafo",
+        "--conferir"
+      ],
+      "saida_contem": "recálculo bate",
+      "criterio": "a conta gravada na Aresta (fora_da_conta com o motivo) é a mesma que o script recalcula"
+    },
+    {
+      "nome": "sem termo: o grafo da CLB não conta a Proposição sem termo",
+      "espera": "passa",
+      "comando": [
+        "scripts/montar_grafo.py",
+        "--raiz",
+        "testes/clv02-trava/acervo-sem-termo-conta",
+        "--clb",
+        "CL-900001"
+      ],
+      "saida_contem": "- Y PC-900001 · W Falta · X Falta · Z 2026 · 1 Proposição(ões)\n",
+      "criterio": "a PR-900003 está no Processo PC-900001, mas sem termo não vira parte do Elemento da CLB"
+    },
+    {
+      "nome": "sem termo: o grafo lista a Proposição sem termo à parte",
+      "espera": "passa",
+      "comando": [
+        "scripts/montar_grafo.py",
+        "--raiz",
+        "testes/clv02-trava/acervo-sem-termo-conta",
+        "--clb",
+        "CL-900001"
+      ],
+      "saida_contem": "1 Proposição(ões) sem termo, fora da conta da CLB: PR-900003",
+      "criterio": "fica visível, não some"
+    },
+    {
+      "nome": "sem termo: a decisão sem a marca gravada no acervo reprova na conferência",
+      "espera": "reprova",
+      "comando": [
+        "scripts/clb_sem_termo.py",
+        "testes/clv02-regras/sem-termo/declaracao-fixture.json",
+        "--raiz",
+        "testes/clv02-regras/acervo-sem-termo",
+        "--conferir-marca"
+      ],
+      "saida_contem": "REPROVA: PR-900003: sem termo, sem a marca no acervo (gravar com --marcar)",
+      "criterio": "a decisão do script e o acervo não podem divergir calados"
+    },
+    {
+      "nome": "sem termo: a PR-0412 do acervo leva a marca, gravada pela ferramenta",
+      "espera": "passa",
+      "comando": [
+        "scripts/clb_sem_termo.py",
+        "clv02/regras/declaracao-contexto-outra-clb.json",
+        "--conferir-marca"
+      ],
+      "saida_contem": "PR-0412: marca sem termo gravada (contexto aponta CL-0003)",
+      "criterio": "insumo 97: o caso que abriu o insumo, marcado pelo clb_sem_termo.py --marcar, não à mão"
+    },
+    {
+      "nome": "kit para o educador (insumo 146): o corpo sem códigos internos, o rastreio no anexo",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-trava/conferir_kit_educador.py",
+        "campo_de_acao/kit-fonte-primaria-cajuina.md"
+      ],
+      "saida_contem": "corpo na língua da sala, rastreio no anexo",
+      "criterio": "a crítica do kit: dezenas de referências opacas pesam para o educador; como nas aulas (D-063), o rastreio vai para uma nota à parte"
+    },
+    {
+      "nome": "kit para o educador (insumo 146): o kit de antes da reescrita reprova",
+      "espera": "reprova",
+      "comando": [
+        "testes/clv02-trava/conferir_kit_educador.py",
+        "testes/clv02-trava/kit-antes-da-reescrita.md"
+      ],
+      "saida_contem": "código(s) ou termo(s) no corpo; sem anexo",
+      "criterio": "o conferidor pega o vocabulário interno que a crítica apontou"
+    },
+    {
+      "nome": "kit para o educador (insumo 146): sugestão de termo de consentimento pela LGPD",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-casa/conferir_texto.py",
+        "campo_de_acao/kit-fonte-primaria-cajuina.md",
+        "--contem",
+        "Modelo de termo de consentimento (sugestão)",
+        "--contem",
+        "LGPD, art. 5º, XII",
+        "--contem",
+        "LGPD, art. 8º, § 4º",
+        "--contem",
+        "LGPD, art. 8º, § 5º",
+        "--contem",
+        "LGPD, art. 14, § 1º",
+        "--contem",
+        "não é parecer jurídico"
+      ],
+      "saida_contem": "em ordem",
+      "criterio": "conferido em planalto.gov.br: consentimento livre, informado e inequívoco, para finalidade determinada, revogável; de criança, de pelo menos um dos pais ou responsável; o modelo é sugestão, não parecer"
+    },
+    {
+      "nome": "kit para o educador (insumo 146): o tempo da ficha é previsão, não cronômetro",
+      "espera": "passa",
+      "comando": [
+        "testes/clv02-casa/conferir_texto.py",
+        "campo_de_acao/kit-fonte-primaria-cajuina.md",
+        "--contem",
+        "é previsão, não cronômetro",
+        "--contem",
+        "pode terminar em casa"
+      ],
+      "saida_contem": "em ordem",
+      "criterio": "D-064: o tempo da aula é previsão; os 7 minutos da versão antiga das aulas não cabiam dez campos; o kit não fixa minuto"
+    },
+    {
+      "nome": "Workflow × Agent (insumo 136): os pares do mesmo Workflow somam os agentes contra o número do Workflow",
+      "espera": "passa",
+      "comando": [
+        "scripts/medida.py",
+        "workflow-agent",
+        "--logs",
+        "testes/clv02-trava/logs-workflow"
+      ],
+      "saida_contem": "- wf_aaa: Agent 110.000 (2 agente(s)) × Workflow 100.000; razão 1,100",
+      "criterio": "o número do Agent conta a saída do último turno; o do Workflow, não (insumo 15): a razão mede essa diferença"
+    },
+    {
+      "nome": "Workflow × Agent (insumo 136): a razão geral é a soma dos Agent sobre a soma dos Workflow",
+      "espera": "passa",
+      "comando": [
+        "scripts/medida.py",
+        "workflow-agent",
+        "--logs",
+        "testes/clv02-trava/logs-workflow"
+      ],
+      "saida_contem": "2 par(es); razão geral 1,120 (de 1,100 a 1,200); 1 linha(s) de Workflow sem o número do Workflow",
+      "criterio": "140.000 / 125.000 tokens; a linha sem o número fica contada à parte"
+    },
+    {
+      "nome": "Workflow × Agent (insumo 136): sem par, não inventa razão",
+      "espera": "reprova",
+      "comando": [
+        "scripts/medida.py",
+        "workflow-agent",
+        "--logs",
+        "testes/clv02-trava/logs-sem-par"
+      ],
+      "saida_contem": "nenhum par Workflow × Agent nos logs",
+      "criterio": "sem medida, a calibração não se faz"
+    },
+    {
+      "nome": "Workflow × Agent (insumo 136): nos logs do projeto, 4 pares, e o registro de valores guarda a mesma razão",
+      "espera": "passa",
+      "comando": [
+        "scripts/medida.py",
+        "workflow-agent",
+        "--conferir"
+      ],
+      "saida_contem": "4 par(es); razão geral 1,131 (de 1,107 a 1,225)",
+      "criterio": "as passadas de 05/11 e 08/11 com o número de cada agente e o do Workflow; --conferir reprova se o valor provisório não bate com a razão dos logs"
+    },
+    {
+      "nome": "custo por CLB (insumo 141): o total da execução se reparte pelas Evidências que ela criou, e cada Evidência vai à CLB da sua Proposição",
+      "espera": "passa",
+      "comando": [
+        "scripts/custo_por_parte.py",
+        "--raiz",
+        "testes/clv02-trava/raiz-custo-clb",
+        "--por",
+        "clb"
+      ],
+      "saida_contem": "- CL-0001: 19000 tokens, 2 Evidência(s) de 2 execução(ões); 9500 por Evidência",
+      "criterio": "EX-0001 (20.000) criou uma Evidência em cada CLB: 10.000 a cada; EX-0002 (9.000) criou uma na CL-0001"
+    },
+    {
+      "nome": "custo por CLB (insumo 141): o que não criou Evidência fica à parte, sem CLB",
+      "espera": "passa",
+      "comando": [
+        "scripts/custo_por_parte.py",
+        "--raiz",
+        "testes/clv02-trava/raiz-custo-clb",
+        "--por",
+        "clb"
+      ],
+      "saida_contem": "- sem CLB (execuções que não criaram Evidência): 5000 tokens em 1 execução(ões)",
+      "criterio": "nada some calado da conta"
+    },
+    {
+      "nome": "custo por parte (insumo 141): o bytes por token segue valor provisório, sem par medido nos logs",
+      "espera": "passa",
+      "comando": [
+        "scripts/custo_por_parte.py",
+        "--raiz",
+        "testes/clv02-trava/raiz-custo-clb",
+        "--por",
+        "clb"
+      ],
+      "saida_contem": "bytes_por_token=4.0, valor provisório",
+      "criterio": "os logs guardam o total da execução, não os tokens de entrada de cada chamada com os bytes enviados: não há como calibrar"
+    }
+  ]
+}

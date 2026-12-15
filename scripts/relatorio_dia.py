@@ -28,12 +28,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comum import RAIZ, carregar_json  # noqa: E402
 import fila_curadoria  # noqa: E402
-import orcamento  # noqa: E402
+import medida  # noqa: E402  (o leitor único da tabela "Semana da conta")
 import guarda  # noqa: E402
 import pegadas  # noqa: E402
 import estado_ambientes  # noqa: E402
 
-VERSAO = "relatorio-dia-0.4.1"  # 0.4.1: insumos 111 e 137 (CLV02); o "relatorio-dia-0.4" dos casos antigos segue no texto
+VERSAO = "relatorio-dia-0.4.2"  # 0.4.1: insumos 111 e 137 (CLV02); 0.4.2: a semana pelo medida.py, sem o teto suspenso (CLV02, trava); o "relatorio-dia-0.4" dos casos antigos segue no texto
 
 
 def ramificacoes_claude(raiz: Path) -> list[str]:
@@ -164,12 +164,16 @@ def main() -> int:
     ck = raiz / "trilhas" / "2026-10-17_execucao-piloto.md"
     ls += ["", "## Consumo da semana da conta (D-040)"]
     if ck.exists():
-        try:
-            semana, dev, fora, avisos = orcamento.usado_na_semana(ck, None)
-            ls.append(f"- semana {semana}: desenvolvimento {dev:.0f} pp de {orcamento.ORC['teto_desenvolvimento_pp']}; fora do projeto {fora:.0f} pp")
-            ls += [f"- {x}" for x in avisos]
-        except SystemExit as e:
-            ls.append(f"- {e}")
+        linhas = medida.linhas_semana(ck)
+        if linhas:
+            semana = linhas[-1]["semana"]
+            s = medida.soma_semana(linhas, semana)
+            fr = "; ".join(f"{k} {medida.fmt(v['medido'])} pp" for k, v in sorted(s["por_frente"].items()))
+            ls.append(f"- semana {semana}: medido {medida.fmt(s['medido'])} pp ({fr}); estimado à parte "
+                      f"{medida.fmt(s['estimado'])} pp; pelo leitor {medida.VERSAO} (os tetos de 50 e 60 pp estão suspensos desde 14/11)")
+            ls += [f"- {x}" for x in s["avisos"] + s["ilegiveis"]]
+        else:
+            ls.append("- sem a tabela \"Semana da conta\" no checklist do piloto")
     else:
         ls.append("- sem o checklist do piloto")
     t = "\n".join(ls) + "\n"

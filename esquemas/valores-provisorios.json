@@ -528,12 +528,13 @@
         "estimativa_sem_medida": 96520,
         "manutencao": "no fim do K-113 (início da operação autônoma), o teto volta a um valor de manutenção, que o K-002 fixa"
       },
-      "vigente": "D-040 (23/10/2026): os tetos em pp, a linha da conta, a conta da conversa e a guarda da janela de 5 h. conversa_principal_pp, pp_por_100mil_tokens e estimativa_sem_medida vêm da medida do K-005 (trilhas/planejamento/rodadas/2026-10-23_K-005/) e se refazem com as medidas novas",
+      "vigente": "D-040 (23/10/2026): os tetos em pp, a linha da conta, a conta da conversa e a guarda da janela de 5 h. Vicente suspendeu os tetos de 50 e 60 pp em 14/11/2026 e retirou as limitações por uso estimado em 26/11/2026 (só a leitura oficial limita): ficam a linha da conta e a guarda da janela; a conta da conversa saiu do uso no CLV02 (fala 14, D-060). conversa_principal_pp, pp_por_100mil_tokens e estimativa_sem_medida vêm da medida do K-005 (trilhas/planejamento/rodadas/2026-10-23_K-005/) e se refazem com as medidas novas",
       "linha_fundacao": "l. 511 e 904 (D-023)",
       "base": "D-023; D-034; D-040",
       "quem_usa": [
         "curador (seção 0 do brief)",
-        "scripts/orcamento.py (a conta em pp, a partir do K-123)"
+        "scripts/medida.py (estimativa e leitura: estimativa_sem_medida, linha_conta_pct e janela_5h_lote_unico_pct; desde o CLV02, quando a conta em pp do K-123 saiu do uso com o seu script)",
+        "scripts/rotina_ia.py (dimensionar e medir: conversa_principal_pp e pp_por_100mil_tokens)"
       ],
       "calibracao": "conversa_principal_pp e pp_por_100mil_tokens a cada conversa de desenvolvimento medida (calcular_ritmo.py do K-005); a 3ª passada do K-005, depois do K-110; o teto de manutenção, no K-002"
     },
@@ -990,7 +991,24 @@
       "quem_usa": [
         "scripts/custo_por_parte.py"
       ],
-      "calibracao": "quando a rotina com IA rodar, pelo contador de tokens de entrada de cada chamada dividido pelos bytes enviados"
+      "calibracao": "quando a rotina com IA rodar, pelo contador de tokens de entrada de cada chamada dividido pelos bytes enviados; os logs de trilhas/logs/ não servem: guardam o total da execução (contexto acumulado), sem os tokens de entrada por chamada nem os bytes enviados (conferido no CLV02, frente trava, 14/12/2026)"
+    },
+    "workflow_agent": {
+      "valor": {
+        "razao": 1.131,
+        "pares": 4,
+        "faixa": [
+          1.107,
+          1.225
+        ],
+        "regra": "número do Agent (último turno do agente, com a saída) ≈ razão × número do Workflow (sem a saída do último turno; insumo 15); só descreve a diferença: as linhas de Workflow seguem à parte, sem somar e sem virar estimativa de lote"
+      },
+      "linha_fundacao": "não fixado pela Fundação",
+      "base": "medida-0.2 (14/12/2026, CLV02, frente trava); insumo 136; os 4 pares dos logs (passadas de 05/11 e 08/11/2026 com o número de cada agente e o que o Workflow informou): 552.183 tokens dos agentes sobre 488.202 do Workflow",
+      "quem_usa": [
+        "scripts/medida.py"
+      ],
+      "calibracao": "python3 scripts/medida.py workflow-agent --conferir: reprova se os logs ganharem par novo e o valor não for atualizado"
     }
   }
 }

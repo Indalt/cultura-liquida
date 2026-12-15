@@ -1,0 +1,8 @@
+{
+  "id": "EV-0002",
+  "proposicao": "PR-0002",
+  "origem_registro": {
+    "execucao": "EX-0001"
+  },
+  "nota": "fixture do CLV02 (trava, insumo 141)"
+}

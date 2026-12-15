@@ -10,7 +10,10 @@ Evidência a favor e divergente é tensão interna sinalizada (tensao_interna) e
 nenhum lado (D-041). μ = min(1, só a favor / 2); λ = min(1, só divergentes / 2);
 Dc = μ − λ; Dct = μ + λ − 1; o estado pelos limites do registro.
 Nenhum peso por tipo de fonte (D-039). O estado "inconsistente" é a tensão que abre o cartão de
-conflito (D-037; bloco 5). A Aresta soma as Evidências das suas Proposições. A W não captada
+conflito (D-037; bloco 5). A Aresta soma as Evidências das suas Proposições, menos as da
+Proposição marcada "sem termo" (sem_termo, gravada por scripts/clb_sem_termo.py --marcar; R-SEMTERMO,
+insumo 97): essas ficam em fora_da_conta da Aresta, com o motivo, e a Proposição fica visível com os
+seus μ e λ, fora da conta da CLB. A W não captada
 (uma Falta no lugar da Compreensão local) entra no grafo como "paracompleto".
 
 Saídas, em <raiz>/grafo/ (só o que o script gera): nos.json, arestas.json, tabela-xy.md (X
@@ -82,11 +85,11 @@ def estado(mu: float, lam: float) -> tuple[str, str | None]:
     return "intermediário", nome
 
 
-def graus(evs: list[str], indice: dict, lin: dict) -> dict:
-    favor, contra, fora = set(), set(), {}
+def graus(evs: list[str], indice: dict, lin: dict, fora_antes: dict | None = None) -> dict:
+    favor, contra, fora = set(), set(), dict(fora_antes or {})
     for ev in evs:
         e = indice.get(ev)
-        if not e or e.get("retirado"):
+        if not e or e.get("retirado") or ev in fora:
             continue
         tr = indice.get(e.get("trecho"), {})
         if tr.get("estado") != "localizado":
@@ -118,8 +121,16 @@ def calcular(indice: dict) -> dict[str, dict]:
         if prefixo(i) == "PR":
             res[i] = graus(r.get("evidencias", []), indice, lin)
         elif prefixo(i) == "AR":
-            evs = [e for p in r.get("proposicoes", []) for e in indice.get(p, {}).get("evidencias", [])]
-            res[i] = graus(evs, indice, lin)
+            evs, sem_termo = [], {}
+            for p in r.get("proposicoes", []):
+                pr = indice.get(p, {})
+                marca = pr.get("sem_termo")
+                for e in pr.get("evidencias", []):
+                    if marca and not indice.get(e, {}).get("retirado"):
+                        sem_termo[e] = f"Proposição {p} sem termo ({marca.get('regra')}): fora da conta da {pr.get('clb')}"
+                    else:
+                        evs.append(e)
+            res[i] = graus(evs, indice, lin, sem_termo)
     return res
 
 
@@ -184,6 +195,9 @@ def main() -> int:
               f"{', tensão interna na linhagem de ' + ', '.join(g['tensao_interna']) if g['tensao_interna'] else ''}")
         for ev, motivo in g["fora_da_conta"].items():
             print(f"  fora da conta: {ev} ({motivo})")
+        if r.get("sem_termo"):
+            m = r["sem_termo"]
+            print(f"  sem termo: fora da conta da {r.get('clb')} (o contexto aponta a {m.get('contexto_aponta')}; {m.get('regra')})")
         if a.conferir:
             if r.get("versao_regra") != VERSAO:
                 divergencias.append(f"{i}: regra gravada {r.get('versao_regra')!r} ≠ {VERSAO}: recalcular (--gravar)")

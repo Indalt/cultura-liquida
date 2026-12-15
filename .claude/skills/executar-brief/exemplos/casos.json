@@ -3,87 +3,37 @@
  "rodada": "A",
  "casos": [
   {
-   "nome": "conta em pp do exemplo do K-105 (D-040): pode",
-   "espera": "passa",
-   "comando": [
-    "scripts/orcamento.py",
-    "--a0",
-    "37",
-    "--dev-usado",
-    "8",
-    "--projeto-usado",
-    "37",
-    "--estimativa",
-    "96520"
-   ],
-   "saida_contem": "H = o menor entre teto do desenvolvimento 42,00, teto do projeto 23,00, linha da conta 53,00 = 23,00 pp",
-   "criterio": "D-040: H = o menor entre 50 − 8, 60 − 37 e 90 − 37; 2 + 1,6 × 0,9652 = 3,54 ≤ 23"
-  },
-  {
-   "nome": "lote que não cabe no teto do projeto: Parada (b)",
-   "espera": "reprova",
-   "comando": [
-    "scripts/orcamento.py",
-    "--a0",
-    "58",
-    "--dev-usado",
-    "20",
-    "--projeto-usado",
-    "58",
-    "--estimativa",
-    "159897"
-   ],
-   "saida_contem": "PARAR (Parada b)",
-   "criterio": "H = 60 − 58 = 2; 2 + 2,56 > 2: o lote não cabe, sem folga de 2× nem margem"
-  },
-  {
    "nome": "linha da conta de 90% manda parar, e a janela de 5 h acima de 70% pede um lote só",
    "espera": "reprova",
    "comando": [
-    "scripts/orcamento.py",
+    "scripts/medida.py",
+    "leitura",
     "--a0",
-    "89",
+    "90",
     "--janela",
-    "75",
-    "--dev-usado",
-    "0",
-    "--projeto-usado",
-    "10",
-    "--estimativa",
-    "31342"
+    "75"
    ],
    "saida_contem": "só um lote",
-   "criterio": "D-040: a conta nunca acima de 90% (H = 1); acima de 70% da janela de 5 h, só um lote"
+   "criterio": "D-040: a conta nunca acima de 90% (A0 na linha manda parar, pela leitura oficial); acima de 70% da janela de 5 h, só um lote"
   },
   {
    "nome": "tabela da semana da conta lida do checklist, com os tokens já rodados na conversa",
    "espera": "passa",
    "comando": [
-    "scripts/orcamento.py",
-    "--a0",
-    "40",
+    "scripts/medida.py",
+    "semana",
     "--checklist",
-    "testes/orcamento/checklist-exemplo.md",
-    "--estimativa",
-    "50000",
-    "--medidos-conversa",
-    "100000",
-    "100000"
+    "testes/orcamento/checklist-exemplo.md"
    ],
-   "saida_contem": "desenvolvimento 9,00 pp; fora do projeto 3,00 pp",
-   "criterio": "só a semana da última linha; a linha sem pp não soma; fora do projeto sai do uso do projeto; 2 + 3,2 + 0,8 = 6 ≤ 23"
+   "saida_contem": "- desenvolvimento: medido 9,00 pp; estimado 0,00 pp\n- fora do projeto: medido 3,00 pp",
+   "criterio": "só a semana da última linha; a linha sem pp não soma; o desenvolvimento e o fora do projeto à parte (a soma dos tokens já rodados na conversa era da conta em pp, que saiu com os tetos suspensos)"
   },
   {
    "nome": "estimativa pela última medida do mesmo agente com a mesma habilidade",
    "espera": "passa",
    "comando": [
-    "scripts/orcamento.py",
-    "--a0",
-    "37",
-    "--dev-usado",
-    "8",
-    "--projeto-usado",
-    "37",
+    "scripts/medida.py",
+    "estimativa",
     "--logs",
     "testes/orcamento/logs",
     "--agente",
@@ -98,13 +48,8 @@
    "nome": "estimativa sem medida: 96.520",
    "espera": "passa",
    "comando": [
-    "scripts/orcamento.py",
-    "--a0",
-    "37",
-    "--dev-usado",
-    "8",
-    "--projeto-usado",
-    "37",
+    "scripts/medida.py",
+    "estimativa",
     "--logs",
     "testes/orcamento/logs",
     "--agente",

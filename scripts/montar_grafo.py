@@ -3,7 +3,8 @@
 a partir das Proposições e Evidências do acervo, e compara com o que existe
 (insumos 141 e 93).
 
-Regra montar-grafo-0.1. O que é formal, o script faz:
+Regra montar-grafo-0.2 (a 0.2 tira do grafo a Proposição marcada "sem termo", que fica listada à
+parte; R-SEMTERMO, insumo 97). O que é formal, o script faz:
   Elementos — Y: o Processo registrado (acervo/processos) que lista a
       Proposição; um Elemento por Processo e por W. W: a Compreensão local
       cujas Evidências cruzam as da Proposição; sem cruzamento, Falta.
@@ -39,7 +40,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comum import RAIZ, carregar_json  # noqa: E402
 
-VERSAO = "montar-grafo-0.1"
+VERSAO = "montar-grafo-0.2"
 NAO_DITO = "não dito na fonte"
 
 
@@ -52,7 +53,10 @@ def _lista(v) -> list:
 
 
 def montar(raiz: Path, clb: str) -> dict:
-    prs = {p["id"]: p for p in _todos(raiz, "proposicoes", "PR") if p.get("clb") == clb}
+    da_clb = [p for p in _todos(raiz, "proposicoes", "PR") if p.get("clb") == clb]
+    # a Proposição "sem termo" (R-SEMTERMO, insumo 97) fica visível, mas fora da conta e do grafo da CLB
+    prs = {p["id"]: p for p in da_clb if not p.get("sem_termo")}
+    sem_termo = sorted(p["id"] for p in da_clb if p.get("sem_termo"))
     pcs = _todos(raiz, "processos", "PC")
     ins = _todos(raiz, "insumos-x", "IN")
     cps = _todos(raiz, "compreensoes-locais", "CP")
@@ -79,7 +83,7 @@ def montar(raiz: Path, clb: str) -> dict:
         elementos.append({"y": y, "w": w, "x": sorted(g["x"]) or ["Falta"],
                           "z": sorted(g["z"]) or ["Falta"], "proposicoes": sorted(g["proposicoes"])})
     return {"versao_regra": VERSAO, "clb": clb, "proposicoes": prs,
-            "elementos": elementos, "sem_processo": sem_processo}
+            "elementos": elementos, "sem_processo": sem_processo, "sem_termo": sem_termo}
 
 
 def comparar(raiz: Path, m: dict) -> dict:
@@ -189,6 +193,8 @@ def main() -> int:
     else:
         print(f"{a.clb} ({VERSAO}): {len(m['proposicoes'])} Proposição(ões); {len(m['elementos'])} Elemento(s) "
               f"por Processo e W; {len(m['sem_processo'])} Proposição(ões) sem Processo registrado")
+        if m["sem_termo"]:
+            print(f"{len(m['sem_termo'])} Proposição(ões) sem termo, fora da conta da CLB: {', '.join(m['sem_termo'])}")
         for e in m["elementos"]:
             print(f"- Y {e['y']} · W {e['w']} · X {','.join(e['x'])} · Z {'; '.join(e['z'])[:80]} · "
                   f"{len(e['proposicoes'])} Proposição(ões)")

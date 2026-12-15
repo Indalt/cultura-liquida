@@ -5,7 +5,7 @@ com "prova <nome>" na entrada_ref) e o resultado de cada rodada em testes/modelo
 `banco.py avaliar --resumo`). Monta a tabela habilidade × agente × modelo × aprovação × tokens × chamadas,
 e, por habilidade, o modelo mais barato que passa (regra da Fundação, l. 698: fica o mais barato que passa
 nos validadores). A ordem de custo é a do preço por token conferido no C115 (Haiku 5.5 < Sonnet 5.5 < Opus 5.5).
-Os registros de teste não são medida de produção (D-051, D-053; orcamento.py).
+Os registros de teste não são medida de produção (D-051, D-053; scripts/medida.py).
 
 Uso:
     python testes/modelos/relatorio.py [--saida testes/relatorio-modelos.md] [--conferir]

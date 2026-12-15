@@ -270,7 +270,7 @@ def main():
         if l["pp"] is not None:
             pp[(l["semana"], l["frente"])] += l["pp"]
     r["semana_da_conta"] = {
-        "leitor": f"{medida.VERSAO} (scripts/medida.py), o mesmo do orcamento.py",
+        "leitor": f"{medida.VERSAO} (scripts/medida.py), o mesmo do relatorio_dia.py",
         "linhas": len(sem),
         "linhas_sem_pp_medido": sum(1 for l in sem if l["pp"] is None),
         "linhas_com_pp_ilegivel": [l["celula"] for l in sem if l["ilegivel"]],

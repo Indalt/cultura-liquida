@@ -1,0 +1,37 @@
+{
+  "id": "PR-900003",
+  "clb": "CL-900001",
+  "atributo": "ponto",
+  "valor": "valor sintético 3 (o trecho não nomeia termo)",
+  "periodo": {
+    "referido": "2026"
+  },
+  "evidencias": [
+    "EV-900005"
+  ],
+  "mu": 0.0,
+  "lambda": 0.5,
+  "estado": "intermediário",
+  "sustenta_aviso_saude_politica": false,
+  "versao_regra": "mu-lambda-0.2",
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "UF",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "origem_registro": {
+    "criado_por": "curador (exemplo de esquema, K-105)",
+    "data": "2026-10-22",
+    "execucao": "EX-900001"
+  },
+  "nota": "fixture do CLV02 (trava, insumo 97): dado sintético",
+  "estado_detalhe": "quase-verdadeiro tendendo ao paracompleto",
+  "sem_termo": {
+    "regra": "clb-sem-termo-0.1",
+    "contexto_aponta": "CL-900002"
+  }
+}
