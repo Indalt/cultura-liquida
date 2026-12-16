@@ -102,3 +102,4 @@
 {"data": "2026-12-16", "entrada": "EN-51189", "url": "http://hdl.handle.net/10183/56082", "detalhe": "RemoteDisconnected: Remote end closed connection without response", "versao": "links-0.1"}
 {"data": "2026-12-16", "entrada": "EN-51196", "url": "https://repositorio.unifei.edu.br/jspui/handle/123456789/3750", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
 {"data": "2026-12-16", "entrada": "EN-51206", "url": "http://hdl.handle.net/10183/72653", "detalhe": "RemoteDisconnected: Remote end closed connection without response", "versao": "links-0.1"}
+{"data": "2026-12-16", "entrada": "EN-51195", "url": "https://repositorio.ufpe.br/handle/123456789/8527", "detalhe": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "versao": "links-0.1"}
