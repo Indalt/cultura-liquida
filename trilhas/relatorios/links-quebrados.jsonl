@@ -98,3 +98,7 @@
 {"data": "2026-12-13", "entrada": "EN-51136", "url": "http://hdl.handle.net/10183/163628", "detalhe": "RemoteDisconnected: Remote end closed connection without response", "versao": "links-0.1"}
 {"data": "2026-12-13", "entrada": "EN-51139", "url": "http://hdl.handle.net/10183/188006", "detalhe": "RemoteDisconnected: Remote end closed connection without response", "versao": "links-0.1"}
 {"data": "2026-12-13", "entrada": "EN-51140", "url": "http://hdl.handle.net/10183/311656", "detalhe": "RemoteDisconnected: Remote end closed connection without response", "versao": "links-0.1"}
+{"data": "2026-12-16", "entrada": "EN-51188", "url": "http://hdl.handle.net/10183/56098", "detalhe": "RemoteDisconnected: Remote end closed connection without response", "versao": "links-0.1"}
+{"data": "2026-12-16", "entrada": "EN-51189", "url": "http://hdl.handle.net/10183/56082", "detalhe": "RemoteDisconnected: Remote end closed connection without response", "versao": "links-0.1"}
+{"data": "2026-12-16", "entrada": "EN-51196", "url": "https://repositorio.unifei.edu.br/jspui/handle/123456789/3750", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-16", "entrada": "EN-51206", "url": "http://hdl.handle.net/10183/72653", "detalhe": "RemoteDisconnected: Remote end closed connection without response", "versao": "links-0.1"}
