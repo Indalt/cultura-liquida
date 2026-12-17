@@ -2,6 +2,8 @@
 
 O estado do trabalho, para quem retoma: o bastão mais novo fica no topo. As regras que valem estão no `AGENTS.md`; o mapa da memória, em `trilhas/INDICE.md`.
 
+**Bastão de 17/12/2026:** o trabalho feito no Claude Duet foi pausado para continuar no Antigravity; o que foi feito de 14/12 a 17/12, o estado e os próximos passos estão em `RETOMAR.duet.md`, na raiz.
+
 **Passo corrente e orçamento, como estavam no `AGENTS.md` até a limpeza dos lembretes (17/12/2026; o `AGENTS.md` passou a ter só as regras):**
 
 - **Feito:** a Fundação v0.2; o roteiro e o brief de execuções (aprovados por Vicente em 17/10/2026); no desenvolvimento, os cartões K-100 a K-114, K-115a, K-116, K-123 e K-124; no planejamento, K-001, K-002, K-003 e a 1ª passada do K-005. O que cada cartão entregou está no quadro (`trilhas/planejamento/quadro.md`, coluna Destino) e no checklist do piloto; não se repete aqui (o texto que estava aqui até 14/11 está em `trilhas/2026-11-14_manutencao/passo-corrente-ate-2026-11-14.md`).

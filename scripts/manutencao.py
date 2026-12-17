@@ -69,6 +69,7 @@ ESPERADOS_RAIZ = {
     ".git", ".gitignore", ".gitattributes", ".githooks", ".github", ".claude", ".venv", ".env", ".vscode",
     "acervo", "ambientes", "campo_de_acao", "entrada", "esquemas", "grafo", "legado", "scripts", "testes", "trilhas", "wiki-local",
     "regras", "legal",  # as regras da triagem e as conferências legais
+    "RETOMAR.duet.md",  # o resumo de retomada do trabalho entre ferramentas, que aponta para trilhas/
     "contratos", "testes_clv02",  # o contrato em Lean e o teste dele
     "Jogo",  # o protótipo do jogo, no Git a pedido do curador (commit 6f18058e)
     ".saida-testes",  # saída da suíte, no .gitignore
