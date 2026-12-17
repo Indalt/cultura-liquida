@@ -16,7 +16,7 @@ A regra que decide o que vira Entrada lê o título e o resumo do item (pretriag
 
 ## O que falta para ligar
 
-1. Confirmar as mudanças dos casos travados: "gerar_anexo_e: o Anexo E da v0.3 é o de ambientes/" (de 69 para 70 ambientes, por causa do AM-0070) e os dois casos do leitor de feed que mudam de número com a família do insumo (`clv02/decisoes/coleta.md`), com `python3 scripts/trava_testes.py --confirmar`.
+1. Feito em 17/12/2026: Vicente confirmou os três casos travados que mudaram (Anexo E de 69 para 70; dois do leitor de feed com a família do insumo), gravados em `testes/confirmacoes-testes.jsonl`.
 2. Abrir na rede os endereços www.etnolinguistica.org, groups.google.com e os das hemerotecas estaduais.
 3. Para cada fonte: ler robots.txt e os termos, conferir se há feed, escrever a ficha de acesso, preencher `base` em `ambientes/adaptadores.json` e gravar uma resposta real com `scripts/recorte.py --gravar-fixtures`.
 4. Ligar a linha em `ambientes/rotinas.json` com teto e cadência tirados da ficha e refazer `scripts/calibrar_cadencia.py --gravar`.
