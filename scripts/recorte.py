@@ -2,7 +2,8 @@
 estado a cada página (cursor, total informado e visto, saturação, erros, próxima ação, teto).
 
 - O adaptador vem de `ambientes/adaptadores.json` (uma linha por ambiente; l. 430). "assistido" não
-  roda aqui: é a busca de Vicente, registrada por `scripts/assistido.py` (l. 429).
+  roda aqui: é a busca de Vicente, registrada por `scripts/assistido.py` (l. 429). A linha a que falta
+  o endereço conferido (`falta_na_cfg` do adaptador, como no feed) não pede nada: código 1.
 - **Pré-triagem por regra, na coleta** (D-045; `pretriagem.py`): todo item achado deixa a sua pegada
   no arquivo do Recorte (`ambientes/pegadas/RC-nnnn.jsonl`, uma linha por item; `guarda.py`). Segue
   para a Entrada (`deduplicar.py`: uma por item, com os Recortes de origem; l. 435) o item que já é
@@ -54,6 +55,7 @@ from _comum import RAIZ, carregar_esquema, carregar_json, validar_objeto  # noqa
 from _acervo import carregar_acervo, proximo_id  # noqa: E402
 from _coleta import BloqueioAntiRobo, BloqueioRobos, Cliente, Execucao, gravar_json  # noqa: E402
 import adaptador_cursor  # noqa: E402
+import adaptador_feed  # noqa: E402
 import adaptador_oai  # noqa: E402
 import adaptador_tainacan  # noqa: E402
 import adaptador_vufind  # noqa: E402
@@ -63,7 +65,7 @@ import pretriagem  # noqa: E402
 from gerar_termo import formas  # noqa: E402
 
 VERSAO = "recorte-0.4"
-ADAPTADORES = {m.PROTOCOLO: m for m in (adaptador_vufind, adaptador_oai, adaptador_tainacan, adaptador_cursor)}
+ADAPTADORES = {m.PROTOCOLO: m for m in (adaptador_vufind, adaptador_oai, adaptador_tainacan, adaptador_cursor, adaptador_feed)}
 INICIO_PERIODO = 1900  # desde 1900 (propósito; §0)
 FINAIS = ("percorrido pela busca", "lido por inteiro")
 
@@ -247,9 +249,12 @@ def fechar(reg: Registro, r: dict, *, acabou: bool, teto_estourado: str | None, 
             r["estado"] = "em curso"
             r["saturacao"] = f"total desconhecido: {r['total_visto']} visto(s) até o fim da lista"
             r["proxima_acao"] = "repetir no monitoramento; o total não se conhece"
-            faltas.append(reg.falta(faltas_busca.TIPO, f"{faltas_busca.TOTAL}: {r['id']} ({r['ambiente']} × {r['consulta']})",
-                                    "a fonte não informou o total da consulta", [r["id"]], subtipo=faltas_busca.TOTAL,
-                                    caminho=r["proxima_acao"]))
+            nesta = [f for f in faltas if (x := reg.faltas.get(f)) and x[1].get("subtipo_busca") == faltas_busca.TOTAL
+                     and reg.ex.id in x[1].get("criada_por", "")]  # já aberta nesta mesma colheita, numa página do meio
+            if not nesta:
+                faltas.append(reg.falta(faltas_busca.TIPO, f"{faltas_busca.TOTAL}: {r['id']} ({r['ambiente']} × {r['consulta']})",
+                                        "a fonte não informou o total da consulta", [r["id"]], subtipo=faltas_busca.TOTAL,
+                                        caminho=r["proxima_acao"]))
         elif r["total_visto"] < r["total_informado"]:  # a lista acabou antes do total: não é pegada (A-003)
             r["estado"] = "em curso"
             r["saturacao"] = f"não exaurido: a lista acabou com {r['total_visto']} de {r['total_informado']} visto(s)"
@@ -417,14 +422,19 @@ def rodar_colheita(reg, cli, mod, cfg, ambiente, cos, teto, resumo) -> None:
             if cursor is None:
                 fechar(reg, r, acabou=True, teto_estourado=None, erro=None)
             else:
+                if r["total_informado"] is None and not r.get("faltas"):  # feed paginado: o total não vem em página nenhuma
+                    r["faltas"] = [reg.falta(faltas_busca.TIPO, f"{faltas_busca.TOTAL}: {r['id']} ({ambiente} × {r['consulta']})",
+                                             "a fonte não informa o total da colheita", [r["id"]], subtipo=faltas_busca.TOTAL,
+                                             caminho="repetir no monitoramento; o total não se conhece")]
                 reg.salvar(r)
         if cursor is None:
             break
     for r, _, _, _, cont in alvos:
-        reg.ex.olhado.append(f"{ambiente} × {r['consulta']} (colheita OAI-PMH, filtro local): {pags} página(s), colhido {r['total_visto']} de {r['total_informado']}")
+        total = r["total_informado"] if r["total_informado"] is not None else "?"
+        reg.ex.olhado.append(f"{ambiente} × {r['consulta']} (colheita {getattr(mod, 'NOME', 'OAI-PMH')}, filtro local): {pags} página(s), colhido {r['total_visto']} de {total}")
         if r["estado"] not in FINAIS:
             reg.ex.fora.append(f"{r['id']}: {r['proxima_acao']}")
-        resumo.append(f"{r['id']} {ambiente} {r['consulta']} todo: {r['estado']}; colhido {r['total_visto']} de {r['total_informado']}; {cont[0]} Entrada(s) nova(s), {cont[1]} repetida(s)")
+        resumo.append(f"{r['id']} {ambiente} {r['consulta']} todo: {r['estado']}; colhido {r['total_visto']} de {total}; {cont[0]} Entrada(s) nova(s), {cont[1]} repetida(s)")
 
 
 def main() -> int:
@@ -450,6 +460,9 @@ def main() -> int:
     mod = ADAPTADORES.get(cfg["adaptador"])
     if not mod:
         print(f"{a.ambiente}: adaptador {cfg['adaptador']!r} não existe")
+        return 1
+    if falta := getattr(mod, "falta_na_cfg", lambda c: None)(cfg):  # antes de qualquer pedido
+        print(f"{a.ambiente}: {falta}; nada pedido")
         return 1
     ex = Execucao("recorte", a.entrada_ref, id_=a.execucao, simular=a.simular)
     reg = Registro(raiz, ex, gravar=not a.simular)

@@ -1,0 +1,23 @@
+{
+  "nota": "Casos do adaptador de feed (CLV02): hosts .example, respostas sintéticas em testes/coleta/fixtures/feed-*.",
+  "AM-0901": {
+    "adaptador": "feed",
+    "base": "https://lista-de-teste.example/feed/rss.xml",
+    "nota": "RSS 2.0 sintético"
+  },
+  "AM-0902": {
+    "adaptador": "feed",
+    "base": "https://arquivo-de-teste.example/feed/atom.xml",
+    "nota": "Atom sintético em duas páginas (link rel=next)"
+  },
+  "AM-0903": {
+    "adaptador": "feed",
+    "base": null,
+    "a_conferir": "caso de teste: endereço ainda não medido"
+  },
+  "AM-0904": {
+    "adaptador": "feed",
+    "base": "https://robos-vedados.example/feed.xml",
+    "nota": "robots.txt veda tudo"
+  }
+}

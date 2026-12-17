@@ -647,6 +647,94 @@
       ],
       "saida_contem": "HTTP 429",
       "criterio": "a resposta real de 08/11 (429, busca anônima limitada sob carga) fica como erro no Recorte, sem Entrada e sem contornar (D-049: sem chave)"
+    },
+    {
+      "nome": "adaptador de feed: RSS 2.0 com resposta gravada e filtro local",
+      "espera": "passa",
+      "comando": [
+        "scripts/recorte.py",
+        "--ambiente",
+        "AM-0901",
+        "--consulta",
+        "CO-0001,CO-0002",
+        "--simular",
+        "--raiz",
+        "testes/coleta/raiz-feed",
+        "--fixtures",
+        "testes/coleta/fixtures/feed-rss"
+      ],
+      "saida_contem": "AM-0901 CO-0002 todo: em curso; colhido 5 de ?; 2 Entrada(s) nova(s), 0 repetida(s)",
+      "criterio": "uma colheita do feed serve às duas Consultas; o filtro local acha a cajuína no título e no texto do item (sem as marcas de HTML); o feed não informa o total, então o Recorte fica em curso, nunca percorrido"
+    },
+    {
+      "nome": "adaptador de feed: termo só na categoria fica só como pegada",
+      "espera": "passa",
+      "comando": [
+        "scripts/recorte.py",
+        "--ambiente",
+        "AM-0901",
+        "--consulta",
+        "CO-0001,CO-0002",
+        "--simular",
+        "--raiz",
+        "testes/coleta/raiz-feed",
+        "--fixtures",
+        "testes/coleta/fixtures/feed-rss"
+      ],
+      "saida_contem": "1 item(ns) só como pegada: fora do escopo pela regra",
+      "criterio": "a categoria do item entra no filtro como o assunto do OAI-PMH; a pré-triagem por regra olha só título e texto, então o item fica só como pegada"
+    },
+    {
+      "nome": "adaptador de feed: Atom em duas páginas pelo link next",
+      "espera": "passa",
+      "comando": [
+        "scripts/recorte.py",
+        "--ambiente",
+        "AM-0902",
+        "--consulta",
+        "CO-0001,CO-0002",
+        "--simular",
+        "--raiz",
+        "testes/coleta/raiz-feed",
+        "--fixtures",
+        "testes/coleta/fixtures/feed-atom"
+      ],
+      "saida_contem": "AM-0902 CO-0001 todo: em curso; colhido 4 de ?; 1 Entrada(s) nova(s), 0 repetida(s)",
+      "criterio": "o feed Atom paginado (link rel=next) é lido até a última página; o caju da segunda página vira Entrada"
+    },
+    {
+      "nome": "adaptador de feed: sem endereço conferido não pede nada",
+      "espera": "reprova",
+      "comando": [
+        "scripts/recorte.py",
+        "--ambiente",
+        "AM-0903",
+        "--consulta",
+        "CO-0001",
+        "--simular",
+        "--raiz",
+        "testes/coleta/raiz-feed"
+      ],
+      "saida_contem": "endereço do feed ainda não conferido",
+      "criterio": "um ambiente registrado antes de medir o acesso não roda: nenhum pedido sai sem o endereço conferido"
+    },
+    {
+      "nome": "adaptador de feed: robots.txt que veda não se contorna",
+      "espera": "passa",
+      "comando": [
+        "scripts/recorte.py",
+        "--ambiente",
+        "AM-0904",
+        "--consulta",
+        "CO-0001",
+        "--simular",
+        "--raiz",
+        "testes/coleta/raiz-feed",
+        "--fixtures",
+        "testes/coleta/fixtures/robots"
+      ],
+      "saida_contem": "robots.txt veda",
+      "criterio": "o feed passa pelo robots.txt como qualquer pedido; a via automática para e o Recorte guarda o erro"
     }
   ]
 }
