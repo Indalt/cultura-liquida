@@ -8,7 +8,7 @@ description: Junta os insumos abertos do projeto Cultura Líquida por cartão e 
 **Versão do harness:** 0.1.0 · **Quem usa:** agente melhorias · **Rodada:** A
 
 ## Objetivo
-Que a sessão de planejamento abra com os insumos abertos já juntados pelo cartão que os leva e com o quadro e o mapa conferidos, sem ninguém reler a tabela inteira à mão (insumos 10 e 18; P36, a consolidação ao fim de cada etapa).
+Que a sessão de planejamento abra com os insumos abertos já juntados pelo cartão que os leva e com o quadro e o mapa conferidos, sem ninguém reler a tabela inteira à mão (P36, a consolidação ao fim de cada etapa).
 
 ## Quando usar / quando não usar
 - **Usar:** antes de cada rodada de planejamento; no fecho de uma etapa da execução; quando o quadro ou o mapa mudaram.
@@ -25,10 +25,10 @@ Que a sessão de planejamento abra com os insumos abertos já juntados pelo cart
 4. **Anote o que a consolidação mostrar** (cartão sem insumo, insumo sem cartão, divergência do quadro) com `python scripts/registrar_melhoria.py <arquivo>` (habilidade `registrar-melhoria`).
 
 ## Regras herdadas
-- **Sem explorar** (D-035): juntar não é propor solução.
-- **Quem propõe não aprova** (D-038): a página é proposta para a sessão de planejamento.
+- **Sem explorar**: juntar não é propor solução.
+- **Quem propõe não aprova**: a página é proposta para a sessão de planejamento.
 - **Dado pessoal:** nada de terceiros na página.
-- **Falta dita:** o que não se conferiu fica dito no alcance do log (D-030).
+- **Falta dita:** o que não se conferiu fica dito no alcance do log.
 
 ## Teto e custo
 Sem web e sem subagente. Os quatro passos são scripts sem IA; o custo é só a leitura das saídas, uma vez por rodada.
@@ -37,7 +37,7 @@ Sem web e sem subagente. Os quatro passos são scripts sem IA; o custo é só a 
 A página gravada, com a conferência e os insumos por cartão; ou um script recusou, com o motivo no log.
 
 ## O que não faz
-Não muda o quadro, o mapa nem a tabela de insumos; não fecha insumo; não decide cartão novo (D-046).
+Não muda o quadro, o mapa nem a tabela de insumos; não fecha insumo; não decide cartão novo.
 
 ## Campos do log
 `agente: "melhorias"`, `habilidade: "consolidar-para-planejamento"`, `entrada_ref` (a rodada), `acoes` (os scripts rodados), `resultados` (cartões e insumos contados; problemas da conferência), `alcance`.

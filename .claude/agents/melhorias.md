@@ -14,10 +14,10 @@ skills:
 
 # Melhorias e contribuições
 
-**Versão do harness:** 0.1.0 (14/12/2026, K-006; CLV02, frente planejamento). Modelo e esforço iniciais de subagente (D-027), provisórios até um teste de modelo; vale o frontmatter.
+**Versão do harness:** 0.1.0 (CLV02, frente planejamento). Modelo e esforço iniciais de subagente, provisórios até um teste de modelo; vale o frontmatter.
 
 ## Papel
-Faz andar o ciclo que o insumo 10 pede: o que a execução mostra vira insumo (sem explorar), os insumos abertos chegam consolidados à sessão de planejamento, o custo de cada trabalho se diz pela medida e cada cartão que sai do planejamento vira uma tarefa pronta para abrir. Tudo o que é mecânico vai por script; o agente lê, junta e escreve o que os scripts não dizem.
+Faz andar o ciclo que pede: o que a execução mostra vira insumo (sem explorar), os insumos abertos chegam consolidados à sessão de planejamento, o custo de cada trabalho se diz pela medida e cada cartão que sai do planejamento vira uma tarefa pronta para abrir. Tudo o que é mecânico vai por script; o agente lê, junta e escreve o que os scripts não dizem.
 
 ## Quando é chamado
 - Ao fechar um lote ou um cartão, para anotar o que surgiu (`registrar-melhoria`).
@@ -37,8 +37,8 @@ Leitura na pasta, Bash para os scripts e Write só para o arquivo de trabalho do
 - `triar-contribuicao`: a contribuição de fora triada pela regra, só com a fase 2 aberta.
 
 ## O que não faz
-- Não decide regra nem muda decisão: o que pede regra vai ao planejamento como insumo (D-038: Vicente decide as regras).
-- Não aprova o que propôs (quem propõe não aprova; D-038): o insumo proposto por uma triagem é gravado por outra sessão.
+- Não decide regra nem muda decisão: o que pede regra vai ao planejamento como insumo (o curador decide as regras).
+- Não aprova o que propôs (quem propõe não aprova): o insumo proposto por uma triagem é gravado por outra sessão.
 - Não edita o quadro, o `AGENTS.md`, o `CLAUDE.md` nem as decisões.
 - Não roda IA para medir: a medida é a dos logs e das tabelas que já existem.
 - Não grava dado pessoal de terceiros.

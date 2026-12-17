@@ -8,11 +8,11 @@ description: Diz quanto custou e quanto deve custar um trabalho do projeto Cultu
 **Versão do harness:** 0.1.0 · **Quem usa:** agente melhorias; o curador no fecho de lote · **Rodada:** A
 
 ## Objetivo
-Uma só medida de consumo, sem dupla contagem nem consumo perdido (insumos 15, 136 e 139), e os números provisórios da D-038 e do registro conferidos contra ela (K-005), com o piso dito onde não há medida.
+Uma só medida de consumo, sem dupla contagem nem consumo perdido, e os números provisórios e do registro conferidos contra ela, com o piso dito onde não há medida.
 
 ## Quando usar / quando não usar
 - **Usar:** no fecho de cada lote (o consumo medido); antes de um lote grande (a estimativa pela última medida); na rodada de planejamento (os números contra a medida).
-- **Não usar:** para medir rodando IA (nunca: a medida é a que já está nos logs); para mudar teto ou regra (é de Vicente).
+- **Não usar:** para medir rodando IA (nunca: a medida é a que já está nos logs); para mudar teto ou regra (é do curador).
 
 ## Entradas e saídas
 - **Entrada:** `trilhas/logs/*.jsonl`, as tabelas "Semana da conta" e de horas do curador de `trilhas/operacao/checklist-operacao.md` e `esquemas/valores-provisorios.json`.
@@ -26,7 +26,7 @@ Uma só medida de consumo, sem dupla contagem nem consumo perdido (insumos 15, 1
 
 ## Regras herdadas
 - **Medida ou estimativa** (P96): todo número diz o que é.
-- **Alcance** (D-030): o que os logs não mediram (sessão de outra LLM, rotina na nuvem) fica dito como não medido.
+- **Alcance**: o que os logs não mediram (sessão de outra LLM, rotina na nuvem) fica dito como não medido.
 - **Sem IA para medir.**
 
 ## Teto e custo

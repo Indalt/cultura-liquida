@@ -1,14 +1,14 @@
 ---
 name: planejar-aulas
-description: Planeja, sob demanda, um programa de aulas sobre uma cultura líquida brasileira (CLB) — a bebida e tudo o que a faz existir — com qualquer número de aulas, a nota do educador e o kit do professor. A IA escreve só os blocos de texto; o script montar_programa.py prepara o material fechado, monta as aulas, as referências e a nota, e barra a invenção. A aula ensina a bebida e a ciência com que ela se conhece, nunca o sistema. Usada pelo campo-de-acao quando Vicente pede aulas.
+description: Planeja, sob demanda, um programa de aulas sobre uma cultura líquida brasileira (CLB) — a bebida e tudo o que a faz existir — com qualquer número de aulas, a nota do educador e o kit do professor. A IA escreve só os blocos de texto; o script montar_programa.py prepara o material fechado, monta as aulas, as referências e a nota, e barra a invenção. A aula ensina a bebida e a ciência com que ela se conhece, nunca o sistema. Usada pelo campo-de-acao quando o curador pede aulas.
 ---
 
 # planejar-aulas
 
-**Versão do harness:** 0.3.0 (03/12/2026, D-063 e D-064) · **Quem usa:** campo-de-acao · **Script:** `scripts/montar_programa.py` (montar-programa-0.2) · **Estado:** casos de teste do script em `exemplos/casos.json`; sem par real aprovado ainda (o primeiro é o programa da cajuína, depois da revisão de Vicente).
+**Versão do harness:** 0.3.0 · **Quem usa:** campo-de-acao · **Script:** `scripts/montar_programa.py` (montar-programa-0.2) · **Estado:** casos de teste do script em `exemplos/casos.json`; sem par real aprovado ainda (o primeiro sai depois da revisão do curador).
 
 ## Objetivo
-Aulas que um professor dá com gosto e uma turma acompanha com interesse: sobre a CLB (no programa da cajuína, o caju entra como parte dela: o insumo), seu modo de fazer, seu tempo, quem sabe e o hoje, e sobre **como se sabe** o que se diz dela. A ciência entra como modo de olhar, com o nome que tem na área. O sistema que reuniu as fontes fica fora da sala de aula.
+Aulas que um professor dá com gosto e uma turma acompanha com interesse: sobre a CLB (o insumo entra como parte dela), seu modo de fazer, seu tempo, quem sabe e o hoje, e sobre **como se sabe** o que se diz dela. A ciência entra como modo de olhar, com o nome que tem na área. O sistema que reuniu as fontes fica fora da sala de aula.
 
 ## Divisão do trabalho (o que é da IA e o que é do script)
 | Quem | Faz |
@@ -49,7 +49,7 @@ O pedido pode descrever o público (idade, escola, lugar) e o educador (formaç�
 2. **No fim, uma aula ao grande público:** como este programa foi feito com base nas ciências. Tom humilde: os métodos existem, qualquer pessoa pode usá-los na sua área, e aplicar método reforça o que se sabe. Poucas escolhas, cada uma com o problema que resolve, o nome do método e o que ainda não se sabe; um breve comentário sobre a didática usada. Não menciona o sistema.
 
 ## Modelos pedagógicos de referência (escolher e dizer qual no kit; nível: de memória, não conferido)
-Ilustram, não limitam (D-017).
+Ilustram, não limitam.
 - **Leitura de fontes como na história:** de onde vem a fonte, contexto, corroboração, leitura atenta (Stanford History Education Group, "Reading Like a Historian").
 - **Educação patrimonial:** observar, registrar, explorar, apropriar-se (Guia Básico de Educação Patrimonial, Iphan, 1999); inventários participativos (Iphan, 2016).
 - **Tema gerador e diálogo (Paulo Freire):** partir do que a turma vive e voltar a ele.
@@ -71,6 +71,6 @@ Não produz sem pedido (princípio 15); não publica; não dá parecer jurídico
 `agente: "campo-de-acao"`, `habilidade: "planejar-aulas"`, `entrada_ref` (o pedido e a pasta do programa).
 
 ## Histórico
-- 0.3.0 (03/12/2026, D-064): os minutos são previsão, não limite (a da abertura também); a aula leva só a previsão inteira, posta pelo script, sem aviso de soma; os blocos se dividem por assunto, cada momento começando pelo que precisa ser dito, sem roteiro em minutos; no texto só o que a aula precisa; o `montar_programa.py pdf` dá o HTML e o PDF.
-- 0.2.0 (28/11/2026, D-063): número de aulas livre (montagens); o programa é da CLB; adaptação a qualquer público e educador; a IA escreve só os blocos e o `montar_programa.py` faz material, montagem, referências, nota e conferência contra invenção.
-- 0.1.0 (28/11/2026, D-063): primeira versão.
+- 0.3.0: os minutos são previsão, não limite (a da abertura também); a aula leva só a previsão inteira, posta pelo script, sem aviso de soma; os blocos se dividem por assunto, cada momento começando pelo que precisa ser dito, sem roteiro em minutos; no texto só o que a aula precisa; o `montar_programa.py pdf` dá o HTML e o PDF.
+- 0.2.0: número de aulas livre (montagens); o programa é da CLB; adaptação a qualquer público e educador; a IA escreve só os blocos e o `montar_programa.py` faz material, montagem, referências, nota e conferência contra invenção.
+- 0.1.0: primeira versão.

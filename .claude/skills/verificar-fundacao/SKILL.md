@@ -1,6 +1,6 @@
 ---
 name: verificar-fundacao
-description: Verifica a Fundação do projeto Cultura Líquida (00_Fundacao_Cultura_Liquida.md) de forma mecânica e independente, um olhar por passada (mecânico; decisões D-015 a D-030; contradições; nível dos fatos e termos explicados), e entrega achados confirmados por grep ou script no formato de esquemas/achado-verificacao.schema.json. Use depois de cada grupo de seções escrito pelo redator.
+description: Verifica a Fundação do projeto Cultura Líquida (00_Fundacao_Cultura_Liquida.md) de forma mecânica e independente, um olhar por passada (mecânico; decisões listadas nas essências; contradições; nível dos fatos e termos explicados), e entrega achados confirmados por grep ou script no formato de esquemas/achado-verificacao.schema.json. Use depois de cada grupo de seções escrito pelo redator.
 ---
 
 # verificar-fundacao
@@ -20,10 +20,10 @@ Quem produz não confere. Achar o que se perdeu ou se contradiz na Fundação, c
 
 ## Passos (um olhar por passada)
 1. **Mecânico (sempre primeiro):**
-   - `python scripts/checar_fundacao.py --essencias .claude/skills/escrever-secao-fundacao/referencias/essencias.json --falas .claude/skills/escrever-secao-fundacao/referencias/falas.json --saida <relatorio.json>` (marcadores, "Versão 0.2", D-015 a D-030, legenda das P-refs, Anexos D e E, C.3, entidades do §6, termos-chave de cada essência, transcrição no lugar da essência);
+   - `python scripts/checar_fundacao.py --essencias .claude/skills/escrever-secao-fundacao/referencias/essencias.json --falas .claude/skills/escrever-secao-fundacao/referencias/falas.json --saida <relatorio.json>` (marcadores, "Versão 0.2", decisões listadas nas essências, legenda das P-refs, Anexos D e E, C.3, entidades, termos-chave de cada essência, transcrição no lugar da essência);
    - `python scripts/comparar_anexos.py` (Anexos A e B idênticos ao commit `e868a98`);
    - `python scripts/procurar_dado_pessoal.py 00_Fundacao_Cultura_Liquida.md`.
-2. **(a) Decisões:** para cada D-015 a D-030, `grep -n "D-0nn"` e leia só a linha e as continuações; compare o **sentido** com a essência em `referencias/essencias.json` da habilidade `escrever-secao-fundacao`. Termo-chave presente não basta: o sentido não pode se inverter.
+2. **(a) Decisões:** para cada decisão listada em `referencias/essencias.json` da habilidade `escrever-secao-fundacao`, procure o ID com `grep -n` e leia só a linha e as continuações; compare o **sentido** com a essência. Termo-chave presente não basta: o sentido não pode se inverter.
 3. **(b) Contradições:** para cada afirmação forte do grupo, `grep -n` pelos termos dela no resto do arquivo; duas linhas que dizem o contrário viram achado com as duas linhas citadas.
 4. **(c) Nível e termos:** fato novo sem URL e nível; termo técnico sem explicação na primeira vez que aparece (`grep -n` pela primeira ocorrência).
 5. Para cada suspeita, rode o comando que a confirma e copie a saída. Sem confirmação → `nao_confirmado`.
@@ -49,12 +49,12 @@ Não corrige, não reescreve, não vota, não confere fato na web, não aceita a
 `agente: "auditor"`, `habilidade: "verificar-fundacao"`, `entrada_ref` (arquivo e commit), `acoes` (comandos rodados), `resultados` (número de achados por tipo), `decisoes` (achado confirmado = `aceito`; não confirmado = `descartado`, com o motivo), `erros`.
 
 ## Exemplos e validador
-- **v0.1 → as ausências conhecidas:** `checar_fundacao.py --commit e868a98` (a v0.1 gravada no Git, para o teste não mudar quando a v0.2 sair) dá 38 achados (D-015 a D-030; eram 37 antes da D-030, "Versão 0.2", Anexos D e E, C.3, legenda das P-refs e 17 entidades do §6). Reprova como esperado.
-- **Divergência real de 16/10:** a D-018 tinha perdido "traduzível" ([exemplos/d018-sem-traduzivel.md](exemplos/d018-sem-traduzivel.md)). Reprova; a versão certa ([exemplos/d018-correta.md](exemplos/d018-correta.md)) passa.
+- **v0.1 → as ausências conhecidas:** `checar_fundacao.py --commit e868a98` (a v0.1 gravada no Git, para o teste não mudar quando a v0.2 sair) dá 38 achados (decisões listadas nas essências, "Versão 0.2", Anexos D e E, C.3, legenda das P-refs e 17 entidades). Reprova como esperado.
+- **Divergência real:** uma decisão tinha perdido "traduzível" ([exemplos/d018-sem-traduzivel.md](exemplos/d018-sem-traduzivel.md)). Reprova; a versão certa ([exemplos/d018-correta.md](exemplos/d018-correta.md)) passa.
 - **Anexos intactos:** `comparar_anexos.py` na cópia atual. Passa.
 - **Relatório com achado sem linha** ([exemplos/erro-achado-sem-linha.json](exemplos/erro-achado-sem-linha.json)). Reprova; o relatório de exemplo ([exemplos/relatorio-exemplo.json](exemplos/relatorio-exemplo.json)) passa.
 - Casos: [exemplos/casos.json](exemplos/casos.json).
 
 ## Histórico
-- 0.2.0 (30/10/2026, K-111): versão do conjunto, sem mudança de regra.
-- 0.1.0 (16/10/2026): primeira versão.
+- 0.2.0: versão do conjunto, sem mudança de regra.
+- 0.1.0: primeira versão.

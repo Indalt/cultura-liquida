@@ -8,7 +8,7 @@ description: Prepara a tarefa de um cartão do quadro do projeto Cultura Líquid
 **Versão do harness:** 0.1.0 · **Quem usa:** agente melhorias · **Rodada:** A
 
 ## Objetivo
-Que cada tarefa abra com o que precisa dito por script: o cartão como está no quadro, os insumos que ele leva, o modelo e o esforço de quem a executa (D-060: toda tarefa diz modelo e esforço) e a estimativa do lote pela última medida (insumo 16).
+Que cada tarefa abra com o que precisa dito por script: o cartão como está no quadro, os insumos que ele leva, o modelo e o esforço de quem a executa (toda tarefa diz modelo e esforço) e a estimativa do lote pela última medida.
 
 ## Quando usar / quando não usar
 - **Usar:** quando o planejamento passa um cartão para "Fazendo"; quando uma sessão retoma um cartão.
@@ -24,7 +24,7 @@ Que cada tarefa abra com o que precisa dito por script: o cartão como está no 
 3. **Escreva a tarefa** com a saída do passo 1: o destino do cartão como critério de pronto, os insumos como escopo, o modelo, o esforço e a estimativa; nada além do que o cartão e os insumos dizem.
 
 ## Regras herdadas
-- **Uma tarefa por vez** (D-035).
+- **Uma tarefa por vez**.
 - **Sem explorar:** a tarefa não acrescenta escopo; o que surgir vira insumo.
 - **Estimativa dita como estimativa** (P96).
 
