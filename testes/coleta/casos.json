@@ -735,6 +735,74 @@
       ],
       "saida_contem": "robots.txt veda",
       "criterio": "o feed passa pelo robots.txt como qualquer pedido; a via automática para e o Recorte guarda o erro"
+    },
+    {
+      "nome": "fontes novas: a ficha do grupo nimuendaju valida",
+      "espera": "passa",
+      "esquema": "ambiente",
+      "entrada": "ambientes/AM-0070.json",
+      "criterio": "o ambiente registrado em 17/12/2026 a pedido de Vicente segue o contrato do Ambiente, com origem e via de acesso"
+    },
+    {
+      "nome": "fontes novas: grupo nimuendaju na agenda, desligado até medir o acesso",
+      "espera": "passa",
+      "comando": [
+        "scripts/agendar.py",
+        "--data",
+        "2026-12-18"
+      ],
+      "saida_contem": "AM-0070: não roda; desligado: acesso ainda não medido",
+      "criterio": "a fonte entra na agenda das rotinas, mas não roda antes da ficha de acesso testada"
+    },
+    {
+      "nome": "fontes novas: Curt Nimuendajú na agenda, desligado até medir o acesso",
+      "espera": "passa",
+      "comando": [
+        "scripts/agendar.py",
+        "--data",
+        "2026-12-18"
+      ],
+      "saida_contem": "AM-0005: não roda; desligado: acesso ainda não medido",
+      "criterio": "a biblioteca digital entra na agenda das rotinas pelo leitor de feed, desligada até o endereço conferido"
+    },
+    {
+      "nome": "fontes novas: hemerotecas estaduais na agenda, desligadas até medir o acesso",
+      "espera": "passa",
+      "comando": [
+        "scripts/agendar.py",
+        "--data",
+        "2026-12-18"
+      ],
+      "saida_contem": "AM-0013: não roda; desligado: acesso ainda não medido",
+      "criterio": "as hemerotecas estaduais entram na agenda com o motivo; o leitor se escolhe pelo protocolo medido"
+    },
+    {
+      "nome": "fontes novas: Curt Nimuendajú sem endereço conferido não recebe pedido",
+      "espera": "reprova",
+      "comando": [
+        "scripts/recorte.py",
+        "--ambiente",
+        "AM-0005",
+        "--consulta",
+        "CO-0001",
+        "--simular"
+      ],
+      "saida_contem": "endereço do feed ainda não conferido",
+      "criterio": "mesmo chamado à mão, o recorte não pede nada à fonte antes de medir o acesso"
+    },
+    {
+      "nome": "fontes novas: a Hemeroteca Digital Brasileira segue na via humana",
+      "espera": "reprova",
+      "comando": [
+        "scripts/recorte.py",
+        "--ambiente",
+        "AM-0001",
+        "--consulta",
+        "CO-0001",
+        "--simular"
+      ],
+      "saida_contem": "modo assistido",
+      "criterio": "a proteção anti-robô da Hemeroteca nunca se contorna: o recorte manda para a busca assistida"
     }
   ]
 }

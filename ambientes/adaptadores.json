@@ -54,5 +54,15 @@
     "filtro_periodo": "filter=publication_year:{a}-{b}",
     "nota": "sem chave (D-049): orçamento grátis de US$ 0,10 por dia por IP, dividido com quem usa o mesmo IP (cerca de 100 buscas; aviso da API em 08/11); 429 ao passar",
     "teste": "https://api.openalex.org/works?search=cajuina&per-page=1&select=id"
+  },
+  "AM-0005": {
+    "adaptador": "feed",
+    "base": null,
+    "a_conferir": "o catálogo de 15/10 diz que a busca interna do site tem problemas e que há uma página de últimos acréscimos; o endereço do feed dessa página e o robots.txt de www.etnolinguistica.org se medem quando o host abrir para a coleta (não abriu desta sessão em 17/12/2026)"
+  },
+  "AM-0070": {
+    "adaptador": "feed",
+    "base": null,
+    "a_conferir": "se o arquivo do grupo é público e publica feed, e o que dizem o robots.txt e os termos de groups.google.com (não abriu desta sessão em 17/12/2026); sem feed público, a linha vira 'assistido'"
   }
 }

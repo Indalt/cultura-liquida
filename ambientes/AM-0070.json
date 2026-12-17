@@ -1,0 +1,15 @@
+{
+  "id": "AM-0070",
+  "nome": "Grupo de discussão nimuendaju (Google Groups)",
+  "tipo": "outro",
+  "tipo_detalhe": "lista de discussão por e-mail com arquivo na web, por onde circulam artigos e textos sobre línguas e culturas indígenas",
+  "via_protocolo": "Não conferido: groups.google.com/g/nimuendaju não abriu desta sessão em 17/12/2026 (a rede da sessão não liberava o host). Falta medir o robots.txt, os termos e se o arquivo do grupo é público e publica feed.",
+  "estado_escavacao": "proposto",
+  "estado_monitoramento": "não iniciado",
+  "origem_registro": {
+    "criado_por": "curador (CLV02, conversa de 17/12/2026)",
+    "data": "2026-12-17",
+    "execucao": "EX-0179"
+  },
+  "nota": "Fonte indicada por Vicente em 17/12/2026: é por onde ele recebe artigos e textos importantes. Fora do catálogo de 15/10, por isso sem linha de origem no Anexo E. Leitor previsto: o de feed (scripts/adaptador_feed.py), com o filtro local das Consultas. Se o arquivo não for público, ou se o robots.txt ou os termos vedarem o robô, a via é a assistida (scripts/assistido.py), com o link permanente de cada mensagem."
+}

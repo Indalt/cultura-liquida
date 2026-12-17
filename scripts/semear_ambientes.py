@@ -38,11 +38,14 @@ TIPOS = [  # (padrão no tipo do catálogo, tipo do contrato); o primeiro que ca
 ]
 
 
-def linhas_anexo_e_fundacao() -> int:
+def linhas_anexo_e_fundacao(fora: set[str] = frozenset()) -> int:
+    """As linhas da tabela do Anexo E da Fundação, menos as dos ambientes em `fora` (os registrados
+    depois da semeadura, que a tabela da v0.3 também lista, porque ela sai do registro inteiro)."""
     t = FUNDACAO.read_text(encoding="utf-8").splitlines()
     ini = next(i for i, l in enumerate(t) if l.startswith("## Anexo E"))
     fim = next((i for i in range(ini + 1, len(t)) if t[i].startswith("## ")), len(t))
-    return sum(1 for l in t[ini:fim] if l.startswith("| ")) - 1  # menos o cabeçalho
+    linhas = [l for l in t[ini:fim] if l.startswith("| ")][1:]  # menos o cabeçalho
+    return sum(1 for l in linhas if l.split("|")[1].strip() not in fora)
 
 
 def catalogo() -> list[dict]:
@@ -77,15 +80,17 @@ def conferir(pasta: Path) -> int:
     arqs = sorted(pasta.glob("AM-*.json"))
     erros = [f"{p.name}: {e}" for p in arqs for e in validar_objeto(carregar_json(p), esq)]
     # só os semeados do Anexo E contam contra ele: o legado e as fontes que ele cita entram no Registro no
-    # Passo 3 (l. 733; K-117, scripts/legado.py), sem linha do Anexo E
+    # Passo 3 (l. 733; K-117, scripts/legado.py) e fontes registradas depois da semeadura (AM-0070), sem linha do Anexo E
     do_anexo = [p for p in arqs if "linha_anexo_e" in carregar_json(p)]
-    esperado = linhas_anexo_e_fundacao()
+    depois = {p.stem for p in arqs if p not in do_anexo} | {  # os do registro real também: a tabela sai dele
+        p.stem for p in (RAIZ / "ambientes").glob("AM-*.json") if "linha_anexo_e" not in carregar_json(p)}
+    esperado = linhas_anexo_e_fundacao(depois)
     if len(do_anexo) != esperado:
         erros.append(f"{len(do_anexo)} ambientes do Anexo E em {pasta}, e o Anexo E da Fundação tem {esperado}")
     for e in erros:
         print("ERRO", e)
     fora = len(arqs) - len(do_anexo)
-    print(f"{len(do_anexo)} ambientes do Anexo E" + (f" e {fora} fora dele (Passo 3)" if fora else "")
+    print(f"{len(do_anexo)} ambientes do Anexo E" + (f" e {fora} fora dele (registrados depois da semeadura)" if fora else "")
           + f"; Anexo E: {esperado}; {'bate e valida' if not erros else f'{len(erros)} erro(s)'}")
     return 1 if erros else 0
 

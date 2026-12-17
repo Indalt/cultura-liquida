@@ -951,6 +951,58 @@
               "pegadas_novas": 0
             }
           },
+          "AM-0005": {
+            "rodadas": 0,
+            "rodadas_validas": 0,
+            "taxa_novidade": null,
+            "min_ficha": 1,
+            "min_dias": 1,
+            "max_dias": 28,
+            "primeiros_7_dias": {
+              "rodadas": 0,
+              "entradas_novas": 0,
+              "pegadas_novas": 0
+            }
+          },
+          "AM-0011": {
+            "rodadas": 0,
+            "rodadas_validas": 0,
+            "taxa_novidade": null,
+            "min_ficha": 1,
+            "min_dias": 1,
+            "max_dias": 28,
+            "primeiros_7_dias": {
+              "rodadas": 0,
+              "entradas_novas": 0,
+              "pegadas_novas": 0
+            }
+          },
+          "AM-0012": {
+            "rodadas": 0,
+            "rodadas_validas": 0,
+            "taxa_novidade": null,
+            "min_ficha": 1,
+            "min_dias": 1,
+            "max_dias": 28,
+            "primeiros_7_dias": {
+              "rodadas": 0,
+              "entradas_novas": 0,
+              "pegadas_novas": 0
+            }
+          },
+          "AM-0013": {
+            "rodadas": 0,
+            "rodadas_validas": 0,
+            "taxa_novidade": null,
+            "min_ficha": 1,
+            "min_dias": 1,
+            "max_dias": 28,
+            "primeiros_7_dias": {
+              "rodadas": 0,
+              "entradas_novas": 0,
+              "pegadas_novas": 0
+            }
+          },
           "AM-0021": {
             "rodadas": 18,
             "rodadas_validas": 11,
@@ -1014,6 +1066,19 @@
               "rodadas": 1,
               "entradas_novas": 0,
               "pegadas_novas": 105
+            }
+          },
+          "AM-0070": {
+            "rodadas": 0,
+            "rodadas_validas": 0,
+            "taxa_novidade": null,
+            "min_ficha": 1,
+            "min_dias": 1,
+            "max_dias": 28,
+            "primeiros_7_dias": {
+              "rodadas": 0,
+              "entradas_novas": 0,
+              "pegadas_novas": 0
             }
           }
         },

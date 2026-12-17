@@ -67,5 +67,44 @@
     "ligado": false,
     "consultas": [],
     "motivo": "OpenAlex sem chave (D-049): a busca anônima respondeu 429 (08/11, duas rodadas reais curtas) e 503 no runner ('Anonymous search is paused while the search cluster recovers from heavy load'); o adaptador api-cursor está pronto; liga quando uma rodada real curta passar"
+  },
+  "AM-0005": {
+    "ligado": false,
+    "consultas": [
+      "CO-0001",
+      "CO-0002",
+      "CO-0003",
+      "CO-0004",
+      "CO-0005",
+      "CO-0008"
+    ],
+    "motivo": "acesso ainda não medido: o endereço do feed não está conferido (ambientes/adaptadores.json); liga depois da ficha de acesso testada, com teto e cadência tirados dela"
+  },
+  "AM-0070": {
+    "ligado": false,
+    "consultas": [
+      "CO-0001",
+      "CO-0002",
+      "CO-0003",
+      "CO-0004",
+      "CO-0005",
+      "CO-0008"
+    ],
+    "motivo": "acesso ainda não medido: o endereço do feed não está conferido (ambientes/adaptadores.json); liga depois da ficha de acesso testada, com teto e cadência tirados dela"
+  },
+  "AM-0011": {
+    "ligado": false,
+    "consultas": [],
+    "motivo": "acesso ainda não medido: o catálogo de 15/10 fala em busca por palavra-chave no conteúdo e listas por título e por cidade; o protocolo da busca se confere na ficha de acesso antes de escolher o leitor (um por protocolo) ou a via assistida"
+  },
+  "AM-0012": {
+    "ligado": false,
+    "consultas": [],
+    "motivo": "acesso ainda não medido: o catálogo de 15/10 aponta o Memorial da Imprensa do SIAAPM e não informa busca por palavra; o protocolo da busca se confere na ficha de acesso antes de escolher o leitor (um por protocolo) ou a via assistida"
+  },
+  "AM-0013": {
+    "ligado": false,
+    "consultas": [],
+    "motivo": "acesso ainda não medido: o catálogo de 15/10 junta várias hemerotecas estaduais, cada uma com o seu acesso; o protocolo da busca se confere na ficha de acesso antes de escolher o leitor (um por protocolo) ou a via assistida"
   }
 }

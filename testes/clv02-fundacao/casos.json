@@ -181,7 +181,7 @@
         "--conferir",
         "00_Fundacao_Cultura_Liquida.md"
       ],
-      "saida_contem": "69 ambientes",
+      "saida_contem": "70 ambientes",
       "criterio": "V-33: o Anexo E se gera do registro de ambientes, um por linha, com código e nome"
     },
     {
