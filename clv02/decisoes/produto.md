@@ -22,7 +22,7 @@ casos de `testes/clv02-produto/casos.json` (rodados por `scripts/rodar_testes.py
 - Precedente documental: `00_Fundacao_Cultura_Liquida.md` — "o validador reprova toda frase **factual** de ficha sem marcação de Proposição; o site só publica fichas aprovadas; e uma mudança no acervo aparece no site sem intervenção manual."
 - Precedente documental: `00_Fundacao_Cultura_Liquida.md` — "Site estático gerado a partir do acervo e republicado sozinho a cada mudança"
 - Precedente documental: `00_Fundacao_Cultura_Liquida.md` — "**Dados abertos:** exportação das fichas, das Proposições e das Evidências."
-- Precedente documental: `esquemas/valores-provisorios.json` — "'publicada' existe e não se usa no piloto: fica com Vicente, na decisão de publicar (K-010)."
+- Precedente documental: `esquemas/valores-provisorios.json` — "'publicada' existe e só se usa com a decisão de publicar, que fica com o curador."
 - Precedente documental: `AGENTS.md` — "- Não publicar site."
 - Precedente documental: `.gitignore` — "# Wiki local do bloco 8 (Quartz e a saída gerada), só na máquina"
 - Precedente documental: `AGENTS.md` — "16. Infraestrutura simples, fidedigna e segura."
@@ -37,7 +37,7 @@ casos de `testes/clv02-produto/casos.json` (rodados por `scripts/rodar_testes.py
 - Decisão aplicada: o gerador lê o estado do título da ficha ("— estado: <valor>") e só aceita os valores do
   eixo 5 do registro de valores; estado fora do eixo 5, ou ausente, deixa a ficha fora. Estado da política
   fora do eixo 5 vira aviso (nenhuma ficha o terá), para a política da frente legal usar os mesmos nomes.
-- Precedente documental: `esquemas/valores-provisorios.json` — "'publicada' existe e não se usa no piloto: fica com Vicente, na decisão de publicar (K-010)."
+- Precedente documental: `esquemas/valores-provisorios.json` — "'publicada' existe e só se usa com a decisão de publicar, que fica com o curador."
 - Artefatos afetados: `scripts/site_publico.py`
 
 ### K-119 — vista navegável do grafo 4D, gerada dos dados
@@ -66,7 +66,7 @@ casos de `testes/clv02-produto/casos.json` (rodados por `scripts/rodar_testes.py
 - Decisão aplicada: verificada é a Evidência "conferida" (eixo 3) cujo Trecho está "localizado" (eixo 2); a
   "leitura divergente" e a "não conferida" não fazem a célula observada. A célula só com Elementos sem
   Evidência verificada diz "não observada" e lista esses Elementos, para nada sumir.
-- Precedente documental: `esquemas/valores-provisorios.json` — "script e pessoa; confere a nossa leitura, não a prática (D-038)"
+- Precedente documental: `esquemas/valores-provisorios.json` — "script e pessoa; confere a nossa leitura, não a prática"
 - Artefatos afetados: `scripts/vista_grafo.py`
 
 ### K-120 — como uma ilustração entra e o validador que barra a sem origem

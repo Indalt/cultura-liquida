@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "insumo.schema.json",
   "title": "Insumo para o planejamento de melhorias",
-  "description": "Saída da habilidade registrar-melhoria (K-103; D-035, D-036; insumo 10; P36). Um insumo é o que surgiu numa sessão ou numa rotina e não se explora ali: anota-se, com data, origem por apontamento e aonde se quer chegar, e vai ao planejamento. O número é dado por scripts/registrar_melhoria.py, que grava a linha em trilhas/insumos-planejamento.md e no mapa das três frentes (seção 6). Quem anota propõe o cartão; o planejamento confirma.",
+  "description": "Saída da habilidade registrar-melhoria (P36). Um insumo é o que surgiu numa sessão ou numa rotina e não se explora ali: anota-se, com data, origem por apontamento e aonde se quer chegar, e vai ao planejamento. O número é dado por scripts/registrar_melhoria.py, que grava a linha em trilhas/insumos-planejamento.md e no mapa das três frentes (seção 6). Quem anota propõe o cartão; o planejamento confirma.",
   "type": "object",
   "required": ["data", "origem", "insumo", "aonde", "rotulo", "frente", "vira", "sem_explorar"],
   "additionalProperties": false,
@@ -15,9 +15,9 @@
     "frente": {
       "type": "array", "minItems": 1,
       "items": {"enum": ["P", "D", "O"]},
-      "description": "Frente(s) que o insumo toca (D-036): P = planejamento, D = desenvolvimento, O = operação."
+      "description": "Frente(s) que o insumo toca: P = planejamento, D = desenvolvimento, O = operação."
     },
     "vira": {"type": "string", "pattern": "(K-[0-9]{3}|V-[0-9]{2}|a definir pelo planejamento)", "description": "Cartão do quadro ou item de proxima-versao.md que o leva, proposto por quem anota; ou 'a definir pelo planejamento'."},
-    "sem_explorar": {"const": true, "description": "O insumo foi anotado e não explorado na sessão ou na rotina (D-035)."}
+    "sem_explorar": {"const": true, "description": "O insumo foi anotado e não explorado na sessão ou na rotina."}
   }
 }

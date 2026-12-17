@@ -1,4 +1,4 @@
-# Teste das fichas de acesso no runner do Actions (bloco 10a; l. 418): antes de ligar um ambiente na
+# Teste das fichas de acesso no runner do Actions: antes de ligar um ambiente na
 # rotina, o pedido de teste roda aqui, com outro endereço de rede. O resultado volta à ficha na
 # conversa de trabalho (`testar_no_runner.py --registrar`).
 name: testar-fichas

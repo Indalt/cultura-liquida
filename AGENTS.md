@@ -98,7 +98,7 @@ O texto inteiro: D-030 em diante em `trilhas/decisoes/D-nnn.json`; D-015 a D-029
 - **Em curso:** o cartão **K-004** está em `Fazendo` desde 27/11: a reunião abriu com o K-011 fechado (saída em `trilhas/planejamento/rodadas/2026-11-25_K-011/saida-K-004.md`) e a pauta em 10 blocos em `trilhas/planejamento/rodadas/2026-11-27_K-004/reuniao.md`; o Bloco 1 (os 3 [ABERTO] da D-061 e o gatilho "inconsistente") está com Vicente. O K-127 segue em `A fazer` (lotes 1–4 salvos, D-035). Pela D-060 e fala 14, toda tarefa indica modelo e esforço da LLM.
 - **Próximo:** os blocos seguintes da pauta, em diálogo sequencial (D-060, D-061), com o bastão à Antigravity onde a pauta marca ⇄ (D-038): regras de Vicente, a medida (os casos da conta antiga, passados ao `medida.py` no CLV02, esperam a confirmação na trava), a fila dos 30, os estacionados, a 3ª passada do K-005, o K-006, os cartões novos e a escrita da Fundação. Na operação seguem a rotina diária sem IA, o K-207 e o K-208.
 - **Ao abrir:** `scripts/relatorio_dia.py`. Clone novo: `git config core.hooksPath .githooks` para o pre-commit. Insumos para o planejamento: `trilhas/insumos-planejamento.md`. Vistoria da casa, quando pedida: `scripts/manutencao.py` (sem IA; não muda nada).
-- **Estado do trabalho:** `trilhas/2026-10-17_execucao-piloto.md` (checklist do piloto). Leia-o antes de qualquer passo. O histórico da v0.2 está em `trilhas/2026-10-16_execucao-v0.2.md`.
+- **Estado do trabalho:** `trilhas/operacao/checklist-operacao.md` (checklist de operação). Leia-o antes de qualquer passo. O histórico da v0.2 está em `trilhas/2026-10-16_execucao-v0.2.md`.
 
 ## Agentes e habilidades (`.claude/agents/`, `.claude/skills/`)
 | Agente | Papel | Habilidades | Modelo inicial |

@@ -141,6 +141,16 @@
       ],
       "saida_contem": "pôs \"crivichaça\" na lista das CLB candidatas",
       "criterio": "a rotina procura CLB em geral: com Entrada nova, o detector sem IA leva o nome novo à lista; sem Entrada nova, a lista não muda"
+    },
+    {
+      "nome": "agenda: as Consultas de cada ambiente saem da regra, não de uma lista",
+      "espera": "passa",
+      "comando": [
+        "testes/rotinas/teste_rotinas.py",
+        "consultas-pela-regra"
+      ],
+      "saida_contem": "busca: CO-0005, CO-0009 (as de tradução testada, a nova incluída sem mexer na linha)",
+      "criterio": "a rotina roda numa fonte toda Consulta gravada que a fonte sabe rodar: na colheita, todas; na busca, as de tradução testada para ela; na via humana, nenhuma; Consulta nova de qualquer CLB entra sem editar a configuração"
     }
   ]
 }

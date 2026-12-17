@@ -32,7 +32,7 @@
       "resposta": "HTTP/1.1 403 Forbidden; Server: cloudflare; Cf-Mitigated: challenge (desafio de verificação de navegador)",
       "observacao": "Recusa igual à de 15/10. Não se insistiu nem se tentou outro cabeçalho ou caminho."
     },
-    "decisao": "falta: a Hemeroteca recusou de novo o leitor automático (403, desafio do Cloudflare) em 23/10/2026. Via humana: Vicente faz a busca no navegador, com as traduções de busca humana de ambientes/traducao-consultas.json, e traz o contador de ocorrências e os links das edições."
+    "decisao": "falta: a Hemeroteca recusou de novo o leitor automático (403, desafio do Cloudflare) em 23/10/2026. Via humana: o curador faz a busca no navegador, com as traduções de busca humana de ambientes/traducao-consultas.json, e traz o contador de ocorrências e os links das edições."
   },
   "ultima_visita": "2026-10-23"
 }

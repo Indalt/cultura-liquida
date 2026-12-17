@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "ficha-acesso.schema.json",
   "title": "Ficha de acesso de um Ambiente",
-  "description": "A ficha de acesso (§5.2, l. 418; §6, l. 590), no formato da habilidade ficha-de-acesso: todo campo preenchido ou 'não conferido'; o teste com data, pedido e resposta literal. Bloqueio anti-robô (403, captcha, verificação de navegador) nunca se contorna: a decisão é Falta com via humana, nunca 'aceito'. Versão 0.1.0 (22/10/2026, K-104). A proibição expressa dos termos de uso (D-042: barra agora) fica no campo proibicao_expressa, com o trecho literal, o link, a data e os hosts a que vale; a coleta (scripts/_coleta.py) a cumpre em cada pedido, como o robots.txt, sem leitura humana a cada rodada (insumo 52, CLV02). Sem o campo, nada se registrou.",
+  "description": "A ficha de acesso, no formato da habilidade ficha-de-acesso: todo campo preenchido ou 'não conferido'; o teste com data, pedido e resposta literal. Bloqueio anti-robô (403, captcha, verificação de navegador) nunca se contorna: a decisão é Falta com via humana, nunca 'aceito'. Versão 0.1.0. A proibição expressa dos termos de uso (barra agora) fica no campo proibicao_expressa, com o trecho literal, o link, a data e os hosts a que vale; a coleta (scripts/_coleta.py) a cumpre em cada pedido, como o robots.txt, sem leitura humana a cada rodada (CLV02). Sem o campo, nada se registrou.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -110,7 +110,7 @@
       "required": [
         "estado"
       ],
-      "description": "o que os termos de uso dizem sobre o acesso automatizado (D-042; insumo 52)",
+      "description": "o que os termos de uso dizem sobre o acesso automatizado",
       "properties": {
         "estado": {
           "enum": [

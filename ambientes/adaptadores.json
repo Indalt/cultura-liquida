@@ -1,5 +1,5 @@
 {
-  "nota": "Um adaptador por protocolo, não por fonte (Fundação l. 430): um ambiente novo com protocolo conhecido entra com uma linha aqui. Vias e endpoints das fichas de acesso testadas em 23/10/2026 (K-106). 'limite_fonte' é o maior número de resultados que a fonte entrega numa consulta; null quando a ficha não o conhece (sem ele, a resposta saturada não se detecta pelo total). Versão 0.1.0 (23/10/2026, K-107).",
+  "nota": "Um adaptador por protocolo, não por fonte: um ambiente novo com protocolo conhecido entra com uma linha aqui. Vias e endpoints das fichas de acesso testadas. 'limite_fonte' é o maior número de resultados que a fonte entrega numa consulta; null quando a ficha não o conhece (sem ele, a resposta saturada não se detecta pelo total). Versão 0.1.0.",
   "AM-0021": {
     "adaptador": "vufind",
     "base": "https://bdtd.ibict.br/vufind/api/v1/search",
@@ -15,13 +15,13 @@
   },
   "AM-0001": {
     "adaptador": "assistido",
-    "motivo": "403 com desafio do Cloudflare em 23/10/2026 (ficha do K-106): via humana, busca de Vicente com link permanente por página"
+    "motivo": "403 com desafio do Cloudflare (ficha): via humana, busca do curador com link permanente por página"
   },
   "AM-0061": {
     "adaptador": "tainacan",
     "base": "https://bcr.iphan.gov.br/wp-json/tainacan/v2/items",
     "pagina": 50,
-    "teste": "https://bcr.iphan.gov.br/wp-json/tainacan/v2/items?search=cajuina&perpage=1&fetch_only=id,title"
+    "teste": "https://bcr.iphan.gov.br/wp-json/tainacan/v2/items?search=bebida&perpage=1&fetch_only=id,title"
   },
   "AM-0022": {
     "adaptador": "vufind",
@@ -52,17 +52,17 @@
       "url": "id"
     },
     "filtro_periodo": "filter=publication_year:{a}-{b}",
-    "nota": "sem chave (D-049): orçamento grátis de US$ 0,10 por dia por IP, dividido com quem usa o mesmo IP (cerca de 100 buscas; aviso da API em 08/11); 429 ao passar",
-    "teste": "https://api.openalex.org/works?search=cajuina&per-page=1&select=id"
+    "nota": "sem chave: orçamento grátis de US$ 0,10 por dia por IP, dividido com quem usa o mesmo IP (cerca de 100 buscas; aviso da API); 429 ao passar",
+    "teste": "https://api.openalex.org/works?search=bebida&per-page=1&select=id"
   },
   "AM-0005": {
     "adaptador": "feed",
     "base": null,
-    "a_conferir": "o catálogo de 15/10 diz que a busca interna do site tem problemas e que há uma página de últimos acréscimos; o endereço do feed dessa página e o robots.txt de www.etnolinguistica.org se medem quando o host abrir para a coleta (não abriu desta sessão em 17/12/2026)"
+    "a_conferir": "o catálogo diz que a busca interna do site tem problemas e que há uma página de últimos acréscimos; o endereço do feed dessa página e o robots.txt de www.etnolinguistica.org se medem quando o host abrir para a coleta (não abriu desta sessão)"
   },
   "AM-0070": {
     "adaptador": "feed",
     "base": null,
-    "a_conferir": "lê o arquivo público do grupo no próprio site (groups.google.com/g/nimuendaju, que não abriu desta sessão em 17/12/2026): primeiro o robots.txt e os termos; com feed público, este leitor; sem feed, um leitor das páginas públicas do arquivo, feito depois de medir o formato delas. Em qualquer caso, a Entrada leva só título, data, link permanente e obra citada, sem o texto das mensagens, os anexos nem quem escreveu; nenhuma via pelo e-mail"
+    "a_conferir": "lê o arquivo público do grupo no próprio site (groups.google.com/g/nimuendaju, que não abriu desta sessão): primeiro o robots.txt e os termos; com feed público, este leitor; sem feed, um leitor das páginas públicas do arquivo, feito depois de medir o formato delas. Em qualquer caso, a Entrada leva só título, data, link permanente e obra citada, sem o texto das mensagens, os anexos nem quem escreveu; nenhuma via pelo e-mail"
   }
 }

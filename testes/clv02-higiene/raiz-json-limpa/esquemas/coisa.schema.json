@@ -1,0 +1,13 @@
+{
+ "$id": "coisa.schema.json",
+ "description": "Uma coisa do acervo, com a origem em origem_registro.",
+ "properties": {
+  "data": {
+   "type": "string",
+   "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$",
+   "description": "a data do registro"
+  }
+ },
+ "base": "D-038; Fundação l. 12; insumo 4 (pedido de 03/11/2026)",
+ "$comment": "O contato publicado para os direitos do titular é um endereço de e-mail, como fulana@exemplo.org: endereço não é lembrete."
+}

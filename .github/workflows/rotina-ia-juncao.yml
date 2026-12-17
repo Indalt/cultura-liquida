@@ -1,13 +1,13 @@
-# Junção da proposta da rotina com IA (bloco 10b, camada 2; K-113; D-050; padrão A-10, D-038).
-# A rotina com IA (rotina do Claude Code, na assinatura de Vicente) propõe numa ramificação `claude/...`
+# Junção da proposta da rotina com IA (camada 2).
+# A rotina com IA (rotina do Claude Code, na assinatura do curador) propõe numa ramificação `claude/...`
 # e nunca junta. Este workflow é quem junta: monta a proposta já juntada ao main, roda o portão da
-# camada 2 com os scripts do **main** (nunca com os da proposta; insumo 119) e, se passa, envia ao main
-# pelo `ROTINAS_TOKEN` (o mesmo da camada 1, só Contents). Quem propõe não aprova (D-038).
+# camada 2 com os scripts do **main** (nunca com os da proposta) e, se passa, envia ao main
+# pelo `ROTINAS_TOKEN` (o mesmo da camada 1, só Contents). Quem propõe não aprova.
 # Se reprova, a ramificação fica como está, e o motivo vai ao Issue do relatório do dia.
-# Se a proteção do main voltar a exigir pull request (insumo 113), o envio direto falha e a junção abre um
+# Se a proteção do main voltar a exigir pull request, o envio direto falha e a junção abre um
 # pull request da ramificação ao main, com o resultado do portão: a rotina segue sem gravar no main.
 # O scripts/conferir_workflows.py (na suíte) reprova este workflow se o envio ao main deixar de depender
-# do portão (insumo 126).
+# do portão.
 name: rotina-ia-juncao
 on:
   push:
@@ -21,7 +21,7 @@ on:
 permissions:
   contents: read
   issues: write
-  pull-requests: write   # só para abrir o pull request quando a proteção do main recusar o envio (insumo 113)
+  pull-requests: write   # só para abrir o pull request quando a proteção do main recusar o envio
 concurrency:
   group: rotina-ia-juncao
   cancel-in-progress: false
@@ -64,8 +64,8 @@ jobs:
         id: juntar
         working-directory: proposta
         run: |
-          git config user.name "Vicente"
-          git config user.email "vicente@dacaatinga.com.br"
+          git config user.name "Cultura Líquida (rotina)"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git fetch -q origin main
           PROP=$(git rev-parse HEAD)
           # o main como primeiro pai: a linha principal fica só com as junções (o vigia confere isso)
@@ -102,7 +102,7 @@ jobs:
             git -c http.extraheader="$AUTH" push origin --delete "$RAMO" 2>&1 | tee -a "$J" || true
           else
             echo "junção: o push ao main falhou (o main andou, ou a proteção exige pull request?); a ramificação fica" | tee -a "$J"
-            # proteção que exige pull request (insumo 113): a junção pede pelo pull request, com o portão que passou
+            # proteção que exige pull request: a junção pede pelo pull request, com o portão que passou
             if gh pr create --base main --head "$RAMO" --title "Junção da proposta da rotina com IA ($RAMO)" \
                  --body "O portão da camada 2 passou nesta proposta (execução ${{ github.run_id }}). Junção por pull request porque o envio direto ao main foi recusado." 2>&1 | tee -a "$J"; then
               echo "junção: pull request aberto" | tee -a "$J"

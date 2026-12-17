@@ -1,15 +1,15 @@
-# Rotina diária sem IA (bloco 10a, camada 1; D-048): agenda, buscas, deduplicação, pegadas, feed,
+# Rotina diária sem IA (camada 1): agenda, buscas, deduplicação, pegadas, feed,
 # links e o relatório do dia. Grava na ramificação `rotinas` (única e permanente) e só com novidade; a
-# ferramenta a junta ao main quando o portão da camada 1 passa, sem esperar Vicente (D-048). O relatório
+# ferramenta a junta ao main quando o portão da camada 1 passa, sem esperar o curador. O relatório
 # do dia vai a um Issue do repositório (notificação do próprio GitHub); a falha avisa por e-mail nativo
-# a quem criou ou mudou por último o cron (C112.4). Nada da máquina de Vicente: nenhum caminho local,
-# nem a tabela de pessoas, nem a pasta de conhecimento tradicional, nem a pasta temporária (D-048).
+# a quem criou ou mudou por último o cron. Nada da máquina do curador: nenhum caminho local,
+# nem a tabela de pessoas, nem a pasta de conhecimento tradicional, nem a pasta temporária.
 # As saídas de trabalho (rotina, portão, junção, comentário) ficam na pasta temporária do runner, fora do Git.
 name: rotinas
 on:
-  # Agenda desligada no culturaliquidav02 (CLV02, 14/12/2026): a coleta agendada roda só no
-  # repositório original (cultura-liquida), para não coletar duas vezes. Fica só o disparo à mão.
-  # schedule:   # ligado em 05/11, depois do teste das fichas no runner e das rodadas pedidas à mão (K-112)
+  # Agenda desligada neste repositório: a coleta agendada roda só no repositório original, para não
+  # coletar duas vezes. Fica só o disparo à mão.
+  # schedule:
   #   - cron: "17 9 * * *"   # todo dia, 06h17 em Brasília (UTC 09h17)
   workflow_dispatch:
     inputs:
@@ -46,7 +46,7 @@ jobs:
       - name: Falha provocada (teste do aviso)
         if: ${{ inputs.falha_provocada }}
         run: |
-          echo "Falha provocada a pedido, para testar o aviso por e-mail (K-112)."
+          echo "Falha provocada a pedido, para testar o aviso por e-mail."
           exit 1
       - uses: actions/checkout@v4
         with:
@@ -57,8 +57,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Ramificação das rotinas, em dia com o main
         run: |
-          git config user.name "Vicente"
-          git config user.email "vicente@dacaatinga.com.br"
+          git config user.name "Cultura Líquida (rotina)"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           # o main buscado na hora: num "Re-run", o checkout repete o commit antigo da 1ª tentativa
           git fetch -q origin main rotinas 2>/dev/null || git fetch -q origin main
           if git ls-remote --exit-code --heads origin rotinas >/dev/null; then
@@ -100,7 +100,7 @@ jobs:
           git add -A
           git commit -q -m "Rotina diária de $HOJE (camada 1, sem IA; portão: $([ "${{ steps.portao.outputs.passa }}" = 1 ] && echo passa || echo reprova))" || echo "nada a gravar"
           git push origin rotinas
-      - name: Junção ao main pelo portão (sem esperar Vicente; D-048)
+      - name: Junção ao main pelo portão (sem esperar o curador)
         if: ${{ steps.portao.outputs.passa == '1' }}
         env:
           TOKEN: ${{ secrets.ROTINAS_TOKEN }}
@@ -123,7 +123,7 @@ jobs:
           T="$RUNNER_TEMP"
           N=$(gh issue list --state open --search "Relatório do dia (rotinas) in:title" --json number --jq '.[0].number')
           if [ -z "$N" ]; then
-            N=$(gh issue create --title "Relatório do dia (rotinas)" --body "Um comentário por dia com o relatório da rotina sem IA (K-112, bloco 10a). Fechar este Issue não para a rotina." --assignee "${{ github.repository_owner }}" | grep -o '[0-9]*$')
+            N=$(gh issue create --title "Relatório do dia (rotinas)" --body "Um comentário por dia com o relatório da rotina sem IA. Fechar este Issue não para a rotina." --assignee "${{ github.repository_owner }}" | grep -o '[0-9]*$')
           fi
           # o dono é o responsável pelo Issue: cada comentário chega a ele como notificação (e-mail), sem precisar acompanhar o repositório
           gh issue edit "$N" --add-assignee "${{ github.repository_owner }}" >/dev/null || true
@@ -139,7 +139,7 @@ jobs:
               echo
             fi
             if [ -f "$T/relatorio.md" ]; then cat "$T/relatorio.md"; else echo "(sem relatório do dia: a rotina quebrou antes; ver a execução)"; fi
-            # a vistoria da casa (manutencao.py, sem IA; insumo 135): a contagem e os achados, gravados em trilhas/relatorios/vistorias.jsonl
+            # a vistoria da casa (manutencao.py, sem IA): a contagem e os achados, gravados em trilhas/relatorios/vistorias.jsonl
             if [ -f "$T/rotina.out" ]; then echo; sed -n '/^vistoria da casa:/,/^rotina-diaria-/p' "$T/rotina.out" | grep -v '^rotina-diaria-' || true; fi
           } > "$T/comentario.md"
           head -c 60000 "$T/comentario.md" > "$T/c.md"

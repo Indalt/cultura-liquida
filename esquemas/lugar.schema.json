@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "lugar.schema.json",
   "title": "Lugar",
-  "description": "Lugar do §6 (l. 614). A ligação ao município atual só sem ambiguidade, com o ano da divisão territorial e o período de validade do topônimo; ambíguo → Falta. Todo atributo derivado traz fonte, edição e data. Não é uma 5ª dimensão: é a situação da CLB e a âncora de W. Os campos de origem (l. 587) sempre; os de proteção (l. 586) obrigatórios nos contratos que tocam pessoa, comunidade ou texto de terceiro por natureza e permitidos em todos, para o registro que os tocar. Retirada (l. 585): com retirado = true, só id, origem e fundido_em, sem o conteúdo. Nenhum campo a mais (additionalProperties: false). Valores provisórios por $ref a esquemas/valores-provisorios.json. Versão 0.1.0 (22/10/2026, K-104).",
+  "description": "Lugar. A ligação ao município atual só sem ambiguidade, com o ano da divisão territorial e o período de validade do topônimo; ambíguo → Falta. Todo atributo derivado traz fonte, edição e data. Não é uma 5ª dimensão: é a situação da CLB e a âncora de W. Os campos de origem sempre; os de proteção obrigatórios nos contratos que tocam pessoa, comunidade ou texto de terceiro por natureza e permitidos em todos, para o registro que os tocar. Retirada: com retirado = true, só id, origem e fundido_em, sem o conteúdo. Nenhum campo a mais (additionalProperties: false). Valores provisórios por $ref a esquemas/valores-provisorios.json. Versão 0.1.0.",
   "type": "object",
   "additionalProperties": false,
   "required": [

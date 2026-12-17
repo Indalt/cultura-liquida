@@ -3,7 +3,7 @@
   "nome": "IPHAN: Banco de Bens Culturais Registrados (BCR)",
   "tipo": "outro",
   "tipo_detalhe": "bens registrados, dossiês e inventários",
-  "via_protocolo": "API REST do Tainacan e páginas HTML, abertas ao robô pelo robots.txt (29/10/2026); sem adaptador no projeto (protocolo novo, parado para Vicente no K-109); via humana até lá",
+  "via_protocolo": "API REST do Tainacan e páginas HTML, abertas ao robô pelo robots.txt (29/10/2026); sem adaptador no projeto (protocolo novo, parado para o curador no K-109); via humana até lá",
   "estado_escavacao": "proposto",
   "estado_monitoramento": "não iniciado",
   "linha_anexo_e": 61,

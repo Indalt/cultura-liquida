@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "guia-liberacao.schema.json",
   "title": "Guia de liberação assistido",
-  "description": "Saída da habilidade guia-de-liberacao (plano, item 7; D-025). Explica por que está barrado, o que destravaria e o passo a passo. Nunca autoriza nem protocola em nome de Vicente. Cada passo traz o nível do que afirma; passo oficial exige URL; o que não foi conferido fica listado.",
+  "description": "Saída da habilidade guia-de-liberacao. Explica por que está barrado, o que destravaria e o passo a passo. Nunca autoriza nem protocola em nome do curador. Cada passo traz o nível do que afirma; passo oficial exige URL; o que não foi conferido fica listado.",
   "type": "object",
   "required": ["id", "titulo", "por_que_barrado", "o_que_destravaria", "quem_pode_fazer", "passos", "documentos", "limites", "nao_conferido", "estado", "versao", "data"],
   "properties": {

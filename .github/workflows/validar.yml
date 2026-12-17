@@ -1,6 +1,6 @@
-# Validador a cada envio (bloco 10a, camada 1; l. 707): o acervo no contrato e nenhum dado pessoal de
+# Validador a cada envio (camada 1): o acervo no contrato e nenhum dado pessoal de
 # terceiros no que o Git versiona. A suíte inteira roda também aqui, no Linux do runner: o portão da
-# rotina a roda neste mesmo sistema, e um caso que só falha nele travaria toda junção (05/11).
+# rotina a roda neste mesmo sistema, e um caso que só falha nele travaria toda junção.
 name: validar
 on:
   push:

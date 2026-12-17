@@ -1,7 +1,7 @@
-# Porta sem terminal para o link trazido pelo curador (insumo 61; §5.4, canal da fase 1, l. 449).
+# Porta sem terminal para o link trazido pelo curador (canal da fase 1).
 # Ao abrir a Issue com este formulário, o workflow entrada-link.yml registra o link pelo mesmo fluxo da
 # caixa de entrada (scripts/issue_link.py -> scripts/entrada_link.py) e o junta ao main pelo portão.
-# Só vale para o dono do repositório; Issue de outra conta não entra (fase 1 só com Vicente; D-026).
+# Só vale para o dono do repositório; Issue de outra conta não entra (na fase 1, só o curador).
 # Os rótulos dos campos são lidos pelo scripts/issue_link.py: mudar um rótulo aqui pede mudar lá.
 name: Link trazido pelo curador
 description: Aponta uma fonte já publicada (link) para entrar na caixa de entrada do projeto.
@@ -11,8 +11,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Um link por Issue. Só fonte já publicada e aberta (sem cadastro, login ou chave; D-049).
-        Não escreva aqui nome, telefone, e-mail ou perfil de outra pessoa: o repositório é público (D-021).
+        Um link por Issue. Só fonte já publicada e aberta (sem cadastro, login ou chave).
+        Não escreva aqui nome, telefone, e-mail ou perfil de outra pessoa: o repositório é público.
         Documento em arquivo não entra por aqui (o anexo da Issue é público); ele segue pela máquina.
   - type: input
     id: link

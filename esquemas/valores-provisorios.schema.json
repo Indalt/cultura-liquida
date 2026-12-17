@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "valores-provisorios.schema.json",
   "title": "Registro de valores provisórios",
-  "description": "Formato de esquemas/valores-provisorios.json (brief, bloco 2). A estrutura é fixada (D-038); cada valor traz a linha da Fundação que o permite, a decisão que o cobre, quem o usa e quando se calibra. Versão 0.1.0 (22/10/2026, K-104).",
+  "description": "Formato de esquemas/valores-provisorios.json. A estrutura é fixada; cada valor traz a linha da Fundação que o permite, a decisão que o cobre, quem o usa e quando se calibra. Versão 0.1.0.",
   "type": "object",
   "required": [
     "versao",

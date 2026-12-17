@@ -39,7 +39,7 @@ As regras do projeto estão na **Fundação** (`00_Fundacao_Cultura_Liquida.md`)
 
 1. Abra uma conversa nova com o Claude Code nesta pasta. Ele lê o `CLAUDE.md` e o `AGENTS.md` sozinho.
 2. Numa cópia nova do repositório, ligue o gancho uma vez: `git config core.hooksPath .githooks`. Sem ele, o acervo não é conferido antes de cada gravação; o relatório do dia avisa quando está desligado.
-3. O ponto salvo está em três lugares: o quadro (`trilhas/planejamento/quadro.md`: o cartão em "Fazendo" é o que está em curso), o checklist do piloto (`trilhas/2026-10-17_execucao-piloto.md`) e a pasta do cartão em `trilhas/`.
+3. O ponto salvo está em três lugares: o quadro (`trilhas/planejamento/quadro.md`: o cartão em "Fazendo" é o que está em curso), o checklist de operação (`trilhas/operacao/checklist-operacao.md`) e a pasta do cartão em `trilhas/`.
 4. Cada conversa de trabalho abre com `scripts/relatorio_dia.py` (o estado do dia) e `scripts/rodar_testes.py` (os testes).
 5. Diga qual cartão autoriza e quanto da conta já usou na semana e na janela de 5 horas. O trabalho segue o brief de execuções (`trilhas/2026-10-17_caminhos/brief-execucoes-v0.1.md`).
 

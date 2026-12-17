@@ -1,0 +1,3 @@
+{"$id": "coisa.schema.json", "description": "Uma coisa do acervo (D-041; l. 587), como Fulana pediu.",
+ "properties": {"data": {"type": "string", "description": "a data, como no caso de fruta-teste"}},
+ "base": "proposta de Fulana"}

@@ -34,9 +34,16 @@ def montar(tmp: Path) -> Path:
     shutil.copytree(RAIZ / "testes" / "coleta" / "raiz", r)
     (r / "ambientes").mkdir(exist_ok=True)
     (r / "ambientes" / "rotinas.json").write_text(json.dumps({
-        "versao": "rotinas-0.1",
-        "AM-0021": {"ligado": True, "consultas": ["CO-0005"], "teto_chamadas": 10, "cadencia_min_dias": 1, "cadencia_max_dias": 8},
-        "AM-0029": {"ligado": False, "consultas": [], "motivo": "teste"}}), encoding="utf-8")
+        "versao": "rotinas-0.2",
+        "AM-0021": {"ligado": True, "teto_chamadas": 10, "cadencia_min_dias": 1, "cadencia_max_dias": 8},
+        "AM-0029": {"ligado": False, "motivo": "teste"}}), encoding="utf-8")
+    # as respostas gravadas da BDTD são as da CO-0005: só ela fica com tradução testada para o AM-0021
+    arq_tr = r / "ambientes" / "traducao-consultas.json"
+    tr = json.loads(arq_tr.read_text(encoding="utf-8"))
+    for co, por_amb in tr.items():
+        if co.startswith("CO-") and co != "CO-0005" and "AM-0021" in por_amb:
+            por_amb["AM-0021"]["estado"] = "não testada (fora deste caso)"
+    arq_tr.write_text(json.dumps(tr, ensure_ascii=False, indent=2), encoding="utf-8")
     for c in (["init", "-q"], ["config", "user.email", "teste.example.org"], ["config", "user.name", "teste"],
               ["add", "-A"], ["commit", "-qm", "base"]):
         subprocess.run(["git", *c], cwd=r, check=True, capture_output=True)
@@ -263,9 +270,38 @@ def caso_copia_barrada_pela_falta() -> str:
     return "com a F-0034 aberta (termos do Internet Archive não lidos), a cópia não se consulta: " + linha.split("	")[-1]
 
 
+def caso_consultas_pela_regra() -> str:
+    """A rotina roda num ambiente as Consultas que ele sabe rodar: na colheita, todas (o filtro é local);
+    na busca, as que têm tradução testada para ele; na via humana, nenhuma. Consulta nova entra sem
+    mexer na linha da rotina."""
+    with tempfile.TemporaryDirectory() as t:
+        r = montar(Path(t))
+        (r / "ambientes" / "rotinas.json").write_text(json.dumps({
+            "versao": "rotinas-0.2",
+            "AM-0022": {"ligado": True, "teto_chamadas": 10},
+            "AM-0029": {"ligado": True, "teto_chamadas": 10},
+            "AM-0001": {"ligado": True, "teto_chamadas": 10}}), encoding="utf-8")
+        p = {x["ambiente"]: x for x in agendar.plano(r, date(2026, 11, 5))}
+        assert p["AM-0022"]["consultas"] == ["CO-0005"], p["AM-0022"]
+        todas = sorted(x.stem for x in (r / "ambientes" / "consultas").glob("CO-*.json"))
+        assert p["AM-0029"]["consultas"] == todas, p["AM-0029"]
+        assert p["AM-0001"]["consultas"] == [] and not p["AM-0001"]["roda"], p["AM-0001"]
+        co = json.loads((r / "ambientes" / "consultas" / "CO-0001.json").read_text(encoding="utf-8"))
+        co["id"] = "CO-0009"
+        (r / "ambientes" / "consultas" / "CO-0009.json").write_text(json.dumps(co, ensure_ascii=False), encoding="utf-8")
+        tr = json.loads((r / "ambientes" / "traducao-consultas.json").read_text(encoding="utf-8"))
+        tr["CO-0009"] = {"AM-0022": dict(tr["CO-0005"]["AM-0022"])}
+        (r / "ambientes" / "traducao-consultas.json").write_text(json.dumps(tr, ensure_ascii=False), encoding="utf-8")
+        p = {x["ambiente"]: x for x in agendar.plano(r, date(2026, 11, 5))}
+        assert p["AM-0022"]["consultas"] == ["CO-0005", "CO-0009"], p["AM-0022"]
+        assert "CO-0009" in p["AM-0029"]["consultas"], p["AM-0029"]
+        return (f"busca: {', '.join(p['AM-0022']['consultas'])} (as de tradução testada, a nova incluída sem mexer na linha); "
+                f"colheita: todas as {len(p['AM-0029']['consultas'])}; via humana: {p['AM-0001']['motivo']}")
+
+
 CASOS = {"copia-barrada-pela-falta": caso_copia_barrada_pela_falta, "cursor-dois-formatos": caso_cursor_dois_formatos, "tainacan-buscas": caso_tainacan_buscas,
          "erro-tainacan-sem-buscas": caso_erro_tainacan_sem_buscas, "geral-classe-e-descritor": caso_geral_classe_e_descritor, "copia-na-falha": caso_copia_na_falha, "sem-copia-no-bloqueio": caso_sem_copia_no_bloqueio,
-         "agenda": caso_agenda, "agenda-fila-cheia": caso_agenda_fila_cheia, "duas-rodadas": caso_duas_rodadas,
+         "agenda": caso_agenda, "consultas-pela-regra": caso_consultas_pela_regra, "agenda-fila-cheia": caso_agenda_fila_cheia, "duas-rodadas": caso_duas_rodadas,
          "feed": caso_feed, "erro-agenda-sem-regra": caso_erro_agenda_sem_regra}
 
 if __name__ == "__main__":

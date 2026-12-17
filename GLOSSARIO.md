@@ -79,5 +79,5 @@ ingrediente de uma bebida, o eixo X do grafo. Daqui em diante:
 | **Campo de ação** | O que se devolve sob demanda a partir da base: aulas, kits, guias (princípio 15). | output, aplicação | `campo_de_acao/` |
 | **Programa (de aulas)** | Um conjunto de aulas sobre uma CLB, montado por script a partir de blocos (D-063). | curriculum | `campo_de_acao/aulas-cajuina/programa.json`, `scripts/montar_programa.py` |
 | **Kit** | O material para o educador: o kit do professor de cada programa e o kit de fonte primária. | toolkit | `campo_de_acao/kit-fonte-primaria-cajuina.md`, `campo_de_acao/aulas-cajuina/` |
-| **Piloto** | O teste da ferramenta inteira com uma bebida, a cajuína (D-031, D-032). | pilot | `trilhas/2026-10-17_execucao-piloto.md` |
+| **Piloto** | O teste da ferramenta inteira com uma bebida, a cajuína (D-031, D-032). | pilot | `trilhas/operacao/checklist-operacao.md` |
 | **Rodada (de planejamento)** | Uma reunião de planejamento com a sua pauta e as suas saídas (ex.: o K-004). | planning meeting | `trilhas/planejamento/rodadas/` |

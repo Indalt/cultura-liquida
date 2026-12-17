@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "recorte.schema.json",
   "title": "Recorte",
-  "description": "Recorte do §6 (l. 592): Ambiente × Consulta × período × lugar de publicação × modo, com o arquivo de estado. 'lido por inteiro' só com folheio. A fonte que não informa o total nunca fica 'percorrido pela busca' e leva a Falta 'total desconhecido'; teto estourado leva a Falta 'busca interrompida por teto'. O total visto nunca passa do informado sem explicação (regra conferida por scripts/validar.py). Bola de neve só na fase 2. Os campos de origem (l. 587) sempre; os de proteção (l. 586) obrigatórios nos contratos que tocam pessoa, comunidade ou texto de terceiro por natureza e permitidos em todos, para o registro que os tocar. Retirada (l. 585): com retirado = true, só id, origem e fundido_em, sem o conteúdo. Nenhum campo a mais (additionalProperties: false). Valores provisórios por $ref a esquemas/valores-provisorios.json. Versão 0.1.0 (22/10/2026, K-104).",
+  "description": "Recorte: Ambiente × Consulta × período × lugar de publicação × modo, com o arquivo de estado. 'lido por inteiro' só com folheio. A fonte que não informa o total nunca fica 'percorrido pela busca' e leva a Falta 'total desconhecido'; teto estourado leva a Falta 'busca interrompida por teto'. O total visto nunca passa do informado sem explicação (regra conferida por scripts/validar.py). Bola de neve só na fase 2. Os campos de origem sempre; os de proteção obrigatórios nos contratos que tocam pessoa, comunidade ou texto de terceiro por natureza e permitidos em todos, para o registro que os tocar. Retirada: com retirado = true, só id, origem e fundido_em, sem o conteúdo. Nenhum campo a mais (additionalProperties: false). Valores provisórios por $ref a esquemas/valores-provisorios.json. Versão 0.1.0.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -118,7 +118,7 @@
     },
     "bola_de_neve": {
       "type": "object",
-      "description": "só na fase 2 (§5.3)"
+      "description": "só na fase 2"
     },
     "data": {
       "$ref": "comum.schema.json#/$defs/data"

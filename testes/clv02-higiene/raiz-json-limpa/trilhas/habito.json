@@ -1,0 +1,8 @@
+{"pessoas": ["Fulana"], "fatos_de_teste": ["fruta-teste", "TE-9999"],
+ "conferir": [
+  {"pasta": "scripts", "extensoes": [".py", ".sh"], "modo": "tudo"},
+  {"pasta": "esquemas", "extensoes": [".json"], "fora": ["exemplos"], "modo": "tudo"},
+  {"pasta": "ambientes", "extensoes": [".json"], "arquivos": ["adaptadores.json", "rotinas.json"], "modo": "tudo"},
+  {"pasta": "ambientes", "extensoes": [".json"], "arquivos": ["AM-*.json"], "modo": "nomes"},
+  {"pasta": ".github", "extensoes": [".yml", ".yaml"], "modo": "tudo"}],
+ "campos_de_proveniencia": ["base", "fonte", "origem_registro"]}

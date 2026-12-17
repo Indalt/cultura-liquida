@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "decisao.schema.json",
   "title": "Entrada do Registro de Decisões",
-  "description": "Saída da habilidade registrar-decisao (plano, item 8). Registra a essência confirmada por Vicente e a diretriz; a fala original fica só na trilha, por referência. As palavras ambíguas conferidas ficam anotadas.",
+  "description": "Saída da habilidade registrar-decisao. Registra a essência confirmada pelo curador e a diretriz; a fala original fica só na trilha, por referência. As palavras ambíguas conferidas ficam anotadas.",
   "type": "object",
   "required": ["id", "data", "essencia", "diretriz", "confirmada_pelo_curador", "fala_original_ref", "palavras_conferidas"],
   "properties": {

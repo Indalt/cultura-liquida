@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "consulta.schema.json",
   "title": "Consulta",
-  "description": "Consulta do §6 (l. 591): uma busca nomeada, independente do ambiente, que nasce dos Termos (princípio 2). A tradução para a sintaxe de cada Ambiente fica em ambientes/traducao-consultas.json (l. 426), e o campo traducao aponta para ela. Os campos de origem (l. 587) sempre; os de proteção (l. 586) obrigatórios nos contratos que tocam pessoa, comunidade ou texto de terceiro por natureza e permitidos em todos, para o registro que os tocar. Retirada (l. 585): com retirado = true, só id, origem e fundido_em, sem o conteúdo. Nenhum campo a mais (additionalProperties: false). Valores provisórios por $ref a esquemas/valores-provisorios.json. Versão 0.1.0 (22/10/2026, K-104).",
+  "description": "Consulta: uma busca nomeada, independente do ambiente, que nasce dos Termos (princípio 2). A tradução para a sintaxe de cada Ambiente fica em ambientes/traducao-consultas.json, e o campo traducao aponta para ela. Os campos de origem sempre; os de proteção obrigatórios nos contratos que tocam pessoa, comunidade ou texto de terceiro por natureza e permitidos em todos, para o registro que os tocar. Retirada: com retirado = true, só id, origem e fundido_em, sem o conteúdo. Nenhum campo a mais (additionalProperties: false). Valores provisórios por $ref a esquemas/valores-provisorios.json. Versão 0.1.0.",
   "type": "object",
   "additionalProperties": false,
   "required": [

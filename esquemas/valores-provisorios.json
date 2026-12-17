@@ -3,14 +3,14 @@
   "versao": "0.7.0",
   "data": "2026-10-23",
   "cartao": "K-104 (bloco 2 do brief de execuções); 0.2.0: K-005, D-040 (orcamento e parada_conversa_principal); 0.3.0: K-123, D-041 (normalizacao-0.2 e mu-lambda-0.2) e D-040 no orcamento.py (teto_semanal fora); 0.4.0: K-127, D-059 (cadencia_rotinas, ritmo_internet_archive e vistoria_casa saem dos scripts para cá, sem mudar valor; insumos 101, 102 e 135) 0.5.0: CLV02, frente regras (listas_triagem_fixa, pessoas_juncao, pessoas_codigo_provisorio, intervencao_humana; clv02/regras/REGRAS.md). 0.6.0: CLV02, frente legal (citacao_curta; licenca_acervo; fonte_no_git recalibrado pelo K-010 com o nome do autor da obra; clv02/decisoes/legal.md). 0.7.0: CLV02, frente planejamento (K-005, 3ª passada: o bloco medida em orcamento, lote_maquina, amostra_sorteada, fila_curadoria e escala_valencias, por scripts/calibrar_numeros.py, e o lote_maquina trocado pelo medido; K-007: gatilho_fase2; K-009: essencialidade; K-207: fila_clb_candidatas; clv02/decisoes/planejamento.md).",
-  "descricao": "Registro único dos valores provisórios ([PROPOSTA]) que a execução usa (brief, bloco 2; Fundação l. 696). Esquemas e scripts leem daqui, sem cópia: os esquemas por $ref (resolvido por scripts/_comum.py), os scripts por carregar_valores(). Pela D-038, a 'estrutura' é fixada e não muda com a calibração; os 'valores' são provisórios e cada um diz a linha da Fundação que o permite, a decisão que o cobre, quem o usa e quando se calibra. Mudar um valor é versão nova deste arquivo e, quando o valor é uma regra, versão nova da regra (o campo versao_regra), que toda decisão automática grava na Execução.",
+  "descricao": "Registro único dos valores provisórios ([PROPOSTA]) que a execução usa. Esquemas e scripts leem daqui, sem cópia: os esquemas por $ref (resolvido por scripts/_comum.py), os scripts por carregar_valores(). A 'estrutura' é fixada e não muda com a calibração; os 'valores' são provisórios e cada um diz a linha da Fundação que o permite, a decisão que o cobre, quem o usa e quando se calibra. Mudar um valor é versão nova deste arquivo e, quando o valor é uma regra, versão nova da regra (o campo versao_regra), que toda decisão automática grava na Execução.",
   "estrutura": {
     "base": "D-038 (estrutura fixada); Fundação §6, l. 620-641",
     "eixos": {
       "eixo1": {
         "nome": "Fluxo da Entrada",
         "onde": "Entrada",
-        "quem_define": "agentes e Vicente (quarentena: princípio 10); a saída da quarentena é pela regra (padrão A-05, D-038)",
+        "quem_define": "agentes e o curador (quarentena: princípio 10); a saída da quarentena é pela regra",
         "esquema": {
           "enum": [
             "bruto",
@@ -36,7 +36,7 @@
       "eixo3": {
         "nome": "Fidelidade da leitura",
         "onde": "Evidência",
-        "quem_define": "script e pessoa; confere a nossa leitura, não a prática (D-038)",
+        "quem_define": "script e pessoa; confere a nossa leitura, não a prática",
         "esquema": {
           "enum": [
             "não conferida",
@@ -61,18 +61,18 @@
       }
     },
     "estados_do_modelo": {
-      "candidata": "CLB de outro termo, Termo e Fonte nascem candidatos e passam pela regra (D-038, D-039)",
+      "candidata": "CLB de outro termo, Termo e Fonte nascem candidatos e passam pela regra",
       "quarentena": "eixo 1 = quarentena, com o selo abaixo e o motivo",
-      "eixos": "cada eixo num campo próprio, nunca pasta (§3; l. 620)"
+      "eixos": "cada eixo num campo próprio, nunca pasta"
     },
     "selo_quarentena": {
       "esquema": {
         "const": "PENDENTE_JULGAMENTO"
       }
     },
-    "versao_da_regra": "toda decisão automática grava a versão da regra na Execução (esquemas/log.schema.json, campos automatica e versao_regra; D-038) e no registro que ela muda (campo versao_regra)",
-    "quem_propoe_nao_aprova": "quem propõe não aprova; o papel de quem aprova é trocável, nunca por quem propôs (D-038; l. 473)",
-    "protecao_e_origem": "todo registro traz data e origem (quem criou, quando, de qual Execução; l. 587); o que toca pessoa, comunidade ou texto de terceiro traz os campos de proteção (l. 586); nenhum guarda dado pessoal: no Git, só códigos opacos"
+    "versao_da_regra": "toda decisão automática grava a versão da regra na Execução (esquemas/log.schema.json, campos automatica e versao_regra) e no registro que ela muda (campo versao_regra)",
+    "quem_propoe_nao_aprova": "quem propõe não aprova; o papel de quem aprova é trocável, nunca por quem propôs",
+    "protecao_e_origem": "todo registro traz data e origem (quem criou, quando, de qual Execução); o que toca pessoa, comunidade ou texto de terceiro traz os campos de proteção; nenhum guarda dado pessoal: no Git, só códigos opacos"
   },
   "valores": {
     "escala_valencias": {
@@ -94,7 +94,7 @@
             "1": "quem fala está identificado (autor, pessoa citada em fala direta, instituição ou anúncio), sem ordem entre eles"
           }
         },
-        "regra": "Cada critério se pontua sozinho; ajustar um não zera os outros (P86). Vai para extração quem tem os três critérios acima de 0. Quem tem algum critério em 0 fica em quarentena, com o selo PENDENTE_JULGAMENTO e o critério que falta dito, e os agentes a processam quando ela preenche os critérios (P87). Não há peso por tipo de fonte nem por ser institucional (D-039; l. 116): a perspectiva é campo da Fonte, não pontua.",
+        "regra": "Cada critério se pontua sozinho; ajustar um não zera os outros (P86). Vai para extração quem tem os três critérios acima de 0. Quem tem algum critério em 0 fica em quarentena, com o selo PENDENTE_JULGAMENTO e o critério que falta dito, e os agentes a processam quando ela preenche os critérios (P87). Não há peso por tipo de fonte nem por ser institucional: a perspectiva é campo da Fonte, não pontua.",
         "esquema_pontuacao": {
           "type": "object",
           "additionalProperties": false,
@@ -163,7 +163,7 @@
     "saida_quarentena": {
       "valor": {
         "versao_regra": "quarentena-0.1",
-        "regra": "A mesma escala de valências, aplicada de novo nos gatilhos que reabrem um Recorte (l. 592) e, só para o que está em quarentena, quando a regra de valências ganha versão nova. A saída é proposta (na conversa, a saída que o curador valida e grava; na rotina, a ramificação claude/), passa pelo portão combinado da fase 1 (l. 396) e deixa uma Execução com a versão da regra e o motivo. O que já entrou não sai do acervo só porque a regra mudou; só volta a ser triado nos gatilhos da l. 592 e, se não passar, volta à quarentena com o selo. A quarentena por barreira jurídica sai pela liberação da Falta."
+        "regra": "A mesma escala de valências, aplicada de novo nos gatilhos que reabrem um Recorte e, só para o que está em quarentena, quando a regra de valências ganha versão nova. A saída é proposta (na conversa, a saída que o curador valida e grava; na rotina, a ramificação claude/), passa pelo portão combinado da fase 1 e deixa uma Execução com a versão da regra e o motivo. O que já entrou não sai do acervo só porque a regra mudou; só volta a ser triado nos gatilhos e, se não passar, volta à quarentena com o selo. A quarentena por barreira jurídica sai pela liberação da Falta."
       },
       "linha_fundacao": "l. 592, 396, 812; P87",
       "base": "D-038 (padrão A-05)",
@@ -175,7 +175,7 @@
       "calibracao": "com a escala de valências (Passo 5; K-005)"
     },
     "unidade_ficha": {
-      "valor": "A CLB identificada pelo termo, enquanto ele não for ambíguo. Lugares, grupos e períodos que as fontes mostrarem são dados dela (as situações: bebida × Lugar × grupo × período). Um termo ambíguo se desdobra em mais de uma CLB (campo desdobrada_de). O Termo segue como entrada própria, com a ligação muitos para muitos (l. 605).",
+      "valor": "A CLB identificada pelo termo, enquanto ele não for ambíguo. Lugares, grupos e períodos que as fontes mostrarem são dados dela (as situações: bebida × Lugar × grupo × período). Um termo ambíguo se desdobra em mais de uma CLB (campo desdobrada_de). O Termo segue como entrada própria, com a ligação muitos para muitos.",
       "linha_fundacao": "l. 516, 605, 811; §10, pergunta 6, l. 880",
       "base": "D-039",
       "quem_usa": [
@@ -196,7 +196,7 @@
             "publicada"
           ]
         },
-        "regra": "'candidata' é a CLB de outro termo que nasce pela regra (a situação nova de uma CLB já registrada é dado dela; D-039). A triagem muda o eixo 5 pelo portão; a candidata que não passa fica candidata, com a linha 'não admitida' na trilha (l. 112). 'publicada' existe e não se usa no piloto: fica com Vicente, na decisão de publicar (K-010)."
+        "regra": "'candidata' é a CLB de outro termo que nasce pela regra (a situação nova de uma CLB já registrada é dado dela). A triagem muda o eixo 5 pelo portão; a candidata que não passa fica candidata, com a linha 'não admitida' na trilha. 'publicada' existe e só se usa com a decisão de publicar, que fica com o curador."
       },
       "linha_fundacao": "l. 628 (valores a definir no Passo 1, inclui 'publicada'); l. 112",
       "base": "D-038 (padrão A-09 b), ajustado pela D-039",
@@ -221,9 +221,9 @@
         "hash": "SHA-256 do texto normalizado, em hexadecimal minúsculo",
         "limiar_semelhanca": 0.9,
         "medida": "razão de semelhança de sequência (difflib.SequenceMatcher.ratio) entre o trecho e a melhor janela do texto lido, ambos normalizados",
-        "regra": "1,0 = localizado exato; de 0,9 a 1,0 = localizado por semelhança, só se as palavras_exatas batem; abaixo de 0,9, ou com uma palavra_exata diferente, = Falta 'trecho não verificável por máquina', dita e nunca completada (leitura A-06, D-038; D-041). A semelhança tolera só OCR e grafia.",
+        "regra": "1,0 = localizado exato; de 0,9 a 1,0 = localizado por semelhança, só se as palavras_exatas batem; abaixo de 0,9, ou com uma palavra_exata diferente, = Falta 'trecho não verificável por máquina', dita e nunca completada (leitura). A semelhança tolera só OCR e grafia.",
         "palavras_exatas": {
-          "regra": "Palavras de negação e de sentido contrário têm de bater exatamente entre o trecho citado e a janela achada na fonte: a mesma contagem de cada uma, comparadas sem maiúsculas e sem acentos (a perda de acento é variação de OCR e de grafia, não de sentido). Se uma delas difere, o trecho nunca passa por semelhança: fica 'não verificável por máquina', com a Falta e o motivo dito, qualquer que seja o grau (D-041). No trecho exato (grau 1,0), a regra já está cumprida.",
+          "regra": "Palavras de negação e de sentido contrário têm de bater exatamente entre o trecho citado e a janela achada na fonte: a mesma contagem de cada uma, comparadas sem maiúsculas e sem acentos (a perda de acento é variação de OCR e de grafia, não de sentido). Se uma delas difere, o trecho nunca passa por semelhança: fica 'não verificável por máquina', com a Falta e o motivo dito, qualquer que seja o grau. No trecho exato (grau 1,0), a regra já está cumprida.",
           "negacao": [
             "não",
             "nao",
@@ -254,7 +254,7 @@
             "raramente",
             "ex"
           ],
-          "nota": "listas provisórias, para o português das fontes do piloto (D-017: exemplos não limitam; a lista é a regra que o script aplica e se amplia por versão nova). 'ex' cobre 'ex-produtor'. Calibração: a 3ª passada do K-005, com trechos reais dos blocos 7 e 8."
+          "nota": "listas provisórias, para o português das fontes (exemplos não limitam; a lista é a regra que o script aplica e se amplia por versão nova). 'ex' cobre 'ex-produtor'. Calibração: com trechos reais das fontes lidas."
         }
       },
       "linha_fundacao": "l. 130, 598",
@@ -269,17 +269,17 @@
     "mu_lambda": {
       "valor": {
         "versao_regra": "mu-lambda-0.2",
-        "linhagem": "componente conexo do grafo de deriva_de entre as Fontes das Evidências; dez textos que copiam o mesmo autor contam como um (l. 116)",
+        "linhagem": "componente conexo do grafo de deriva_de entre as Fontes das Evidências; dez textos que copiam o mesmo autor contam como um",
         "saturacao": 2,
         "formula": "μ = min(1, linhagens só a favor / 2); λ = min(1, linhagens só divergentes / 2); Dc = μ − λ; Dct = μ + λ − 1",
         "limites": {
           "certeza": 0.5,
           "contradicao": 0.5
         },
-        "estados": "Dc ≥ 0,5 e |Dct| < 0,5 → verdadeiro; Dc ≤ −0,5 e |Dct| < 0,5 → falso; Dct ≥ 0,5 e |Dc| < 0,5 → inconsistente (a tensão, que abre o cartão de conflito; D-037); Dct ≤ −0,5 e |Dc| < 0,5 → paracompleto (Falta); o resto → intermediário, com o nome do quadrante como na Para-analisador de 12 estados (Anexo C, F-12, secundária)",
-        "sem_peso_por_tipo": "nenhum peso por tipo de fonte (l. 116; P27; D-039)",
-        "conta": "Só entra na conta a Evidência ativa (não retirada) com o Trecho 'localizado' (eixo 2) e leitura fiel (eixo 3 diferente de 'leitura divergente'). A de leitura divergente ou de Trecho não localizado fica visível (campo fora_da_conta, com o motivo na saída do script), como Falta ou pendência, fora da conta (D-041).",
-        "linhagem_mista": "Cada linhagem conta uma vez. A linhagem que tem, entre as Evidências que contam, uma a favor e uma divergente vira tensão interna sinalizada (campo tensao_interna, com a Fonte que representa a linhagem) e não pesa em μ nem em λ: sem pesar dos dois lados (D-041; leitura do curador no K-123, que Vicente aceitou 'como aplicado' na abertura do K-123, 23/10/2026)."
+        "estados": "Dc ≥ 0,5 e |Dct| < 0,5 → verdadeiro; Dc ≤ −0,5 e |Dct| < 0,5 → falso; Dct ≥ 0,5 e |Dc| < 0,5 → inconsistente (a tensão, que abre o cartão de conflito); Dct ≤ −0,5 e |Dc| < 0,5 → paracompleto (Falta); o resto → intermediário, com o nome do quadrante como na Para-analisador de 12 estados (Anexo C, secundária)",
+        "sem_peso_por_tipo": "nenhum peso por tipo de fonte (P27)",
+        "conta": "Só entra na conta a Evidência ativa (não retirada) com o Trecho 'localizado' (eixo 2) e leitura fiel (eixo 3 diferente de 'leitura divergente'). A de leitura divergente ou de Trecho não localizado fica visível (campo fora_da_conta, com o motivo na saída do script), como Falta ou pendência, fora da conta.",
+        "linhagem_mista": "Cada linhagem conta uma vez. A linhagem que tem, entre as Evidências que contam, uma a favor e uma divergente vira tensão interna sinalizada (campo tensao_interna, com a Fonte que representa a linhagem) e não pesa em μ nem em λ: sem pesar dos dois lados (leitura do curador, que o curador aceitou 'como aplicado' na abertura)."
       },
       "linha_fundacao": "l. 116-117; Anexo C, F-12 (secundária)",
       "base": "D-034; D-041",
@@ -293,7 +293,7 @@
     },
     "prefixos_id": {
       "valor": {
-        "regra": "Um prefixo por tipo, um hífen e ao menos 4 algarismos. F- é da Falta e P- da pessoa (l. 585). EX- é da Execução, o prefixo que o registrar_log.py já grava desde o K-101 (insumo 28): fica, sem migração.",
+        "regra": "Um prefixo por tipo, um hífen e ao menos 4 algarismos. F- é da Falta e P- da pessoa. EX- é da Execução, o prefixo que o registrar_log.py já grava: fica, sem migração.",
         "tipos": {
           "AM": "Ambiente",
           "CO": "Consulta",
@@ -415,7 +415,7 @@
     },
     "numeracao_id": {
       "valor": {
-        "regra": "Faixa por gravador, para três gravadores ao mesmo tempo nunca colidirem: o próximo número é o maior da faixa + 1. Um ID nunca se repete nem se reaproveita; fusão aponta o antigo para o novo (fundido_em) e retirada deixa a marca 'retirado' (l. 585). O validar_acervo.py (bloco 3) reprova colisão.",
+        "regra": "Faixa por gravador, para três gravadores ao mesmo tempo nunca colidirem: o próximo número é o maior da faixa + 1. Um ID nunca se repete nem se reaproveita; fusão aponta o antigo para o novo (fundido_em) e retirada deixa a marca 'retirado'. O validar_acervo.py (bloco 3) reprova colisão.",
         "faixas": {
           "conversa": [
             1,
@@ -439,7 +439,7 @@
           ]
         },
         "nota": "A faixa 'exemplos de esquema' é dos exemplos de esquemas/exemplos/ e dos casos das habilidades: nenhum gravador a usa, e nenhum registro real aponta para ela.",
-        "nota_rotina_ia": "Faixa rotina-ia (insumo 129; CLV02, frente rotinas, 14/12/2026): a camada 2 (rotina com IA: o avaliador propõe, o auditor relê) grava com CL_GRAVADOR=rotina-ia, numa faixa que não sobrepõe nenhuma outra; a camada 1 (rotina diária sem IA) segue na faixa rotina. A colisão entre as camadas deixa de depender do horário; o portão da camada 2 reprova registro novo fora da faixa rotina-ia. Faixa nova sem mudar as antigas, como a calibração deste valor pede."
+        "nota_rotina_ia": "Faixa rotina-ia (CLV02, frente rotinas): a camada 2 (rotina com IA: o avaliador propõe, o auditor relê) grava com CL_GRAVADOR=rotina-ia, numa faixa que não sobrepõe nenhuma outra; a camada 1 (rotina diária sem IA) segue na faixa rotina. A colisão entre as camadas deixa de depender do horário; o portão da camada 2 reprova registro novo fora da faixa rotina-ia. Faixa nova sem mudar as antigas, como a calibração deste valor pede."
       },
       "linha_fundacao": "l. 585",
       "base": "D-034 (padrão do brief, bloco 2)",
@@ -447,7 +447,7 @@
         "scripts/registrar_log.py",
         "rotinas (bloco 10)",
         "validar_acervo.py (bloco 3)",
-        "scripts/portao_camada2.py (faixa rotina-ia, insumo 129)"
+        "scripts/portao_camada2.py (faixa rotina-ia)"
       ],
       "calibracao": "se uma faixa encher, faixa nova por decisão, sem mudar as antigas"
     },
@@ -467,7 +467,7 @@
     },
     "lote_maquina": {
       "valor": 16,
-      "unidade": "itens por rodada de máquina; nunca teto de coleta (D-016)",
+      "unidade": "itens por rodada de máquina; nunca teto de coleta",
       "linha_fundacao": "l. 498 (P94)",
       "base": "D-034",
       "quem_usa": [
@@ -489,7 +489,7 @@
     "fila_curadoria": {
       "valor": {
         "cartoes_por_semana": 15,
-        "regra": "Fila = os cartões de conflito e de Falta jurídica a liberar que esperam uma ação de Vicente. A fila passa de uma semana de curadoria quando há mais de 15 desses cartões à espera. O relatorio_dia.py a calcula, e o script das rotinas não abre ambiente novo acima dela."
+        "regra": "Fila = os cartões de conflito e de Falta jurídica a liberar que esperam uma ação do curador. A fila passa de uma semana de curadoria quando há mais de 15 desses cartões à espera. O relatorio_dia.py a calcula, e o script das rotinas não abre ambiente novo acima dela."
       },
       "linha_fundacao": "l. 472, 902",
       "base": "D-037; D-038 (leitura A-03)",
@@ -505,8 +505,8 @@
           "situacao": "sem medida",
           "valor_medido": null,
           "troca": false,
-          "fonte": "trilhas/2026-10-17_execucao-piloto.md, tabela 'Horas de Vicente'",
-          "motivo": "0 de 2 semana(s) com horas medidas: sem horas por cartão, os 15 cartões por semana ficam provisórios (insumo 138)",
+          "fonte": "trilhas/2026-10-17_execucao-piloto.md, tabela 'Horas do curador'",
+          "motivo": "0 de 2 semana(s) com horas medidas: sem horas por cartão, os 15 cartões por semana ficam provisórios",
           "comando": "python3 scripts/calibrar_numeros.py --conferir",
           "piso": {
             "semanas_na_tabela": 2,
@@ -518,14 +518,14 @@
     "amostra_sorteada": {
       "valor": {
         "itens": 15,
-        "regra": "15 itens por amostra, ou todos, se a ferramenta produziu menos; sorteados com semente registrada entre o que a ferramenta produziu desde a amostra anterior; lidos pelo auditor, depois dos scripts; fora da cota de Vicente; uma por lote nos blocos 7 e 8 e uma por semana na operação; a amostra sem achado também vira linha de log; o custo entra no teto da D-023. Fora da amostra, o auditor lê todo item marcado por sustentar aviso, saúde ou política."
+        "regra": "15 itens por amostra, ou todos, se a ferramenta produziu menos; sorteados com semente registrada entre o que a ferramenta produziu desde a amostra anterior; lidos pelo auditor, depois dos scripts; fora da cota do curador; uma por lote nos blocos 7 e 8 e uma por semana na operação; a amostra sem achado também vira linha de log; o custo entra no teto. Fora da amostra, o auditor lê todo item marcado por sustentar aviso, saúde ou política."
       },
       "linha_fundacao": "D-026 (a Fundação não fixa o tamanho); l. 498, 902 (número emprestado)",
       "base": "D-038 (padrão A-04), valor novo que a Fundação não fixa",
       "quem_usa": [
         "scripts/sortear_amostra.py (bloco 3)",
         "auditor",
-        "scripts/rotina_ia.py amostra (amostra-0.3: o universo é o que o lote gravou; insumo 70)"
+        "scripts/rotina_ia.py amostra (amostra-0.3: o universo é o que o lote gravou)"
       ],
       "calibracao": "K-005, com o custo medido e o que as amostras acharem",
       "medida": {
@@ -561,7 +561,7 @@
       "calibracao": "bloco 10b; K-002"
     },
     "parada_conversa_principal": {
-      "valor": "Ao abrir cada conversa, Vicente informa o uso semanal da conta (A0) e o da janela de 5 h; ao fechar, o uso (A1); sem A1, a leitura da abertura seguinte fecha a conversa. A conversa principal entra na conta da conversa (orcamento: conversa_principal_pp) e não para antes do teto. A guarda é não perder trabalho: commit e push a cada lote; com a janela de 5 h acima de 70% na leitura de Vicente, a conversa faz só um lote e fecha com o estado salvo. O checklist guarda uma linha por conversa (frente, cartão, A0, A1, pp, tokens de agentes e chamadas). Somar o consumo da sessão pelo registro dela é 'não conferido'.",
+      "valor": "Ao abrir cada conversa, o curador informa o uso semanal da conta (A0) e o da janela de 5 h; ao fechar, o uso (A1); sem A1, a leitura da abertura seguinte fecha a conversa. A conversa principal entra na conta da conversa (orcamento: conversa_principal_pp) e não para antes do teto. A guarda é não perder trabalho: commit e push a cada lote; com a janela de 5 h acima de 70% na leitura do curador, a conversa faz só um lote e fecha com o estado salvo. O checklist guarda uma linha por conversa (frente, cartão, A0, A1, pp, tokens de agentes e chamadas). Somar o consumo da sessão pelo registro dela é 'não conferido'.",
       "linha_fundacao": "l. 511, 923",
       "base": "D-023; D-034; D-040",
       "quem_usa": [
@@ -572,26 +572,26 @@
     "orcamento": {
       "valor": {
         "versao_regra": "orcamento-0.2",
-        "unidade": "pontos percentuais (pp) do limite semanal da conta, lidos por Vicente em claude.ai/settings/usage",
+        "unidade": "pontos percentuais (pp) do limite semanal da conta, lidos pelo curador em claude.ai/settings/usage",
         "semana": "a semana da conta, de uma renovação do limite à seguinte",
         "teto_projeto_pp": 60,
         "teto_desenvolvimento_pp": 50,
-        "planejamento": "o que sobra do teto do projeto, com o teto de agentes por rodada até o K-002",
+        "planejamento": "o que sobra do teto do projeto, com o teto de agentes por rodada até",
         "linha_conta_pct": 90,
         "janela_5h_lote_unico_pct": 70,
         "conversa_principal_pp": 2,
         "pp_por_100mil_tokens": 1.6,
-        "regra": "Ao abrir, Vicente informa o uso semanal (A0) e o da janela de 5 h. Folga da conversa de desenvolvimento: H = o menor entre (teto_desenvolvimento_pp − o que o desenvolvimento já usou na semana), (teto_projeto_pp − o que o projeto já usou na semana) e (linha_conta_pct − A0). Antes de cada agente, abre-se o lote se conversa_principal_pp + pp_por_100mil_tokens × (tokens dos agentes já rodados na conversa ÷ 100 mil) + pp_por_100mil_tokens × (estimativa do lote ÷ 100 mil) ≤ H, sem folga nem margem: a conversa não para antes do teto. Se não couber, é a Parada (b), com o estado salvo. Commit e push a cada lote; com a janela de 5 h acima de janela_5h_lote_unico_pct, só um lote, e a conversa fecha com o estado salvo.",
+        "regra": "Ao abrir, o curador informa o uso semanal (A0) e o da janela de 5 h. Folga da conversa de desenvolvimento: H = o menor entre (teto_desenvolvimento_pp − o que o desenvolvimento já usou na semana), (teto_projeto_pp − o que o projeto já usou na semana) e (linha_conta_pct − A0). Antes de cada agente, abre-se o lote se conversa_principal_pp + pp_por_100mil_tokens × (tokens dos agentes já rodados na conversa ÷ 100 mil) + pp_por_100mil_tokens × (estimativa do lote ÷ 100 mil) ≤ H, sem folga nem margem: a conversa não para antes do teto. Se não couber, é a Parada (b), com o estado salvo. Commit e push a cada lote; com a janela de 5 h acima de janela_5h_lote_unico_pct, só um lote, e a conversa fecha com o estado salvo.",
         "estimativa": "a última medida do mesmo agente com a mesma habilidade, tirada dos logs; sem medida, estimativa_sem_medida",
         "estimativa_sem_medida": 96520,
-        "manutencao": "no fim do K-113 (início da operação autônoma), o teto volta a um valor de manutenção, que o K-002 fixa"
+        "manutencao": "no fim (início da operação autônoma), o teto volta a um valor de manutenção, que fixa"
       },
-      "vigente": "D-040 (23/10/2026): os tetos em pp, a linha da conta, a conta da conversa e a guarda da janela de 5 h. Vicente suspendeu os tetos de 50 e 60 pp em 14/11/2026 e retirou as limitações por uso estimado em 26/11/2026 (só a leitura oficial limita): ficam a linha da conta e a guarda da janela; a conta da conversa saiu do uso no CLV02 (fala 14, D-060). conversa_principal_pp, pp_por_100mil_tokens e estimativa_sem_medida vêm da medida do K-005 (trilhas/planejamento/rodadas/2026-10-23_K-005/) e se refazem com as medidas novas",
+      "vigente": "D-040 (23/10/2026): os tetos em pp, a linha da conta, a conta da conversa e a guarda da janela de 5 h. O curador suspendeu os tetos de 50 e 60 pp em 14/11/2026 e retirou as limitações por uso estimado em 26/11/2026 (só a leitura oficial limita): ficam a linha da conta e a guarda da janela; a conta da conversa saiu do uso no CLV02 (fala 14, D-060). conversa_principal_pp, pp_por_100mil_tokens e estimativa_sem_medida vêm da medida do K-005 (trilhas/planejamento/rodadas/2026-10-23_K-005/) e se refazem com as medidas novas",
       "linha_fundacao": "l. 511 e 904 (D-023)",
       "base": "D-023; D-034; D-040",
       "quem_usa": [
         "curador (seção 0 do brief)",
-        "scripts/medida.py (estimativa e leitura: estimativa_sem_medida, linha_conta_pct e janela_5h_lote_unico_pct; desde o CLV02, quando a conta em pp do K-123 saiu do uso com o seu script)",
+        "scripts/medida.py (estimativa e leitura: estimativa_sem_medida, linha_conta_pct e janela_5h_lote_unico_pct; desde o CLV02, quando a conta em pp saiu do uso com o seu script)",
         "scripts/rotina_ia.py (dimensionar e medir: conversa_principal_pp e pp_por_100mil_tokens)"
       ],
       "calibracao": "conversa_principal_pp e pp_por_100mil_tokens a cada conversa de desenvolvimento medida (calcular_ritmo.py do K-005); a 3ª passada do K-005, depois do K-110; o teto de manutenção, no K-002",
@@ -624,7 +624,7 @@
           "valor_medido": 100728,
           "troca": false,
           "fonte": "trilhas/logs/*.jsonl: 55 lote(s) novo(s) de agentes do projeto em Sonnet (de 31342 a 212245 tokens)",
-          "motivo": "medido, sem troca: o valor só serve ao orcamento.py, em descontinuação, e o caso travado 'estimativa sem medida: 96.520' (executar-brief) o espera; trocar pede a confirmação de Vicente na trava (D-059)",
+          "motivo": "medido, sem troca: o valor só serve ao orcamento.py, em descontinuação, e o caso travado 'estimativa sem medida: 96.520' (executar-brief) o espera; trocar pede a confirmação do curador na trava",
           "comando": "python3 scripts/calibrar_numeros.py --conferir"
         }
       }
@@ -643,7 +643,7 @@
           "lido por inteiro",
           "interrompido por teto"
         ],
-        "regra": "O §6 dá os estados finais do Recorte ('percorrido pela busca', 'lido por inteiro') e diz que o monitoramento nunca se exaure; 'aberto', 'em curso' e 'interrompido por teto' (com a Falta 'busca interrompida por teto') e os estados do monitoramento são provisórios."
+        "regra": "O dá os estados finais do Recorte ('percorrido pela busca', 'lido por inteiro') e diz que o monitoramento nunca se exaure; 'aberto', 'em curso' e 'interrompido por teto' (com a Falta 'busca interrompida por teto') e os estados do monitoramento são provisórios."
       },
       "linha_fundacao": "l. 590, 592",
       "base": "D-034",
@@ -668,7 +668,7 @@
     "citacao_curta": {
       "valor": {
         "max_caracteres_trecho": 500,
-        "regra": "o Trecho (texto_exato) com mais caracteres que max_caracteres_trecho não sai no site nem fica no Git como citação: é cópia além da citação (D-042) e vai à pasta local; cada Trecho só aparece ligado à sua Proposição, nunca em lista de textos por obra (Lei 9.610/1998, art. 46, III e VIII; F-0003, insumo 85)"
+        "regra": "o Trecho (texto_exato) com mais caracteres que max_caracteres_trecho não sai no site nem fica no Git como citação: é cópia além da citação e vai à pasta local; cada Trecho só aparece ligado à sua Proposição, nunca em lista de textos por obra (Lei 9.610/1998, art. 46, III e VIII)"
       },
       "origem": "o maior Trecho do acervo em 14/12/2026 tinha 465 caracteres (scripts/politica_publicacao.py acervo); o limite fica acima dele com folga e abaixo de um parágrafo longo",
       "linha_fundacao": "não fixado pela Fundação; §5.4 (citação) e D-042",
@@ -690,39 +690,39 @@
         "esquemas/politica-publicacao.json",
         "scripts/politica_publicacao.py"
       ],
-      "calibracao": "provisório até Vicente confirmar a licença do acervo (Fundação §8, decisão dele); trocar aqui e no campo licenca da política, que o conferir exige SPDX"
+      "calibracao": "provisório até o curador confirmar a licença do acervo (Fundação §8, decisão dele); trocar aqui e no campo licenca da política, que o conferir exige SPDX"
     },
     "tabela_codigo_nome": {
       "valor": {
-        "lugar": "uma pasta na máquina de Vicente, fora da pasta versionada",
+        "lugar": "uma pasta na máquina do curador, fora da pasta versionada",
         "caminho_padrao": "C:/Antigravity/Cultura Liquida - privado/pessoas/",
         "variavel": "CL_PRIVADO (se definida, vale no lugar do caminho padrão)",
-        "regra": "Nada dessa pasta entra no Git. A cópia é a que Vicente definir. Rotinas não criam código de pessoa. A reconstituição (bloco 9) não espera a tabela no repositório e registra a ausência dela."
+        "regra": "Nada dessa pasta entra no Git. A cópia é a que o curador definir. Rotinas não criam código de pessoa. A reconstituição (bloco 9) não espera a tabela no repositório e registra a ausência dela."
       },
-      "linha_fundacao": "l. 406 (Vicente define o lugar no Passo 4); l. 615; §5.1",
-      "base": "parada (c) do bloco 2: padrão dado por Vicente em 22/10/2026, na autorização do K-104 (D-032; seção 6A do brief)",
+      "linha_fundacao": "l. 406 (o curador define o lugar no Passo 4); l. 615; §5.1",
+      "base": "parada (c) do bloco 2: padrão dado pelo curador em 22/10/2026, na autorização do K-104 (D-032; seção 6A do brief)",
       "quem_usa": [
         "avaliador e arquivista (blocos 7 e 8)",
-        "Vicente"
+        "O curador"
       ],
       "calibracao": "Passo 4 (lugar com acesso controlado, l. 406)"
     },
     "layout": {
       "valor": {
-        "regra": "As pastas nascem no passo em que entram (l. 723).",
+        "regra": "As pastas nascem no passo em que entram.",
         "pastas": {
-          "ambientes/<id>.json": "o Ambiente, a ficha de acesso e os dois eixos de estado (l. 415)",
+          "ambientes/<id>.json": "o Ambiente, a ficha de acesso e os dois eixos de estado",
           "ambientes/consultas/": "as Consultas",
           "ambientes/recortes/": "os Recortes, com o estado de cada um",
-          "ambientes/traducao-consultas.json": "Consulta × Ambiente → sintaxe, data e o teste que a conferiu (l. 426)",
-          "ambientes/rotinas.json": "ambiente × Consulta × cadência × reserva (l. 430, 497; bloco 10a)",
-          "entrada/": "as Entradas; a máquina grava aqui (l. 473)",
+          "ambientes/traducao-consultas.json": "Consulta × Ambiente → sintaxe, data e o teste que a conferiu",
+          "ambientes/rotinas.json": "ambiente × Consulta × cadência × reserva (bloco 10a)",
+          "entrada/": "as Entradas; a máquina grava aqui",
           "acervo/<tipo>/": "Fonte, Trecho, Evidência, Proposição, Termo, CLB situada, Elemento, Insumo, Processo, Compreensão local, Transformação, Aresta, Lugar, Falta e Pessoa (só código opaco e papéis)",
           "acervo/fichas/<id>.md": "as fichas",
           "grafo/": "só o que o script gera"
         },
         "fora_do_git": {
-          "texto das fontes": "pasta temporária fora da pasta versionada (padrão: <TEMP>/cultura-liquida/fontes/), apagada ao fim do lote; na busca assistida, recebe o que Vicente salvar (l. 100, 407)",
+          "texto das fontes": "pasta temporária fora da pasta versionada (padrão: <TEMP>/cultura-liquida/fontes/), apagada ao fim do lote; na busca assistida, recebe o que o curador salvar",
           "tabela código → nome": "ver tabela_codigo_nome"
         }
       },
@@ -742,8 +742,8 @@
       "linha_fundacao": "l. 435, 473",
       "base": "D-045 (item 4)",
       "quem_usa": [
-        "scripts/guarda.py (K-108b)",
-        "scripts/relatorio_dia.py (K-108b)"
+        "scripts/guarda.py",
+        "scripts/relatorio_dia.py"
       ],
       "calibracao": "K-005, com o crescimento medido nas rotinas"
     },
@@ -758,7 +758,7 @@
       "quem_usa": [
         "scripts/agendar.py"
       ],
-      "calibracao": "pelo rendimento medido das rotinas; regra a aprovar por Vicente (D-038)"
+      "calibracao": "pelo rendimento medido das rotinas; regra a aprovar pelo curador (D-038)"
     },
     "ritmo_internet_archive": {
       "valor": {
@@ -781,14 +781,14 @@
         "tamanho_aviso_fracao": 0.5,
         "ramificacao_parada_dias": 7,
         "retomar_velho_dias": 7,
-        "regra": "contexto: AGENTS.md e CLAUDE.md, carregados em toda conversa e em todo agente; tamanho: o alarme da D-045 (o guarda_alarme vale sobre estes); aviso a partir da fração do alarme"
+        "regra": "contexto: AGENTS.md e CLAUDE.md, carregados em toda conversa e em todo agente; tamanho: o alarme (o guarda_alarme vale sobre estes); aviso a partir da fração do alarme"
       },
       "linha_fundacao": "não fixado pela Fundação (princípios 11 e 16)",
       "base": "manutencao-0.1 (14/11/2026); insumo 135",
       "quem_usa": [
         "scripts/manutencao.py"
       ],
-      "calibracao": "pelo uso; o limite de contexto se revê quando Vicente encurtar a seção de decisões do AGENTS.md"
+      "calibracao": "pelo uso; o limite de contexto se revê quando o curador encurtar a seção de decisões do AGENTS.md"
     },
     "estado_ambiente": {
       "valor": {
@@ -844,8 +844,8 @@
         "sozinhos": [
           "Ø"
         ],
-        "regra": "Há troca de caracteres no texto extraído quando um dos sinais aparece no meio de uma palavra, entre duas letras ('pedœnculo', 'entªo'), ou um sinal de 'sozinhos' aparece como palavra ('Ø'). São os sinais que o PDF com o mapa de fonte errado põe no lugar das letras acentuadas do português (a tabela da fonte lida por outra codificação), e o sinal de caractere ilegível. O texto não se corrige por inferência (D-018): o trecho cuja janela tem troca fica 'não verificável por máquina', com a Falta 'trecho não verificável por máquina' e o motivo; o caminho é a transcrição marcada, com o link da imagem da página (l. 598). '1ª', 'nº' e a palavra estrangeira que começa por 'Æ' não são troca.",
-        "nota": "lista provisória (D-017: exemplos não limitam); vista no PDF da EN-0013 (insumo 69). Amplia-se por versão nova, com caso que passa e caso que reprova."
+        "regra": "Há troca de caracteres no texto extraído quando um dos sinais aparece no meio de uma palavra, entre duas letras ('pedœnculo', 'entªo'), ou um sinal de 'sozinhos' aparece como palavra ('Ø'). São os sinais que o PDF com o mapa de fonte errado põe no lugar das letras acentuadas do português (a tabela da fonte lida por outra codificação), e o sinal de caractere ilegível. O texto não se corrige por inferência: o trecho cuja janela tem troca fica 'não verificável por máquina', com a Falta 'trecho não verificável por máquina' e o motivo; o caminho é a transcrição marcada, com o link da imagem da página. '1ª', 'nº' e a palavra estrangeira que começa por 'Æ' não são troca.",
+        "nota": "lista provisória (exemplos não limitam); vista no PDF da EN-0013. Amplia-se por versão nova, com caso que passa e caso que reprova."
       },
       "linha_fundacao": "l. 598 (origem do texto lido, transcrição marcada)",
       "base": "D-018; D-034; D-038; D-041; insumo 69 (CLV02)",
@@ -891,7 +891,7 @@
         "lote": 16,
         "lotes_por_rodada": 3,
         "regra": "tokens disponíveis = (teto_semana_pp − conversa_principal_pp) ÷ pp_por_100mil_tokens × 100 mil (registro, orcamento); custo de um lote = n × (o maior gasto medido do avaliador ÷ Entradas medidas) + o gasto medido do auditor; n até o que o teto de chamadas do avaliador deixa pelas chamadas medidas por Entrada; escolhe-se o n com mais Entradas por rodada (n × lotes), no empate o maior. scripts/rotina_ia.py dimensionar --gravar refaz; --conferir confere (na suíte).",
-        "janela_5h": "sem conversão medida de tokens para pp da janela de 5 h (insumos 38 e 127): o teto de 50% da janela não entra na conta; a rotina para com o estado dito se o tempo apertar",
+        "janela_5h": "sem conversão medida de tokens para pp da janela de 5 h: o teto de 50% da janela não entra na conta; a rotina para com o estado dito se o tempo apertar",
         "entradas_por_rodada": 48,
         "tokens_previstos": 1101592,
         "tokens_disponiveis": 1125000
@@ -1123,7 +1123,7 @@
         "scripts/ligar_pessoas.py",
         "avaliador (habilidade extrair-evidencia)"
       ],
-      "calibracao": "pelo uso: a primeira junção que a regra recusar e que Vicente souber ser a mesma pessoa volta como insumo"
+      "calibracao": "pelo uso: a primeira junção que a regra recusar e que o curador souber ser a mesma pessoa volta como insumo"
     },
     "intervencao_humana": {
       "valor": {
@@ -1185,7 +1185,7 @@
           1.107,
           1.225
         ],
-        "regra": "número do Agent (último turno do agente, com a saída) ≈ razão × número do Workflow (sem a saída do último turno; insumo 15); só descreve a diferença: as linhas de Workflow seguem à parte, sem somar e sem virar estimativa de lote"
+        "regra": "número do Agent (último turno do agente, com a saída) ≈ razão × número do Workflow (sem a saída do último turno); só descreve a diferença: as linhas de Workflow seguem à parte, sem somar e sem virar estimativa de lote"
       },
       "linha_fundacao": "não fixado pela Fundação",
       "base": "medida-0.2 (14/12/2026, CLV02, frente trava); insumo 136; os 4 pares dos logs (passadas de 05/11 e 08/11/2026 com o número de cada agente e o que o Workflow informou): 552.183 tokens dos agentes sobre 488.202 do Workflow",
@@ -1203,10 +1203,10 @@
           "no empate, o nome em ordem alfabética"
         ],
         "proximo_passo": {
-          "com_cl": "atestar o Termo candidato com as variantes das fontes e refazer a varredura das menções (arquivista; insumo 91)",
-          "sem_cl": "ler o trecho na Entrada para o Termo candidato nascer dele (D-039), pela leitura do pipeline"
+          "com_cl": "atestar o Termo candidato com as variantes das fontes e refazer a varredura das menções (arquivista)",
+          "sem_cl": "ler o trecho na Entrada para o Termo candidato nascer dele, pela leitura do pipeline"
         },
-        "regra": "Uma linha por CLB candidata de trilhas/planejamento/clb-candidatas.md, na ordem acima, com o próximo passo; nenhuma linha some: a que o script não lê reprova o --conferir. Baixa prioridade, sem chamar Vicente (K-207); a leitura e a busca são do pipeline do projeto, quando ligado."
+        "regra": "Uma linha por CLB candidata de trilhas/planejamento/clb-candidatas.md, na ordem acima, com o próximo passo; nenhuma linha some: a que o script não lê reprova o --conferir. Baixa prioridade, sem chamar o curador; a leitura e a busca são do pipeline do projeto, quando ligado."
       },
       "linha_fundacao": "não fixado pela Fundação (D-037, diretriz 4; D-039)",
       "base": "D-037; D-039; K-207; insumo 91",
@@ -1220,7 +1220,7 @@
         "versao_regra": "essencialidade-0.1",
         "abre_quando": "nenhuma Entrada no eixo 1 em 'bruto' (as coletas da fase 1 lidas e verificadas)",
         "norma": "\\b(Lei|Decreto|Resolução|Res\\.|Constituição|CF|Convenção|LGPD|Portaria|Instrução Normativa)\\b",
-        "regra": "A revisão de essencialidade (D-025; Fundação l. 681) lista, numa fila só, as regras de organização (valores deste registro), as listas da triagem jurídica fixa (esquemas/triagem-fixa.json) e as barreiras jurídicas (Faltas impedimento_juridico). Cada linha diz se cita norma (padrão 'norma' na base, na linha da Fundação ou na própria Falta): a que cita norma é obrigação legal possível e nunca sai sem a leitura da norma; as outras são candidatas a revisão. A fila só abre quando 'abre_quando' vale; antes, o script diz quanto falta."
+        "regra": "A revisão de essencialidade lista, numa fila só, as regras de organização (valores deste registro), as listas da triagem jurídica fixa (esquemas/triagem-fixa.json) e as barreiras jurídicas (Faltas impedimento_juridico). Cada linha diz se cita norma (padrão 'norma' na base, na linha da Fundação ou na própria Falta): a que cita norma é obrigação legal possível e nunca sai sem a leitura da norma; as outras são candidatas a revisão. A fila só abre quando 'abre_quando' vale; antes, o script diz quanto falta."
       },
       "linha_fundacao": "l. 681 (revisão de essencialidade [VIGENTE], D-025)",
       "base": "D-025; K-009",
@@ -1243,7 +1243,7 @@
           "aviso_privacidade": null,
           "canal_titular": null
         },
-        "regra": "A fase 2 abre com as três condições juntas (Fundação l. 676-679). (1) Uma CLB do acervo tem a ficha no estado editorial 'ficha montada' ou 'publicada' e o arquivo da ficha existe. (2) As últimas 'semanas' linhas da tabela 'Horas de Vicente' do checklist do piloto têm horas medidas (scripts/medida.py, horas_semanas) e nenhuma passa do teto de 'teto_horas_semana' (o 3 de 'caber em 1 a 3 h', D-016); semana sem horas é 'não medida', nunca 'atende'. (3) Cada decisão do degrau 2 do §5.4 (licença, aviso de privacidade, canal com o titular) aponta para uma D-nnn de trilhas/decisoes/ VIGENTE e confirmada por Vicente; null é 'não tomada'. Só as três 'atende' abrem; a ferramenta só diz o estado, não abre nada sozinha."
+        "regra": "A fase 2 abre com as três condições juntas. (1) Uma CLB do acervo tem a ficha no estado editorial 'ficha montada' ou 'publicada' e o arquivo da ficha existe. (2) As últimas 'semanas' linhas da tabela 'Horas do curador' do checklist de operação (valor checklist_operacao) têm horas medidas (scripts/medida.py, horas_semanas) e nenhuma passa do teto de 'teto_horas_semana' (o 3 de 'caber em 1 a 3 h'); semana sem horas é 'não medida', nunca 'atende'. (3) Cada decisão do degrau 2 (licença, aviso de privacidade, canal com o titular) aponta para uma D-nnn de trilhas/decisoes/ VIGENTE e confirmada pelo curador; null é 'não tomada'. Só as três 'atende' abrem; a ferramenta só diz o estado, não abre nada sozinha."
       },
       "linha_fundacao": "l. 676-679 (gatilho [PROPOSTA]); l. 666 (1 a 3 h); l. 442 (a fase 1 não recebe contribuições externas)",
       "base": "D-034 (o [PROPOSTA] vira valor provisório usado); D-016; D-026; K-007",
@@ -1298,12 +1298,12 @@
       "valor": {
         "regra": "exportar-0.1",
         "base_iri": "https://github.com/Indalt/cultura-liquida/blob/main/",
-        "nota_base_iri": "cada registro exportado é nomeado pelo endereço do seu arquivo no repositório público (D-021), que abre o registro de onde veio (princípio 1); muda se o repositório mudar de lugar (D-033)",
+        "nota_base_iri": "cada registro exportado é nomeado pelo endereço do seu arquivo no repositório público, que abre o registro de onde veio (princípio 1); muda se o repositório mudar de lugar",
         "lingua_sem_fonte": "und",
         "wikidata": {
           "versao_regra": "wikidata-ponte-0.1",
           "namespace_entidade": "http://www.wikidata.org/entity/",
-          "nivel_namespace": "secundária: a página Wikidata:Data_access diz que cada item tem um URI persistente feito do espaço de conceitos da Wikidata e do ID; o endereço do espaço não apareceu no texto lido (14/12/2026)",
+          "nivel_namespace": "secundária: a página Wikidata:Data_access diz que cada item tem um URI persistente feito do espaço de conceitos da Wikidata e do ID; o endereço do espaço não apareceu no texto lido",
           "propriedade_classe": "P31",
           "classes_recusadas": [
             "Q4167410"
@@ -1335,7 +1335,7 @@
           "sites.google.com",
           "script.google.com"
         ],
-        "nota": "os nomes que não se abrem são os do .gitignore (planilhas com dados pessoais, que ficam no Drive; §3.5); os hosts do próprio legado são links internos do sistema anterior, não fontes citadas, e não viram ambiente; verbetes_em e feed_bebidas são os nomes da Fundação (§3.2: Wiki_Glossario, 45 verbetes; Feed_Mestre_Rastreabilidade_Completa_69, 69 bebidas)",
+        "nota": "os nomes que não se abrem são os do .gitignore (planilhas com dados pessoais, que ficam no Drive); os hosts do próprio legado são links internos do sistema anterior, não fontes citadas, e não viram ambiente; verbetes_em e feed_bebidas são os nomes da Fundação (Wiki_Glossario, 45 verbetes; Feed_Mestre_Rastreabilidade_Completa_69, 69 bebidas)",
         "verbetes_em": "Wiki_Glossario",
         "feed_bebidas": "Feed_Mestre_Rastreabilidade_Completa_69",
         "declarados_fundacao": {
@@ -1343,7 +1343,7 @@
           "bebidas_feed": 69
         },
         "ambiente_nome": "Legado do projeto (sistema anterior no Google Drive, cópia em legado/)",
-        "ambiente_tipo_detalhe": "legado do projeto: Docs do Drive exportados em .docx em 16/10/2026",
+        "ambiente_tipo_detalhe": "legado do projeto: Docs do Drive exportados em .docx",
         "ambiente_via": "arquivo local, só leitura: legado/ fora do Git; conversão a texto e inventário por scripts/legado.py (Etapa A, sem IA)"
       },
       "linha_fundacao": "l. 153, l. 417 e l. 728-737 (Passo 3)",
@@ -1351,11 +1351,11 @@
       "quem_usa": [
         "scripts/legado.py"
       ],
-      "calibracao": "na primeira passada real da Etapa A, com o legado/ na máquina de Vicente: conferir se os nomes que não se abrem cobrem todas as planilhas com dado pessoal e quais hosts internos aparecem"
+      "calibracao": "na primeira passada real da Etapa A, com o legado/ na máquina do curador: conferir se os nomes que não se abrem cobrem todas as planilhas com dado pessoal e quais hosts internos aparecem"
     },
     "checklist_operacao": {
       "valor": {
-        "arquivo": "trilhas/2026-10-17_execucao-piloto.md",
+        "arquivo": "trilhas/operacao/checklist-operacao.md",
         "regra": "o arquivo das tabelas de uso da conta e de horas do curador, lido por scripts/medida.py e pelos relatórios"
       },
       "linha_fundacao": "não se aplica",

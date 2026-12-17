@@ -1,5 +1,84 @@
 {
-  "descricao": "A lista que scripts/conferir_habito.py usa para achar lembretes no código: os nomes das pessoas do projeto e os fatos do caso de teste (a bebida, os Termos, a CLB e as Consultas do caso usado para provar o sistema). Fica aqui, no lugar da memória, e não no código.",
-  "pessoas": ["Vicente"],
-  "fatos_de_teste": ["caju", "cajuína", "cajuina", "cajueiro", "cajucultura", "piloto", "TE-0001", "TE-0002", "CL-0001", "CO-0001", "CO-0002", "CO-0003", "CO-0004", "CO-0005"]
+  "descricao": "A lista que scripts/conferir_habito.py usa para achar lembretes no sistema: os nomes das pessoas do projeto, os fatos do caso de teste (a bebida, os Termos, a CLB e as Consultas do caso usado para provar o sistema), o que se confere e em que modo, e os campos de proveniência (o lugar próprio de decisão, data e norma de origem dentro de um registro). Fica aqui, no lugar da memória, e não no código.",
+  "pessoas": [
+    "Vicente"
+  ],
+  "fatos_de_teste": [
+    "caju",
+    "cajuína",
+    "cajuina",
+    "cajueiro",
+    "cajucultura",
+    "piloto",
+    "TE-0001",
+    "TE-0002",
+    "CL-0001",
+    "CO-0001",
+    "CO-0002",
+    "CO-0003",
+    "CO-0004",
+    "CO-0005"
+  ],
+  "conferir": [
+    {
+      "pasta": "scripts",
+      "extensoes": [
+        ".py",
+        ".sh"
+      ],
+      "modo": "tudo"
+    },
+    {
+      "pasta": "esquemas",
+      "extensoes": [
+        ".json"
+      ],
+      "fora": [
+        "exemplos"
+      ],
+      "modo": "tudo"
+    },
+    {
+      "pasta": "ambientes",
+      "extensoes": [
+        ".json"
+      ],
+      "arquivos": [
+        "adaptadores.json",
+        "rotinas.json"
+      ],
+      "modo": "tudo"
+    },
+    {
+      "pasta": "ambientes",
+      "extensoes": [
+        ".json"
+      ],
+      "modo": "nomes"
+    },
+    {
+      "pasta": ".github",
+      "extensoes": [
+        ".yml",
+        ".yaml"
+      ],
+      "modo": "tudo"
+    }
+  ],
+  "campos_de_proveniencia": [
+    "base",
+    "linha_fundacao",
+    "fonte",
+    "vigente",
+    "calibracao",
+    "cartao",
+    "data",
+    "origem",
+    "origem_registro",
+    "conferencia",
+    "apoio",
+    "guia",
+    "decisao",
+    "ate"
+  ]
 }

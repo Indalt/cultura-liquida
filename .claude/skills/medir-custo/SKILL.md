@@ -15,7 +15,7 @@ Uma só medida de consumo, sem dupla contagem nem consumo perdido (insumos 15, 1
 - **Não usar:** para medir rodando IA (nunca: a medida é a que já está nos logs); para mudar teto ou regra (é de Vicente).
 
 ## Entradas e saídas
-- **Entrada:** `trilhas/logs/*.jsonl`, as tabelas "Semana da conta" e "Horas de Vicente" de `trilhas/2026-10-17_execucao-piloto.md` e `esquemas/valores-provisorios.json`.
+- **Entrada:** `trilhas/logs/*.jsonl`, as tabelas "Semana da conta" e de horas do curador de `trilhas/operacao/checklist-operacao.md` e `esquemas/valores-provisorios.json`.
 - **Saída:** os números lidos pelos scripts, ditos como medida ou como estimativa (P96), no log da sessão.
 
 ## Passos

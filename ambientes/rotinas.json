@@ -1,15 +1,8 @@
 {
-  "nota": "Configuração das rotinas sem IA (bloco 10a; D-048; l. 430, 497): uma linha por ambiente, com as Consultas que a rotina roda nele, o teto de chamadas da rodada e a cadência que a fonte aceita (da ficha de acesso). O que roda em cada dia é decidido por scripts/agendar.py (agenda-0.1), pelo rendimento medido nas rodadas (trilhas/relatorios/rodadas.jsonl). Um ambiente novo entra com ficha testada (também no runner do Actions), a linha em ambientes/adaptadores.json e uma linha aqui. Versão 0.1.0 (04/11/2026, K-112).",
-  "versao": "rotinas-0.1",
+  "nota": "Configuração das rotinas sem IA: uma linha por ambiente, com o teto de chamadas da rodada e a cadência que a fonte aceita (da ficha de acesso). As Consultas de cada ambiente não se listam aqui: scripts/agendar.py roda toda Consulta gravada que o ambiente sabe rodar (na colheita, todas; na busca, as de tradução testada para ele; na via humana, nenhuma). O que roda em cada dia também é decidido pelo agendar.py, pelo rendimento medido nas rodadas (trilhas/relatorios/rodadas.jsonl). Um ambiente novo entra com ficha testada (também no runner do Actions), a linha em ambientes/adaptadores.json e uma linha aqui.",
+  "versao": "rotinas-0.2",
   "AM-0021": {
     "ligado": true,
-    "consultas": [
-      "CO-0001",
-      "CO-0002",
-      "CO-0003",
-      "CO-0004",
-      "CO-0005"
-    ],
     "teto_chamadas": 120,
     "cadencia_min_dias": 1,
     "cadencia_max_dias": 28,
@@ -17,47 +10,24 @@
   },
   "AM-0029": {
     "ligado": true,
-    "consultas": [
-      "CO-0001",
-      "CO-0002",
-      "CO-0003",
-      "CO-0004",
-      "CO-0005",
-      "CO-0008"
-    ],
     "teto_chamadas": 800,
     "cadencia_min_dias": 7,
     "cadencia_max_dias": 28,
-    "fonte_da_cadencia": "ficha de acesso de 23/10/2026: a busca por texto é vedada ao robô e a via é a colheita OAI-PMH inteira (cerca de 600 páginas, 59.365 registros em 24/10); sem limite publicado, a passada inteira não se repete antes de 7 dias (valor provisório)",
-    "nota_consultas": "CO-0008 (Consulta geral, só descritores: bebida E um descritor processual) entra pelo filtro local da colheita, sem pedido por Consulta"
+    "fonte_da_cadencia": "ficha de acesso de 23/10/2026: a busca por texto é vedada ao robô e a via é a colheita OAI-PMH inteira (cerca de 600 páginas, 59.365 registros em 24/10); sem limite publicado, a passada inteira não se repete antes de 7 dias (valor provisório)"
   },
   "AM-0001": {
     "ligado": false,
-    "consultas": [],
-    "motivo": "via humana: 403 com desafio do Cloudflare (ficha do K-106; D-044, teste de 24/10 não passou)"
+    "motivo": "via humana: 403 com desafio do Cloudflare; a ficha de acesso não passou no teste"
   },
   "AM-0061": {
     "ligado": true,
-    "consultas": [
-      "CO-0001",
-      "CO-0002"
-    ],
     "teto_chamadas": 30,
     "cadencia_min_dias": 7,
     "cadencia_max_dias": 28,
-    "fonte_da_cadencia": "ficha de acesso de 08/11/2026: API do Tainacan aberta, sem limite publicado; acervo pequeno (105 itens com caju) e de mudança lenta: a passada não se repete antes de 7 dias (valor provisório); aberta também no runner (execução 42493394580)",
-    "nota_consultas": "CO-0008 fica fora: os pares bebida + descritor testados deram 0 (a busca do WordPress exige todas as palavras no item); CO-0003 a CO-0005 sem lista de buscas testada"
+    "fonte_da_cadencia": "ficha de acesso de 08/11/2026: API do Tainacan aberta, sem limite publicado; acervo pequeno (105 itens com caju) e de mudança lenta: a passada não se repete antes de 7 dias (valor provisório); aberta também no runner (execução 42493394580)"
   },
   "AM-0022": {
     "ligado": true,
-    "consultas": [
-      "CO-0001",
-      "CO-0002",
-      "CO-0003",
-      "CO-0004",
-      "CO-0005",
-      "CO-0008"
-    ],
     "teto_chamadas": 120,
     "cadencia_min_dias": 1,
     "cadencia_max_dias": 28,
@@ -65,46 +35,26 @@
   },
   "AM-0026": {
     "ligado": false,
-    "consultas": [],
-    "motivo": "OpenAlex sem chave (D-049): a busca anônima respondeu 429 (08/11, duas rodadas reais curtas) e 503 no runner ('Anonymous search is paused while the search cluster recovers from heavy load'); o adaptador api-cursor está pronto; liga quando uma rodada real curta passar"
+    "motivo": "OpenAlex sem chave: a busca anônima respondeu 429 (duas rodadas reais curtas) e 503 no runner ('Anonymous search is paused while the search cluster recovers from heavy load'); o adaptador api-cursor está pronto; liga quando uma rodada real curta passar"
   },
   "AM-0005": {
     "ligado": false,
-    "consultas": [
-      "CO-0001",
-      "CO-0002",
-      "CO-0003",
-      "CO-0004",
-      "CO-0005",
-      "CO-0008"
-    ],
     "motivo": "acesso ainda não medido: o endereço do feed não está conferido (ambientes/adaptadores.json); liga depois da ficha de acesso testada, com teto e cadência tirados dela"
   },
   "AM-0070": {
     "ligado": false,
-    "consultas": [
-      "CO-0001",
-      "CO-0002",
-      "CO-0003",
-      "CO-0004",
-      "CO-0005",
-      "CO-0008"
-    ],
     "motivo": "acesso ainda não medido: o arquivo público do grupo se lê no próprio site, guardando só título, data, link e obra citada (ambientes/adaptadores.json); liga depois da ficha de acesso testada, com teto e cadência tirados dela"
   },
   "AM-0011": {
     "ligado": false,
-    "consultas": [],
     "motivo": "acesso ainda não medido: o catálogo de 15/10 fala em busca por palavra-chave no conteúdo e listas por título e por cidade; o protocolo da busca se confere na ficha de acesso antes de escolher o leitor (um por protocolo) ou a via assistida"
   },
   "AM-0012": {
     "ligado": false,
-    "consultas": [],
     "motivo": "acesso ainda não medido: o catálogo de 15/10 aponta o Memorial da Imprensa do SIAAPM e não informa busca por palavra; o protocolo da busca se confere na ficha de acesso antes de escolher o leitor (um por protocolo) ou a via assistida"
   },
   "AM-0013": {
     "ligado": false,
-    "consultas": [],
     "motivo": "acesso ainda não medido: o catálogo de 15/10 junta várias hemerotecas estaduais, cada uma com o seu acesso; o protocolo da busca se confere na ficha de acesso antes de escolher o leitor (um por protocolo) ou a via assistida"
   }
 }

@@ -20,7 +20,7 @@
           "situacao": "medido",
           "valor_medido": 3.0,
           "troca": true,
-          "fonte": "trilhas/2026-10-17_execucao-piloto.md, tabela 'Semana da conta': 3 conversa(s) de desenvolvimento com A0, A1, pp e tokens lidos",
+          "fonte": "trilhas/operacao/checklist-operacao.md, tabela 'Semana da conta': 3 conversa(s) de desenvolvimento com A0, A1, pp e tokens lidos",
           "motivo": "ajuste com resíduo máximo 0,00 pp, dentro do erro da leitura",
           "comando": "python3 scripts/calibrar_numeros.py --conferir"
         },
@@ -30,7 +30,7 @@
           "situacao": "medido",
           "valor_medido": 1.0,
           "troca": true,
-          "fonte": "trilhas/2026-10-17_execucao-piloto.md, tabela 'Semana da conta': 3 conversa(s) de desenvolvimento com A0, A1, pp e tokens lidos",
+          "fonte": "trilhas/operacao/checklist-operacao.md, tabela 'Semana da conta': 3 conversa(s) de desenvolvimento com A0, A1, pp e tokens lidos",
           "motivo": "ajuste com resíduo máximo 0,00 pp, dentro do erro da leitura",
           "comando": "python3 scripts/calibrar_numeros.py --conferir"
         },
@@ -121,7 +121,7 @@
           "situacao": "sem medida",
           "valor_medido": null,
           "troca": false,
-          "fonte": "trilhas/2026-10-17_execucao-piloto.md, tabela 'Horas de Vicente'",
+          "fonte": "trilhas/operacao/checklist-operacao.md, tabela de horas do curador",
           "motivo": "1 de 2 semana(s) com horas medidas: sem horas por cartão, os 15 cartões por semana ficam provisórios (insumo 138)",
           "comando": "python3 scripts/calibrar_numeros.py --conferir",
           "piso": {

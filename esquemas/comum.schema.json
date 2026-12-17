@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "comum.schema.json",
-  "title": "Definições comuns aos contratos do §6",
-  "description": "Data, URL, nível, origem do registro (l. 587) e campos de proteção (l. 586). Usado por $ref nos contratos; não valida arquivo sozinho. Versão 0.1.0 (22/10/2026, K-104).",
+  "title": "Definições comuns aos contratos",
+  "description": "Data, URL, nível, origem do registro e campos de proteção. Usado por $ref nos contratos; não valida arquivo sozinho. Versão 0.1.0.",
   "$defs": {
     "data": {
       "type": "string",
@@ -20,7 +20,7 @@
       ]
     },
     "origem_registro": {
-      "description": "Data e origem em tudo (l. 587): quem criou (agente, script ou Vicente), quando e de qual Execução (o id do log).",
+      "description": "Data e origem em tudo (l. 587): quem criou (agente, script ou o curador), quando e de qual Execução (o id do log).",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -47,7 +47,7 @@
       }
     },
     "protecao": {
-      "description": "Campos de proteção (l. 586). Nenhum guarda dado pessoal: no Git, só códigos opacos. 'não se aplica' quando o registro não toca pessoa, comunidade ou texto de terceiro.",
+      "description": "Campos de proteção. Nenhum guarda dado pessoal: no Git, só códigos opacos. 'não se aplica' quando o registro não toca pessoa, comunidade ou texto de terceiro.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -73,7 +73,7 @@
         "restricao_comunitaria": {
           "type": "string",
           "minLength": 1,
-          "description": "vale acima de todas as licenças (§5.4); 'nenhuma conhecida' se não há"
+          "description": "vale acima de todas as licenças; 'nenhuma conhecida' se não há"
         },
         "precisao_lugar": {
           "enum": [

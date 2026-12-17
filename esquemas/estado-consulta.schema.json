@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "estado-consulta.schema.json",
   "title": "Estado de uma consulta (saída da habilidade consulta)",
-  "description": "A saída da habilidade consulta: por termo e data, o que cada ambiente informou e o que se viu, a saturação e a próxima ação. Cada linha de 'consultas' vira, no acervo, o estado de um Recorte (recorte.schema.json). O total visto nunca passa do informado sem explicação (regra conferida por scripts/validar.py); 'exaurido' só quando tudo o que cada consulta informa foi visto. Bola de neve só na fase 2 (o exemplo de 15/10 a traz como registro). Versão 0.1.0 (22/10/2026, K-104).",
+  "description": "A saída da habilidade consulta: por termo e data, o que cada ambiente informou e o que se viu, a saturação e a próxima ação. Cada linha de 'consultas' vira, no acervo, o estado de um Recorte (recorte.schema.json). O total visto nunca passa do informado sem explicação (regra conferida por scripts/validar.py); 'exaurido' só quando tudo o que cada consulta informa foi visto. Bola de neve só na fase 2 (o exemplo a traz como registro). Versão 0.1.0.",
   "type": "object",
   "additionalProperties": false,
   "required": [

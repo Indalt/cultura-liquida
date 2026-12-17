@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "pessoa.schema.json",
   "title": "Pessoa e papéis",
-  "description": "Pessoa do §6 (l. 615): no Git, só o código opaco e os papéis; a tabela código → nome fica fora da pasta versionada (valores-provisorios: tabela_codigo_nome). Nenhum campo de nome, contato ou perfil (additionalProperties: false). Versão 0.1.0 (22/10/2026, K-104). Retirada (l. 585; achado K104-A-001 da segunda leitura do K-105): com retirado = true, só codigo, origem e fundido_em, sem o conteúdo.",
+  "description": "Pessoa: no Git, só o código opaco e os papéis; a tabela código → nome fica fora da pasta versionada (valores-provisorios: tabela_codigo_nome). Nenhum campo de nome, contato ou perfil (additionalProperties: false). Versão 0.1.0. Retirada: com retirado = true, só codigo, origem e fundido_em, sem o conteúdo.",
   "type": "object",
   "additionalProperties": false,
   "required": [

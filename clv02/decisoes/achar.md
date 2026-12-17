@@ -11,7 +11,7 @@ Cada bloco diz a pendência, o que se fez, o precedente (cópia exata do arquivo
 ### Insumo 58 — Termo de bebida e Termo de insumo
 - Pendência ou divergência encontrada: a regra da família precisa saber se o Termo da Consulta é de bebida ou de insumo; não há campo para isso no Termo (`acervo/termos/`).
 - Decisão aplicada: o tipo vem das CLB do acervo, como na fila da rotina com IA: o Termo que identifica uma CLB é de bebida; os outros, de insumo.
-- Precedente documental: `scripts/fila_ia.py` — "vem das CLB do acervo: o Termo que identifica uma CLB (D-039) é de bebida; os outros, de insumo."
+- Precedente documental: `scripts/fila_ia.py` — "vem das CLB do acervo: o Termo que identifica uma CLB é de bebida; os outros, de insumo."
 - Artefatos afetados: `scripts/pretriagem.py` (`termos_de_bebida`).
 
 ### Insumo 140 (com 21, 57 e 103) — alcance de cada Consulta, medido

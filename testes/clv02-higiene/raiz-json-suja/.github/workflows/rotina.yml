@@ -1,0 +1,6 @@
+name: rotina
+# junta sem esperar Fulana (D-048)
+jobs:
+  r:
+    steps:
+      - run: git config user.name "Fulana"

@@ -1,6 +1,6 @@
 {
   "versao": "limites-gemini-0.1",
-  "fonte": "tela de limites de taxa do AI Studio do projeto da chave (nível gratuito), lida por Vicente em 13/11/2026 e colada na conversa do K-125; nível: oficial pela tela do dono, não conferido pela documentação pública",
+  "fonte": "tela de limites de taxa do AI Studio do projeto da chave (nível gratuito), lida pelo curador em 13/11/2026 e colada na conversa do K-125; nível: oficial pela tela do dono, não conferido pela documentação pública",
   "nivel": "gratuito",
   "renovacao_diaria": "meia-noite do Pacífico; o executor conta desde as 07h UTC (o lado seguro: no horário de inverno a renovação é às 08h UTC)",
   "nota": "rpm = pedidos por minuto; tpm = tokens de entrada por minuto; rpd = pedidos por dia, por projeto e por modelo. 0 = sem cota no nível gratuito. Os pedidos recusados pela API (429) também contam na tela; o executor conta cada tentativa HTTP.",

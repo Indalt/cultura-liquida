@@ -1,18 +1,79 @@
-{"habilidade": "higiene do código", "rodada": "A", "casos": [
- {"nome": "código sem nome, data de conversa, número de decisão nem fato de teste", "espera": "passa",
-  "comando": ["scripts/conferir_habito.py", "--raiz", "testes/clv02-higiene/raiz-limpa"],
-  "saida_contem": "conferir-habito-0.1: 0 achado(s)",
-  "criterio": "o código diz o que faz; a forma de um Termo vem do acervo"},
- {"nome": "código com lembretes e fatos de teste reprova", "espera": "reprova",
-  "comando": ["scripts/conferir_habito.py", "--raiz", "testes/clv02-higiene/raiz-suja"],
-  "saida_contem": "conferir-habito-0.1: 11 achado(s)",
-  "criterio": "acha nome de pessoa, data de conversa, número de decisão, de reunião, de insumo, de linha, de seção e fato de teste, no .py e no .sh"},
- {"nome": "sem a lista de nomes e de fatos de teste, não confere", "espera": "reprova",
-  "comando": ["scripts/conferir_habito.py", "--raiz", "testes/clv02-higiene/raiz-sem-lista"],
-  "saida_contem": "sem trilhas/habito.json",
-  "criterio": "sem a lista no lugar da memória, a conferência não diz que está limpo"},
- {"nome": "os scripts do projeto passam na higiene", "espera": "passa",
-  "comando": ["scripts/conferir_habito.py"],
-  "saida_contem": "conferir-habito-0.1: 0 achado(s)",
-  "criterio": "nenhum script do projeto traz nome de pessoa, data de conversa, número de decisão ou fato de teste"}
-]}
+{
+ "habilidade": "higiene do código",
+ "rodada": "A",
+ "casos": [
+  {
+   "nome": "código sem nome, data de conversa, número de decisão nem fato de teste",
+   "espera": "passa",
+   "comando": [
+    "scripts/conferir_habito.py",
+    "--raiz",
+    "testes/clv02-higiene/raiz-limpa"
+   ],
+   "saida_contem": "conferir-habito-0.2: 0 achado(s)",
+   "criterio": "o código diz o que faz; a forma de um Termo vem do acervo"
+  },
+  {
+   "nome": "código com lembretes e fatos de teste reprova",
+   "espera": "reprova",
+   "comando": [
+    "scripts/conferir_habito.py",
+    "--raiz",
+    "testes/clv02-higiene/raiz-suja"
+   ],
+   "saida_contem": "conferir-habito-0.2: 11 achado(s)",
+   "criterio": "acha nome de pessoa, data de conversa, número de decisão, de reunião, de insumo, de linha, de seção e fato de teste, no .py e no .sh"
+  },
+  {
+   "nome": "sem a lista de nomes e de fatos de teste, não confere",
+   "espera": "reprova",
+   "comando": [
+    "scripts/conferir_habito.py",
+    "--raiz",
+    "testes/clv02-higiene/raiz-sem-lista"
+   ],
+   "saida_contem": "sem trilhas/habito.json",
+   "criterio": "sem a lista no lugar da memória, a conferência não diz que está limpo"
+  },
+  {
+   "nome": "os scripts do projeto passam na higiene",
+   "espera": "passa",
+   "comando": [
+    "scripts/conferir_habito.py"
+   ],
+   "saida_contem": "conferir-habito-0.2: 0 achado(s)",
+   "criterio": "nenhum script do projeto traz nome de pessoa, data de conversa, número de decisão ou fato de teste"
+  },
+  {
+   "nome": "esquemas, configurações e workflows sem lembretes passam",
+   "espera": "passa",
+   "comando": [
+    "scripts/conferir_habito.py",
+    "--raiz",
+    "testes/clv02-higiene/raiz-json-limpa"
+   ],
+   "saida_contem": "conferir-habito-0.2: 0 achado(s)",
+   "criterio": "o texto dos esquemas, das configurações e dos workflows diz o que a peça faz; a proveniência fica nos campos próprios; os registros de dados só não trazem nome de pessoa; os exemplos de teste ficam fora"
+  },
+  {
+   "nome": "esquemas, configurações e workflows com lembretes reprovam",
+   "espera": "reprova",
+   "comando": [
+    "scripts/conferir_habito.py",
+    "--raiz",
+    "testes/clv02-higiene/raiz-json-suja"
+   ],
+   "saida_contem": "conferir-habito-0.2: 12 achado(s)",
+   "criterio": "acha número de decisão, de linha, de insumo e de seção, nome de pessoa e fato de teste no texto dos esquemas, das configurações e dos workflows; nome de pessoa também nos campos de proveniência e nos registros de dados"
+  },
+  {
+   "nome": "o projeto inteiro passa na higiene",
+   "espera": "passa",
+   "comando": [
+    "scripts/conferir_habito.py"
+   ],
+   "saida_contem": "0 achado(s) em scripts, esquemas, ambientes, .github",
+   "criterio": "nenhum script, esquema, configuração, registro de ambiente ou workflow traz lembrete de conversa ou fato de teste como regra"
+  }
+ ]
+}

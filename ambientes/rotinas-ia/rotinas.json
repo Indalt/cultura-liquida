@@ -1,6 +1,6 @@
 {
   "versao": "rotinas-ia-0.4",
-  "nota": "Configuração versionada das rotinas com IA (bloco 10b, camada 2; K-113; D-050, D-053). Cada rotina existe na conta de Vicente (claude.ai/code/routines) e é criada ou mudada pela sessão de desenvolvimento pela API de rotinas, a partir deste arquivo; o texto que a rotina recebe aponta para o roteiro versionado aqui. O portão da camada 2 barra a proposta que muda esta pasta.",
+  "nota": "Configuração versionada das rotinas com IA (bloco 10b, camada 2; K-113; D-050, D-053). Cada rotina existe na conta do curador (claude.ai/code/routines) e é criada ou mudada pela sessão de desenvolvimento pela API de rotinas, a partir deste arquivo; o texto que a rotina recebe aponta para o roteiro versionado aqui. O portão da camada 2 barra a proposta que muda esta pasta.",
   "rotinas": [
     {
       "nome": "CL segunda leitura semanal (Claude; D-055)",
@@ -36,7 +36,7 @@
       "ambiente": {
         "nome": "cultura-liquida",
         "id": "env_01DzS5FMCpJN5sbeX57MsngB",
-        "rede": "Full (criado por Vicente em 13/11); sonda de 13/11: BDTD, Oasisbr, Infoteca-e, BCR e repositorio.ufc.br com 200; web.archive.org e www.teses.usp.br com conexão recusada pelo outro lado"
+        "rede": "Full (criado pelo curador em 13/11); sonda de 13/11: BDTD, Oasisbr, Infoteca-e, BCR e repositorio.ufc.br com 200; web.archive.org e www.teses.usp.br com conexão recusada pelo outro lado"
       },
       "dominios": {
         "nota": "os das fontes das Entradas (o ler_fonte.py abre a página do item) e os de instalação; a lista exata vem da rotina de teste",
@@ -53,7 +53,7 @@
           "os repositórios institucionais das Entradas (handle, DSpace)"
         ]
       },
-      "teto": "D-055: o consumo do Claude medido em cada rodada; pela leitura do curador, o da D-050 (20% da semana e 50% de cada janela de 5 h), a conferir por Vicente",
+      "teto": "D-055: o consumo do Claude medido em cada rodada; pela leitura do curador, o da D-050 (20% da semana e 50% de cada janela de 5 h), a conferir pelo curador",
       "estado": "ligada pela D-055 (13/11), para a segunda leitura",
       "leitura_em_bruto": {
         "ligada": false,

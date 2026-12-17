@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "ilustracao.schema.json",
   "title": "Ilustração técnica",
-  "description": "A ilustração técnica de baixa resolução do §5.8 (D-014) e do Passo 8: o arquivo acervo/ilustracoes/IL-nnnn.<formato> e este registro ao lado, com a origem dita (tipo, o que e como, autor só por código, licença; a Fonte quando reproduz uma; o modelo quando é IA), o sha256 do arquivo, a legenda e a validação contra a ficha. A conferência do arquivo, do autor que não confere a própria ilustração e das Proposições da mesma CLB é de scripts/ilustracoes.py. Os campos de origem do registro (l. 587) sempre; os de proteção (l. 586) quando tocar pessoa, comunidade ou texto de terceiro. Nenhum campo a mais. Valores provisórios por $ref (ilustracao_tecnica). Versão 0.1.0 (14/12/2026, CLV02, frente produto, K-120).",
+  "description": "A ilustração técnica de baixa resolução e do Passo 8: o arquivo acervo/ilustracoes/IL-nnnn.<formato> e este registro ao lado, com a origem dita (tipo, o que e como, autor só por código, licença; a Fonte quando reproduz uma; o modelo quando é IA), o sha256 do arquivo, a legenda e a validação contra a ficha. A conferência do arquivo, do autor que não confere a própria ilustração e das Proposições da mesma CLB é de scripts/ilustracoes.py. Os campos de origem do registro sempre; os de proteção quando tocar pessoa, comunidade ou texto de terceiro. Nenhum campo a mais. Valores provisórios por $ref (ilustracao_tecnica). Versão 0.1.0 (CLV02, frente produto).",
   "type": "object",
   "additionalProperties": false,
   "required": [

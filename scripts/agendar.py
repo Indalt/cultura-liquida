@@ -14,6 +14,12 @@ novidade, medido pela ferramenta**. A regra (agenda-0.1; os números são provis
 - O ambiente roda no dia em que `hoje − última rodada ≥ intervalo`. Ambiente sem rodada anterior é
   **porta nova**: só abre com a fila de curadoria abaixo de uma semana (`fila_curadoria`).
 - Ambiente com `ligado: false` não roda (o motivo fica na linha e no relatório).
+- **agenda-0.3: as Consultas de cada ambiente saem da regra, não de uma lista.** Roda toda Consulta
+  gravada (`ambientes/consultas/`) que o ambiente sabe rodar: no protocolo de colheita (OAI-PMH, feed),
+  todas, porque o filtro é local; no protocolo de busca, as que têm tradução testada para o ambiente
+  (`ambientes/traducao-consultas.json`, estado que começa por "testada"); na via humana ("assistido"),
+  nenhuma. Uma Consulta nova, de qualquer CLB, entra na rotina assim que tem tradução testada (ou logo,
+  na colheita), sem editar `rotinas.json`.
 - **agenda-0.2:** o mínimo medido (`calibrar_cadencia.py`, registro `cadencia_rotinas_medida`)
   substitui o da ficha quando é maior e a linha do ambiente é a mesma com que se mediu (mesmo mínimo e
   máximo); linha mudada, vale a ficha até a próxima calibração.
@@ -32,11 +38,17 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comum import RAIZ, carregar_json, carregar_valores  # noqa: E402
+import adaptador_cursor  # noqa: E402
+import adaptador_feed  # noqa: E402
+import adaptador_oai  # noqa: E402
+import adaptador_tainacan  # noqa: E402
+import adaptador_vufind  # noqa: E402
 
 CADENCIA = carregar_valores()["valores"]["cadencia_rotinas"]["valor"]  # registro de valores
 MEDIDA = carregar_valores()["valores"].get("cadencia_rotinas_medida", {}).get("valor", {}).get("ambientes", {})
 
-VERSAO = "agenda-0.2"
+VERSAO = "agenda-0.3"
+TIPOS = {m.PROTOCOLO: m.TIPO for m in (adaptador_vufind, adaptador_oai, adaptador_tainacan, adaptador_cursor, adaptador_feed)}
 RODADAS = Path("trilhas") / "relatorios" / "rodadas.jsonl"
 
 
@@ -44,6 +56,25 @@ def linhas_rotinas(raiz: Path) -> dict[str, dict]:
     arq = raiz / "ambientes" / "rotinas.json"
     cfg = carregar_json(arq) if arq.exists() else {}
     return {k: v for k, v in cfg.items() if k.startswith("AM-")}
+
+
+def consultas_do_ambiente(raiz: Path, ambiente: str) -> tuple[list[str], str]:
+    """As Consultas que o ambiente sabe rodar (agenda-0.3) e, sem nenhuma, o porquê."""
+    arq_ad = raiz / "ambientes" / "adaptadores.json"
+    cfg = (carregar_json(arq_ad) if arq_ad.exists() else {}).get(ambiente)
+    if not isinstance(cfg, dict) or not cfg.get("adaptador"):
+        return [], "sem linha em ambientes/adaptadores.json"
+    tipo = TIPOS.get(cfg["adaptador"])
+    if tipo is None:
+        return [], f"via {cfg['adaptador']}: a rotina sem IA não roda Consulta nela"
+    pasta = raiz / "ambientes" / "consultas"
+    todas = sorted(p.stem for p in pasta.glob("CO-*.json")) if pasta.exists() else []
+    if tipo == "colheita":
+        return todas, "nenhuma Consulta gravada"
+    arq_tr = raiz / "ambientes" / "traducao-consultas.json"
+    tr = carregar_json(arq_tr) if arq_tr.exists() else {}
+    feitas = [co for co in todas if str((tr.get(co) or {}).get(ambiente, {}).get("estado", "")).startswith("testada")]
+    return feitas, "nenhuma Consulta com tradução testada para o ambiente"
 
 
 def rodadas(raiz: Path) -> list[dict]:
@@ -84,12 +115,12 @@ def plano(raiz: Path, hoje: date, fila: int | None = None, fila_max: int = 15) -
     for am, linha in sorted(linhas_rotinas(raiz).items()):
         linha = com_medida(am, linha)
         hist = sorted(por_amb.get(am, []), key=lambda r: r["data"])
-        item = {"ambiente": am, "consultas": linha.get("consultas", []), "teto_chamadas": linha.get("teto_chamadas", 50),
-                "roda": False}
+        cos, porque = consultas_do_ambiente(raiz, am)
+        item = {"ambiente": am, "consultas": cos, "teto_chamadas": linha.get("teto_chamadas", 50), "roda": False}
         if not linha.get("ligado", False):
             item["motivo"] = f"desligado: {linha.get('motivo', 'sem motivo na linha')}"
         elif not item["consultas"]:
-            item["motivo"] = "sem Consulta na linha"
+            item["motivo"] = f"sem Consulta: {porque}"
         elif not hist:
             if fila is not None and fila > fila_max:
                 item["motivo"] = f"porta nova fechada: fila cheia ({fila} cartões, acima de {fila_max})"

@@ -1,0 +1,6 @@
+name: rotina
+# roda a rotina do dia pelo portão
+jobs:
+  r:
+    steps:
+      - run: git config user.name "rotina"

@@ -1,7 +1,7 @@
-# Porta sem terminal para o link trazido pelo curador (insumo 61): a Issue aberta pelo formulário
+# Porta sem terminal para o link trazido pelo curador: a Issue aberta pelo formulário
 # .github/ISSUE_TEMPLATE/link-trazido.yml vira Entrada pelo mesmo fluxo da caixa de entrada
 # (scripts/issue_link.py -> scripts/entrada_link.py), na ramificação `rotinas`, e se junta ao main pelo
-# portão da camada 1, como a rotina diária (D-048). Sem IA, sem chave, sem serviço pago.
+# portão da camada 1, como a rotina diária. Sem IA, sem chave, sem serviço pago.
 # Só a Issue do dono do repositório entra: a condição do job confere o rótulo, a associação OWNER e
 # quem disparou o evento; o script confere tudo de novo. O corpo da Issue nunca vai ao shell: o script
 # o lê do arquivo do evento ($GITHUB_EVENT_PATH).
@@ -43,8 +43,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Ramificação das rotinas, em dia com o main
         run: |
-          git config user.name "Vicente"
-          git config user.email "vicente@dacaatinga.com.br"
+          git config user.name "Cultura Líquida (rotina)"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git fetch -q origin main rotinas 2>/dev/null || git fetch -q origin main
           if git ls-remote --exit-code --heads origin rotinas >/dev/null; then
             git checkout -B rotinas origin/rotinas
@@ -65,7 +65,7 @@ jobs:
         if: ${{ steps.entrada.outputs.passa == '1' }}
         run: |
           git add -A
-          if python scripts/portao.py --testes --entrada-ref "portão da camada 1, link da Issue #$NUMERO (insumo 61)" | tee "$RUNNER_TEMP/portao.out"; then
+          if python scripts/portao.py --testes --entrada-ref "portão da camada 1, link da Issue #$NUMERO" | tee "$RUNNER_TEMP/portao.out"; then
             echo "passa=1" >> "$GITHUB_OUTPUT"
           else
             echo "passa=0" >> "$GITHUB_OUTPUT"
@@ -76,7 +76,7 @@ jobs:
           git add -A
           git commit -q -m "Link trazido pelo curador (Issue #$NUMERO; camada 1, sem IA; portão: passa)" || echo "nada a gravar"
           git push origin rotinas
-      - name: Junção ao main pelo portão (sem esperar Vicente; D-048)
+      - name: Junção ao main pelo portão (sem esperar o curador)
         if: ${{ steps.portao.outputs.passa == '1' }}
         env:
           TOKEN: ${{ secrets.ROTINAS_TOKEN }}

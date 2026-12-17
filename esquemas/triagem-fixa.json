@@ -2,15 +2,15 @@
   "versao_regra": "triagem-fixa-0.3.1",
   "data": "2026-12-14",
   "cartao": "K-124 (D-042; antes: K-105, bloco 3 do brief de execuções); 0.3.1: CLV02, frente regras (insumos 53, 67, 87 e 124)",
-  "descricao": "Regras fixas do Jurídico para os casos óbvios (Fundação l. 695; brief, bloco 3), lidas por scripts/triagem_fixa.py. Regra de precaução: o script cria Faltas e nunca autoriza (D-020); o caminho de liberação aponta o guia da habilidade guia-de-liberacao. Mudar uma lista ou uma norma é versão nova da regra. Versão 0.2 (K-105, A-011): palavra inteira; '*' no fim marca radical. Versão 0.3 (K-124, D-042, insumo 32, parecer EX-0026): a regra da informação pública e acessível (ler, localizar, linkar e citar trecho curto com autor e origem não gera Falta; é regra de Vicente, não parecer de licitude); o ato da triagem ('ler', o padrão; 'copiar', cópia além da citação; 'publicar'), e cada caso só vale para os atos que lista; vale_para em cada Falta ('agora' ou 'publicar'); a cópia além da citação como caso próprio, que barra agora; a licença ausente só diante de cópia ou de publicação, e só para a publicação; o autor citado (pessoa com papel 'autor') fora do caso dado pessoal; o conhecimento tradicional só para a publicação, com a nota do art. 9º; a substância controlada reduzida às substâncias e às plantas da Lista E (Portaria 344, secundária), barrando agora só quando o registro traz também o modo de obter ou de preparar (Lei 11.343, art. 33); ayahuasca e jurema como dúvida. Sem caso, a saída diz 'sem Falta pela regra'. Versão 0.3.1 (CLV02, 14/12/2026; insumos 53, 67, 87 e 124; regras R-TF, R-ALC e R-CT de clv02/regras/REGRAS.md): só acrescenta, nada sai (por isso 0.3.x); 'indigena*' (radical) e 'indio*' na lista de conhecimento tradicional, que não pegava 'indígenas' nem 'índios'; a Lista E conferida na fonte oficial e atual (RDC Anvisa 985/2025, atualização n. 96 do Anexo I da Portaria 344), com as três plantas que a cópia de 2022 não tinha; o guia de cada caso pelo ID do guia que existe (rascunhos do K-109) ou 'a preparar'; e a seção 'avisos': o aviso não é Falta, não barra nenhum ato e diz a lei e o que fazer em cada uso (educação, pesquisa, campo de ação, publicação), para o conhecimento tradicional (sempre que o caso aparece) e para o modo de preparar bebida alcoólica (a pergunta que faltava). As listas foram medidas no acervo do piloto (scripts/medir_triagem_fixa.py; clv02/regras/medida-triagem-fixa.json) e as normas conferidas em clv02/regras/conferencia-normas-triagem.json.",
+  "descricao": "Regras fixas do Jurídico para os casos óbvios, lidas por scripts/triagem_fixa.py. Regra de precaução: o script cria Faltas e nunca autoriza; o caminho de liberação aponta o guia da habilidade guia-de-liberacao. Mudar uma lista ou uma norma é versão nova da regra. Versão 0.2: palavra inteira; '*' no fim marca radical. Versão 0.3: a regra da informação pública e acessível (ler, localizar, linkar e citar trecho curto com autor e origem não gera Falta; é regra do curador, não parecer de licitude); o ato da triagem ('ler', o padrão; 'copiar', cópia além da citação; 'publicar'), e cada caso só vale para os atos que lista; vale_para em cada Falta ('agora' ou 'publicar'); a cópia além da citação como caso próprio, que barra agora; a licença ausente só diante de cópia ou de publicação, e só para a publicação; o autor citado (pessoa com papel 'autor') fora do caso dado pessoal; o conhecimento tradicional só para a publicação, com a nota do art. 9º; a substância controlada reduzida às substâncias e às plantas da Lista E (Portaria 344, secundária), barrando agora só quando o registro traz também o modo de obter ou de preparar (Lei 11.343, art. 33); ayahuasca e jurema como dúvida. Sem caso, a saída diz 'sem Falta pela regra'. Versão 0.3.1 (CLV02; regras R-TF, R-ALC e R-CT de clv02/regras/REGRAS.md): só acrescenta, nada sai (por isso 0.3.x); 'indigena*' (radical) e 'indio*' na lista de conhecimento tradicional, que não pegava 'indígenas' nem 'índios'; a Lista E conferida na fonte oficial e atual (RDC Anvisa 985/2025, atualização n. 96 do Anexo I da Portaria 344), com as três plantas que a cópia de 2022 não tinha; o guia de cada caso pelo ID do guia que existe (rascunhos) ou 'a preparar'; e a seção 'avisos': o aviso não é Falta, não barra nenhum ato e diz a lei e o que fazer em cada uso (educação, pesquisa, campo de ação, publicação), para o conhecimento tradicional (sempre que o caso aparece) e para o modo de preparar bebida alcoólica (a pergunta que faltava). As listas foram medidas no acervo (scripts/medir_triagem_fixa.py; clv02/regras/medida-triagem-fixa.json) e as normas conferidas em clv02/regras/conferencia-normas-triagem.json.",
   "atos": {
     "ler": "ler, localizar, linkar e citar trecho curto com autor e origem (o padrão da coleta)",
     "copiar": "guardar cópia além da citação curta (página inteira, documento, imagem, áudio)",
-    "publicar": "publicar o item (K-010; até lá, o Git público segue o padrão da F-0003, D-043)"
+    "publicar": "publicar o item (até lá, o Git público guarda só a citação curta, com autor e origem)"
   },
   "regra_publica": {
     "decisao": "D-042, item 1",
-    "texto": "Ler, localizar e linkar informação pública e acessível, e citar trecho curto com autor e origem, não gera Falta. O nome do autor citado não é dado pessoal a barrar; o dado de acesso público segue a LGPD, art. 7º, §3º. É regra de precaução de Vicente, não parecer de licitude.",
+    "texto": "Ler, localizar e linkar informação pública e acessível, e citar trecho curto com autor e origem, não gera Falta. O nome do autor citado não é dado pessoal a barrar; o dado de acesso público segue a LGPD, art. 7º, §3º. É regra de precaução do curador, não parecer de licitude.",
     "apoio": [
       {
         "referencia": "Lei 9.610/1998, art. 46, III",
@@ -36,7 +36,7 @@
     ]
   },
   "fora_do_script": {
-    "proibicao_expressa": "A proibição expressa nos termos de uso ou no robots.txt barra agora (D-042), mas não é caso deste script: o robots.txt é cumprido pelo scripts/_coleta.py em cada pedido, e os termos de uso, pela ficha de acesso do ambiente (habilidade ficha-de-acesso)."
+    "proibicao_expressa": "A proibição expressa nos termos de uso ou no robots.txt barra agora, mas não é caso deste script: o robots.txt é cumprido pelo scripts/_coleta.py em cada pedido, e os termos de uso, pela ficha de acesso do ambiente (habilidade ficha-de-acesso)."
   },
   "normas_conferidas": {
     "imagem_e_voz": [
@@ -53,7 +53,7 @@
         "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
         "nivel": "oficial",
         "conferencia": "trilhas/2026-10-24_K-124/parecer-juridico.md#item-4",
-        "nota": "o fim do artigo ('ou se se destinarem a fins comerciais') vem da citação do parecer; a ADI 4815 (afasta a autorização prévia para biografia e mantém a reparação posterior) só por resumo de busca, secundária, fora do alcance do K-124"
+        "nota": "o fim do artigo ('ou se se destinarem a fins comerciais') vem da citação do parecer; a ADI 4815 (afasta a autorização prévia para biografia e mantém a reparação posterior) só por resumo de busca, secundária, fora do alcance"
       }
     ]
   },
@@ -194,7 +194,7 @@
         "propriedade medicinal"
       ],
       "vale_para": "publicar",
-      "nota": "Art. 9º da Lei 13.123 (oficial): 'O acesso ao conhecimento tradicional associado de origem identificável está condicionado à obtenção do consentimento prévio informado.' Com origem identificável, o detalhe não se aprofunda e espera numa pasta local, fora da pasta versionada, até o K-010 (D-042; D-043, padrão da F-0003). Se o trabalho do projeto é 'acesso' é interpretação não conferida. Regra geral para todas as CLB (R-CT, clv02/regras/REGRAS.md; proposta de Vicente no insumo 87 e D-047): a Falta é precaução por palavra; o juridico a libera, com a regra como comprovante, quando nenhuma fonte atribui hoje o saber a povo indígena, comunidade tradicional ou agricultor tradicional nomeado como detentor (atribuição genérica ou só histórica de origem não o nomeia); o aviso da lei e do caminho em cada uso fica sempre. Com detentor nomeado, a Falta fica e o detalhe vai à pasta local (D-043, 3; D-047, 4)."
+      "nota": "Art. 9º da Lei 13.123 (oficial): 'O acesso ao conhecimento tradicional associado de origem identificável está condicionado à obtenção do consentimento prévio informado.' Com origem identificável, o detalhe não se aprofunda e espera numa pasta local, fora da pasta versionada, até a decisão de publicar. Se o trabalho do projeto é 'acesso' é interpretação não conferida. Regra geral para todas as CLB (R-CT, clv02/regras/REGRAS.md; proposta do curador): a Falta é precaução por palavra; o juridico a libera, com a regra como comprovante, quando nenhuma fonte atribui hoje o saber a povo indígena, comunidade tradicional ou agricultor tradicional nomeado como detentor (atribuição genérica ou só histórica de origem não o nomeia); o aviso da lei e do caminho em cada uso fica sempre. Com detentor nomeado, a Falta fica e o detalhe vai à pasta local."
     },
     "substancia_controlada": {
       "subtipo": "substancia_controlada",
@@ -318,7 +318,7 @@
     }
   },
   "avisos": {
-    "descricao": "Aviso não é Falta: não barra nenhum ato, não pede liberação e não diz 'pode'. Diz a lei e o que fazer em cada uso que a ferramenta propõe (educação, pesquisa, campo de ação, publicação), como pede o princípio 12 e a proposta de Vicente no insumo 87. Lido por scripts/triagem_fixa.py (regras R-CT e R-ALC de clv02/regras/REGRAS.md). Norma sem trecho, sem URL ou 'não conferido' não sai: o script recusa.",
+    "descricao": "Aviso não é Falta: não barra nenhum ato, não pede liberação e não diz 'pode'. Diz a lei e o que fazer em cada uso que a ferramenta propõe (educação, pesquisa, campo de ação, publicação), como pede o princípio 12 e a proposta do curador. Lido por scripts/triagem_fixa.py (regras R-CT e R-ALC de clv02/regras/REGRAS.md). Norma sem trecho, sem URL ou 'não conferido' não sai: o script recusa.",
     "conhecimento_tradicional": {
       "palavras_do_caso": "conhecimento_tradicional",
       "o_que_avisa": "o trecho fala de saber que pode ser de povo indígena, comunidade tradicional ou agricultor tradicional",
@@ -349,7 +349,7 @@
         "educacao": "dizer de onde vem o saber, com a fonte, e não apresentá-lo como sem dono quando a fonte nomeia povo ou comunidade (art. 10, II)",
         "pesquisa": "ler, citar e descrever a partir de fonte pública não é pesquisar o patrimônio genético; se o trabalho passar a isso, o cadastro vem antes de divulgar (art. 12, § 2º)",
         "campo_de_acao": "com povo, comunidade ou agricultor tradicional nomeado como detentor, o consentimento prévio informado vem antes (art. 9º); sem detentor nomeado, indicar a origem (art. 9º, § 2º; art. 10, II)",
-        "publicar": "indicar a origem em toda publicação (art. 10, II); o detalhe com detentor nomeado fica na pasta local até a decisão de publicar (D-043, 3)"
+        "publicar": "indicar a origem em toda publicação (art. 10, II); o detalhe com detentor nomeado fica na pasta local até a decisão de publicar"
       }
     },
     "bebida_alcoolica": {
@@ -382,7 +382,7 @@
       ],
       "exige_modo": true,
       "o_que_avisa": "o trecho traz o modo de preparar uma bebida que pode ser alcoólica",
-      "nao_e_falta": "bebida alcoólica não está entre o que gera Falta (D-042, item 1); o modo de preparar só barra agora na substância controlada (D-042, item 2; Lei 11.343, art. 33)",
+      "nao_e_falta": "bebida alcoólica não está entre o que gera Falta; o modo de preparar só barra agora na substância controlada (Lei 11.343, art. 33)",
       "normas": [
         {
           "referencia": "Decreto 12.709/2025, art. 11, II (regulamenta a Lei 8.918/1994; revogou o Decreto 6.871/2009)",
