@@ -40,3 +40,10 @@ artefatos afetados. A prova executável de cada item está em `clv02/frentes/col
 - Decisão aplicada: campo estruturado `proibicao_expressa` na ficha (estado, hosts, trecho, URL e data; hosts, trecho, URL e data obrigatórios quando proíbe); o cliente da coleta lê as fichas e barra o pedido ao host vedado antes do robots.txt, inclusive no destino de redirecionamento (`BloqueioTermos`); o `wayback.py` e o `ler_fonte.py` não consultam cópia nem fonte desse host. As fichas atuais não têm o campo; preenchê-lo fica com quem refaz a ficha.
 - Precedente documental: `AGENTS.md` — "barram **agora** proibição expressa, cópia além da citação, dado pessoal e modo de preparar substância controlada"
 - Artefatos afetados: `esquemas/ficha-acesso.schema.json`, `scripts/_coleta.py`, `scripts/wayback.py`, `scripts/ler_fonte.py`, `testes/clv02-coleta/raiz-termos/`, `testes/clv02-coleta/casos.json`.
+
+### 17/12/2026 — o filtro local da colheita segue a regra em uso (família do insumo)
+
+- Pendência ou divergência encontrada: na colheita (OAI-PMH e feed), `scripts/recorte.py` filtrava os itens com `casa()` (palavra inteira) antes da pré-triagem. A regra em uso é a pretriagem-0.2 (`clv02/decisoes/trava.md`, insumo 58), que segue a família do insumo (caju → cajueiro, cajucultura, cajuína). O item com "cajueiro" no título sumia antes da regra, sem pegada.
+- Decisão aplicada: `casa_na_colheita()` aceita a palavra da família como a forma do Termo de insumo (na Consulta mista, ainda com um descritor). O filtro da colheita nunca fica mais estreito que a pré-triagem.
+- Precedente documental: insumo 58 e D-031 (inclusão por insumo é critério); D-045 (todo item achado deixa pegada; nada some sem registro).
+- Artefatos afetados: `scripts/recorte.py`; caso novo em `testes/coleta/casos.json` com `testes/coleta/raiz-familia/` e `testes/coleta/fixtures/feed-familia/` (sintéticos, host .example); dois casos do leitor de feed de 17/12 mudam de número (a cajuína passa a entrar pela Consulta do caju) e esperam a confirmação na trava.

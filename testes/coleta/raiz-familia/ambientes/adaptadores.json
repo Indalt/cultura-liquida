@@ -1,0 +1,8 @@
+{
+  "nota": "Caso da família do insumo na colheita (CLV02): host .example, respostas sintéticas em testes/coleta/fixtures/feed-familia.",
+  "AM-0905": {
+    "adaptador": "feed",
+    "base": "https://familia-de-teste.example/feed/rss.xml",
+    "nota": "RSS 2.0 sintético com palavras da família do insumo"
+  }
+}

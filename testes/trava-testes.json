@@ -553,6 +553,7 @@
   "testes/coleta/casos.json::cliente: desafio anti-robô entregue com HTTP 200": "53c140a7b9132d92",
   "testes/coleta/casos.json::cliente: robots.txt com HTTP 500 é erro da fonte, não barreira": "ea137c3b492ddab4",
   "testes/coleta/casos.json::cliente: robots.txt que veda não se contorna": "1c6893d5a861a3cf",
+  "testes/coleta/casos.json::colheita: o filtro local segue a regra em uso e aceita a família do insumo": "9f60e0e00bf68ae6",
   "testes/coleta/casos.json::deduplicação: duplicata forçada em entrada/": "3f2050e68aca5b7c",
   "testes/coleta/casos.json::deduplicação: pegada que aponta para outra Entrada do mesmo identificador": "4dbc168e2cbca33a",
   "testes/coleta/casos.json::deduplicação: um item achado por duas Consultas vira uma Entrada": "65276602cef1451f",

@@ -663,8 +663,8 @@
         "--fixtures",
         "testes/coleta/fixtures/feed-rss"
       ],
-      "saida_contem": "AM-0901 CO-0002 todo: em curso; colhido 5 de ?; 2 Entrada(s) nova(s), 0 repetida(s)",
-      "criterio": "uma colheita do feed serve às duas Consultas; o filtro local acha a cajuína no título e no texto do item (sem as marcas de HTML); o feed não informa o total, então o Recorte fica em curso, nunca percorrido"
+      "saida_contem": "AM-0901 CO-0002 todo: em curso; colhido 5 de ?; 0 Entrada(s) nova(s), 2 repetida(s)",
+      "criterio": "uma colheita do feed serve às duas Consultas; o filtro local acha a cajuína no título e no texto do item (sem as marcas de HTML); pela família do insumo (pretriagem-0.2) as duas da cajuína já entram pela Consulta do caju e se repetem na da cajuína; o feed não informa o total, então o Recorte fica em curso, nunca percorrido"
     },
     {
       "nome": "adaptador de feed: termo só na categoria fica só como pegada",
@@ -699,8 +699,8 @@
         "--fixtures",
         "testes/coleta/fixtures/feed-atom"
       ],
-      "saida_contem": "AM-0902 CO-0001 todo: em curso; colhido 4 de ?; 1 Entrada(s) nova(s), 0 repetida(s)",
-      "criterio": "o feed Atom paginado (link rel=next) é lido até a última página; o caju da segunda página vira Entrada"
+      "saida_contem": "AM-0902 CO-0001 todo: em curso; colhido 4 de ?; 2 Entrada(s) nova(s), 0 repetida(s)",
+      "criterio": "o feed Atom paginado (link rel=next) é lido até a última página; o caju da segunda página e a cajuína (família do insumo, pretriagem-0.2) viram Entrada"
     },
     {
       "nome": "adaptador de feed: sem endereço conferido não pede nada",
@@ -803,6 +803,24 @@
       ],
       "saida_contem": "modo assistido",
       "criterio": "a proteção anti-robô da Hemeroteca nunca se contorna: o recorte manda para a busca assistida"
+    },
+    {
+      "nome": "colheita: o filtro local segue a regra em uso e aceita a família do insumo",
+      "espera": "passa",
+      "comando": [
+        "scripts/recorte.py",
+        "--ambiente",
+        "AM-0905",
+        "--consulta",
+        "CO-0001",
+        "--simular",
+        "--raiz",
+        "testes/coleta/raiz-familia",
+        "--fixtures",
+        "testes/coleta/fixtures/feed-familia"
+      ],
+      "saida_contem": "AM-0905 CO-0001 todo: em curso; colhido 3 de ?; 2 Entrada(s) nova(s), 0 repetida(s)",
+      "criterio": "a pré-triagem em uso (0.2, insumo 58) segue cajueiro e cajucultura numa Consulta de Termo de insumo; o filtro local da colheita não pode ser mais estreito que ela, senão o item some antes da regra e nem pegada deixa"
     }
   ]
 }

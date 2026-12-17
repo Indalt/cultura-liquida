@@ -1,0 +1,6 @@
+{
+ "url": "https://familia-de-teste.example/feed/rss.xml",
+ "status": 200,
+ "headers": {},
+ "corpo": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<rss version=\"2.0\"><channel><title>Família de teste (sintético)</title><link>https://familia-de-teste.example/</link><description>Feed sintético</description>\n<item><title>O cultivo do cajueiro no litoral (registro de teste, sintético)</title><link>https://familia-de-teste.example/msg/1</link><guid>https://familia-de-teste.example/msg/1</guid><pubDate>Mon, 01 Nov 2026 10:00:00 -0300</pubDate><description>Texto sintético.</description></item>\n<item><title>Notas de viagem (registro de teste, sintético)</title><link>https://familia-de-teste.example/msg/2</link><guid>https://familia-de-teste.example/msg/2</guid><pubDate>Mon, 02 Nov 2026 10:00:00 -0300</pubDate><description>Texto sintético sobre a cajucultura do sertão.</description></item>\n<item><title>Reunião anual da associação (registro de teste, sintético)</title><link>https://familia-de-teste.example/msg/3</link><guid>https://familia-de-teste.example/msg/3</guid><pubDate>Mon, 03 Nov 2026 10:00:00 -0300</pubDate><description>Texto sintético sem o termo.</description></item>\n</channel></rss>\n"
+}

@@ -387,13 +387,25 @@ def rodar_busca(reg, cli, mod, cfg, ambiente, co, periodo, teto, resumo, cota: i
     return pags
 
 
+def casa_na_colheita(mod, texto: str, formas: list[str], descritores: list[str], tipo: str, familia: list[str]) -> bool:
+    """O filtro local da colheita nunca é mais estreito que a pré-triagem em uso (pretriagem-0.2, insumo 58):
+    numa Consulta de Termo de insumo, a palavra da família (caju → cajueiro, cajucultura) vale como a forma;
+    na Consulta mista, ainda com um descritor. Sem isso, o item sumiria antes da regra, sem pegada."""
+    if mod.casa(texto, formas, descritores, tipo):
+        return True
+    if not familia or not any(pretriagem.achar_familia(texto, f) for f in familia):
+        return False
+    return tipo == "termo" or mod.casa(texto, [], descritores, "só descritores")
+
+
 def rodar_colheita(reg, cli, mod, cfg, ambiente, cos, teto, resumo) -> None:
     alvos = []
     for co in cos:
         c = carregar_consulta(reg.raiz, co)
         r = reg.recorte(ambiente, co, "todo", modo_da(c), teto)
         reg.ex.recortes.add(r["id"])
-        alvos.append((r, formas_da(reg.raiz, c), c.get("descritores", []), c["tipo"], [0, 0]))
+        fam = [f for f, _ in pretriagem.raizes_da_familia(reg.raiz, co)]
+        alvos.append((r, formas_da(reg.raiz, c), c.get("descritores", []), c["tipo"], [0, 0], fam))
     cursores = {r["cursor"] for r, *_ in alvos}
     if len(cursores) > 1:  # colheita comum: todos do mesmo ponto
         for r, *_ in alvos:
@@ -413,9 +425,9 @@ def rodar_colheita(reg, cli, mod, cfg, ambiente, cos, teto, resumo) -> None:
             break
         pags += 1
         cursor = p["proximo"]
-        for r, fs, ds, tipo, cont in alvos:
+        for r, fs, ds, tipo, cont, fam in alvos:
             anotar_pagina(r, p["total_informado"], p["vistos"], cursor, date.today().isoformat())
-            achados = [it for it in p["itens"] if mod.casa(it["texto"], fs, ds, tipo)]
+            achados = [it for it in p["itens"] if casa_na_colheita(mod, it["texto"], fs, ds, tipo, fam)]
             n, k = entradas(reg, r, achados)
             cont[0] += n
             cont[1] += k
@@ -429,7 +441,7 @@ def rodar_colheita(reg, cli, mod, cfg, ambiente, cos, teto, resumo) -> None:
                 reg.salvar(r)
         if cursor is None:
             break
-    for r, _, _, _, cont in alvos:
+    for r, _, _, _, cont, _ in alvos:
         total = r["total_informado"] if r["total_informado"] is not None else "?"
         reg.ex.olhado.append(f"{ambiente} × {r['consulta']} (colheita {getattr(mod, 'NOME', 'OAI-PMH')}, filtro local): {pags} página(s), colhido {r['total_visto']} de {total}")
         if r["estado"] not in FINAIS:

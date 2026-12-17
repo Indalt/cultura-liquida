@@ -4,9 +4,19 @@ Entraram na agenda das rotinas, desligadas até o acesso ser medido: AM-0005 (Bi
 
 O leitor de feed (`scripts/adaptador_feed.py`, RSS e Atom) foi feito para AM-0005 e AM-0070. Seus testes usam páginas sintéticas em endereços `.example`, porque os endereços reais ainda não abriram neste ambiente; nenhuma resposta real foi gravada.
 
+## O que cada fonte entrega para os critérios do projeto (conferido em 17/12/2026, sem acesso às fontes)
+
+A regra que decide o que vira Entrada lê o título e o resumo do item (pretriagem-0.2: forma do Termo, descritor do processo ou palavra da família do insumo). Daqui nenhuma das fontes abriu; o que segue vem do catálogo de 15/10 (Anexo E) e do que se sabe das plataformas, e só a ficha de acesso confirma.
+
+- **Biblioteca Digital Curt Nimuendajú (AM-0005):** o catálogo diz uso em escavação e monitoramento, CC BY 3.0, busca interna com problemas, páginas de "últimos acréscimos" e tags. Um feed, se houver, cobre só o que entra de novo (monitoramento); o acervo que já está lá (escavação) pede ler as listas por tag ou de todas as obras, outro leitor. Os títulos dessas obras raramente nomeiam o caju: o que interessa costuma estar dentro do PDF (vocabulários, relatos). Com a regra atual, o que só aparece no texto da obra fica de fora; ler o texto exige baixar cada documento, e o site diz que os documentos são para pesquisa e ensino.
+- **Grupo nimuendaju (AM-0070):** a versão atual do Google Groups, até onde se sabe, não publica feed; o arquivo da web monta a página com script. Se o feed não existir, a via que sobra é a assistida (as mensagens que Vicente recebe, registradas por `scripts/assistido.py`), guardando só o título, o link e a obra citada, nunca quem escreveu.
+- **Hemerotecas estaduais (AM-0011, AM-0012, AM-0013):** o catálogo diz uso em escavação. O item é a página de jornal; o título é o nome do jornal, que não traz o caju. Para a regra decidir, o leitor dessas buscas precisa pôr no resumo o trecho do texto da página em volta da palavra (o que a busca no conteúdo devolve); sem esse trecho, tudo ficaria só como pegada.
+- **Hemeroteca Digital Brasileira (AM-0001):** segue via assistida (403 com desafio anti-robô; nunca se contorna).
+- **As buscas nas fontes pedem a palavra exata** (`ambientes/traducao-consultas.json`, regra termo-0.2): onde a fonte busca por nós, "cajueiro" não volta para uma busca por "caju". A família do insumo só chega pela colheita, que lê tudo e filtra aqui. Pedir a família na busca de cada fonte exige testar de novo a sintaxe de cada uma, com acesso.
+
 ## O que falta para ligar
 
-1. Confirmar a mudança do caso travado "gerar_anexo_e: o Anexo E da v0.3 é o de ambientes/" (de 69 para 70 ambientes, por causa do AM-0070), com `python3 scripts/trava_testes.py --confirmar`.
+1. Confirmar as mudanças dos casos travados: "gerar_anexo_e: o Anexo E da v0.3 é o de ambientes/" (de 69 para 70 ambientes, por causa do AM-0070) e os dois casos do leitor de feed que mudam de número com a família do insumo (`clv02/decisoes/coleta.md`), com `python3 scripts/trava_testes.py --confirmar`.
 2. Abrir na rede os endereços www.etnolinguistica.org, groups.google.com e os das hemerotecas estaduais.
 3. Para cada fonte: ler robots.txt e os termos, conferir se há feed, escrever a ficha de acesso, preencher `base` em `ambientes/adaptadores.json` e gravar uma resposta real com `scripts/recorte.py --gravar-fixtures`.
 4. Ligar a linha em `ambientes/rotinas.json` com teto e cadência tirados da ficha e refazer `scripts/calibrar_cadencia.py --gravar`.
