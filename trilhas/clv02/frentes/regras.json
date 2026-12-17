@@ -1,0 +1,117 @@
+[
+  {
+    "item": "53",
+    "estado": "resolvido",
+    "o_que_foi_feito": "normas da triagem fixa conferidas na fonte oficial (14/12/2026) e conferidas por script; Lista E pela RDC 985/2025; 'indio*' e 'indigena*' na lista; listas medidas no acervo (947 registros, 31 de 97 palavras casaram); triagem-fixa-0.3.1; regra R-TF",
+    "prova": {
+      "arquivos": [
+        "esquemas/triagem-fixa.json",
+        "regras/conferencia-normas-triagem.json",
+        "regras/medida-triagem-fixa.json",
+        "scripts/conferir_normas_triagem.py",
+        "scripts/medir_triagem_fixa.py"
+      ],
+      "comando": "python3 scripts/conferir_normas_triagem.py && python3 scripts/medir_triagem_fixa.py --conferir regras/medida-triagem-fixa.json"
+    },
+    "falta": "a precisão de cada palavra (quantos acertos são mesmo o caso) pede leitura: lacuna L-TF-1"
+  },
+  {
+    "item": "67",
+    "estado": "resolvido",
+    "o_que_foi_feito": "bebida que pode ser alcoólica com modo de preparar dá aviso (não Falta, não barra), com a lei conferida (Decreto 12.709/2025, art. 11, II; ECA, art. 81, II) e o que fazer em cada uso; pergunta 9 da triagem-juridica; regra R-ALC",
+    "prova": {
+      "arquivos": [
+        "esquemas/triagem-fixa.json",
+        "scripts/triagem_fixa.py",
+        "testes/clv02-regras/triagem/registro-alcool-modo.json"
+      ],
+      "comando": "python3 scripts/triagem_fixa.py testes/clv02-regras/triagem/registro-alcool-modo.json --portao"
+    },
+    "falta": "o artigo do registro de estabelecimento (Decreto 12.709/2025) e o art. 243 do ECA não foram lidos: lacuna L-ALC-1"
+  },
+  {
+    "item": "87 (com 66, 90, 124)",
+    "estado": "resolvido",
+    "o_que_foi_feito": "regra geral R-CT: aviso da lei em cada uso sempre que sai o caso de conhecimento tradicional; atribuição genérica ou histórica fica no Git com Falta só para publicar; detentor nomeado vai à pasta local; D-047 só para a cajuína; 'índios'/'indígenas' na lista; guia real G-sisgen-lei-13123 conferido por script e exemplo novo da triagem-juridica",
+    "prova": {
+      "arquivos": [
+        "scripts/triagem_fixa.py",
+        "scripts/conferir_guias.py",
+        ".claude/skills/triagem-juridica/SKILL.md",
+        ".claude/skills/triagem-juridica/exemplos/falta-ct-guia-real.json"
+      ],
+      "comando": "python3 scripts/triagem_fixa.py testes/clv02-regras/triagem/registro-ct-indios.json && python3 scripts/conferir_guias.py acervo/faltas .claude/skills/triagem-juridica/exemplos/falta-ct-guia-real.json"
+    },
+    "falta": "separar atribuição genérica de detentor nomeado é leitura de sentido, no contrato da triagem-juridica: lacuna L-CT-1; o exemplo travado falta-conhecimento-tradicional.json segue apontando o guia de exemplo (o conferir_guias.py o recusa)"
+  },
+  {
+    "item": "77",
+    "estado": "resolvido",
+    "o_que_foi_feito": "regra pessoas-0.1 (R-PES-JUNCAO): a forma só se junta ao nome quando é parte dele ou quando a fonte liga as duas num trecho; idade, data e município não juntam; o gravar_extracao.py e o ligar_pessoas.py reprovam a junção sem base",
+    "prova": {
+      "arquivos": [
+        "scripts/gravar_extracao.py",
+        "testes/clv02-regras/pessoas/rotulos-juncao-sem-base.json",
+        "testes/clv02-regras/pessoas/rotulos-juncao-com-base.json"
+      ],
+      "comando": "python3 scripts/gravar_extracao.py testes/extracao/saida-pessoa.json --execucao EX-0046 --simular --raiz testes/extracao/raiz --manifestos testes/extracao/manifesto-ok --privado testes/extracao/privado-vazio --pessoas testes/clv02-regras/pessoas/rotulos-juncao-com-base.json && ! python3 scripts/gravar_extracao.py testes/extracao/saida-pessoa.json --execucao EX-0046 --simular --raiz testes/extracao/raiz --manifestos testes/extracao/manifesto-ok --privado testes/extracao/privado-vazio --pessoas testes/clv02-regras/pessoas/rotulos-juncao-sem-base.json"
+    },
+    "falta": ""
+  },
+  {
+    "item": "128",
+    "estado": "resolvido",
+    "o_que_foi_feito": "gravar_extracao.py --sem-tabela grava a Entrada com pessoa citada com código provisório por Entrada e rótulo, sem ler nem gravar a tabela e sem nome; ligar_pessoas.py liga o provisório à tabela na máquina local; regra R-PES-PROVISORIO; na junção das frentes, rotina_ia.py filtrar (rotina-ia-0.5) passou a mandar a Entrada com pessoa citada à gravação com --sem-tabela, e o workflow da rotina com IA grava com --sem-tabela (trilhas/clv02/decisoes/juncao.md)",
+    "prova": {
+      "arquivos": [
+        "scripts/gravar_extracao.py",
+        "scripts/ligar_pessoas.py",
+        "testes/clv02-regras/raiz-ligar/acervo/pessoas/P-0001.json",
+        "scripts/rotina_ia.py",
+        ".github/workflows/rotina-ia-gemini.yml",
+        "testes/clv02-juncao/teste_filtrar.py"
+      ],
+      "comando": "python3 scripts/gravar_extracao.py testes/extracao/saida-pessoa.json --execucao EX-0046 --simular --raiz testes/extracao/raiz --manifestos testes/extracao/manifesto-ok --sem-tabela --pessoas testes/extracao/pessoas-ficticias.json && python3 scripts/ligar_pessoas.py testes/clv02-regras/pessoas/ligacao-local.json --raiz testes/clv02-regras/raiz-ligar --privado testes/clv02-regras/pessoas/privado-vazio --simular && python3 testes/clv02-juncao/teste_filtrar.py"
+    },
+    "falta": "a junção no Git de dois provisórios da mesma pessoa fica como lacuna registrada (L-PES-1); a ligação continua na máquina local (ligar_pessoas.py)"
+  },
+  {
+    "item": "97",
+    "estado": "parcial",
+    "o_que_foi_feito": "regra clb-sem-termo-0.1 (R-SEMTERMO): com a declaração do contexto e a base, decide pelo trecho (fica, vai à outra CLB ou sem termo); a PR-0412 dá 'sem termo'; contrato no passo 10 da extrair-evidencia",
+    "prova": {
+      "arquivos": [
+        "scripts/clb_sem_termo.py",
+        "regras/declaracao-contexto-outra-clb.json"
+      ],
+      "comando": "python3 scripts/clb_sem_termo.py regras/declaracao-contexto-outra-clb.json"
+    },
+    "falta": "gravar 'sem termo' no acervo pede a marca na Proposição e na conta de μ e λ (lacuna L-SEMTERMO-1); a PR-0412 segue na CL-0001 no acervo"
+  },
+  {
+    "item": "123",
+    "estado": "resolvido",
+    "o_que_foi_feito": "regra R-ABON: Evidência de leitura divergente não abona o Termo nem a variante; validar_acervo.py (item 6) reprova; contrato na registrar-termo; o acervo real segue válido",
+    "prova": {
+      "arquivos": [
+        "scripts/validar_acervo.py",
+        "testes/clv02-regras/acervo-divergente/acervo/termos/TE-900001.json"
+      ],
+      "comando": "! python3 scripts/validar_acervo.py --raiz testes/clv02-regras/acervo-divergente && python3 scripts/validar_acervo.py"
+    },
+    "falta": ""
+  },
+  {
+    "item": "112 (com 109)",
+    "estado": "resolvido",
+    "o_que_foi_feito": "regra intervencao-humana-0.1 (R-IH e R-TERMOS): critério do que a fonte pede para abrir o acesso; conta, login, chave (caixa dos Alertas) e pedido a instituição esperam financiamento; busca à mão, entrada por link e leitura de termos no navegador seguem o plano; termos que o robô não lê sem página oficial de acesso automatizado são Falta que barra agora o acesso automatizado",
+    "prova": {
+      "arquivos": [
+        "esquemas/intervencao-humana.json",
+        "scripts/via_de_acesso.py"
+      ],
+      "comando": "python3 scripts/via_de_acesso.py --caso alertas_por_email && python3 scripts/via_de_acesso.py --caso busca_a_mao && python3 scripts/via_de_acesso.py --termos nao-abrem --pagina-automacao permite --url-pagina-automacao https://example.org/developers --portao"
+    },
+    "falta": "a liberação da F-0034 segue com o K-208 (lacuna L-IH-1)"
+  }
+]

@@ -22,7 +22,7 @@ Que o glossário seja o motor de busca: um único registro de Termo gera, por sc
 1. Procure o conceito existente; se não houver, crie o Termo candidato. Os passos 1, 2, 4 e 6, no que é formal (Termo existente, diferença só de grafia, abonações candidatas em Trecho localizado, forma em mais de um Termo sem a marca), vêm de `scripts/abonar_termo.py --forma...`; o resto fica com a leitura.
 2. Separe variante linguística de forma de busca.
 3. Dê a língua da designação e da variante **só quando a fonte a der**, com `lingua_fonte`; sem ela, deixe sem língua (a exportação usa `und`). Nunca infira a língua.
-4. Ligue a abonação (trecho localizado) e mude para atestado. A Evidência de **leitura divergente** não abona o Termo nem a variante (R-ABON de `clv02/regras/REGRAS.md`): fica visível na Proposição, fora da abonação, como fica fora da conta de μ e λ; o `validar_acervo.py` (item 6) reprova.
+4. Ligue a abonação (trecho localizado) e mude para atestado. A Evidência de **leitura divergente** não abona o Termo nem a variante (R-ABON de `regras/REGRAS.md`): fica visível na Proposição, fora da abonação, como fica fora da conta de μ e λ; o `validar_acervo.py` (item 6) reprova.
 5. Gere os booleanos por script (`scripts/gerar_termo.py`, regra termo-0.2) e sinalize ao rastreador a busca nova.
 6. **Termo ambíguo**: se a designação nomeia mais de um conceito nas abonações, não escolha um: desdobre (`mencoes_incidentais.py --separadas`, com `ambiguo_com`) e marque "termo ambíguo" nos dois Termos (na variante, no `tipo_variacao`; na designação, na nota); o `validar_acervo.py` (item 12) reprova a forma dividida sem a marca.
 7. Termine com o bloco LOG.

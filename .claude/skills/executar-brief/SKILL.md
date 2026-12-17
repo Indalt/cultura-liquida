@@ -15,7 +15,7 @@ Executar o cartão que o curador autorizou, sem parar para aprovar o já decidid
 - **Não usar:** para decidir o que o brief não cobre (isso é parada, caso a); para executar cartão não autorizado (memória "plano não é execução").
 
 ## Entradas e saídas
-- **Entrada:** o quadro (`trilhas/planejamento/quadro.md`) e o estado do planejamento (`trilhas/planejamento/estado-planejamento.md`); o brief de execuções (`trilhas/2026-10-17_caminhos/brief-execucoes-v0.1.md`: os quadros de ajustes do início, as seções 0 e 4 e o bloco do cartão); o checklist de operação (`trilhas/operacao/checklist-operacao.md`); a mensagem de autorização do curador (cartão e percentual de uso).
+- **Entrada:** o quadro (`trilhas/planejamento/quadro.md`) e o estado do planejamento (`trilhas/planejamento/estado-planejamento.md`); o brief de execuções (o índice da memória, `trilhas/INDICE.md`, diz onde está: os quadros de ajustes do início, as seções 0 e 4 e o bloco do cartão); o checklist de operação (`trilhas/operacao/checklist-operacao.md`); a mensagem de autorização do curador (cartão e percentual de uso).
 - **Saída:** passos feitos; checklist atualizado (passo, estado, consumo, modelo e esforço, observação); logs em `trilhas/logs/`; insumos novos; o cartão movido no quadro; commits e push; relatório de uma tela.
 
 ## Passos

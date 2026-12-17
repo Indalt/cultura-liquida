@@ -20,7 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comum import ESQUEMAS, RAIZ, carregar_json  # noqa: E402
 
-CONFERENCIA = RAIZ / "clv02" / "regras" / "conferencia-normas-triagem.json"
+CONFERENCIA = RAIZ / "regras" / "conferencia-normas-triagem.json"
 
 
 def norm(t: str) -> str:

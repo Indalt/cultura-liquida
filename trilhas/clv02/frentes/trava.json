@@ -1,0 +1,207 @@
+[
+ {
+  "item": "Insumo 58 — regra pretriagem-0.2 no recorte e reavaliação das pegadas",
+  "estado": "resolvido",
+  "o_que_foi_feito": "recorte.py e reavaliar_pegadas.py passam a usar a regra em uso (pretriagem.VERSAO_CORRENTE = pretriagem-0.2, avaliar_corrente); os dois casos travados da coleta foram ajustados com o mínimo; a reabertura de pegada gravada com a 0.1 pela 0.2 está provada com o mesmo EN-nnnn em fixture.",
+  "prova": {
+   "arquivos": [
+    "scripts/pretriagem.py",
+    "scripts/recorte.py",
+    "scripts/reavaliar_pegadas.py",
+    "testes/coleta/casos.json",
+    "testes/clv02-trava/casos.json",
+    "testes/clv02-trava/oai-familia/",
+    "testes/clv02-trava/raiz-reabrir-familia/"
+   ],
+   "comando": "python3 scripts/rodar_testes.py"
+  },
+  "falta": "A reabertura das pegadas reais do acervo precisa do cache de metadados, fora do Git; nesta pasta, reavaliar_pegadas.py diz 'sem metadados no cache' e nada se reabriu.",
+  "casos_mudados": [
+   {
+    "arquivo": "testes/coleta/casos.json",
+    "caso": "pré-triagem: item com o termo só no assunto fica só como pegada, fora do escopo pela regra",
+    "mudanca": "--fixtures passa a testes/clv02-trava/oai-familia e saida_contem diz (pretriagem-0.2)",
+    "motivo": "com a 0.2, o item da resposta antiga segue pela família do caju e a linha 'só como pegada' sumiria; a resposta nova tem um registro com o caju só no assunto, que prova o mesmo comportamento pela regra em uso"
+   },
+   {
+    "arquivo": "testes/coleta/casos.json",
+    "caso": "adaptador OAI-PMH: Infoteca-e com resposta gravada e filtro local",
+    "mudanca": "saida_contem de 3 para 4 Entradas novas; criterio explica a quarta",
+    "motivo": "o título 'Cajuína.' agora segue pela família do caju (insumo 58)"
+   }
+  ],
+  "para_o_orquestrador": [
+   "Rodar scripts/reavaliar_pegadas.py onde houver o cache de metadados (/tmp/cultura-liquida/cache/metadados) para reabrir as pegadas reais pela 0.2.",
+   "O nome de um caso de testes/clv02-achar/casos.json ainda diz que a 0.1 é a ligada no recorte; o comportamento que ele prova não mudou, só o nome ficou velho (mudar o nome pede a trava)."
+  ]
+ },
+ {
+  "item": "Retirar scripts/orcamento.py (D-059, fala 14, bloco 3 do K-004)",
+  "estado": "resolvido",
+  "o_que_foi_feito": "orcamento.py sai do uso e fica no histórico do Git (precedente do K-127); a estimativa do lote e a leitura oficial (linha de 90% e janela de 70%) passam ao medida.py (medida-0.2); relatorio_dia.py lê a semana pelo medida.py; referências vivas atualizadas (executar-brief, curador, AGENTS.md, relatorio_piloto.py, testes/modelos/relatorio.py, log.schema.json, valores-provisorios); a conta em pp com os tetos suspensos saiu junto com o comportamento; um conferidor reprova se o script voltar ou for mandado rodar.",
+  "prova": {
+   "arquivos": [
+    "scripts/medida.py",
+    "scripts/relatorio_dia.py",
+    "testes/clv02-trava/conferir_sem_orcamento.py",
+    ".claude/skills/executar-brief/SKILL.md",
+    ".claude/agents/curador.md",
+    "AGENTS.md"
+   ],
+   "comando": "python3 testes/clv02-trava/conferir_sem_orcamento.py && python3 scripts/rodar_testes.py"
+  },
+  "falta": "",
+  "casos_mudados": [
+   {
+    "arquivo": ".claude/skills/executar-brief/exemplos/casos.json",
+    "caso": "conta em pp do exemplo do K-105 (D-040): pode",
+    "mudanca": "saiu",
+    "motivo": "a conta em pp com os tetos de 50 e 60 pp saiu do uso (tetos suspensos em 14/11, limitações por uso estimado retiradas em 26/11); o comportamento saiu, o caso sai"
+   },
+   {
+    "arquivo": ".claude/skills/executar-brief/exemplos/casos.json",
+    "caso": "lote que não cabe no teto do projeto: Parada (b)",
+    "mudanca": "saiu",
+    "motivo": "o teto do projeto está suspenso; a parada pela conta agora é só a linha de 90%, provada no caso da linha da conta"
+   },
+   {
+    "arquivo": ".claude/skills/executar-brief/exemplos/casos.json",
+    "caso": "linha da conta de 90% manda parar, e a janela de 5 h acima de 70% pede um lote só",
+    "mudanca": "passa a rodar scripts/medida.py leitura --a0 90 --janela 75",
+    "motivo": "o mesmo comportamento pelo leitor único"
+   },
+   {
+    "arquivo": ".claude/skills/executar-brief/exemplos/casos.json",
+    "caso": "tabela da semana da conta lida do checklist, com os tokens já rodados na conversa",
+    "mudanca": "passa a rodar scripts/medida.py semana sobre o mesmo checklist de exemplo, com a saída do medido e do estimado",
+    "motivo": "o medida.py já era o leitor da tabela; a conta em pp com teto saiu"
+   },
+   {
+    "arquivo": ".claude/skills/executar-brief/exemplos/casos.json",
+    "caso": "estimativa pela última medida do mesmo agente com a mesma habilidade",
+    "mudanca": "passa a rodar scripts/medida.py estimativa sobre os mesmos logs",
+    "motivo": "o mesmo comportamento pelo leitor único"
+   },
+   {
+    "arquivo": ".claude/skills/executar-brief/exemplos/casos.json",
+    "caso": "estimativa sem medida: 96.520",
+    "mudanca": "passa a rodar scripts/medida.py estimativa",
+    "motivo": "o mesmo comportamento pelo leitor único"
+   },
+   {
+    "arquivo": "testes/clv02-relatorios/casos.json",
+    "caso": "orcamento e relatorio_piloto leem a tabela pelo mesmo leitor",
+    "mudanca": "só o criterio",
+    "motivo": "o texto citava o script que saiu"
+   },
+   {
+    "arquivo": "testes/clv02-relatorios/casos.json",
+    "caso": "orcamento.py: a soma da semana só conta o medido",
+    "mudanca": "renomeado para 'medida.py: a soma da semana só conta o medido' e roda scripts/medida.py semana sobre o mesmo checklist",
+    "motivo": "o mesmo comportamento pelo leitor único; o caso de nome novo entrou como novo na trava e o de nome velho aparece como tirado"
+   },
+   {
+    "arquivo": "testes/clv02-relatorios/casos.json",
+    "caso": "orcamento.py: a estimativa do lote não usa retomada, 0 nem não medido",
+    "mudanca": "renomeado para 'medida.py: a estimativa do lote não usa retomada, 0 nem não medido' e roda scripts/medida.py estimativa sobre os mesmos logs; a saída esperada é a mesma",
+    "motivo": "o mesmo comportamento pelo leitor único"
+   }
+  ],
+  "para_o_orquestrador": [
+   "RETOMAR.md ainda cita o orcamento.py e os 6 casos da trava; atualizar para: saiu do uso no CLV02 (frente trava), casos na trava à espera de confirmação.",
+   "trilhas/clv02/TRILHAS.md, linha 3 do bloco (A medida): a descontinuação do orcamento.py foi feita; falta só a confirmação dos casos na trava.",
+   "Se couber, uma linha em trilhas/2026-11-20_K-127/lista.md para scripts/orcamento.py: 'sai (fica no histórico do Git)'; não foi escrita aqui por ser trilha."
+  ]
+ },
+ {
+  "item": "AGENTS.md + CLAUDE.md abaixo de 24000 caracteres",
+  "estado": "resolvido",
+  "o_que_foi_feito": "o detalhe que não é regra de uso diário foi movido sem mudança para trilhas/2026-12-14_clv02-trava/texto-movido-do-agents.md, com ponteiro no AGENTS.md e no CLAUDE.md; os dois somam 23.611 caracteres; a vistoria passa.",
+  "prova": {
+   "arquivos": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "trilhas/2026-12-14_clv02-trava/texto-movido-do-agents.md"
+   ],
+   "comando": "python3 scripts/manutencao.py --olhar contexto,decisoes,harness --estrito"
+  },
+  "falta": ""
+ },
+ {
+  "item": "Insumo 97 (L-SEMTERMO-1) — a marca 'sem termo'",
+  "estado": "resolvido",
+  "o_que_foi_feito": "campo sem_termo no esquema da Proposição; a conta de μ e λ põe as Evidências da Proposição marcada em fora_da_conta das Arestas, com o motivo; o montar_grafo.py (0.2) a tira do grafo e a lista à parte; clb_sem_termo.py ganhou --marcar e --conferir-marca; a PR-0412 foi marcada pelo --marcar (só ela; sem regravação em massa), e o recálculo e a validação do acervo batem.",
+  "prova": {
+   "arquivos": [
+    "esquemas/proposicao.schema.json",
+    "scripts/calcular_mu_lambda.py",
+    "scripts/montar_grafo.py",
+    "scripts/clb_sem_termo.py",
+    "acervo/proposicoes/PR-0412.json",
+    "testes/clv02-trava/acervo-sem-termo-conta/"
+   ],
+   "comando": "python3 scripts/clb_sem_termo.py regras/declaracao-contexto-outra-clb.json --conferir-marca && python3 scripts/calcular_mu_lambda.py --conferir --sem-grafo && python3 scripts/validar_acervo.py"
+  },
+  "falta": "",
+  "para_o_orquestrador": [
+   "Fechar a lacuna L-SEMTERMO-1 em regras/lacunas.json e atualizar o passo 3 da R-SEMTERMO em regras/REGRAS.md (a marca agora se grava pelo clb_sem_termo.py --marcar); são da frente regras e não foram mexidos.",
+   "trilhas/clv02/TRILHAS.md, linha do insumo 97: de 'em parte' para resolvido, com o comando acima."
+  ]
+ },
+ {
+  "item": "Insumo 146 — o kit do educador reescrito",
+  "estado": "resolvido",
+  "o_que_foi_feito": "kit 0.3.0: corpo em linguagem de sala, sem códigos internos, com a ficha de 7 itens, cuidados com pessoas e o exemplo da cajuína com notas; rastreio, portas, conferência, Faltas e alcance no anexo para quem coordena; modelo de termo de consentimento como sugestão pela LGPD (arts. 5º, XII; 8º, §§ 4º e 5º; 14, § 1º, lidos na versão compilada em planalto.gov.br); o tempo como previsão (D-064), sem minuto fixo.",
+  "prova": {
+   "arquivos": [
+    "campo_de_acao/kit-fonte-primaria-cajuina.md",
+    "testes/clv02-trava/conferir_kit_educador.py"
+   ],
+   "comando": "python3 testes/clv02-trava/conferir_kit_educador.py campo_de_acao/kit-fonte-primaria-cajuina.md && python3 scripts/rodar_testes.py"
+  },
+  "falta": "O modelo de termo é sugestão: entra na triagem jurídica do kit antes de qualquer publicação. A página da ANPD não foi aberta; não se decidiu se a atividade escolar sem envio cai nas exceções do art. 4º da LGPD.",
+  "para_o_orquestrador": [
+   "trilhas/clv02/TRILHAS.md, linha do insumo 146: os três pontos que ficaram (vocabulário, modelo de consentimento, 7 minutos) foram tratados pela frente trava."
+  ]
+ },
+ {
+  "item": "Insumo 141 — bytes por token e custo por resultado ou por CLB",
+  "estado": "parcial",
+  "o_que_foi_feito": "o custo por CLB entrou sem IA (custo_por_parte.py --por clb, custo-por-parte-0.2): cada Evidência leva a sua parte do total da execução que a criou e vai à CLB da sua Proposição; o que não criou Evidência fica à parte. O bytes por token não foi calibrado: os logs guardam só o total de cada execução, sem tokens de entrada por chamada nem bytes enviados; o registro de valores diz isso.",
+  "prova": {
+   "arquivos": [
+    "scripts/custo_por_parte.py",
+    "esquemas/valores-provisorios.json",
+    "testes/clv02-trava/raiz-custo-clb/"
+   ],
+   "comando": "python3 scripts/custo_por_parte.py --por clb"
+  },
+  "falta": "Calibrar bytes_por_token pede o par tokens de entrada × bytes enviados por chamada, que só a rotina com IA dará; o custo por Entrada (não só por Evidência e por CLB) e por parte medida seguem como estimativa."
+ },
+ {
+  "item": "Insumo 136 — o número do Workflow contra o do Agent",
+  "estado": "resolvido",
+  "o_que_foi_feito": "os logs têm 4 pares comparáveis (05/11 e 08/11/2026): razão Agent/Workflow 1,131 (de 1,107 a 1,225); medida.py workflow-agent lê os pares e, com --conferir, reprova se o valor provisório workflow_agent não bate; as linhas de Workflow seguem à parte, sem somar.",
+  "prova": {
+   "arquivos": [
+    "scripts/medida.py",
+    "esquemas/valores-provisorios.json",
+    "testes/clv02-trava/logs-workflow/"
+   ],
+   "comando": "python3 scripts/medida.py workflow-agent --conferir"
+  },
+  "falta": "A razão é de 4 pares de um só agente e habilidade (auditor, conferir-fato); é valor provisório, a recalibrar quando houver pares novos. O consumo próprio do curador nas linhas antigas segue sem recuperação (não se edita log)."
+ },
+ {
+  "item": "Insumo 104 — agendamento do GitHub depois de 60 dias",
+  "estado": "parcial",
+  "o_que_foi_feito": "nada novo: sem experiência real não há o que acrescentar; a vigia do manutencao.py (olhar agenda), da frente rotinas, já conta os dias desde o último commit que não é de rotina.",
+  "prova": {
+   "arquivos": [
+    "scripts/manutencao.py"
+   ],
+   "comando": "python3 scripts/manutencao.py --olhar agenda"
+  },
+  "falta": "Saber, vendo o GitHub desligar ou não uma agenda, se o commit da própria rotina conta como atividade."
+ }
+]

@@ -4,7 +4,7 @@ Este repositório é a casa do projeto **Cultura Líquida Brasileira (CLB)**: um
 
 Responsável: Vicente (fase 1: só ele e os agentes de IA, com registro de tudo). O repositório é **público**: o que entra aqui é publicação aberta.
 
-**CLV02:** esta é a versão com a coleta verificada conferida por contrato em Lean; o que mudou e como conferir está em `CLV02.md`.
+**CLV02:** esta é a versão com a coleta verificada conferida por contrato em Lean; o que mudou e como conferir está em `trilhas/clv02/LEIAME.md`. O mapa de toda a memória do projeto está em `trilhas/INDICE.md`.
 
 ## O que a ferramenta faz
 
@@ -23,7 +23,8 @@ As regras do projeto estão na **Fundação** (`00_Fundacao_Cultura_Liquida.md`)
 | Pasta ou arquivo | O que guarda |
 |---|---|
 | `00_Fundacao_Cultura_Liquida.md` | A Fundação: o plano e as regras. Vale sobre tudo, com as exceções que o `AGENTS.md` diz. |
-| `AGENTS.md`, `CLAUDE.md` | O resumo das regras e das decisões, e as notas para quem opera os agentes. |
+| `AGENTS.md`, `CLAUDE.md` | As regras em vigor e as notas para quem opera os agentes. |
+| `regras/`, `legal/` | As regras da triagem e as conferências legais, com o aviso de privacidade. |
 | `ambientes/` | Os lugares de busca (`AM-nnnn`), as consultas (`consultas/`), as passadas de busca (`recortes/`) e as pegadas, que são o registro compacto de tudo o que se viu (`pegadas/`). |
 | `entrada/` | O que chegou de cada busca e segue em trabalho (`EN-nnnn`). |
 | `acervo/` | O conhecimento organizado: fontes, trechos, evidências, proposições, termos, bebidas (`clb/`), lugares, pessoas só por código, Faltas (o que não se sabe ou não se pode usar ainda) e as fichas (`fichas/`, com a camada Educação em `fichas/educacao/`). |
@@ -31,7 +32,7 @@ As regras do projeto estão na **Fundação** (`00_Fundacao_Cultura_Liquida.md`)
 | `esquemas/` | Os formatos de cada registro e os valores provisórios. |
 | `scripts/` | Os programas que fazem o trabalho sem IA: buscar, localizar trechos, calcular, validar, montar relatórios. |
 | `testes/` | Os casos de teste, com o relatório das rodadas A e B (`relatorio-rodada-B.md`). |
-| `trilhas/` | O diário de tudo: o checklist do piloto, uma pasta por cartão de trabalho, as decisões de Vicente (`decisoes/`), os registros dos agentes (`logs/`), os insumos para melhorar o plano e o quadro de trabalho (`planejamento/quadro.md`). |
+| `trilhas/` | A memória do projeto, toda num lugar só, com o índice em `trilhas/INDICE.md`: o estado corrente (`RETOMAR.md`), as decisões (`decisoes/`), os registros dos agentes (`logs/`), o quadro de trabalho (`planejamento/quadro.md`) e o histórico por data. |
 | `.claude/` | Os agentes de IA e as habilidades que eles usam, com exemplos reais. |
 | `.githooks/` | O gancho que confere o acervo antes de cada gravação. |
 
@@ -39,9 +40,9 @@ As regras do projeto estão na **Fundação** (`00_Fundacao_Cultura_Liquida.md`)
 
 1. Abra uma conversa nova com o Claude Code nesta pasta. Ele lê o `CLAUDE.md` e o `AGENTS.md` sozinho.
 2. Numa cópia nova do repositório, ligue o gancho uma vez: `git config core.hooksPath .githooks`. Sem ele, o acervo não é conferido antes de cada gravação; o relatório do dia avisa quando está desligado.
-3. O ponto salvo está em três lugares: o quadro (`trilhas/planejamento/quadro.md`: o cartão em "Fazendo" é o que está em curso), o checklist de operação (`trilhas/operacao/checklist-operacao.md`) e a pasta do cartão em `trilhas/`.
+3. O ponto salvo está em `trilhas/RETOMAR.md` e no índice da memória (`trilhas/INDICE.md`), que aponta para: o quadro (`trilhas/planejamento/quadro.md`: o cartão em "Fazendo" é o que está em curso), o checklist de operação (`trilhas/operacao/checklist-operacao.md`) e a pasta do cartão em `trilhas/`.
 4. Cada conversa de trabalho abre com `scripts/relatorio_dia.py` (o estado do dia) e `scripts/rodar_testes.py` (os testes).
-5. Diga qual cartão autoriza e quanto da conta já usou na semana e na janela de 5 horas. O trabalho segue o brief de execuções (`trilhas/2026-10-17_caminhos/brief-execucoes-v0.1.md`).
+5. Diga qual cartão autoriza e quanto da conta já usou na semana e na janela de 5 horas. O trabalho segue o brief de execuções (onde ele está, o índice da memória diz).
 
 Os programas rodam com Python 3.12; as dependências estão em `requirements.txt` (no Windows, o projeto usa o ambiente `.venv`).
 

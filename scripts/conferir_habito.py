@@ -11,7 +11,9 @@ No modo "tudo" (código, esquemas, configurações, workflows) vale toda a lista
 de dados) só o nome de pessoa. Num JSON, o texto dentro de um campo de proveniência (o lugar próprio de
 decisão, data e norma de origem) também só se confere pelo nome de pessoa; o valor de "pattern", "$id",
 "$ref", "$schema" e "format" não é texto corrido e fica fora. Sem a lista, a conferência não diz que está
-limpo; sem "conferir", vale só a pasta scripts.
+limpo; sem "conferir", vale só a pasta scripts. Uma subpasta "de fora" (exemplos, referências) fica fora
+em qualquer profundidade. Com "indice" na lista, cada peça do primeiro nível da pasta trilhas tem de
+aparecer no índice entre crases (`nome`), para que se saiba onde está toda a memória do projeto.
 
 Uso:
     python3 scripts/conferir_habito.py [--raiz DIR] [--json]
@@ -26,7 +28,7 @@ import re
 import sys
 from pathlib import Path
 
-VERSAO = "conferir-habito-0.2"
+VERSAO = "conferir-habito-0.3"
 RAIZ = Path(__file__).resolve().parent.parent
 
 # os padrões gerais de um lembrete; os nomes e os fatos de teste vêm da lista no lugar da memória
@@ -55,7 +57,16 @@ def ler_lista(raiz: Path) -> dict | None:
         return None
     d = json.loads(p.read_text(encoding="utf-8"))
     return {"pessoas": list(d.get("pessoas", [])), "fatos_de_teste": list(d.get("fatos_de_teste", [])),
-            "conferir": list(d.get("conferir", PADRAO)), "proveniencia": list(d.get("campos_de_proveniencia", []))}
+            "conferir": list(d.get("conferir", PADRAO)), "proveniencia": list(d.get("campos_de_proveniencia", [])),
+            "indice": d.get("indice")}
+
+
+def _candidatos(base: Path, e: dict):
+    """Os arquivos de uma entrada: os nomes exatos direto, sem varrer a pasta; senão a pasta toda."""
+    nomes = e.get("arquivos") or []
+    if nomes and not any(ch in g for g in nomes for ch in "*?["):
+        return [base / g for g in nomes]
+    return sorted(base.rglob("*"))
 
 
 def arquivos(raiz: Path, conferir: list[dict]) -> list[tuple[Path, str]]:
@@ -65,10 +76,11 @@ def arquivos(raiz: Path, conferir: list[dict]) -> list[tuple[Path, str]]:
         base = raiz / e["pasta"]
         if not base.exists():
             continue
-        for p in sorted(base.rglob("*")):
+        fora = set(e.get("fora", []))
+        for p in _candidatos(base, e):
             rel = p.relative_to(base)
             if (not p.is_file() or p.suffix not in e.get("extensoes", []) or "__pycache__" in rel.parts
-                    or any(rel.parts[0] == f for f in e.get("fora", []))):
+                    or fora.intersection(rel.parts[:-1])):
                 continue
             if e.get("arquivos") and not any(fnmatch.fnmatch(rel.as_posix(), g) for g in e["arquivos"]):
                 continue
@@ -76,6 +88,18 @@ def arquivos(raiz: Path, conferir: list[dict]) -> list[tuple[Path, str]]:
                 vistos.add(p)
                 saida.append((p, e.get("modo", "tudo")))
     return saida
+
+
+def conferir_indice(raiz: Path, indice: str) -> list[dict]:
+    """Cada peça do primeiro nível da pasta trilhas aparece no índice entre crases."""
+    arq = raiz / indice
+    if not arq.is_file():
+        return [{"arquivo": indice, "linha": 0, "tipo": "índice da memória ausente", "trecho": indice}]
+    texto = arq.read_text(encoding="utf-8")
+    trilhas = raiz / "trilhas"
+    return [{"arquivo": indice, "linha": 0, "tipo": "peça da memória fora do índice", "trecho": p.name}
+            for p in sorted(trilhas.iterdir())
+            if p != arq and not p.name.startswith(".") and "`" + p.name not in texto]
 
 
 def _de_proveniencia(chave: str, campos: list[str]) -> bool:
@@ -123,6 +147,8 @@ def conferir(raiz: Path) -> tuple[list[dict] | None, int, list[str]]:
         else:
             for i, linha in enumerate(texto.splitlines(), 1):
                 procurar(rel, i, linha, modo == "nomes")
+    if lista["indice"]:
+        achados.extend(conferir_indice(raiz, lista["indice"]))
     pastas = list(dict.fromkeys(e["pasta"] for e in lista["conferir"]))
     return achados, len(arqs), pastas
 

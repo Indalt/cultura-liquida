@@ -301,7 +301,7 @@
       "espera": "passa",
       "comando": [
         "scripts/clb_sem_termo.py",
-        "clv02/regras/declaracao-contexto-outra-clb.json",
+        "regras/declaracao-contexto-outra-clb.json",
         "--conferir-marca"
       ],
       "saida_contem": "PR-0412: marca sem termo gravada (contexto aponta CL-0003)",

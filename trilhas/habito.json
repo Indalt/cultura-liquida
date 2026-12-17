@@ -1,5 +1,5 @@
 {
-  "descricao": "A lista que scripts/conferir_habito.py usa para achar lembretes no sistema: os nomes das pessoas do projeto, os fatos do caso de teste (a bebida, os Termos, a CLB e as Consultas do caso usado para provar o sistema), o que se confere e em que modo, e os campos de proveniência (o lugar próprio de decisão, data e norma de origem dentro de um registro). Fica aqui, no lugar da memória, e não no código.",
+  "descricao": "A lista que scripts/conferir_habito.py usa para achar lembretes no sistema: os nomes das pessoas do projeto, os fatos do caso de teste (a bebida, os Termos, a CLB e as Consultas do caso usado para provar o sistema), o que se confere e em que modo, e os campos de proveniência (o lugar próprio de decisão, data e norma de origem dentro de um registro). O índice da memória (indice) tem de citar cada peça de primeiro nível de trilhas/. Fica aqui, no lugar da memória, e não no código.",
   "pessoas": [
     "Vicente"
   ],
@@ -63,6 +63,35 @@
         ".yaml"
       ],
       "modo": "tudo"
+    },
+    {
+      "pasta": ".claude",
+      "extensoes": [
+        ".md"
+      ],
+      "fora": [
+        "exemplos",
+        "referencias"
+      ],
+      "modo": "tudo"
+    },
+    {
+      "pasta": ".",
+      "extensoes": [
+        ".md"
+      ],
+      "arquivos": [
+        "AGENTS.md",
+        "CLAUDE.md"
+      ],
+      "modo": "tudo"
+    },
+    {
+      "pasta": "regras",
+      "extensoes": [
+        ".md"
+      ],
+      "modo": "tudo"
     }
   ],
   "campos_de_proveniencia": [
@@ -80,5 +109,6 @@
     "guia",
     "decisao",
     "ate"
-  ]
+  ],
+  "indice": "trilhas/INDICE.md"
 }

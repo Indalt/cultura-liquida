@@ -35,8 +35,8 @@ ingrediente de uma bebida, o eixo X do grafo. Daqui em diante:
 | **Suíte** | O conjunto de todos os casos de teste, rodado de uma vez (D-062). | test suite | `scripts/rodar_testes.py`, `testes/` |
 | **Caso de teste** | Uma checagem com o resultado esperado ("passa" ou "reprova"), num arquivo `casos.json`. | test case | `testes/nucleo/casos.json`, `.claude/skills/consulta/exemplos/casos.json` (e a pasta de exemplos de cada habilidade) |
 | **Trava dos testes** | A checagem que impede mudar ou tirar um caso de teste sem a confirmação de Vicente; caso novo entra livre (D-059). | test lock, snapshot de testes | `scripts/trava_testes.py`, `testes/trava-testes.json` |
-| **Bastão** | A vez de trabalhar, passada de uma IA para outra (Claude Code e Antigravity trabalham um de cada vez; D-060). Passa-se escrevendo onde o trabalho parou. | handoff | `RETOMAR.md` |
-| **Estado salvo** | O registro de onde um trabalho parou, para ser retomado sem perda (D-023). | checkpoint | `RETOMAR.md`, `trilhas/2026-11-14_manutencao/retomar-K-125.md` |
+| **Bastão** | A vez de trabalhar, passada de uma IA para outra (Claude Code e Antigravity trabalham um de cada vez; D-060). Passa-se escrevendo onde o trabalho parou. | handoff | `trilhas/RETOMAR.md` |
+| **Estado salvo** | O registro de onde um trabalho parou, para ser retomado sem perda (D-023). | checkpoint | `trilhas/RETOMAR.md`, `trilhas/2026-11-14_manutencao/retomar-K-125.md` |
 | **Estacionado** | Cartão parado de propósito, com o estado salvo, até nova decisão (ex.: K-125, K-115b e K-115c pela D-056). | on hold, parked | `trilhas/planejamento/quadro.md` |
 | **Trilha** | O registro do caminho: o que se buscou, onde, o que se achou, o que se descartou e por quê. A trilha não se limpa. | log, histórico, audit trail | `trilhas/` |
 | **Log** | Uma linha da trilha gravada por um agente ou script, com o que olhou, o que fez e o alcance. | log | `trilhas/logs/`, `scripts/registrar_log.py`, `esquemas/log.schema.json` |

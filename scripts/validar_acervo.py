@@ -9,7 +9,7 @@ Confere, em ambientes/, entrada/ e acervo/ (pasta ausente não é erro):
   5. Proposição com ao menos uma Evidência;
   6. Termo atestado só com abonação localizada (Evidência cujo Trecho está "localizado");
      Evidência de "leitura divergente" não abona o Termo nem a variante (regra R-ABON de
-     clv02/regras/REGRAS.md; como na conta de μ e λ, fica visível e fora);
+     regras/REGRAS.md; como na conta de μ e λ, fica visível e fora);
      forma de OCR ou grafia truncada nunca é variante, só forma de busca;
   7. W (Compreensão local) só com a voz de quem pratica, pelo papel da Pessoa
      (PAPEIS_DE_QUEM_PRATICA) ou pelo papel dito na voz da Evidência;

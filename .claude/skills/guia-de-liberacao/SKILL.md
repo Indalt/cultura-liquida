@@ -15,7 +15,7 @@ Barrar não basta: toda Falta jurídica traz o porquê e um caminho de liberaç�
 - **Não usar:** para dizer que algo "está liberado"; para dar parecer; para casos que a lei reserva a profissional habilitado (o guia diz isso e o passo vira "contratar ou consultar").
 
 ## Entradas e saídas
-- **Entrada:** a Falta (formato `esquemas/falta.schema.json`) ou o tipo de barreira; as conferências já feitas (ex.: `trilhas/2026-10-16_conferencias/lote-C1.json`).
+- **Entrada:** a Falta (formato `esquemas/falta.schema.json`) ou o tipo de barreira; as conferências já feitas, achadas pelo índice da memória (`trilhas/INDICE.md`).
 - **Saída:** objeto JSON válido em `esquemas/guia-liberacao.schema.json`: `por_que_barrado` (explicação simples + norma + trecho literal + URL + nível), `o_que_destravaria`, `quem_pode_fazer` (com nível), `passos` (n, o que fazer, onde, como preencher, nível, URL), `documentos`, `exige_profissional`, `limites`, `estado`, `nao_conferido`, `versao`, `data`.
 
 ## Passos

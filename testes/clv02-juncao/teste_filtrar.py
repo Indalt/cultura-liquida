@@ -2,7 +2,7 @@
 
 Monta, numa pasta temporária, a saída do avaliador com três Entradas (uma comum, uma com pessoa citada por
 rótulo, uma com Evidência de outra CLB) e roda `rotina_ia.py filtrar`. Pela regra R-PES-PROVISORIO
-(clv02/regras/REGRAS.md; gravar_extracao.py --sem-tabela), a Entrada com pessoa segue para a gravação com
+(regras/REGRAS.md; gravar_extracao.py --sem-tabela), a Entrada com pessoa segue para a gravação com
 código provisório, sem a tabela código → nome; só a de outra CLB fica para a conversa (D-039).
 
 Uso: python testes/clv02-juncao/teste_filtrar.py

@@ -1,5 +1,5 @@
 """Diz a via de acesso a uma fonte pela regra intervencao-humana-0.1 (esquemas/intervencao-humana.json;
-regras R-IH e R-TERMOS de clv02/regras/REGRAS.md). Sem IA.
+regras R-IH e R-TERMOS de regras/REGRAS.md). Sem IA.
 
 Dois modos:
   --caso <nome>: o caso de 'intervenção humana' pedido (busca_a_mao, entrada_por_link,

@@ -2,7 +2,7 @@
   "versao_regra": "triagem-fixa-0.3.1",
   "data": "2026-12-14",
   "cartao": "K-124 (D-042; antes: K-105, bloco 3 do brief de execuções); 0.3.1: CLV02, frente regras (insumos 53, 67, 87 e 124)",
-  "descricao": "Regras fixas do Jurídico para os casos óbvios, lidas por scripts/triagem_fixa.py. Regra de precaução: o script cria Faltas e nunca autoriza; o caminho de liberação aponta o guia da habilidade guia-de-liberacao. Mudar uma lista ou uma norma é versão nova da regra. Versão 0.2: palavra inteira; '*' no fim marca radical. Versão 0.3: a regra da informação pública e acessível (ler, localizar, linkar e citar trecho curto com autor e origem não gera Falta; é regra do curador, não parecer de licitude); o ato da triagem ('ler', o padrão; 'copiar', cópia além da citação; 'publicar'), e cada caso só vale para os atos que lista; vale_para em cada Falta ('agora' ou 'publicar'); a cópia além da citação como caso próprio, que barra agora; a licença ausente só diante de cópia ou de publicação, e só para a publicação; o autor citado (pessoa com papel 'autor') fora do caso dado pessoal; o conhecimento tradicional só para a publicação, com a nota do art. 9º; a substância controlada reduzida às substâncias e às plantas da Lista E (Portaria 344, secundária), barrando agora só quando o registro traz também o modo de obter ou de preparar (Lei 11.343, art. 33); ayahuasca e jurema como dúvida. Sem caso, a saída diz 'sem Falta pela regra'. Versão 0.3.1 (CLV02; regras R-TF, R-ALC e R-CT de clv02/regras/REGRAS.md): só acrescenta, nada sai (por isso 0.3.x); 'indigena*' (radical) e 'indio*' na lista de conhecimento tradicional, que não pegava 'indígenas' nem 'índios'; a Lista E conferida na fonte oficial e atual (RDC Anvisa 985/2025, atualização n. 96 do Anexo I da Portaria 344), com as três plantas que a cópia de 2022 não tinha; o guia de cada caso pelo ID do guia que existe (rascunhos) ou 'a preparar'; e a seção 'avisos': o aviso não é Falta, não barra nenhum ato e diz a lei e o que fazer em cada uso (educação, pesquisa, campo de ação, publicação), para o conhecimento tradicional (sempre que o caso aparece) e para o modo de preparar bebida alcoólica (a pergunta que faltava). As listas foram medidas no acervo (scripts/medir_triagem_fixa.py; clv02/regras/medida-triagem-fixa.json) e as normas conferidas em clv02/regras/conferencia-normas-triagem.json.",
+  "descricao": "Regras fixas do Jurídico para os casos óbvios, lidas por scripts/triagem_fixa.py. Regra de precaução: o script cria Faltas e nunca autoriza; o caminho de liberação aponta o guia da habilidade guia-de-liberacao. Mudar uma lista ou uma norma é versão nova da regra. Versão 0.2: palavra inteira; '*' no fim marca radical. Versão 0.3: a regra da informação pública e acessível (ler, localizar, linkar e citar trecho curto com autor e origem não gera Falta; é regra do curador, não parecer de licitude); o ato da triagem ('ler', o padrão; 'copiar', cópia além da citação; 'publicar'), e cada caso só vale para os atos que lista; vale_para em cada Falta ('agora' ou 'publicar'); a cópia além da citação como caso próprio, que barra agora; a licença ausente só diante de cópia ou de publicação, e só para a publicação; o autor citado (pessoa com papel 'autor') fora do caso dado pessoal; o conhecimento tradicional só para a publicação, com a nota do art. 9º; a substância controlada reduzida às substâncias e às plantas da Lista E (Portaria 344, secundária), barrando agora só quando o registro traz também o modo de obter ou de preparar (Lei 11.343, art. 33); ayahuasca e jurema como dúvida. Sem caso, a saída diz 'sem Falta pela regra'. Versão 0.3.1 (CLV02; regras R-TF, R-ALC e R-CT de regras/REGRAS.md): só acrescenta, nada sai (por isso 0.3.x); 'indigena*' (radical) e 'indio*' na lista de conhecimento tradicional, que não pegava 'indígenas' nem 'índios'; a Lista E conferida na fonte oficial e atual (RDC Anvisa 985/2025, atualização n. 96 do Anexo I da Portaria 344), com as três plantas que a cópia de 2022 não tinha; o guia de cada caso pelo ID do guia que existe (rascunhos) ou 'a preparar'; e a seção 'avisos': o aviso não é Falta, não barra nenhum ato e diz a lei e o que fazer em cada uso (educação, pesquisa, campo de ação, publicação), para o conhecimento tradicional (sempre que o caso aparece) e para o modo de preparar bebida alcoólica (a pergunta que faltava). As listas foram medidas no acervo (scripts/medir_triagem_fixa.py; regras/medida-triagem-fixa.json) e as normas conferidas em regras/conferencia-normas-triagem.json.",
   "atos": {
     "ler": "ler, localizar, linkar e citar trecho curto com autor e origem (o padrão da coleta)",
     "copiar": "guardar cópia além da citação curta (página inteira, documento, imagem, áudio)",
@@ -172,7 +172,7 @@
         "C5.12 (art. 12, I, cadastro)",
         "C5.4 (Lei 9.610 art. 45, II)"
       ],
-      "guia": "G-sisgen-lei-13123 (rascunho em trilhas/2026-10-29_K-109/guias/); liberação pela regra geral R-CT de clv02/regras/REGRAS.md",
+      "guia": "G-sisgen-lei-13123 (rascunho em trilhas/2026-10-29_K-109/guias/); liberação pela regra geral R-CT de regras/REGRAS.md",
       "palavras": [
         "indigena*",
         "indio*",
@@ -194,7 +194,7 @@
         "propriedade medicinal"
       ],
       "vale_para": "publicar",
-      "nota": "Art. 9º da Lei 13.123 (oficial): 'O acesso ao conhecimento tradicional associado de origem identificável está condicionado à obtenção do consentimento prévio informado.' Com origem identificável, o detalhe não se aprofunda e espera numa pasta local, fora da pasta versionada, até a decisão de publicar. Se o trabalho do projeto é 'acesso' é interpretação não conferida. Regra geral para todas as CLB (R-CT, clv02/regras/REGRAS.md; proposta do curador): a Falta é precaução por palavra; o juridico a libera, com a regra como comprovante, quando nenhuma fonte atribui hoje o saber a povo indígena, comunidade tradicional ou agricultor tradicional nomeado como detentor (atribuição genérica ou só histórica de origem não o nomeia); o aviso da lei e do caminho em cada uso fica sempre. Com detentor nomeado, a Falta fica e o detalhe vai à pasta local."
+      "nota": "Art. 9º da Lei 13.123 (oficial): 'O acesso ao conhecimento tradicional associado de origem identificável está condicionado à obtenção do consentimento prévio informado.' Com origem identificável, o detalhe não se aprofunda e espera numa pasta local, fora da pasta versionada, até a decisão de publicar. Se o trabalho do projeto é 'acesso' é interpretação não conferida. Regra geral para todas as CLB (R-CT, regras/REGRAS.md; proposta do curador): a Falta é precaução por palavra; o juridico a libera, com a regra como comprovante, quando nenhuma fonte atribui hoje o saber a povo indígena, comunidade tradicional ou agricultor tradicional nomeado como detentor (atribuição genérica ou só histórica de origem não o nomeia); o aviso da lei e do caminho em cada uso fica sempre. Com detentor nomeado, a Falta fica e o detalhe vai à pasta local."
     },
     "substancia_controlada": {
       "subtipo": "substancia_controlada",
@@ -211,7 +211,7 @@
       "apoio": [
         "C5.13 (Lei 11.343 art. 1º, parágrafo único: drogas são as listadas)",
         "Lei 11.343 art. 33, §2º ('Induzir, instigar ou auxiliar alguém ao uso indevido de droga', oficial; ADI 4274 só por resumo de busca, secundária)",
-        "Portaria SVS/MS 344/1998, Anexo I na atualização n. 96 (RDC Anvisa 985, de 29/07/2025): Lista E com 9 plantas (Cannabis sativa L.; Claviceps paspali Stevens & Hall.; Datura suaveolens Willd.; Erythroxylum coca Lam.; Lophophora williamsii Coult.; Mitragyna speciosa; Papaver somniferum L.; Prestonia amazonica J. F. Macbr.; Salvia divinorum) e, na Lista F2, DMT, psilocibina, psilocina, mescalina e lisérgida (LSD); oficial, lida em 14/12/2026 em https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/controlados/copy4_of_ResoluodaDiretoriaColegiadaRDCn985de29072025.pdf/@@display-file/file (clv02/regras/conferencia-normas-triagem.json); antes, cópia secundária de 2022"
+        "Portaria SVS/MS 344/1998, Anexo I na atualização n. 96 (RDC Anvisa 985, de 29/07/2025): Lista E com 9 plantas (Cannabis sativa L.; Claviceps paspali Stevens & Hall.; Datura suaveolens Willd.; Erythroxylum coca Lam.; Lophophora williamsii Coult.; Mitragyna speciosa; Papaver somniferum L.; Prestonia amazonica J. F. Macbr.; Salvia divinorum) e, na Lista F2, DMT, psilocibina, psilocina, mescalina e lisérgida (LSD); oficial, lida em 14/12/2026 em https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/controlados/copy4_of_ResoluodaDiretoriaColegiadaRDCn985de29072025.pdf/@@display-file/file (regras/conferencia-normas-triagem.json); antes, cópia secundária de 2022"
       ],
       "guia": "a preparar: guia de substância controlada (fora dos quatro guias da l. 695)",
       "palavras": [
@@ -318,7 +318,7 @@
     }
   },
   "avisos": {
-    "descricao": "Aviso não é Falta: não barra nenhum ato, não pede liberação e não diz 'pode'. Diz a lei e o que fazer em cada uso que a ferramenta propõe (educação, pesquisa, campo de ação, publicação), como pede o princípio 12 e a proposta do curador. Lido por scripts/triagem_fixa.py (regras R-CT e R-ALC de clv02/regras/REGRAS.md). Norma sem trecho, sem URL ou 'não conferido' não sai: o script recusa.",
+    "descricao": "Aviso não é Falta: não barra nenhum ato, não pede liberação e não diz 'pode'. Diz a lei e o que fazer em cada uso que a ferramenta propõe (educação, pesquisa, campo de ação, publicação), como pede o princípio 12 e a proposta do curador. Lido por scripts/triagem_fixa.py (regras R-CT e R-ALC de regras/REGRAS.md). Norma sem trecho, sem URL ou 'não conferido' não sai: o script recusa.",
     "conhecimento_tradicional": {
       "palavras_do_caso": "conhecimento_tradicional",
       "o_que_avisa": "o trecho fala de saber que pode ser de povo indígena, comunidade tradicional ou agricultor tradicional",
@@ -328,21 +328,21 @@
           "trecho": "II - conhecimento tradicional associado - informação ou prática de população indígena, comunidade tradicional ou agricultor tradicional sobre as propriedades ou usos diretos ou indiretos associada ao patrimônio genético;",
           "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13123.htm",
           "nivel": "oficial",
-          "conferencia": "clv02/regras/conferencia-normas-triagem.json"
+          "conferencia": "regras/conferencia-normas-triagem.json"
         },
         {
           "referencia": "Lei 13.123/2015, art. 9º, caput e § 2º",
           "trecho": "Art. 9º O acesso ao conhecimento tradicional associado de origem identificável está condicionado à obtenção do consentimento prévio informado. (...) § 2º O acesso a conhecimento tradicional associado de origem não identificável independe de consentimento prévio informado.",
           "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13123.htm",
           "nivel": "oficial",
-          "conferencia": "clv02/regras/conferencia-normas-triagem.json"
+          "conferencia": "regras/conferencia-normas-triagem.json"
         },
         {
           "referencia": "Lei 13.123/2015, art. 10, caput e II",
           "trecho": "Às populações indígenas, às comunidades tradicionais e aos agricultores tradicionais que criam, desenvolvem, detêm ou conservam conhecimento tradicional associado são garantidos os direitos de: (...) II - ter indicada a origem do acesso ao conhecimento tradicional associado em todas as publicações, utilizações, explorações e divulgações;",
           "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13123.htm",
           "nivel": "oficial",
-          "conferencia": "clv02/regras/conferencia-normas-triagem.json"
+          "conferencia": "regras/conferencia-normas-triagem.json"
         }
       ],
       "usos": {
@@ -389,14 +389,14 @@
           "trecho": "bebida alcoólica - aquela com graduação alcoólica maior ou igual a 0,5% (cinco décimos por cento) (...) e menor ou igual a 54% (cinquenta e quatro por cento) em volume",
           "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12709.htm",
           "nivel": "oficial",
-          "conferencia": "clv02/regras/conferencia-normas-triagem.json"
+          "conferencia": "regras/conferencia-normas-triagem.json"
         },
         {
           "referencia": "Lei 8.069/1990 (ECA), art. 81, II",
           "trecho": "É proibida a venda à criança ou ao adolescente de: (...) II - bebidas alcoólicas;",
           "url": "https://www.planalto.gov.br/ccivil_03/leis/L8069compilado.htm",
           "nivel": "oficial",
-          "conferencia": "clv02/regras/conferencia-normas-triagem.json"
+          "conferencia": "regras/conferencia-normas-triagem.json"
         }
       ],
       "usos": {

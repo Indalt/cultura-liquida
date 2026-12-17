@@ -1,0 +1,3 @@
+# Coletor
+
+Coleta pela regra.

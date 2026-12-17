@@ -477,7 +477,7 @@ def filtrar(a) -> int:
     fica, outra = [], []
     for en in s.get("entradas", []):
         evs = en.get("evidencias", [])
-        # Pessoa citada por rótulo (regra R-PES-PROVISORIO em clv02/regras/REGRAS.md): a Entrada segue
+        # Pessoa citada por rótulo (regra R-PES-PROVISORIO em regras/REGRAS.md): a Entrada segue
         # para a gravação com `--sem-tabela` (código provisório por Entrada, sem nome); a ligação à tabela local
         # fica para `ligar_pessoas.py`, na máquina do curador. Não fica mais em bruto à espera da conversa.
         # Evidência de outra CLB: não entra na CLB do lote; a Entrada fica para a conversa, que grava com

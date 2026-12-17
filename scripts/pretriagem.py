@@ -24,7 +24,7 @@ O Termo de bebida não ganha família (a bebida se nomeia pelo Termo e pelas var
 com nome próprio que não começa pela forma (LCC, cardanol) só entra quando o acervo o registra como
 Insumo (X) ou Termo, de baixo para cima. `avaliar_com_familia` aplica a 0.2; `avaliar`, a 0.1.
 
-A regra **em uso** é a 0.2 (`VERSAO_CORRENTE`, `avaliar_corrente`, `clv02/decisoes/trava.md`): é a que o `recorte.py` e o `reavaliar_pegadas.py` chamam. A pegada gravada com a 0.1 reabre
+A regra **em uso** é a 0.2 (`VERSAO_CORRENTE`, `avaliar_corrente`, `trilhas/clv02/decisoes/trava.md`): é a que o `recorte.py` e o `reavaliar_pegadas.py` chamam. A pegada gravada com a 0.1 reabre
 pela 0.2 quando o `reavaliar_pegadas.py` roda (a pegada reabre se a regra mudar).
 
 Medida (sem IA, só leitura): `python scripts/pretriagem.py --medir [--raiz <pasta>]` conta, nas Entradas

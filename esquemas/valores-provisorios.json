@@ -2,7 +2,7 @@
   "$schema": "valores-provisorios.schema.json",
   "versao": "0.7.0",
   "data": "2026-10-23",
-  "cartao": "K-104 (bloco 2 do brief de execuções); 0.2.0: K-005, D-040 (orcamento e parada_conversa_principal); 0.3.0: K-123, D-041 (normalizacao-0.2 e mu-lambda-0.2) e D-040 no orcamento.py (teto_semanal fora); 0.4.0: K-127, D-059 (cadencia_rotinas, ritmo_internet_archive e vistoria_casa saem dos scripts para cá, sem mudar valor; insumos 101, 102 e 135) 0.5.0: CLV02, frente regras (listas_triagem_fixa, pessoas_juncao, pessoas_codigo_provisorio, intervencao_humana; clv02/regras/REGRAS.md). 0.6.0: CLV02, frente legal (citacao_curta; licenca_acervo; fonte_no_git recalibrado pelo K-010 com o nome do autor da obra; clv02/decisoes/legal.md). 0.7.0: CLV02, frente planejamento (K-005, 3ª passada: o bloco medida em orcamento, lote_maquina, amostra_sorteada, fila_curadoria e escala_valencias, por scripts/calibrar_numeros.py, e o lote_maquina trocado pelo medido; K-007: gatilho_fase2; K-009: essencialidade; K-207: fila_clb_candidatas; clv02/decisoes/planejamento.md).",
+  "cartao": "K-104 (bloco 2 do brief de execuções); 0.2.0: K-005, D-040 (orcamento e parada_conversa_principal); 0.3.0: K-123, D-041 (normalizacao-0.2 e mu-lambda-0.2) e D-040 no orcamento.py (teto_semanal fora); 0.4.0: K-127, D-059 (cadencia_rotinas, ritmo_internet_archive e vistoria_casa saem dos scripts para cá, sem mudar valor; insumos 101, 102 e 135) 0.5.0: CLV02, frente regras (listas_triagem_fixa, pessoas_juncao, pessoas_codigo_provisorio, intervencao_humana; regras/REGRAS.md). 0.6.0: CLV02, frente legal (citacao_curta; licenca_acervo; fonte_no_git recalibrado pelo K-010 com o nome do autor da obra; trilhas/clv02/decisoes/legal.md). 0.7.0: CLV02, frente planejamento (K-005, 3ª passada: o bloco medida em orcamento, lote_maquina, amostra_sorteada, fila_curadoria e escala_valencias, por scripts/calibrar_numeros.py, e o lote_maquina trocado pelo medido; K-007: gatilho_fase2; K-009: essencialidade; K-207: fila_clb_candidatas; trilhas/clv02/decisoes/planejamento.md).",
   "descricao": "Registro único dos valores provisórios ([PROPOSTA]) que a execução usa. Esquemas e scripts leem daqui, sem cópia: os esquemas por $ref (resolvido por scripts/_comum.py), os scripts por carregar_valores(). A 'estrutura' é fixada e não muda com a calibração; os 'valores' são provisórios e cada um diz a linha da Fundação que o permite, a decisão que o cobre, quem o usa e quando se calibra. Mudar um valor é versão nova deste arquivo e, quando o valor é uma regra, versão nova da regra (o campo versao_regra), que toda decisão automática grava na Execução.",
   "estrutura": {
     "base": "D-038 (estrutura fixada); Fundação §6, l. 620-641",
@@ -657,7 +657,7 @@
     "fonte_no_git": {
       "valor": "A referência completa da Fonte vai sem nome de pessoa: título, instituição, ano, tipo e link permanente (DOI, handle ou URL), mais o nome do autor da obra como está impresso nela (referencia.autores), porque a citação só vale com o nome do autor e a origem (Lei 9.610/1998, art. 46, III) e o nome do autor citado não é dado pessoal a barrar (D-042). A pessoa citada na obra e a autoria como pessoa do acervo entram por código opaco (P-nnnn) só quando a linhagem ou a perspectiva pedirem.",
       "linha_fundacao": "l. 597, 615; §5.1",
-      "base": "D-034 (brief, bloco 2); D-042; recalibrado no CLV02, frente legal (clv02/decisoes/legal.md, Insumo 4)",
+      "base": "D-034 (brief, bloco 2); D-042; recalibrado no CLV02, frente legal (trilhas/clv02/decisoes/legal.md, Insumo 4)",
       "quem_usa": [
         "esquemas/fonte.schema.json",
         "avaliador",
@@ -672,7 +672,7 @@
       },
       "origem": "o maior Trecho do acervo em 14/12/2026 tinha 465 caracteres (scripts/politica_publicacao.py acervo); o limite fica acima dele com folga e abaixo de um parágrafo longo",
       "linha_fundacao": "não fixado pela Fundação; §5.4 (citação) e D-042",
-      "base": "D-042; D-043 (3); CLV02, frente legal (clv02/decisoes/legal.md, Insumo 2)",
+      "base": "D-042; D-043 (3); CLV02, frente legal (trilhas/clv02/decisoes/legal.md, Insumo 2)",
       "quem_usa": [
         "scripts/politica_publicacao.py"
       ],
@@ -685,7 +685,7 @@
       },
       "origem": "Fundação §5.4 (Licenças, em camadas; 'não comercial' é vago) e §8 (Licença do acervo, antes do Passo 6); o projeto não cobra nem vende (princípio 14: grupos não são monetização)",
       "linha_fundacao": "§5.4 (Licenças) e §8 (Licença do acervo)",
-      "base": "CLV02, frente legal (clv02/decisoes/legal.md, Insumo 1); esquemas/politica-publicacao.json, campo licenca",
+      "base": "CLV02, frente legal (trilhas/clv02/decisoes/legal.md, Insumo 1); esquemas/politica-publicacao.json, campo licenca",
       "quem_usa": [
         "esquemas/politica-publicacao.json",
         "scripts/politica_publicacao.py"
@@ -1102,7 +1102,7 @@
         "relacao_com_tabela_codigo_nome": "não é código da tabela: a tabela só ganha o código na ligação local; o valor tabela_codigo_nome ('Rotinas não criam código de pessoa') segue para o código da tabela"
       },
       "linha_fundacao": "l. 406 e §5.1",
-      "base": "R-PES-PROVISORIO de clv02/regras/REGRAS.md (insumo 128)",
+      "base": "R-PES-PROVISORIO de regras/REGRAS.md (insumo 128)",
       "quem_usa": [
         "scripts/gravar_extracao.py",
         "scripts/ligar_pessoas.py"
@@ -1117,7 +1117,7 @@
         "quem_confere": "scripts/gravar_extracao.py e scripts/ligar_pessoas.py (reprovam e nada gravam); o trecho de base fica no arquivo de rótulos e na tabela local, fora do Git"
       },
       "linha_fundacao": "l. 406 e §5.1 (pessoa por código; tabela fora do repositório)",
-      "base": "R-PES-JUNCAO de clv02/regras/REGRAS.md (insumo 77)",
+      "base": "R-PES-JUNCAO de regras/REGRAS.md (insumo 77)",
       "quem_usa": [
         "scripts/gravar_extracao.py",
         "scripts/ligar_pessoas.py",
@@ -1142,7 +1142,7 @@
         ]
       },
       "linha_fundacao": "não fixado pela Fundação (D-049)",
-      "base": "R-IH e R-TERMOS de clv02/regras/REGRAS.md (insumos 109 e 112); D-042, D-044, D-049",
+      "base": "R-IH e R-TERMOS de regras/REGRAS.md (insumos 109 e 112); D-042, D-044, D-049",
       "quem_usa": [
         "scripts/via_de_acesso.py",
         "juridico (habilidade triagem-juridica)"
@@ -1153,11 +1153,11 @@
       "valor": {
         "arquivo": "esquemas/triagem-fixa.json",
         "versao_regra": "triagem-fixa-0.3.1",
-        "medida": "clv02/regras/medida-triagem-fixa.json: 947 registros lidos (texto_exato dos Trechos e valor das Proposições do acervo), 31 de 97 palavras casaram ao menos uma vez; as que nunca casaram estão listadas na medida",
-        "regra": "as listas são as das normas conferidas na fonte oficial (conferência em clv02/regras/conferencia-normas-triagem.json); a medida diz quanto cada palavra pega e não muda a lista sozinha; palavra nova entra pela norma (Lista E da RDC 985/2025) ou por falta medida (índio, indígenas)"
+        "medida": "regras/medida-triagem-fixa.json: 947 registros lidos (texto_exato dos Trechos e valor das Proposições do acervo), 31 de 97 palavras casaram ao menos uma vez; as que nunca casaram estão listadas na medida",
+        "regra": "as listas são as das normas conferidas na fonte oficial (conferência em regras/conferencia-normas-triagem.json); a medida diz quanto cada palavra pega e não muda a lista sozinha; palavra nova entra pela norma (Lista E da RDC 985/2025) ou por falta medida (índio, indígenas)"
       },
       "linha_fundacao": "l. 695 (triagem fixa do juridico para os casos óbvios)",
-      "base": "R-TF de clv02/regras/REGRAS.md (insumos 53 e 67); D-042",
+      "base": "R-TF de regras/REGRAS.md (insumos 53 e 67); D-042",
       "quem_usa": [
         "scripts/triagem_fixa.py",
         "scripts/medir_triagem_fixa.py",

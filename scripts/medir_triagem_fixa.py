@@ -5,7 +5,7 @@ Para cada palavra de cada caso e de cada aviso de esquemas/triagem-fixa.json, co
 scripts/triagem_fixa.py (palavra inteira; '*' no fim = radical; sem acento). Diz também os registros
 lidos e as palavras que nunca casaram, para a calibração do valor provisório.
 --gravar grava a medida (JSON); --conferir <arquivo> refaz a conta e compara com a gravada (reprova se
-não bate). A medida não muda a lista: a lista só muda por decisão registrada em clv02/regras/REGRAS.md.
+não bate). A medida não muda a lista: a lista só muda por decisão registrada em regras/REGRAS.md.
 
 Uso:
     python scripts/medir_triagem_fixa.py [--raiz <pasta>] [--regra <arquivo>] [--gravar <arquivo> | --conferir <arquivo>]

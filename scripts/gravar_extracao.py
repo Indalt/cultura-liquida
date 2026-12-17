@@ -27,7 +27,7 @@ texto exato traz um nome da tabela reprova; no "antes" e no "depois", o contexto
 e também num tratamento seguido de nome próprio ("Dona", "D.", "seu", "tia"...), que pega a pessoa
 que a fonte nomeia sem falar (sem rótulo). `--recortar-contextos` aplica o corte aos Trechos já
 gravados (o contexto é só seletor de citação: o hash e o localizador não mudam).
-Junção de formas do nome (pessoas-0.1, regra R-PES-JUNCAO de clv02/regras/REGRAS.md): uma
+Junção de formas do nome (pessoas-0.1, regra R-PES-JUNCAO de regras/REGRAS.md): uma
 forma em `outras_formas` só se junta ao nome quando é parte dele (as palavras da forma, fora os
 tratamentos, estão todas no nome: "Dona Fulana" de "Fulana de Teste") ou quando o rótulo traz em
 `juncao_fonte` o trecho da fonte que diz as duas formas juntas. Idade, data e município iguais não

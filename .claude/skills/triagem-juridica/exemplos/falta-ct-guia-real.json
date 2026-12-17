@@ -20,5 +20,5 @@
   },
   "criada_por": "juridico (triagem-juridica 0.2.1)",
   "data": "2026-12-14",
-  "nota": "Caso de exemplo, sem pessoa real; o mesmo da falta-conhecimento-tradicional.json (que fica como estava, travada), agora com o guia real do assunto (insumo 124; regra R-CT de clv02/regras/REGRAS.md). Trecho do art. 13 conferido no C1 (16/10)."
+  "nota": "Caso de exemplo, sem pessoa real; o mesmo da falta-conhecimento-tradicional.json (que fica como estava, travada), agora com o guia real do assunto (insumo 124; regra R-CT de regras/REGRAS.md). Trecho do art. 13 conferido no C1 (16/10)."
 }

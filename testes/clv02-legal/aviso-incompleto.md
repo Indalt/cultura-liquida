@@ -1,7 +1,7 @@
 <!-- fixture da frente legal: o aviso sem a seção dos direitos do titular -->
 # Aviso de privacidade do Cultura Líquida
 
-Versão: privacidade-0.1 (14/12/2026; CLV02, frente legal; K-008 e K-010). Este aviso diz como o projeto trata dado pessoal, como pede a Lei 13.709/2018 (LGPD), art. 9º, I a VII. Ele vale para o repositório público, para o site (K-118) e para quem contribuir na fase 2 (K-008). A conferência das normas está em `clv02/legal/conferencia-normas-legal.json`.
+Versão: privacidade-0.1 (14/12/2026; CLV02, frente legal; K-008 e K-010). Este aviso diz como o projeto trata dado pessoal, como pede a Lei 13.709/2018 (LGPD), art. 9º, I a VII. Ele vale para o repositório público, para o site (K-118) e para quem contribuir na fase 2 (K-008). A conferência das normas está em `legal/conferencia-normas-legal.json`.
 
 ## Finalidade do tratamento
 

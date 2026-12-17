@@ -11,7 +11,7 @@ e roda este script, que:
     da fonte que diz as duas formas juntas);
   - põe o código na tabela local; se a tabela já tem o mesmo nome noutro código, anota na tabela
     local que é a mesma pessoa (a junção no acervo, com fundido_em, fica na lacuna L-PES-1 de
-    clv02/regras/lacunas.json);
+    regras/lacunas.json);
   - troca a nota do registro no Git para "código ligado à tabela local", sem nome.
 Nenhum nome vai ao Git: a saída só diz códigos.
 

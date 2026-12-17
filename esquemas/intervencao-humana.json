@@ -1,7 +1,7 @@
 {
   "versao_regra": "intervencao-humana-0.1",
   "data": "2026-12-14",
-  "descricao": "Alcance de 'intervenção humana' e a fonte cujos termos o robô não lê. Regras R-IH e R-TERMOS de clv02/regras/REGRAS.md. Critério único: o que a FONTE pede para abrir o acesso. Pede conta, login, chave (mesmo grátis) ou que uma pessoa da instituição conceda o acesso: é intervenção humana, espera financiamento e vira passo para melhoria. A fonte não pede nada (página pública, lida por pessoa ou por robô): não é a intervenção e segue o plano. Lido por scripts/via_de_acesso.py.",
+  "descricao": "Alcance de 'intervenção humana' e a fonte cujos termos o robô não lê. Regras R-IH e R-TERMOS de regras/REGRAS.md. Critério único: o que a FONTE pede para abrir o acesso. Pede conta, login, chave (mesmo grátis) ou que uma pessoa da instituição conceda o acesso: é intervenção humana, espera financiamento e vira passo para melhoria. A fonte não pede nada (página pública, lida por pessoa ou por robô): não é a intervenção e segue o plano. Lido por scripts/via_de_acesso.py.",
   "criterio": "o que a fonte pede para abrir o acesso (sentido literal: 'as fontes que pedem intervenção humana para o acesso, como o cadastro')",
   "casos": {
     "busca_a_mao": {

@@ -1,5 +1,5 @@
 """Proposição cujo trecho não nomeia termo e cujo contexto aponta outra CLB (clb-sem-termo-0.1; regra
-R-SEMTERMO de clv02/regras/REGRAS.md). Sem IA.
+R-SEMTERMO de regras/REGRAS.md). Sem IA.
 
 Ler o contexto é trabalho semântico: quem lê (avaliador ou curador) declara, por Proposição, a CLB que o
 contexto aponta e onde leu (`base`, obrigatória; o contexto pode estar na pasta local e não vem ao Git).
@@ -12,7 +12,7 @@ O script decide pelo que o trecho diz, igual às Evidências separadas "sem term
 Sem opção, o script não grava: diz a decisão por Proposição. A marca "sem termo" no acervo (campo
 sem_termo da Proposição: regra, CLB que o contexto aponta e base) é lida pela conta de μ e λ
 (calcular_mu_lambda.py: as Evidências ficam em fora_da_conta da Aresta) e pelo montar_grafo.py (fora
-do grafo da CLB); era a lacuna L-SEMTERMO-1 de clv02/regras/lacunas.json.
+do grafo da CLB); era a lacuna L-SEMTERMO-1 de regras/lacunas.json.
   --marcar          grava a marca nas Proposições decididas "sem termo" (só acrescenta o campo; não
                     mexe em μ, λ, CLB nem Evidências);
   --conferir-marca  reprova se uma Proposição decidida "sem termo" está sem a marca, ou se a marca

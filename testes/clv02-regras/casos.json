@@ -336,7 +336,7 @@
       "espera": "passa",
       "comando": [
         "scripts/clb_sem_termo.py",
-        "clv02/regras/declaracao-contexto-outra-clb.json"
+        "regras/declaracao-contexto-outra-clb.json"
       ],
       "criterio": "insumo 97: o caso que abriu o insumo",
       "saida_contem": "PR-0412: sem termo"

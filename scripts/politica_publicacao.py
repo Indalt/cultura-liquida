@@ -2,8 +2,8 @@
 
 O que pode sair no site público, sob qual licença e com qual aviso: o contrato está em
 esquemas/politica-publicacao.json (versao, status_publicaveis, campos_proibidos, licenca, aviso_legal,
-fontes_legais). As decisões e as leis lidas estão em clv02/decisoes/legal.md; a conferência de cada norma
-na fonte oficial, em clv02/legal/conferencia-normas-legal.json. Sem IA; não abre rede; não muda nada.
+fontes_legais). As decisões e as leis lidas estão em trilhas/clv02/decisoes/legal.md; a conferência de cada norma
+na fonte oficial, em legal/conferencia-normas-legal.json. Sem IA; não abre rede; não muda nada.
 
 Subcomandos (código 0 = em ordem ou publicável; 1 = reprova, com o motivo):
   conferir     [--politica P] [--conferencia C]   o contrato: as seis chaves, status do eixo 5, licença SPDX,
@@ -41,7 +41,7 @@ from procurar_dado_pessoal import achar  # noqa: E402
 
 VERSAO = "publicacao-0.1"
 POLITICA = ESQUEMAS / "politica-publicacao.json"
-CONFERENCIA = RAIZ / "clv02" / "legal" / "conferencia-normas-legal.json"
+CONFERENCIA = RAIZ / "legal" / "conferencia-normas-legal.json"
 CHAVES = ["versao", "status_publicaveis", "campos_proibidos", "licenca", "aviso_legal", "fontes_legais"]
 # campos que a política tem de proibir sempre (dado pessoal direto; LGPD, art. 5º, I)
 NUCLEO_PROIBIDO = {"nome_pessoa", "email", "telefone", "cpf", "endereco", "perfil", "pessoa", "antes", "depois"}
@@ -349,7 +349,7 @@ def conferir_decisoes(texto: str, conf: dict) -> list[str]:
             urls = URL.findall(l)
             if not urls:
                 e.append(f"{titulo}: fonte legal sem URL")
-            e += [f"{titulo}: a URL {u} não tem conferência em clv02/legal/conferencia-normas-legal.json"
+            e += [f"{titulo}: a URL {u} não tem conferência em legal/conferencia-normas-legal.json"
                   for u in urls if u not in urls_conf]
     if not blocos:
         e.append("nenhum bloco de decisão (### ...)")

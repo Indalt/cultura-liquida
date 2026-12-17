@@ -408,7 +408,7 @@
       "comando": [
         "scripts/politica_publicacao.py",
         "privacidade",
-        "clv02/legal/aviso-de-privacidade.md"
+        "legal/aviso-de-privacidade.md"
       ],
       "criterio": "K-008: art. 9º, I a VII",
       "saida_contem": "em ordem"
@@ -430,7 +430,7 @@
       "comando": [
         "scripts/politica_publicacao.py",
         "decisoes",
-        "clv02/decisoes/legal.md"
+        "trilhas/clv02/decisoes/legal.md"
       ],
       "criterio": "brief do CLV02: precedente literal; pedido da frente: fonte legal lida",
       "saida_contem": "em ordem"

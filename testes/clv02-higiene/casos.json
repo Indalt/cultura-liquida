@@ -10,7 +10,7 @@
     "--raiz",
     "testes/clv02-higiene/raiz-limpa"
    ],
-   "saida_contem": "conferir-habito-0.2: 0 achado(s)",
+   "saida_contem": "conferir-habito-0.3: 0 achado(s)",
    "criterio": "o código diz o que faz; a forma de um Termo vem do acervo"
   },
   {
@@ -21,7 +21,7 @@
     "--raiz",
     "testes/clv02-higiene/raiz-suja"
    ],
-   "saida_contem": "conferir-habito-0.2: 11 achado(s)",
+   "saida_contem": "conferir-habito-0.3: 11 achado(s)",
    "criterio": "acha nome de pessoa, data de conversa, número de decisão, de reunião, de insumo, de linha, de seção e fato de teste, no .py e no .sh"
   },
   {
@@ -41,7 +41,7 @@
    "comando": [
     "scripts/conferir_habito.py"
    ],
-   "saida_contem": "conferir-habito-0.2: 0 achado(s)",
+   "saida_contem": "conferir-habito-0.3: 0 achado(s)",
    "criterio": "nenhum script do projeto traz nome de pessoa, data de conversa, número de decisão ou fato de teste"
   },
   {
@@ -52,7 +52,7 @@
     "--raiz",
     "testes/clv02-higiene/raiz-json-limpa"
    ],
-   "saida_contem": "conferir-habito-0.2: 0 achado(s)",
+   "saida_contem": "conferir-habito-0.3: 0 achado(s)",
    "criterio": "o texto dos esquemas, das configurações e dos workflows diz o que a peça faz; a proveniência fica nos campos próprios; os registros de dados só não trazem nome de pessoa; os exemplos de teste ficam fora"
   },
   {
@@ -63,7 +63,7 @@
     "--raiz",
     "testes/clv02-higiene/raiz-json-suja"
    ],
-   "saida_contem": "conferir-habito-0.2: 12 achado(s)",
+   "saida_contem": "conferir-habito-0.3: 12 achado(s)",
    "criterio": "acha número de decisão, de linha, de insumo e de seção, nome de pessoa e fato de teste no texto dos esquemas, das configurações e dos workflows; nome de pessoa também nos campos de proveniência e nos registros de dados"
   },
   {
@@ -74,6 +74,39 @@
    ],
    "saida_contem": "0 achado(s) em scripts, esquemas, ambientes, .github",
    "criterio": "nenhum script, esquema, configuração, registro de ambiente ou workflow traz lembrete de conversa ou fato de teste como regra"
+  },
+  {
+   "nome": "agentes, habilidades e regras sem lembretes, com a memória toda no índice, passam",
+   "espera": "passa",
+   "comando": [
+    "scripts/conferir_habito.py",
+    "--raiz",
+    "testes/clv02-higiene/raiz-trilha-limpa"
+   ],
+   "saida_contem": "conferir-habito-0.3: 0 achado(s)",
+   "criterio": "os agentes, as habilidades e as regras dizem o que fazem; exemplos e referências de qualquer profundidade ficam fora; a memória pode ter lembretes desde que cada peça dela esteja no índice"
+  },
+  {
+   "nome": "agentes, habilidades e regras com lembretes, ou memória fora do índice, reprovam",
+   "espera": "reprova",
+   "comando": [
+    "scripts/conferir_habito.py",
+    "--raiz",
+    "testes/clv02-higiene/raiz-trilha-suja"
+   ],
+   "saida_contem": "conferir-habito-0.3: 5 achado(s)",
+   "criterio": "acha nome de pessoa num agente, número de decisão e fato de teste numa habilidade, data de conversa nas regras e uma peça da memória que o índice não lista"
+  },
+  {
+   "nome": "sem o índice da memória, não confere como limpo",
+   "espera": "reprova",
+   "comando": [
+    "scripts/conferir_habito.py",
+    "--raiz",
+    "testes/clv02-higiene/raiz-trilha-sem-indice"
+   ],
+   "saida_contem": "índice da memória ausente: trilhas/INDICE.md",
+   "criterio": "quem pede índice e não o tem não sabe onde está a memória"
   }
  ]
 }

@@ -1,126 +1,115 @@
 # AGENTS.md — regras do projeto Cultura Líquida
 
-Resumo para qualquer agente que trabalhe nesta pasta. A fonte de verdade é `00_Fundacao_Cultura_Liquida.md` (v0.2, 16–17/10/2026). Na dúvida, vale a Fundação. Exceção até a próxima versão da Fundação (D-034, D-035): nas linhas da seção 6A do brief de execuções (`trilhas/2026-10-17_caminhos/brief-execucoes-v0.1.md`), valem o roteiro e o brief.
+Resumo das regras para qualquer agente que trabalhe nesta pasta. A fonte de verdade é a Fundação (`00_Fundacao_Cultura_Liquida.md`); na dúvida, vale a Fundação. Nas linhas da seção 6A do brief de execuções, o roteiro e o brief valem sobre a Fundação até a próxima versão dela.
+
+## Memória e regra
+- **A memória do projeto fica toda na pasta `trilhas/`**, com o índice em `trilhas/INDICE.md`: o diário, as decisões com número e data e a essência de cada uma, as falas do curador, o estado do trabalho (`trilhas/RETOMAR.md`), os registros dos agentes e o histórico. Para achar a origem de uma regra, o brief de execuções ou qualquer trilha, comece pelo índice.
+- **Regra, código, esquema, agente e habilidade dizem só o que fazem:** sem nome de pessoa, data de conversa, número de decisão, cartão, insumo, linha ou seção de documento, e sem fato do caso de teste tratado como regra. `scripts/conferir_habito.py` confere; a lista do que ele procura fica em `trilhas/habito.json`. O que precisa ser lembrado vai à trilha e entra no índice.
 
 ## O projeto em 5 linhas
 - **Cultura Líquida Brasileira (CLB):** uma bebida e tudo o que a faz existir (insumos, modos de fazer, recipientes, tempos, lugares, pessoas, transmissão). Nativos primeiro, aculturados incluídos.
 - **Propósito:** encontrar, organizar e devolver o que se pode saber sobre as CLB desde 1900, com cada informação rastreável até a origem.
 - **Três movimentos:** rastrear (ambientes e consultas), organizar (wiki, termos, grafo 4D paraconsistente) e devolver e agir (educação, salvaguarda, campo de ação sob demanda).
-- **Fase 1:** só Vicente e os agentes, com logs. Responsável: Vicente, pessoa natural (D-026).
-- **Casa:** este repositório, `Indalt/cultura-liquida`, **público** (D-021).
+- **Fase 1:** só o curador e os agentes, com logs. Responsável: o curador, pessoa natural.
+- **Casa:** este repositório, **público**: o que entra no Git é publicação aberta.
 
-## Regra de Ouro e acordos (§0 da Fundação)
-- **Regra de Ouro (P38):** nenhum agente inventa solução fora do plano. Diante de dificuldade, recorre à Fundação e ao brief; se não resolverem, **para e pergunta a Vicente**.
+## Regra de Ouro e acordos
+- **Regra de Ouro:** nenhum agente inventa solução fora do plano. Diante de dificuldade, recorre à Fundação e ao brief; se não resolverem, **para e pergunta ao curador**. Não se pergunta o que o plano já responde.
 - **Acordos:**
   1. Perguntas servem para compreender, nunca para direcionar com escolhas binárias.
-  2. Nada de simulação apresentada como execução (P96): o que não foi feito não é relatado como feito.
-  3. Não simplificar para conseguir executar (P79): se não couber, dizer e parar.
+  2. Nada de simulação apresentada como execução: o que não foi feito não é relatado como feito.
+  3. Não simplificar para conseguir executar: se não couber, dizer e parar.
   4. Tudo deixa trilha: o que se buscou, onde, o que se achou, o que se descartou e por quê.
   5. O plano só muda com entrada no Registro de Decisões e nova versão da Fundação.
-  6. Exemplos ilustram e nunca limitam (D-017).
-- **[PROPOSTA] não é plano:** nenhum agente executa um item marcado [PROPOSTA] sem decisão registrada. A D-034 é essa decisão só para os valores provisórios no alcance dela (l. 696 da v0.2, os [PROPOSTA] dos §5 e §6 que o brief de execuções usa e as leituras da seção 6B do brief). Os valores provisórios novos dos padrões do K-003, que a Fundação não fixa, valem pela D-038, com os números até o K-005.
-- **Comentário novo de Vicente:** captar a essência, conferir palavras ambíguas ("por princípio" pode ser "de início"), devolver o entendido, e só depois registrar como diretriz (nunca como transcrição).
+  6. Exemplos ilustram e nunca limitam: não viram regra, código, lista fixa nem escopo.
+- **[PROPOSTA] não é plano:** nenhum agente executa um item marcado [PROPOSTA] sem decisão registrada. O [PROPOSTA] da Fundação que o brief de execuções usa vale como valor provisório, gravado em `esquemas/valores-provisorios.json`.
+- **Comentário novo do curador:** captar a essência, conferir palavras ambíguas ("por princípio" pode ser "de início"), devolver o entendido, e só depois registrar como diretriz (nunca como transcrição).
 
-## Princípios (§2, uma linha cada; "Pn" = pedido n de Vicente, Anexo A, buscar `#### Pn`)
-1. Transparência e rastreabilidade: cada informação mostra de onde veio, link ou caminho (P90–P93, P97).
-2. Ciência terminológica: termos e booleanos de baixo para cima; a variação é dado (P3, P23, P24).
-3. Lógica paraconsistente no grafo 4D (X insumo, Y processo, Z tempo, W compreensão local): contradições convivem (P27–P29).
-4. Rigor com o poder, hospitalidade com o vestígio: o que sustenta decisão exige fonte forte; fragmentos entram com selo (P22, P13).
-5. Cânone rigoroso, aberto ao desconhecido (P5).
-6. Nativos primeiro, aculturados incluídos (P6).
-7. De baixo para cima: categorias nascem das fontes e das pessoas (P24).
-8. Descritores processuais, não genéricos (P3).
-9. Fontes reais e verificáveis para tudo, inclusive para o auditor (P90–P92).
-10. Quarentena não descarta; valências equilibradas (P85–P87).
-11. Persistência e reconstituição: tudo nesta pasta, legível por qualquer IA (P42).
+## Princípios (uma linha cada; a origem de cada um está na Fundação)
+1. Transparência e rastreabilidade: cada informação mostra de onde veio, link ou caminho.
+2. Ciência terminológica: termos e booleanos de baixo para cima; a variação é dado.
+3. Lógica paraconsistente no grafo 4D (X insumo, Y processo, Z tempo, W compreensão local): contradições convivem.
+4. Rigor com o poder, hospitalidade com o vestígio: o que sustenta decisão exige fonte forte; fragmentos entram com selo.
+5. Cânone rigoroso, aberto ao desconhecido.
+6. Nativos primeiro, aculturados incluídos.
+7. De baixo para cima: categorias nascem das fontes e das pessoas.
+8. Descritores processuais, não genéricos.
+9. Fontes reais e verificáveis para tudo, inclusive para o auditor.
+10. Quarentena não descarta; valências equilibradas.
+11. Persistência e reconstituição: tudo nesta pasta, legível por qualquer IA.
 12. Institucionalidade sem invasão: avisar, nunca apagar nem discriminar.
 13. Leis brasileiras como moldura.
 14. Tiers são grupos de interesse, não monetização.
 15. Campo de ação sob demanda, nunca automático.
 16. Infraestrutura simples, fidedigna e segura.
 
-## Decisões vigentes (essência confirmada por Vicente)
-O texto inteiro: D-030 em diante em `trilhas/decisoes/D-nnn.json`; D-015 a D-029 na Fundação (§9) e no checklist da v0.2. Aqui, só a essência.
-- **D-015:** a Fundação passa à v0.2.
-- **D-016:** Vicente tem 1 a 3 h por semana de curadoria; os "15" nunca são teto de coleta.
-- **D-017:** exemplos ilustram e nunca limitam.
-- **D-018:** W é a prática comum da região, episteme própria mas traduzível; tratada como dimensão; o não captado é Falta, dita e nunca completada; o saber comum muda de forma autóctone ou por interação.
-- **D-019:** não julgamos: fonte contrária só se documenta, e a correção da própria fonte também; a prática que atende aos critérios pode ignorar revisionismo.
-- **D-020:** o juridico é de precaução: cria Faltas, nunca autoriza.
-- **D-021:** GitHub na conta Indalt, commits de Vicente, repositório **público**: o que entra no Git é publicação aberta; legado e dado pessoal de terceiros ficam fora.
-- **D-022:** os critérios de prática cultural vêm da lei (CF art. 216; Convenção UNESCO 2003, Decreto 5.753/2006; Decreto 3.551/2000).
-- **D-023:** medir e parar antes de acabar, com o estado salvo (o teto de 300 mil tokens por semana foi trocado pela D-040).
-- **D-024:** do legado, só o verificável e condizente com as regras novas; o resto não se apaga; o site não se aproveita.
-- **D-025:** as regras valem "de início" e são proporcionais; revisão de essencialidade depois da fase 1; obrigação legal nunca se despreza; toda barreira jurídica traz porquê e caminho de liberação.
-- **D-026:** fase 1 só com Vicente e agentes, com logs; segunda leitura = validador + verificador de harness diferente + amostra sorteada.
-- **D-027:** execução em Opus 5.5 médio, subagentes em Sonnet 5.5 alto; depois, o modelo de cada tarefa escolhido por teste.
-- **D-028:** a execução não para para aprovar o que já foi decidido.
-- **D-029:** agentes, habilidades e harness em `.claude/` antes da v0.2, operados só pelo Claude Code; o caso-piloto continua no Passo 1. *(Alterada pela D-060: Claude Code e Antigravity operam em sequência.)*
-- **D-030:** os logs dizem o **alcance**: o que se olhou e o que ficou fora; fala-se só do que se conseguiu olhar, como a ciência preconiza.
-- **D-031:** o caso-piloto é a cajuína, começando pelo caju.
-- **D-032:** o piloto é teste da ferramenta inteira; as rotinas acham CLB em geral; piloto não é publicação.
-- **D-033:** o GitHub é o repositório; se ele impedir a ferramenta, outra nuvem, com o fornecedor nomeado por decisão.
-- **D-034:** não se pergunta o que o plano responde; o que restar diz aonde se quer chegar e é insumo para reavaliar o plano; o [PROPOSTA] da Fundação vira valor provisório usado; nas linhas da seção 6A do brief, o roteiro e o brief valem sobre a Fundação até a próxima versão.
-- **D-035:** finalizar a v0.2 é construir e testar no piloto a ferramenta que ela descreve; versão nova é da sessão de planejamento; o que surgir vira insumo, sem explorar; uma tarefa por vez.
-- **D-036:** três frentes (planejamento, desenvolvimento, operação) e o quadro kanban em `trilhas/planejamento/quadro.md`.
-- **D-037:** a base não tem revisão de rotina; Vicente só é chamado por conflito ou por Falta jurídica a liberar; a amostra sorteada audita a ferramenta.
-- **D-038:** **a ferramenta decide os itens pela regra; Vicente decide as regras**; quem propõe não aprova; toda decisão automática grava a versão da regra; números provisórios até o K-005.
-- **D-039:** a CLB se identifica pelo **termo** enquanto ele não for ambíguo; nenhuma fonte é verdade única, nem a institucional; toda fonte nasce candidata.
-- **D-040:** o ritmo em pontos do limite semanal da conta: o projeto até 60 pp, o desenvolvimento até 50, a conta nunca acima de 90%; commit e push a cada lote; acima de 70% da janela de 5 h, um lote e a conversa fecha.
-- **D-041:** negação e sentido contrário batem exatamente no trecho; μ e λ só com Evidência localizada e de leitura fiel; cada linhagem conta uma vez.
-- **D-042:** o juridico reflete antes de agir; ler, linkar e citar trecho curto de informação pública não gera Falta; barram **agora** proibição expressa, cópia além da citação, dado pessoal e modo de preparar substância controlada; conhecimento tradicional e licença barram **só a publicação**.
-- **D-043:** o Wayback só registra a captura que já existe; o Git público segue o padrão da F-0003 (links, citações curtas, fatos, metadados); dado pessoal nunca; conhecimento tradicional em detalhe numa pasta local.
-- **D-044:** fonte que barra robô só vai a adaptador se os termos permitem e um host oficial responde sem desafio; nunca se contorna proteção.
-- **D-045:** a pegada compacta de todo item visto; Entrada de trabalho só do que passa na pré-triagem por regra; o bruto fora do Git; alarme acima de 20 mil arquivos ou 200 MB.
-- **D-046:** os cartões novos nascem numa reunião só (K-004), com tudo reunido; exceções: o que impede o próximo cartão e o que a operação abre pela regra.
-- **D-047:** o saber da cajuína é público e não é conhecimento tradicional associado (Lei 13.123); outra CLB só recebe a mesma leitura pelas regras.
-- **D-048:** rotinas sem IA **todo dia**, na nuvem, cada fonte no seu ritmo; juntam ao main pelo portão, sem esperar Vicente; abrir todo local de busca pelas vias permitidas; o Internet Archive só para consulta, sem cadastro.
-- **D-049:** até haver financiamento, nenhuma conta, chave ou cadastro em fonte; o que fica sem acesso vira insumo. [ABERTO]: o alcance de "intervenção humana" (insumo 112).
-- **D-050:** a IA da operação usa no máximo 20% da semana e 50% de cada janela de 5 h; a rotina com IA às quintas (a IA e os tetos mudaram nas D-054 a D-056).
-- **D-051:** as regras do K-115 (testes de modelos) ao lado do K-112; a antecipação não foi usada (D-052).
-- **D-052:** o K-112 fechou com as fontes automatizadas até 12/11; a que não se automatiza fica com o motivo na ficha.
-- **D-053:** o K-115 em três cartões (a, b e c).
-- **D-054:** a automatização na API do Gemini; estacionada pela D-056.
-- **D-055:** o Claude na segunda leitura da rotina do Gemini; estacionada pela D-056.
-- **D-056:** o piloto se entrega com o kit (K-114) e o relatório (K-116); K-125, K-115b e K-115c estacionados; até haver financiamento, a IA da operação é a rotina do Claude (o avaliador propõe, o auditor relê, o portão decide).
-- **D-057:** *(substituída pela D-061: o K-126 não roda)* o piloto termina com as três CLB já achadas (vinho de caju, mocororó, e caoi ou caoim, com "caium" de Vicente), no K-126, como proposta, sem verificação nem teste.
-- **D-058:** a lista de insumos se limpa antes de virar fila (o repetido se junta; o que não é problema da promessa sai, com o motivo); só depois se libera a operação com IA em escala.
-- **D-059:** **limpar e arrumar a ferramenta é o primeiro passo da correção** (K-127): limpar não muda comportamento; lote que quebra volta inteiro; **teste mudado ou tirado só entra com a confirmação de Vicente** (`scripts/trava_testes.py`).
-- **D-060:** Claude Code e Antigravity (Gemini) operam juntos de forma sequencial (sem paralelismo), lendo diretamente `AGENTS.md` e `.claude/` (sem `.agents/` nem `GEMINI.md`), com passagem de bastão em `RETOMAR.md`; novas habilidades/agentes entram em `.claude/` sem quebrar testes nem adaptar `orcamento.py` (a descontinuar); `clb coleta` fica para depois.
-- **D-061:** decisão consolidada do K-011: piloto encerra na cajuína (substitui D-057; K-126 não roda; demais CLB ficam candidatas, D-039); exemplos e linguagem ilustrativa ficam só no texto explicativo e nunca viram regra, código, lista fixa ou escopo (estende D-017); abre o K-011 (exceção à D-046) e assenta os fundamentos (11 atos no momento, duas vozes, regimes situados sem lógica nova na ferramenta, μ/λ só descrição de linhagens, cultura em mudança, lógica além da ferramenta como viés nos 5 lugares de base.md, vieses como observação nas fichas; [ABERTO] regra vs. declaração, wiki inteiro e campo de ação); mantida a D-060 com diálogo sequencial Claude + Antigravity no K-004.
-- **D-062:** não existe fim da linha; nomes novos: **módulo** (o que se acopla ao núcleo: ferramenta própria, serviço próprio, integração, conector de parceria/MCP), **sprint** (unidade de trabalho com objetivos e prazo), **backlog** (os antigos "insumos" e "o que falta"; o arquivo mantém o nome), **versão estável** (tudo com testes passando) e **definição de pronto** (inclusão completa de um módulo); o K-004 torna a ferramenta viável com rigor (coleta verificada, organização, planos de aula) e a escrita da Fundação vira um trabalho entre outros; item do backlog só entra num sprint quando impede um objetivo, salvo obrigação legal ou o que barra agora; fecha os 3 [ABERTO] da D-061 (quadro lógico declarado com a identidade no tempo como primeiro caso; página fixa de vieses + bloco por script; carimbo mínimo no campo de ação, nota de viés só para decisão de poder); 143 junta-se ao 144, dissolvidos nos fund. 6 e 7, código igual; o [ABERTO] da D-058 só depois do sprint e da auditoria.
-- **D-063:** as aulas do campo de ação ensinam a CLB e a ciência com que ela se conhece, nunca o sistema (sem códigos nem graus numéricos no texto da aula; fontes citadas como a ciência cita; o rastreio numa nota do educador com espaço para anotar); o programa é da CLB (agora, a cajuína), com qualquer número de aulas, e a apresentação dele abre a aula 1 em até 15 minutos, para encantar; adapta-se a qualquer público e educador (sem descrição, o educador adapta na nota); o kit do professor termina numa aula ao grande público sobre como o programa foi feito com base nas ciências; o campo-de-acao responde por todo o campo de ação, com uma habilidade por ação; **o que um script faz, a IA não faz** (`planejar-aulas` + `scripts/montar_programa.py`, que dá o material fechado e barra a invenção), sem segunda leitura extra; o guia de salvaguarda fica em revisão e não se produz; as instruções de geração levam a regra, nunca as falas de Vicente; "sistema" é a ferramenta, "programa" é o programa de aulas.
-- **D-064:** o tempo da aula é **previsão**, não cronômetro (proposta para organizar e submeter o plano; na sala é elástico): só a previsão da aula inteira, sem aviso de soma; os 15 minutos da abertura também são previsão (altera a D-063); momentos por assunto, cada um começando pelo que precisa ser dito; no plano, só o que a aula precisa para acontecer, nada sobre o sistema; `montar_programa.py pdf` dá HTML e PDF para imprimir ou enviar (fora do Git; não é condição do K-121).
+## Regras vigentes
+A essência de cada decisão, com o número e a data, está em `trilhas/decisoes/ESSENCIAS.md`; aqui, a regra que vale hoje.
 
-## Passo corrente
-- **Feito:** a Fundação v0.2; o roteiro e o brief de execuções (aprovados por Vicente em 17/10/2026); no desenvolvimento, os cartões K-100 a K-114, K-115a, K-116, K-123 e K-124; no planejamento, K-001, K-002, K-003 e a 1ª passada do K-005. O que cada cartão entregou está no quadro (`trilhas/planejamento/quadro.md`, coluna Destino) e no checklist do piloto; não se repete aqui (o texto que estava aqui até 14/11 está em `trilhas/2026-11-14_manutencao/passo-corrente-ate-2026-11-14.md`).
-- **O piloto já tem:** a cajuína (CL-0001) com a ficha (`acervo/fichas/CL-0001.md`), a camada Educação, o grafo 4D em `grafo/` (μ e λ batendo com o recálculo), os Termos atestados, 520 Evidências e 427 Proposições no acervo, as Faltas jurídicas (só para publicar), o wiki local (fora do Git) e a rotina diária sem IA no GitHub Actions (BDTD, Infoteca-e, Oasisbr e BCR), com o relatório do dia no Issue #1.
-- **Em curso:** o cartão **K-004** está em `Fazendo` desde 27/11: a reunião abriu com o K-011 fechado (saída em `trilhas/planejamento/rodadas/2026-11-25_K-011/saida-K-004.md`) e a pauta em 10 blocos em `trilhas/planejamento/rodadas/2026-11-27_K-004/reuniao.md`; o Bloco 1 (os 3 [ABERTO] da D-061 e o gatilho "inconsistente") está com Vicente. O K-127 segue em `A fazer` (lotes 1–4 salvos, D-035). Pela D-060 e fala 14, toda tarefa indica modelo e esforço da LLM.
-- **Próximo:** os blocos seguintes da pauta, em diálogo sequencial (D-060, D-061), com o bastão à Antigravity onde a pauta marca ⇄ (D-038): regras de Vicente, a medida (os casos da conta antiga, passados ao `medida.py` no CLV02, esperam a confirmação na trava), a fila dos 30, os estacionados, a 3ª passada do K-005, o K-006, os cartões novos e a escrita da Fundação. Na operação seguem a rotina diária sem IA, o K-207 e o K-208.
-- **Ao abrir:** `scripts/relatorio_dia.py`. Clone novo: `git config core.hooksPath .githooks` para o pre-commit. Insumos para o planejamento: `trilhas/insumos-planejamento.md`. Vistoria da casa, quando pedida: `scripts/manutencao.py` (sem IA; não muda nada).
-- **Estado do trabalho:** `trilhas/operacao/checklist-operacao.md` (checklist de operação). Leia-o antes de qualquer passo. O histórico da v0.2 está em `trilhas/2026-10-16_execucao-v0.2.md`.
+**Como se decide e se trabalha**
+- **A ferramenta decide os itens pela regra; o curador decide as regras.** Quem propõe não aprova; toda decisão automática grava a versão da regra; os números são provisórios e ficam no registro de valores.
+- A execução não para para aprovar o que já foi decidido. O que a regra não responde diz aonde se quer chegar e vai ao backlog, sem explorar.
+- O curador tem de 1 a 3 h por semana de curadoria e só é chamado por conflito entre regras ou por Falta jurídica a liberar. A base não tem revisão de rotina: a amostra sorteada audita a ferramenta. A segunda leitura é o validador, um verificador de harness diferente e a amostra sorteada.
+- As regras valem "de início" e são proporcionais; a revisão de essencialidade vem depois da fase 1; obrigação legal nunca se despreza.
+- Três frentes (planejamento, desenvolvimento, operação) e o quadro kanban (`trilhas/planejamento/quadro.md`). Uma tarefa por vez; cartões novos nascem numa reunião só, com tudo reunido, salvo o que impede o próximo cartão e o que a operação abre pela regra. Item do backlog só entra num sprint quando impede um objetivo, salvo obrigação legal ou o que barra agora; a lista do backlog se limpa antes de virar fila (o repetido se junta; o que não é problema da promessa sai, com o motivo). Não existe fim da linha: os nomes de trabalho (módulo, sprint, backlog, versão estável, definição de pronto) estão no `GLOSSARIO.md`.
+- **O que um script faz, a IA não faz.**
+- **Limpar e arrumar a ferramenta não muda comportamento;** lote que quebra volta inteiro. **Caso de teste mudado ou tirado só entra com a confirmação do curador** (`scripts/trava_testes.py`).
+- Claude Code e Antigravity (Gemini) operam em sequência, um por vez, sem paralelismo, lendo este `AGENTS.md` e `.claude/` (sem `.agents/` nem `GEMINI.md`); o bastão passa pelo `trilhas/RETOMAR.md`. Toda tarefa diz o modelo e o esforço da IA.
+- Medir e parar antes de acabar, com o estado salvo.
+- O caso usado para provar a ferramenta é teste da ferramenta inteira: não é publicação nem regra. As rotinas acham CLB em geral; os números de um lote ("os 15") nunca são teto de coleta.
+
+**Fontes e coleta**
+- Os logs dizem o **alcance**: o que se olhou e o que ficou fora; fala-se só do que se conseguiu olhar.
+- A CLB se identifica pelo **termo** enquanto ele não for ambíguo. Nenhuma fonte é verdade única, nem a institucional; toda fonte nasce candidata.
+- Os critérios de prática cultural vêm da lei (CF art. 216; Convenção UNESCO 2003, Decreto 5.753/2006; Decreto 3.551/2000).
+- W é a prática comum da região, episteme própria mas traduzível, tratada como dimensão; o não captado é Falta, dita e nunca completada; o saber comum muda de forma autóctone ou por interação.
+- Não julgamos: fonte contrária só se documenta, e a correção da própria fonte também; a prática que atende aos critérios pode ignorar revisionismo.
+- Negação e sentido contrário batem exatamente no trecho; μ e λ só com Evidência localizada e de leitura fiel; cada linhagem conta uma vez.
+- A lógica: regimes situados, sem lógica nova na ferramenta; μ e λ só descrevem linhagens; a cultura muda; a lógica além da ferramenta entra como viés nos cinco lugares do texto-base da lógica (pelo índice); os vieses ficam como observação nas fichas, com uma página fixa de vieses e um bloco por script; o quadro lógico é declarado, com a identidade no tempo como primeiro caso.
+- A pegada compacta de todo item visto; Entrada de trabalho só do que passa na pré-triagem por regra; o bruto fora do Git; alarme acima de 20 mil arquivos ou 200 MB.
+- Fonte que barra robô só vai a adaptador se os termos permitem e um host oficial responde sem desafio. **Proteção anti-robô nunca se contorna.**
+- Rotinas sem IA **todo dia**, na nuvem, cada fonte no seu ritmo; juntam ao `main` pelo portão, sem esperar o curador; abrir todo local de busca pelas vias permitidas.
+- Até haver financiamento, nenhuma conta, chave ou cadastro em fonte; o que fica sem acesso vai ao backlog.
+- Do legado, só o verificável e condizente com as regras novas; o resto não se apaga; o site antigo não se aproveita.
+- A IA da operação, até haver financiamento, é a rotina do Claude (o avaliador propõe, o auditor relê, o portão decide), com no máximo 20% da semana e 50% de cada janela de 5 h.
+
+**Jurídico e publicação**
+- O juridico é de precaução: cria Faltas, nunca autoriza, e reflete antes de agir. Toda barreira traz o porquê e o caminho de liberação.
+- Ler, linkar e citar trecho curto de informação pública não gera Falta. Barram **agora**: proibição expressa, cópia além da citação, dado pessoal e modo de preparar substância controlada. Conhecimento tradicional e licença barram **só a publicação**.
+- A leitura de uma CLB diante da Lei 13.123 que o curador decidiu vale só para aquela CLB; outra CLB só a recebe pelas regras.
+- O Git público leva links, citações curtas, fatos e metadados; dado pessoal nunca; conhecimento tradicional em detalhe fica numa pasta local. O Wayback só registra a captura que já existe; o Internet Archive só para consulta, sem cadastro.
+- O GitHub é o repositório; se ele impedir a ferramenta, outra nuvem, com o fornecedor nomeado por decisão.
+
+**Campo de ação e aulas**
+- As aulas ensinam a CLB e a ciência com que ela se conhece, nunca o sistema: sem códigos nem graus numéricos no texto da aula; fontes citadas como a ciência cita; o rastreio numa nota do educador, com espaço para anotar.
+- O programa é da CLB, com qualquer número de aulas; a apresentação dele abre a aula 1 (previsão de até 15 minutos), para encantar; adapta-se a qualquer público e educador; o kit do professor termina numa aula ao grande público sobre como o programa foi feito com base nas ciências.
+- O tempo da aula é **previsão**, não cronômetro: só a previsão da aula inteira, sem aviso de soma; momentos por assunto, cada um começando pelo que precisa ser dito; no plano, só o que a aula precisa para acontecer. `planejar-aulas` e `scripts/montar_programa.py` dão o material fechado e barram a invenção; `montar_programa.py pdf` dá HTML e PDF fora do Git. O guia de salvaguarda fica em revisão e não se produz. "Sistema" é a ferramenta; "programa" é o programa de aulas.
+- No campo de ação, carimbo mínimo; nota de viés só para decisão de poder.
+
+## Ao abrir
+- `scripts/relatorio_dia.py` (o estado do dia). Clone novo: `git config core.hooksPath .githooks` para o pre-commit. Vistoria da casa, quando pedida: `scripts/manutencao.py` (sem IA; não muda nada).
+- Onde o trabalho parou: `trilhas/RETOMAR.md` e o checklist de operação (`trilhas/operacao/checklist-operacao.md`). Leia-os antes de qualquer passo.
 
 ## Agentes e habilidades (`.claude/agents/`, `.claude/skills/`)
 | Agente | Papel | Habilidades | Modelo inicial |
 |---|---|---|---|
 | curador | sessão principal: brief, decisões, checklist, orçamento, logs | executar-brief, registrar-decisao, registrar-melhoria | Opus 5.5, médio |
-| redator | escreve os textos (v0.2, Educação, boletim) | escrever-secao-fundacao | Opus 5.5, médio |
+| redator | escreve os textos (Fundação, Educação, boletim) | escrever-secao-fundacao | Opus 5.5, médio |
 | auditor | verificação mecânica e independente | verificar-fundacao, conferir-fato | Sonnet 5.5, alto |
 | juridico | precaução: cria Faltas, prepara guias de liberação | conferir-fato, triagem-juridica, guia-de-liberacao | Sonnet 5.5, alto |
 | rastreador | ambientes, fichas de acesso, consultas, pegadas | ficha-de-acesso, consulta | Sonnet 5.5, alto (testar Haiku) |
-| avaliador | valências, quarentena, evidência com trecho literal | extrair-evidencia | Haiku 5.5, alto (K-115a) |
+| avaliador | valências, quarentena, evidência com trecho literal | extrair-evidencia | Haiku 5.5, alto |
 | arquivista | termos, fichas, grafo 4D | registrar-termo, montar-ficha, gerar-grafo | Sonnet 5.5, alto |
-| melhorias | ciclo execução → insumo → planejamento → tarefa (K-006) | registrar-melhoria, consolidar-para-planejamento, medir-custo, preparar-tarefa, triar-contribuicao | Sonnet 5.5, alto |
-| campo-de-acao | ferramentas de ação sob demanda | kit-fonte-primaria | Sonnet 5.5, alto |
+| melhorias | ciclo execução → backlog → planejamento → tarefa | registrar-melhoria, consolidar-para-planejamento, medir-custo, preparar-tarefa, triar-contribuicao | Sonnet 5.5, alto |
+| campo-de-acao | ferramentas de ação sob demanda | kit-fonte-primaria, planejar-aulas | Sonnet 5.5, alto |
 
-Os modelos são provisórios até os testes do bloco 12 do brief de execuções (D-027).
+Os modelos são provisórios até os testes do bloco 12 do brief de execuções; depois, o modelo de cada tarefa se escolhe por teste.
 
-## Orçamento (D-023; D-040)
-- Medir e parar antes de acabar, com o estado salvo, em pp do limite semanal da conta. Os tetos de 60 pp (projeto) e 50 pp (desenvolvimento) estão suspensos desde 14/11; em 26/11, Vicente retirou as limitações por uso estimado. Só a leitura oficial (linha [Uso do plano] do hook, sem perguntar a Vicente) limita: a conta nunca acima de 90%; acima de 70% da janela de 5 h, um lote e a conversa fecha. Commit e push a cada lote.
-- Antes de cada agente, `scripts/medida.py leitura --a0 <uso> --janela <5 h>` (código 1 = parar); a estimativa do lote, para o checklist, por `scripts/medida.py estimativa`. A conta antiga em pp saiu do uso (fala 14; D-060): `trilhas/2026-12-14_clv02-trava/texto-movido-do-agents.md`.
+## Orçamento
+- Medir e parar antes de acabar, com o estado salvo. Só a leitura oficial do uso (linha [Uso do plano] do hook, sem perguntar ao curador) limita: a conta nunca acima de 90%; acima de 70% da janela de 5 h, um lote e a conversa fecha. Commit e push a cada lote.
+- Antes de cada agente, `scripts/medida.py leitura --a0 <uso> --janela <5 h>` (código 1 = parar); a estimativa do lote, para o checklist, por `scripts/medida.py estimativa`.
 - Todo agente tem teto: pesquisa web, 15 a 20 chamadas; leitura só por `grep -n` e faixas de linhas.
-- Todo agente grava log (`scripts/registrar_log.py`); o curador soma os tokens no checklist.
-- O log registra o **alcance da ferramenta** (campo `alcance`: o que se olhou e o que ficou fora): fala só do que se conseguiu olhar, não de tudo o que se conhece. (D-030)
+- Todo agente grava log (`scripts/registrar_log.py`), com o campo `alcance`; o curador soma os tokens no checklist.
 
 ## Fatos e fontes
 - Todo fato novo traz **URL e nível**: "oficial" só se a página oficial abriu; senão "secundária" ou "não conferido". Nada de memória apresentada como conferido.
@@ -130,19 +119,23 @@ Os modelos são provisórios até os testes do bloco 12 do brief de execuções 
 
 ## Onde está cada coisa
 - `00_Fundacao_Cultura_Liquida.md`: a Fundação. Anexos A e B são intocáveis (conferir com `scripts/comparar_anexos.py`).
-- `trilhas/`: diário, checklist, pesquisa (`2026-10-15_pesquisa/`, com `indice.md`), conferências (`2026-10-16_conferencias/`) e logs (`logs/`).
-- `esquemas/`: JSON Schema de log, conferência, Falta, guia de liberação, achado, decisão e insumo.
-- `scripts/`: registrar log, registrar insumo, procurar dado pessoal, comparar anexos, checar a Fundação, validar JSON, e a vistoria da casa (`manutencao.py`: sem IA, só avisa, nunca apaga nem corrige).
-- `testes/`: relatórios das rodadas de teste dos validadores.
+- `trilhas/`: a memória do projeto, com o índice em `trilhas/INDICE.md`.
+- `regras/`: as regras decididas pelos precedentes do projeto (`regras/REGRAS.md`) e os dados que elas usam.
+- `legal/`: o aviso de privacidade e a conferência das normas da política de publicação.
+- `esquemas/`: JSON Schema dos registros e o registro de valores provisórios.
+- `scripts/`: os programas sem IA, e a vistoria da casa (`manutencao.py`: só avisa, nunca apaga nem corrige).
+- `contratos/`: a regra da coleta verificada em Lean.
+- `testes/`: os casos de teste e os relatórios das rodadas.
 - `.claude/agents/`, `.claude/skills/<nome>/` (SKILL.md, `exemplos/`): agentes e habilidades.
 - `legado/`: sistema anterior, **fora do Git e só leitura**.
 
 ## O que não fazer
-- Não pôr dado pessoal de terceiros no Git (e-mail, telefone, CPF, @perfil, nome de quem não consentiu). O e-mail de Vicente, como responsável, é permitido. Rodar `scripts/procurar_dado_pessoal.py` antes de cada commit.
+- Não pôr dado pessoal de terceiros no Git (e-mail, telefone, CPF, @perfil, nome de quem não consentiu). O e-mail do curador, como responsável, é permitido. Rodar `scripts/procurar_dado_pessoal.py` antes de cada commit.
 - Não processar o legado nem abrir os Docs antes do Passo 3.
-- Não criar rotinas na nuvem nem GitHub Actions fora do bloco 10 do brief de execuções (10a sem IA; 10b com IA, só depois da aprovação do bloco 9) (D-032).
+- Não criar rotinas na nuvem nem GitHub Actions fora do bloco 10 do brief de execuções (10a sem IA; 10b com IA, só depois da aprovação do bloco 9).
 - Não publicar site.
-- Não pedir captura nova ao Wayback nem criar conta no Internet Archive: só consulta, sem cadastro (D-043, D-048); não abrir conta, cadastro ou assinatura em fonte nenhuma até haver financiamento (D-049); não abrir Falta por ler, linkar e citar trecho curto de informação pública e acessível (D-042).
-- Não reabrir decisão vigente: registrar o conflito e perguntar a Vicente.
-- Não completar Falta por inferência; não julgar a prática; o Jurídico nunca autoriza nem protocola em nome de Vicente.
-- Não lançar agentes em paralelo sem teto; não usar Workflow sem pedido explícito de Vicente.
+- Não pedir captura nova ao Wayback nem criar conta no Internet Archive; não abrir conta, cadastro ou assinatura em fonte nenhuma até haver financiamento; não abrir Falta por ler, linkar e citar trecho curto de informação pública e acessível.
+- Não reabrir decisão vigente: registrar o conflito e perguntar ao curador.
+- Não completar Falta por inferência; não julgar a prática; o juridico nunca autoriza nem protocola em nome do curador.
+- Não lançar agentes em paralelo sem teto; não usar Workflow sem pedido explícito do curador.
+- Não espalhar lembrete no sistema: o que precisa ser lembrado vai à trilha e ao índice.

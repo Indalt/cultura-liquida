@@ -15,7 +15,7 @@ Saber, antes de buscar, **como** cada ambiente pode ser lido, o que ele permite 
 - **Não usar:** para coletar conteúdo (isso é `consulta`); para ambientes que só pessoas podem usar, além de registrar que são de via humana.
 
 ## Entradas e saídas
-- **Entrada:** nome do ambiente e o que já se sabe: o Anexo E da Fundação (ambientes candidatos) e a ficha em `ambientes/`, que é a fonte de trabalho a partir; o catálogo da pesquisa (`trilhas/2026-10-15_pesquisa/indice.md`, seção 1) fica como trilha.
+- **Entrada:** nome do ambiente e o que já se sabe: o Anexo E da Fundação (ambientes candidatos) e a ficha em `ambientes/`, que é a fonte de trabalho a partir; o catálogo da pesquisa fica na memória (`trilhas/INDICE.md` diz onde).
 - **Saída:** uma ficha com os campos do catálogo da pesquisa: `nome`, `tipo`, `acesso`, `como_buscar`, `endpoint`, `link_permanente`, `texto_integral`, `termos`, `robots`, `cobertura`, `uso` (monitoramento, escavação ou ambos), `nivel`, `teste` (data, pedido, resposta HTTP, observação). **Esquema:** `esquemas/ficha-acesso.schema.json` (a ficha; com 403, captcha ou verificação de navegador, a decisão tem de começar por "falta"), dentro do Ambiente de `esquemas/ambiente.schema.json`, que mora em `ambientes/<id>.json`. Validar: `.venv/Scripts/python.exe scripts/validar.py ficha-acesso <arquivo>`.
 
 ## Passos

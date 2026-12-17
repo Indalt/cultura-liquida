@@ -1,9 +1,9 @@
-"""Confere que o `scripts/orcamento.py` saiu do uso (D-060, fala 14 de Vicente; CLV02, frente trava).
+"""Confere que o `scripts/orcamento.py` saiu do uso.
 
 Reprova (código 1) se o arquivo ainda está em `scripts/` ou se algum arquivo vivo o chama ou o cita como
 coisa a rodar: os scripts, os agentes e as habilidades (`.claude/`), os workflows, os casos de teste
-(`casos*.json`) e as regras (AGENTS.md, CLAUDE.md, README.md). A trilha (`trilhas/`, os logs), o
-`RETOMAR.md`, o registro do CLV02 (`clv02/`) e as linhas de essência das decisões no AGENTS.md
+(`casos*.json`) e as regras (AGENTS.md, CLAUDE.md, README.md). A memória do projeto (`trilhas/`, com
+o estado corrente, os logs, o registro do CLV02 e as essências das decisões), as linhas de decisão
 (`- **D-nnn:**`, o registro do que foi decidido) e a seção "## Histórico" de agentes e habilidades são
 histórico: ficam como estão e não se olham.
 

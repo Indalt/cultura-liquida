@@ -1,4 +1,4 @@
-"""Manutenção da casa do projeto (manutencao-0.1; sem IA): olha a pasta e diz o que pede arrumação.
+"""Manutenção da casa do projeto (manutencao-0.2; sem IA): olha a pasta e diz o que pede arrumação.
 
 O que é: uma vistoria da **casa** (a pasta, o quadro, o harness, o Git), não da base de conhecimento.
 A base não tem revisão de rotina: quem a confere é o validador, o portão e a amostra do auditor.
@@ -16,13 +16,14 @@ Os olhares (um por regra; `--olhar a,b` escolhe):
 - tamanho     arquivos e megabytes do que o Git versiona, contra o alarme do registro de valores.
 - contexto    o peso do que toda conversa e todo agente carregam ao abrir (AGENTS.md e CLAUDE.md) e o da
               seção "Passo corrente": histórico ali é custo repetido; o lugar dele é o checklist.
-- decisoes    cada decisão do registro (`trilhas/decisoes/`) tem a linha de essência no AGENTS.md, e o inverso.
+- decisoes    cada decisão do registro (`trilhas/decisoes/`) tem a linha de essência em
+              `trilhas/decisoes/ESSENCIAS.md`, e o inverso.
 - quadro      mais de um cartão "Fazendo" no desenvolvimento (um por vez); cartão repetido.
-- retomar     o RETOMAR.md fala de um cartão que ainda está em "Fazendo"?
+- retomar     o `trilhas/RETOMAR.md` fala de um cartão que ainda está em "Fazendo"?
 - harness     o modelo de cada agente no frontmatter bate com a tabela do AGENTS.md; toda habilidade tem
               SKILL.md e `exemplos/`.
-- referencias caminho citado nos arquivos de regra (AGENTS, CLAUDE, README, RETOMAR, agentes e
-              habilidades) que não existe na pasta.
+- referencias caminho citado nos arquivos de regra (AGENTS, CLAUDE, README, agentes e habilidades) e na
+              entrada da memória (`trilhas/RETOMAR.md`, `trilhas/INDICE.md`) que não existe na pasta.
 - scripts     script de `scripts/` que nada chama (rotina, hook, habilidade, teste, outro script, regra).
 - logs        dia em que o hook viu agente terminar (`_desconhecido`) e nenhum agente tem o log completo.
 - git         arquivo fora do Git, mudança sem commit, commit sem envio, ramificação remota parada.
@@ -64,11 +65,11 @@ LIMITES = {k: v for k, v in json.loads((RAIZ_PADRAO / "esquemas" / "valores-prov
 AGENDA = json.loads((RAIZ_PADRAO / "esquemas" / "valores-provisorios.json").read_text(encoding="utf-8"))["valores"]["agenda_github"]["valor"]
 
 ESPERADOS_RAIZ = {
-    "00_Fundacao_Cultura_Liquida.md", "AGENTS.md", "CLAUDE.md", "GLOSSARIO.md", "README.md", "RETOMAR.md", "requirements.txt",
+    "00_Fundacao_Cultura_Liquida.md", "AGENTS.md", "CLAUDE.md", "GLOSSARIO.md", "README.md", "requirements.txt",
     ".git", ".gitignore", ".gitattributes", ".githooks", ".github", ".claude", ".venv", ".env", ".vscode",
     "acervo", "ambientes", "campo_de_acao", "entrada", "esquemas", "grafo", "legado", "scripts", "testes", "trilhas", "wiki-local",
-    # CLV02: o leia-me da versão, o relatório e as decisões, o contrato em Lean e o teste dele
-    "CLV02.md", "clv02", "contratos", "testes_clv02",
+    "regras", "legal",  # as regras da triagem e as conferências legais
+    "contratos", "testes_clv02",  # o contrato em Lean e o teste dele
     "Jogo",  # o protótipo do jogo, no Git a pedido do curador (commit 6f18058e)
     ".saida-testes",  # saída da suíte, no .gitignore
     "legado-etapa-a",  # inventário e textos do legado (scripts/legado.py), no .gitignore
@@ -203,13 +204,14 @@ def olhar_decisoes(raiz: Path) -> list[dict]:
     if not pasta.is_dir():
         return []
     arquivos = {p.stem for p in pasta.glob("D-*.json")}
-    linhas = set(re.findall(r"^\s*- \*\*(D-\d+)", ler(raiz / "AGENTS.md"), re.M))
-    saida = [achado("decisoes", "arrumar", f"{d} está no registro e não tem a linha de essência no AGENTS.md",
+    linhas = set(re.findall(r"^\s*- \*\*(D-\d+)", ler(pasta / "ESSENCIAS.md"), re.M))
+    saida = [achado("decisoes", "arrumar", f"{d} está no registro e não tem a linha de essência em ESSENCIAS.md",
                     f"trilhas/decisoes/{d}.json", "acrescentar a essência confirmada (habilidade registrar-decisao)")
              for d in sorted(arquivos - linhas)]
     if arquivos:
         primeiro = min(int(d[2:]) for d in arquivos)
-        saida += [achado("decisoes", "arrumar", f"{d} tem linha no AGENTS.md e não tem arquivo no registro", "AGENTS.md",
+        saida += [achado("decisoes", "arrumar", f"{d} tem linha em ESSENCIAS.md e não tem arquivo no registro",
+                         "trilhas/decisoes/ESSENCIAS.md",
                          "gravar a decisão no registro ou conferir o número")
                   for d in sorted(linhas - arquivos) if int(d[2:]) >= primeiro]
     return saida
@@ -238,7 +240,7 @@ def olhar_quadro(raiz: Path) -> list[dict]:
 
 
 def olhar_retomar(raiz: Path) -> list[dict]:
-    p = raiz / "RETOMAR.md"
+    p = raiz / "trilhas" / "RETOMAR.md"
     if not p.is_file():
         return []
     m = re.search(r"K-\d+[a-z]?", ler(p))
@@ -247,10 +249,11 @@ def olhar_retomar(raiz: Path) -> list[dict]:
         colunas = [col for _, col, k in cartoes(raiz) if k == m.group(0)]
         if colunas and not any(c.lower().startswith("fazendo") for c in colunas):
             saida.append(achado("retomar", "arrumar", f"o RETOMAR.md fala do {m.group(0)}, que está em {colunas[0]!r} no quadro",
-                                "RETOMAR.md", "atualizar ou apagar o RETOMAR.md ao fechar o cartão"))
+                                "trilhas/RETOMAR.md", "atualizar ou apagar o RETOMAR.md ao fechar o cartão"))
     idade = (datetime.now() - datetime.fromtimestamp(p.stat().st_mtime)).days
     if idade > LIMITES["retomar_velho_dias"]:
-        saida.append(achado("retomar", "olhar", f"o RETOMAR.md não muda há {idade} dias", "RETOMAR.md", "conferir se ainda vale"))
+        saida.append(achado("retomar", "olhar", f"o RETOMAR.md não muda há {idade} dias", "trilhas/RETOMAR.md",
+                              "conferir se ainda vale"))
     return saida
 
 
@@ -284,7 +287,7 @@ def olhar_harness(raiz: Path) -> list[dict]:
 
 
 def olhar_referencias(raiz: Path) -> list[dict]:
-    fontes = [raiz / n for n in ("AGENTS.md", "CLAUDE.md", "README.md", "RETOMAR.md")]
+    fontes = [raiz / n for n in ("AGENTS.md", "CLAUDE.md", "README.md", "trilhas/RETOMAR.md", "trilhas/INDICE.md")]
     fontes += sorted((raiz / ".claude" / "agents").glob("*.md")) + sorted((raiz / ".claude" / "skills").glob("*/SKILL.md"))
     scripts = {p.name for p in (raiz / "scripts").glob("*")} if (raiz / "scripts").is_dir() else set()
     versionados = "\n" + "\n".join(git(raiz, "ls-files")) + "\n"
@@ -317,7 +320,7 @@ def olhar_scripts(raiz: Path) -> list[dict]:
     for p in sorted((raiz / "scripts").glob("*.py")):
         if p.name.startswith("_"):
             continue
-        usos = git(raiz, "grep", "-l", "-F", p.stem, "--", ".", f":!scripts/{p.name}", ":!trilhas", ":!RETOMAR.md")
+        usos = git(raiz, "grep", "-l", "-F", p.stem, "--", ".", f":!scripts/{p.name}", ":!trilhas")
         if not usos:
             saida.append(achado("scripts", "olhar", f"script que nada chama fora das trilhas: {p.name}", f"scripts/{p.name}",
                                 "dizer no cabeçalho quando se usa, ligar a um teste, ou levar ao planejamento como sobra"))

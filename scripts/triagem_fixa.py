@@ -17,7 +17,7 @@ as regras de esquemas/triagem-fixa.json (versão da regra no próprio arquivo), 
   - criança ou adolescente (protecao.crianca_ou_adolescente = true; palavras da regra; barra agora).
 Ler, localizar, linkar e citar trecho curto de informação pública e acessível não gera Falta (regra
 do curador, não parecer de licitude): sem caso, a saída diz "sem Falta pela regra".
-Avisos (regras R-CT e R-ALC de clv02/regras/REGRAS.md; bloco "avisos" da regra): o aviso não é Falta,
+Avisos (regras R-CT e R-ALC de regras/REGRAS.md; bloco "avisos" da regra): o aviso não é Falta,
 não barra nenhum ato e não diz "pode"; diz a lei e o que fazer em cada uso que a ferramenta propõe
 (educação, pesquisa, campo de ação, publicação). O aviso de conhecimento tradicional sai sempre que o
 caso de conhecimento tradicional sai; o de bebida alcoólica, quando o registro fala de bebida alcoólica

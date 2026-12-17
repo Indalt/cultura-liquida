@@ -1,0 +1,34 @@
+{
+ "pessoas": [
+  "Fulana"
+ ],
+ "fatos_de_teste": [
+  "fruta-teste",
+  "TE-9999"
+ ],
+ "conferir": [
+  {
+   "pasta": ".claude",
+   "extensoes": [
+    ".md"
+   ],
+   "fora": [
+    "exemplos",
+    "referencias"
+   ],
+   "modo": "tudo"
+  },
+  {
+   "pasta": ".",
+   "extensoes": [
+    ".md"
+   ],
+   "arquivos": [
+    "AGENTS.md",
+    "CLAUDE.md"
+   ],
+   "modo": "tudo"
+  }
+ ],
+ "indice": "trilhas/INDICE.md"
+}

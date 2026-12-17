@@ -21,8 +21,6 @@ RAIZ = Path(__file__).resolve().parents[2]
 SCRIPT = RAIZ / "scripts" / "manutencao.py"
 
 AGENTS = """# AGENTS.md
-## Decisões vigentes
-- **D-001:** uma decisão.
 ## Passo corrente
 - **Em curso:** K-002.{historia}
 ## Agentes e habilidades
@@ -54,9 +52,10 @@ def montar(pasta: Path, suja: bool) -> None:
                                         historia=" Antes: " + "histórico " * 600 if suja else ""))
     escrever("CLAUDE.md", "@AGENTS.md\n")
     escrever("README.md", "Leia `scripts/usado.py`." + (" E `scripts/sumiu.py`." if suja else "") + "\n")
-    escrever("RETOMAR.md", "# RETOMAR — " + ("K-001" if suja else "K-002") + "\n")
+    escrever("trilhas/RETOMAR.md", "# RETOMAR — " + ("K-001" if suja else "K-002") + "\n")
     escrever("trilhas/planejamento/quadro.md", QUADRO.format(extra="| Fazendo | **K-003** três | x | y |\n" if suja else ""))
     escrever("trilhas/decisoes/D-001.json", "{}\n")
+    escrever("trilhas/decisoes/ESSENCIAS.md", "# Essências\n- **D-001:** uma decisão.\n")
     escrever(".claude/agents/avaliador.md", "---\nmodel: claude-haiku-5-5\neffort: high\n---\n")
     escrever(".claude/skills/extrair-evidencia/SKILL.md", "habilidade\n")
     escrever(".claude/skills/extrair-evidencia/exemplos/casos.json", "{}\n")
