@@ -1,21 +1,21 @@
-"""Adaptador de feed (l. 430, 431; F-21): a colheita de uma fonte pelo feed que ela publica, em RSS 2.0,
+"""Adaptador de feed (431): a colheita de uma fonte pelo feed que ela publica, em RSS 2.0,
 RSS 1.0 ou Atom 1.0 (grupos de discussão com arquivo na web, bibliotecas digitais com página de
 últimos acréscimos, blogs e substacks; P75).
 
 O feed não busca por texto: traz os itens que a fonte põe nele, e o filtro das Consultas é local, como na
 colheita OAI-PMH (`adaptador_oai.casa`), nos campos título, categorias e texto do item, que ficam só na
 memória (o texto não vai ao Git). O título e o texto, sem as marcas de HTML, vão em separado à
-pré-triagem por regra (D-045; `pretriagem.py`). Uma colheita serve a todas as Consultas da rodada.
+pré-triagem por regra (`pretriagem.py`). Uma colheita serve a todas as Consultas da rodada.
 
 - **O feed é uma janela, não o acervo:** a fonte não informa o total, então o Recorte nunca fica
   "percorrido pela busca" (contrato do Recorte) e a Falta "total desconhecido" fica aberta, uma por
-  Recorte. A novidade é o identificador ainda não visto (l. 428): a rotina que repete a colheita só
+  Recorte. A novidade é o identificador ainda não visto: a rotina que repete a colheita só
   cria Entrada para o item novo.
 - **Paginação:** só a declarada pela própria fonte, o `link rel="next"` do Atom (RFC 5005); um próximo
   igual à página atual encerra a lista.
 - **Endereço conferido antes de tudo:** sem `base` na linha de `ambientes/adaptadores.json`, o recorte
   não pede nada (`falta_na_cfg`); o endereço entra depois de medir o acesso (robots.txt, termos,
-  existência do feed) na ficha de acesso do ambiente (§5.2).
+  existência do feed) na ficha de acesso do ambiente.
 - robots.txt, termos de uso e proteção anti-robô passam pelo `Cliente` (`_coleta.py`), como em todo
   pedido: nunca se contornam.
 

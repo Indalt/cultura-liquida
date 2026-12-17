@@ -21,7 +21,7 @@ from _comum import carregar_esquema, validar_objeto  # noqa: E402
 
 
 def _visto_sem_passar(obj: dict, onde: str) -> list[str]:
-    """O total visto nunca passa do informado sem explicação (habilidade consulta; §6, l. 592)."""
+    """O total visto nunca passa do informado sem explicação (habilidade consulta)."""
     inf, vis = obj.get("total_informado"), obj.get("total_visto")
     if isinstance(inf, int) and isinstance(vis, int) and vis > inf and not obj.get("explicacao_total_visto"):
         return [f"{onde}: total_visto {vis} maior que total_informado {inf} sem explicacao_total_visto"]

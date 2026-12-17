@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Confere o quadro e o mapa das três frentes a cada rodada do planejamento (insumo 18; K-006). Sem IA.
+"""Confere o quadro e o mapa das três frentes a cada rodada do planejamento. Sem IA.
 
-Regra conferir-quadro-0.1. O que a checagem do K-001 fazia uma vez (trilhas/planejamento/rodadas/
-2026-10-21_K-001/checar_mapa.py, que fica como registro daquela rodada), agora para qualquer rodada:
+Regra conferir-quadro-0.1. A checagem do quadro para qualquer rodada:
   1. cada cartão (**K-nnn** na coluna Cartão de trilhas/planejamento/quadro.md) aparece uma vez só;
   2. cada cartão que a seção 6 do mapa (trilhas/planejamento/mapa-tres-frentes.md) aponta existe no quadro,
-     por si ou pelos sub-cartões (K-115 → K-115a, K-115b, K-115c);
+     por si ou pelos sub-cartões;
   3. a tabela de insumos (trilhas/insumos-planejamento.md) e o título da seção 6 do mapa vão até o mesmo
      número (a sincronia que a registrar-melhoria exige para gravar).
 

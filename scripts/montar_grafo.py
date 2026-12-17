@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Monta por script os Elementos do grafo e o esqueleto da ficha de uma CLB,
-a partir das Proposições e Evidências do acervo, e compara com o que existe
-(insumos 141 e 93).
+a partir das Proposições e Evidências do acervo, e compara com o que existe.
 
 Regra montar-grafo-0.2 (a 0.2 tira do grafo a Proposição marcada "sem termo", que fica listada à
-parte; R-SEMTERMO, insumo 97). O que é formal, o script faz:
+parte; R-SEMTERMO). O que é formal, o script faz:
   Elementos — Y: o Processo registrado (acervo/processos) que lista a
       Proposição; um Elemento por Processo e por W. W: a Compreensão local
       cujas Evidências cruzam as da Proposição; sem cruzamento, Falta.
@@ -23,7 +22,7 @@ a ficha em acervo/fichas/<CLB>.md (marcas [PR-nnnn]).
 Não grava nada no acervo; --saida grava o esqueleto onde for pedido.
 
 Uso:
-  python3 scripts/montar_grafo.py --clb CL-0001 [--comparar] [--json]
+  python3 scripts/montar_grafo.py --clb CL-nnnn [--comparar] [--json]
       [--ficha] [--saida ARQ] [--raiz DIR]
 Sai 1 se a CLB não existe, ou, com --comparar --falhar, se a ficha cita
 Proposição que não está no acervo.
@@ -54,7 +53,7 @@ def _lista(v) -> list:
 
 def montar(raiz: Path, clb: str) -> dict:
     da_clb = [p for p in _todos(raiz, "proposicoes", "PR") if p.get("clb") == clb]
-    # a Proposição "sem termo" (R-SEMTERMO, insumo 97) fica visível, mas fora da conta e do grafo da CLB
+    # a Proposição "sem termo" (R-SEMTERMO) fica visível, mas fora da conta e do grafo da CLB
     prs = {p["id"]: p for p in da_clb if not p.get("sem_termo")}
     sem_termo = sorted(p["id"] for p in da_clb if p.get("sem_termo"))
     pcs = _todos(raiz, "processos", "PC")

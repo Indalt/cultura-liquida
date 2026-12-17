@@ -317,8 +317,8 @@
         "--raiz",
         "testes/coleta/raiz"
       ],
-      "saida_contem": "Entrada nova, canal link ou documento trazido por Vicente",
-      "criterio": "o link de Vicente entra pelo mesmo fluxo, com canal, data, origem e localizador (§5.4; D-035)"
+      "saida_contem": "Entrada nova, canal link ou documento trazido pelo curador",
+      "criterio": "o link trazido pelo curador entra pelo mesmo fluxo, com canal, data, origem e localizador"
     },
     {
       "nome": "entrada por link: sem localizador",

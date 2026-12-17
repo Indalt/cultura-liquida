@@ -1,17 +1,14 @@
-"""Gera a tabela do Anexo E da Fundação (ambientes candidatos) a partir do catálogo da pesquisa de 15/10.
+"""Gera a tabela do Anexo E da Fundação (ambientes candidatos).
 
-Lê as fontes ("sources") de:
-  - trilhas/2026-10-15_pesquisa/w16qvy0xk.output.json (frentes FH, PA e MO; o mesmo resultado do
-    registro wf_89a76895-c9b.journal.jsonl);
-  - trilhas/2026-10-15_pesquisa/wviefxn3h.output.json (lote A).
+Do catálogo de uma pesquisa (--catalogo, um ou mais JSON): lê as fontes ("sources") de cada arquivo.
 Junta as repetidas pelo nome (a primeira ocorrência vale) e escreve uma tabela em Markdown:
 ambiente, tipo, via de acesso, como buscar (sintaxe), uso, nível, link e termos de uso.
 
 Uso:
-    python scripts/gerar_anexo_e.py [--saida arquivo.md]
+    python scripts/gerar_anexo_e.py --catalogo A.json [B.json ...] [--saida arquivo.md]
     python scripts/gerar_anexo_e.py --de-ambientes [--saida arquivo.md] [--conferir Fundacao.md]
 
---de-ambientes (Fundação v0.3, V-33): a tabela sai do registro de ambientes (ambientes/AM-*.json), um por
+--de-ambientes: a tabela sai do registro de ambientes (ambientes/AM-*.json), um por
 linha, com código, nome, tipo, via de acesso, o estado calculado nos dois eixos (scripts/estado_ambientes.py)
 e o número de Recortes. --conferir: a seção "## Anexo E" do arquivo tem exatamente os ambientes do registro,
 com o código e o nome de cada um (o estado não se confere, porque muda a cada rodada; ele é o do dia em que
@@ -29,8 +26,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comum import RAIZ  # noqa: E402
 
-PASTA = RAIZ / "trilhas" / "2026-10-15_pesquisa"
-ARQUIVOS = [("w16qvy0xk.output.json", "frentes FH, PA e MO"), ("wviefxn3h.output.json", "lote A")]
 
 
 def fontes(obj, achadas: list[dict]) -> None:
@@ -100,6 +95,7 @@ def main() -> int:
     ap.add_argument("--saida")
     ap.add_argument("--de-ambientes", action="store_true", help="gerar do registro de ambientes (v0.3)")
     ap.add_argument("--conferir", type=Path, help="com --de-ambientes: conferir o Anexo E deste arquivo")
+    ap.add_argument("--catalogo", type=Path, nargs="+", help="o catálogo da pesquisa (JSON com 'sources')")
     args = ap.parse_args()
     if args.de_ambientes:
         esperadas = linhas_de_ambientes()
@@ -119,10 +115,13 @@ def main() -> int:
             sys.stdout.write(texto)
         return 0
 
+    if not args.catalogo:
+        ap.error("sem --de-ambientes, diga o catálogo da pesquisa (--catalogo)")
     linhas, vistos = [], set()
-    for nome, origem in ARQUIVOS:
+    for arq in args.catalogo:
+        origem = arq.name
         achadas: list[dict] = []
-        fontes(json.loads((PASTA / nome).read_text(encoding="utf-8")), achadas)
+        fontes(json.loads((arq if arq.is_absolute() else RAIZ / arq).read_text(encoding="utf-8")), achadas)
         for f in achadas:
             chave = celula(f.get("name")).lower()
             if chave in vistos:

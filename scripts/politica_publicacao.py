@@ -1,6 +1,6 @@
-"""Política de publicação do Cultura Líquida (regra publicacao-0.1; CLV02, frente legal; K-010).
+"""Política de publicação do Cultura Líquida (regra publicacao-0.1, frente legal).
 
-O que pode sair no site público (K-118), sob qual licença e com qual aviso: o contrato está em
+O que pode sair no site público, sob qual licença e com qual aviso: o contrato está em
 esquemas/politica-publicacao.json (versao, status_publicaveis, campos_proibidos, licenca, aviso_legal,
 fontes_legais). As decisões e as leis lidas estão em clv02/decisoes/legal.md; a conferência de cada norma
 na fonte oficial, em clv02/legal/conferencia-normas-legal.json. Sem IA; não abre rede; não muda nada.
@@ -16,16 +16,16 @@ Subcomandos (código 0 = em ordem ou publicável; 1 = reprova, com o motivo):
                                                   autor e origem (Lei 9.610, art. 46, III)
   clb          <CL-nnnn> [--raiz R] [--listar]    a ficha está num status publicável? diz quantos registros
                                                   da CLB ficam retidos (e quais, com --listar)
-  autoria      [--raiz R]                         Fontes sem o nome do autor (F-0025)
-  acervo       [--raiz R]                         Trechos além da citação curta (F-0003)
-  contribuicao <arquivo.json> [...]               registro de consentimento de quem contribui (K-008, fase 2)
+  autoria      [--raiz R]                         Fontes sem o nome do autor
+  acervo       [--raiz R]                         Trechos além da citação curta
+  contribuicao <arquivo.json> [...]               registro de consentimento de quem contribui (fase 2)
   privacidade  <aviso.md>                         o aviso de privacidade traz o que a LGPD, art. 9º, pede
   decisoes     <decisoes.md>                      cada precedente é cópia literal do arquivo citado e cada
                                                   fonte legal tem conferência
 
 Uso como módulo (frente produto): projetar(registro, politica) -> (o registro sem os campos proibidos,
 caminhos omitidos) é o que o site mostra; pode_publicar(registro: dict, raiz) -> list[str] (lista vazia = sai);
-estado_publicavel(clb: dict) -> bool; carregar_politica().
+estado_publicavel(clb: dict) -> bool; carregar_politica.
 """
 from __future__ import annotations
 
@@ -43,9 +43,9 @@ VERSAO = "publicacao-0.1"
 POLITICA = ESQUEMAS / "politica-publicacao.json"
 CONFERENCIA = RAIZ / "clv02" / "legal" / "conferencia-normas-legal.json"
 CHAVES = ["versao", "status_publicaveis", "campos_proibidos", "licenca", "aviso_legal", "fontes_legais"]
-# campos que a política tem de proibir sempre (dado pessoal direto; regra 5 do brief; LGPD, art. 5º, I)
+# campos que a política tem de proibir sempre (dado pessoal direto; LGPD, art. 5º, I)
 NUCLEO_PROIBIDO = {"nome_pessoa", "email", "telefone", "cpf", "endereco", "perfil", "pessoa", "antes", "depois"}
-# identificadores SPDX das licenças Creative Commons 4.0 e CC0 (a regra do §5.4 fala só dessas)
+# identificadores SPDX das licenças Creative Commons 4.0 e CC0
 SPDX_ACEITOS = {"CC-BY-4.0", "CC-BY-SA-4.0", "CC-BY-NC-4.0", "CC-BY-NC-SA-4.0", "CC-BY-ND-4.0",
                 "CC-BY-NC-ND-4.0", "CC0-1.0"}
 AVISO_MAX = 800
@@ -89,7 +89,7 @@ def conferir_politica(pol: dict, conf: dict) -> list[str]:
     if not st or any(s not in validos for s in st):
         erros.append(f"status_publicaveis fora do eixo 5 ({validos}): {st}")
     if "candidata" in st:
-        erros.append("candidata não se publica (D-039, D-061)")
+        erros.append("candidata não se publica")
     cp = set(pol["campos_proibidos"])
     if NUCLEO_PROIBIDO - cp:
         erros.append(f"campos_proibidos sem {sorted(NUCLEO_PROIBIDO - cp)} (dado pessoal; LGPD, art. 5º, I)")
@@ -221,7 +221,7 @@ def pode_publicar(reg: dict, raiz: Path = RAIZ, pol: dict | None = None, _barra=
     if pr.get("dado_sensivel") is True:
         m.append(f"{rid}: dado sensível (LGPD, art. 11)")
     if pr.get("crianca_ou_adolescente") is True:
-        m.append(f"{rid}: criança ou adolescente (§5.4)")
+        m.append(f"{rid}: criança ou adolescente")
     if str(pr.get("restricao_comunitaria", "")).strip().lower() not in SEM_RESTRICAO:
         m.append(f"{rid}: restrição comunitária ({pr['restricao_comunitaria']}; Convenção de 2003, art. 13, d, ii)")
     if str(pr.get("pedido_de_retirada", "")).strip().lower() not in SEM_RETIRADA:
@@ -240,7 +240,7 @@ def pode_publicar(reg: dict, raiz: Path = RAIZ, pol: dict | None = None, _barra=
             m.append(f"{rid}: Fonte {reg.get('fonte')!r} não encontrada (sem origem, art. 46, III)")
         else:
             if not (fo.get("referencia") or {}).get("autores"):
-                m.append(f"{rid}: a Fonte {fo.get('id')} não tem o nome do autor (art. 46, III; F-0025)")
+                m.append(f"{rid}: a Fonte {fo.get('id')} não tem o nome do autor (Lei 9.610, art. 46, III)")
             m += pode_publicar(fo, raiz, pol, barra, vistos)
     # Evidência: leva a regra do trecho que cita
     if rid.startswith("EV-") and reg.get("trecho"):
@@ -257,7 +257,7 @@ def estado_publicavel(clb: dict, pol: dict | None = None) -> bool:
     return clb.get("estado") in pol["status_publicaveis"] and not clb.get("retirado")
 
 
-# ---------------------------------------------------------------- contribuição (K-008)
+# ---------------------------------------------------------------- contribuição
 CONTRIB_OBRIG = ["id", "titular", "data", "forma", "clausula_destacada", "finalidades", "forma_atribuicao",
                  "licenca_contribuicao", "aviso_privacidade", "revogavel", "dado_sensivel",
                  "crianca_ou_adolescente", "conhecimento_tradicional", "referencia_termo_local"]
@@ -271,7 +271,7 @@ def conferir_contribuicao(c: dict, pol: dict) -> list[str]:
     if e:
         return e
     proib = set(pol["campos_proibidos"]) - {"titular", "consentimento", "referencia_termo"}
-    e += [f"campo de dado pessoal {onde!r} no Git (o termo e a tabela ficam fora; D-021)"
+    e += [f"campo de dado pessoal {onde!r} no Git (o termo e a tabela ficam fora)"
           for k, onde in _chaves(c) if k in proib]
     e += [f"dado pessoal no texto ({tipo}: {s})" for t in _textos(c) for n, tipo, s in achar(t)]
     if not P_CODIGO.match(str(c["titular"])):
@@ -286,13 +286,13 @@ def conferir_contribuicao(c: dict, pol: dict) -> list[str]:
     if c["revogavel"] is not True:
         e.append("o consentimento é revogável a qualquer momento (LGPD, art. 8º, § 5º; art. 18, IX)")
     if c["forma_atribuicao"] not in ("nome", "pseudônimo", "anônimo", "coletivo"):
-        e.append("forma de atribuição: nome, pseudônimo, anônimo ou coletivo (§5.4)")
+        e.append("forma de atribuição: nome, pseudônimo, anônimo ou coletivo")
     if c["licenca_contribuicao"] not in SPDX_ACEITOS:
         e.append("a contribuição entra por licença com identificador SPDX (Lei 9.610, art. 29), não por cessão (arts. 49 e 50)")
     if c["dado_sensivel"] is True and c.get("consentimento_sensivel_destacado") is not True:
         e.append("dado sensível sem consentimento específico e destacado (LGPD, art. 11, I)")
     if c["crianca_ou_adolescente"] is True:
-        e.append("criança ou adolescente: o projeto não recebe (§5.4: nunca imagem, voz nem nome)")
+        e.append("criança ou adolescente: o projeto não recebe (nunca imagem, voz nem nome)")
     ct = c["conhecimento_tradicional"]
     if ct not in ("nenhum", "origem não identificável", "origem identificável"):
         e.append("conhecimento_tradicional: nenhum, origem não identificável ou origem identificável")
@@ -419,7 +419,7 @@ def main() -> int:
             fo = carregar_json(arq)
             if not fo.get("retirado") and not (fo.get("referencia") or {}).get("autores"):
                 sem.append(fo.get("id", arq.stem))
-        erros = [f"{i}: sem o nome do autor (Lei 9.610, art. 46, III; F-0025)" for i in sem]
+        erros = [f"{i}: sem o nome do autor (Lei 9.610, art. 46, III)" for i in sem]
         ok = "todas as Fontes com o nome do autor"
     elif a.acao == "acervo":
         mx = citacao_max()

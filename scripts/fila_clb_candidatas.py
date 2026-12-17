@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""A fila das CLB candidatas de outro termo (K-207), pronta para o pipeline do projeto. Sem IA; não lê Entradas.
+"""A fila das CLB candidatas de outro termo, pronta para o pipeline do projeto. Sem IA; não lê Entradas.
 
 Regra fila-clb-candidatas-0.1 (valor `fila_clb_candidatas` de esquemas/valores-provisorios.json). Lê cada
 linha de lista de trilhas/planejamento/clb-candidatas.md (as registradas, "- CL-nnnn: termo TE-nnnn (...)",
 e as que o detectar_clb.py acha, "- sem CL: nome "..." (sem Termo); origem: ... no texto de EN-..., ... e mais
 N"), e devolve a fila na ordem da regra, com o próximo passo de cada uma. A leitura e a busca de cada
 candidata são do pipeline do projeto, quando ele rodar (gastam IA); aqui só a ordem e o critério.
-Nenhuma linha some: a linha de lista que não se lê reprova o --conferir. Não chama Vicente (K-207).
+Nenhuma linha some: a linha de lista que não se lê reprova o --conferir. Não chama o curador.
 
 Uso:
     python3 scripts/fila_clb_candidatas.py [--arquivo <md>] [--json] [--conferir] [--max N]

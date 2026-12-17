@@ -1,4 +1,4 @@
-"""Migração das Entradas ao formato do K-108b, sem refundar (D-045, item 5).
+"""Migração das Entradas ao formato com pegada, sem refundar.
 
 Para cada Entrada da coleta por programa (canal "monitoramento e escavação"):
 1. lê o título, o ano, o resumo e o hash no cache local (`metadados.py`, fora do Git);
@@ -6,8 +6,8 @@ Para cada Entrada da coleta por programa (canal "monitoramento e escavação"):
 3. grava uma pegada por Recorte de origem (`ambientes/pegadas/RC-nnnn.jsonl`), com o mesmo EN-nnnn;
 4. a que segue fica em `entrada/`, com o título, o ano, a pré-triagem e a citação curta do resumo;
    a que não segue sai de `entrada/` e fica só como pegada "fora do escopo pela regra", com o
-   EN-nnnn e a captura do Wayback, se havia (nunca se apaga o item; princípio 10).
-As Entradas de outros canais (busca assistida, link de Vicente) não passam pela regra.
+   EN-nnnn e a captura do Wayback, se havia (nunca se apaga o item).
+As Entradas de outros canais (busca assistida, link do curador) não passam pela regra.
 
 Conferência por script, no fim: a contagem e o conjunto de EN-nnnn antes e depois (Entradas + EN só
 em pegada) são iguais; `validar_acervo.py` e `deduplicar.py --conferir` passam. Se algo falha, o
@@ -44,10 +44,10 @@ def main() -> int:
     ap.add_argument("--cache", type=Path)
     ap.add_argument("--raiz", type=Path, default=RAIZ)
     ap.add_argument("--em-copia", action="store_true")
-    ap.add_argument("--entrada-ref", default="K-108b, migração das Entradas sem refundar (D-045, item 5)")
+    ap.add_argument("--entrada-ref", default="migração das Entradas sem refundar")
     a = ap.parse_args()
     raiz = a.raiz if a.raiz.is_absolute() else RAIZ / a.raiz
-    if a.em_copia:  # cópia que se apaga no fim, sem .git, .venv e legado/ (A-002)
+    if a.em_copia:  # cópia que se apaga no fim, sem .git, .venv e legado/
         tmp = tempfile.TemporaryDirectory(prefix="migracao-")
         copia = Path(tmp.name) / "raiz"
         shutil.copytree(raiz, copia, ignore=shutil.ignore_patterns(".git", ".venv", "legado"))
@@ -130,7 +130,7 @@ def main() -> int:
                              f"{len(depois - depois_ent)}); validar_acervo e deduplicação {'OK' if not falhas else 'com falha'}")
     ex.erros += falhas
     ex.decisoes.append({"item": "pré-triagem das Entradas migradas", "decisao": "aceito",
-                        "motivo": f"regra {pretriagem.VERSAO} (D-045)", "versao_regra": pretriagem.VERSAO})
+                        "motivo": f"regra {pretriagem.VERSAO}", "versao_regra": pretriagem.VERSAO})
     ex.olhado.append(f"{len(antes)} Entradas de entrada/ e o cache local de metadados ({len(cache)} registros)")
     if sem_meta:
         ex.fora.append(f"{sem_meta} Entrada(s) sem registro de metadados na fonte, que seguiram sem a regra")

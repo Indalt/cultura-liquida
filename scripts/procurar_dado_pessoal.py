@@ -1,8 +1,9 @@
-"""Procura dado pessoal de terceiros em arquivos de texto (regra 5 do brief; D-021).
+"""Procura dado pessoal de terceiros em arquivos de texto.
 
 Procura: e-mail, telefone brasileiro, CPF, @perfil e links de perfil em redes sociais, e os nomes
-da tabela código → nome de pessoas (fora do Git, valor tabela_codigo_nome; K-110), quando ela existe.
-Permitidos (não são de terceiros, ou são institucionais): ver PERMITIDOS abaixo.
+da tabela código → nome de pessoas (fora do Git, valor tabela_codigo_nome), quando ela existe.
+Permitidos (não são de terceiros, ou são institucionais): ver PERMITIDOS abaixo, mais o contato que o
+projeto publica no seu aviso legal (esquemas/politica-publicacao.json, "aviso_legal").
 Cada novo permitido precisa de motivo no comentário.
 
 Uso:
@@ -27,21 +28,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comum import RAIZ  # noqa: E402
 
 PERMITIDOS = {
-    "vicente@dacaatinga.com.br",       # Vicente, autor e responsável (regra 5 do brief)
     "noreply@anthropic.com",           # linha de atribuição dos commits
-    "rotina-ia-gemini@users.noreply.github.com",  # autor dos commits da rotina com IA pelo Gemini (K-125); endereço sem caixa, não é pessoa
-    "atendimento@cinemateca.org.br",   # e-mail institucional, mantido no Bloco 1
+    "rotina-ia-gemini@users.noreply.github.com",  # autor dos commits da rotina com IA pelo Gemini; endereço sem caixa, não é pessoa
+    "atendimento@cinemateca.org.br",   # e-mail institucional
     # JSON-LD e notação técnica, não são perfis:
     "@context", "@id", "@type", "@graph", "@value", "@language", "@vocab",
     # sintaxe de importação do CLAUDE.md citada nos textos:
     "@caminho", "@path",
     # a própria palavra usada nas regras ("@perfil"):
     "@perfil",
-    # notação técnica citada da documentação oficial do Claude Code (mapa de hospedagem, 17/10):
+    # notação técnica citada da documentação oficial do Claude Code:
     # versão de uma ação do GitHub ("@v1", "@beta"), menção ao bot da ação ("@claude")
     # e escopo de pacote npm ("@anthropic"); não são perfis de pessoas:
     "@v1", "@beta", "@claude", "@anthropic",
-    # regras de CSS nas páginas HTML (o mockup do jogo em Jogo/, 10/12); são sintaxe, não perfis:
+    # regras de CSS nas páginas HTML; são sintaxe, não perfis:
     "@media", "@keyframes", "@import", "@font", "@supports", "@layer", "@page", "@charset",
     "@tailwind", "@apply",
 }
@@ -62,14 +62,14 @@ PADROES = [
 ]
 
 # Casos de teste que DEVEM conter um dado pessoal fictício para provar que o registrar_log.py o recusa.
-# Só a varredura de arquivos os pula; a função achar() (usada pelo registrar_log.py) continua acusando.
+# Só a varredura de arquivos os pula; a função achar (usada pelo registrar_log.py) continua acusando.
 FIXTURES_COM_DADO_FICTICIO = {
     ".claude/skills/executar-brief/exemplos/erro-log-com-email.json",
     ".claude/skills/registrar-melhoria/exemplos/erro-dado-pessoal.json",
-    # política de publicação (CLV02, frente legal): o e-mail fictício prova que a publicação e a contribuição o recusam
+    # política de publicação (frente legal): o e-mail fictício prova que a publicação e a contribuição o recusam
     "testes/clv02-legal/registros/email.json",
     "testes/clv02-legal/contribuicoes/com-email.json",
-    # a triagem de contribuição de fora recusa o e-mail fictício (K-008; CLV02, frente planejamento)
+    # a triagem de contribuição de fora recusa o e-mail fictício (frente planejamento)
     "testes/clv02-planejamento/contribuicao/erro-dado-pessoal.json",
 }
 
@@ -97,9 +97,19 @@ def nomes_privados() -> list[str]:
     return _NOMES
 
 
+def contato_publicado() -> set[str]:
+    """Os e-mails que o projeto publica como seu contato no aviso legal: o do responsável, não de terceiro."""
+    p = RAIZ / "esquemas" / "politica-publicacao.json"
+    if not p.exists():
+        return set()
+    aviso = str(json.loads(p.read_text(encoding="utf-8")).get("aviso_legal", ""))
+    return {m.group(0).rstrip(".").lower() for m in PADROES[0][1].finditer(aviso)}
+
+
 def achar(texto: str) -> list[tuple[int, str, str]]:
     """Devolve (linha, tipo, trecho) para cada ocorrência não permitida."""
     achados = []
+    permitidos = PERMITIDOS | contato_publicado()
     nomes = nomes_privados()
     for n, linha in enumerate(texto.splitlines(), 1):
         if nomes:
@@ -110,7 +120,7 @@ def achar(texto: str) -> list[tuple[int, str, str]]:
         for tipo, rx in PADROES:
             for m in rx.finditer(linha):
                 s = m.group(0).rstrip(".")
-                if s.lower() in PERMITIDOS or s in PERMITIDOS:
+                if s.lower() in permitidos or s in permitidos:
                     continue
                 if tipo == "@perfil":
                     # e-mail já é tratado; arquivos citados (@AGENTS.md) não são perfil
@@ -168,7 +178,7 @@ def main() -> int:
         except (UnicodeDecodeError, OSError):
             continue
         for n, tipo, s in achar(texto):
-            # a tabela de municípios do IBGE: um topônimo pode ser igual ao nome de uma pessoa (K-110)
+            # a tabela de municípios do IBGE: um topônimo pode ser igual ao nome de uma pessoa
             if tipo == "nome da tabela privada de pessoas" and "lugares/ibge" in f.as_posix():
                 continue
             try:

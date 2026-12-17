@@ -6,8 +6,7 @@ linha (CRLF -> LF), porque a cópia de trabalho usa CRLF.
 
 Uso:
     python scripts/comparar_anexos.py [--arquivo 00_Fundacao_Cultura_Liquida.md] [--commit e868a98] [--base <caminho no commit>]
---base: o caminho do arquivo dentro do commit, quando não é o mesmo de --arquivo (ex.: conferir uma cópia
-ou um trecho contra a Fundação gravada; v0.3, bloco 10 do K-004).
+--base: o caminho do arquivo dentro do commit, quando não é o mesmo de --arquivo (v0.3).
 Código 0 = idêntico; 1 = diferente ou trecho não encontrado (mostra as primeiras diferenças).
 """
 from __future__ import annotations

@@ -17,13 +17,13 @@
     {"nome": "caso novo fora da trava", "espera": "reprova",
      "comando": ["scripts/trava_testes.py", "--raiz", "testes/trava/fixtures/novo"],
      "criterio": "caso novo entra pela trava (--gravar-novos), sem confirmação, mas não fica de fora dela"},
-    {"nome": "mudança confirmada por Vicente", "espera": "passa",
+    {"nome": "mudança confirmada pelo curador", "espera": "passa",
      "comando": ["scripts/trava_testes.py", "--raiz", "testes/trava/fixtures/confirmado"],
-     "criterio": "com a confirmação gravada (motivo, quem verificou, Vicente e onde), a mudança entra"},
-    {"nome": "confirmação sem Vicente recusada", "espera": "reprova",
+     "criterio": "com a confirmação gravada (motivo, quem verificou, o curador e onde), a mudança entra"},
+    {"nome": "confirmação de quem não é o curador recusada", "espera": "reprova",
      "comando": ["scripts/trava_testes.py", "--raiz", "testes/trava/fixtures/mudado", "--confirmar",
                  "--caso", "testes/nucleo/casos.json::a", "--motivo", "teste", "--verificado-por", "auditor",
-                 "--confirmado-por", "curador", "--onde", "teste"],
-     "criterio": "só Vicente confirma mudança de teste (D-059); a recusa não grava nada"}
+                 "--confirmado-por", "auditor", "--onde", "teste"],
+     "criterio": "só o curador confirma mudança de teste; a recusa não grava nada"}
   ]
 }

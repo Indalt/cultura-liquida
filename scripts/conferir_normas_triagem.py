@@ -1,7 +1,6 @@
-"""Confere as normas da triagem fixa contra a conferência na fonte oficial (insumo 53; regra R-TF).
+"""Confere as normas da triagem fixa contra a conferência na fonte oficial (regra R-TF).
 
-Cada norma dos casos e dos avisos de esquemas/triagem-fixa.json tem de ter, no arquivo de conferência
-(padrão: clv02/regras/conferencia-normas-2026-12-14.json), um item com a mesma referência:
+Cada norma dos casos e dos avisos de esquemas/triagem-fixa.json tem de ter, no arquivo de conferência, um item com a mesma referência:
   - resultado "bate": cada fragmento lido na fonte oficial está no trecho guardado na regra (espaços e
     quebras de linha normalizados; o "(...)" do trecho guardado só separa fragmentos);
   - resultado "conferido antes": o item aponta a conferência anterior (conferencia_anterior).
@@ -21,7 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comum import ESQUEMAS, RAIZ, carregar_json  # noqa: E402
 
-CONFERENCIA = RAIZ / "clv02" / "regras" / "conferencia-normas-2026-12-14.json"
+CONFERENCIA = RAIZ / "clv02" / "regras" / "conferencia-normas-triagem.json"
 
 
 def norm(t: str) -> str:

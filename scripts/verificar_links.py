@@ -1,4 +1,4 @@
-"""Checagem de links das Entradas (bloco 10a): uma amostra por dia, em rodízio, para achar o link que
+"""Checagem de links das Entradas: uma amostra por dia, em rodízio, para achar o link que
 deixou de abrir.
 
 - A amostra do dia: as Entradas com link http, em ordem de ID, a partir de um ponto que anda com o
@@ -6,11 +6,11 @@ deixou de abrir.
 - O pedido usa o mesmo cliente da coleta (`_coleta.Cliente`): robô identificado, robots.txt e 1 pedido
   por segundo. Proteção anti-robô (403, captcha) não é link quebrado nem se contorna: fica como
   "barrado ao robô". O robots.txt que veda o caminho também: "não conferido pelo robots.txt".
-- **Só grava com novidade (D-048):** o link que respondeu 404, 410 ou erro de rede entra numa linha de
+- **Só grava com novidade:** o link que respondeu 404, 410 ou erro de rede entra numa linha de
   `trilhas/relatorios/links-quebrados.jsonl` só quando ainda não estava lá; o resto vai à saída, que o
   relatório do dia mostra.
 A cópia no Wayback de um link quebrado não se busca aqui: é o `ler_fonte.py` que a usa, quando precisa
-ler a fonte (D-048).
+ler a fonte.
 
 Uso:
     python scripts/verificar_links.py [--max 20] [--data AAAA-MM-DD] [--fixtures <pasta>] [--raiz <pasta>]

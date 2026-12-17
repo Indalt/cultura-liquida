@@ -239,7 +239,7 @@
    "criterio": "K-007: 4 semanas seguidas medidas; 'não informado' não conta como medida"
   },
   {
-   "nome": "gatilho: decisão do degrau 2 sem a confirmação de Vicente reprova",
+   "nome": "gatilho: decisão do degrau 2 sem a confirmação do curador reprova",
    "espera": "reprova",
    "comando": [
     "scripts/gatilho_fase2.py",
@@ -249,11 +249,11 @@
     "testes/clv02-planejamento/decisoes-sem-confirmacao",
     "--falhar"
    ],
-   "saida_contem": "D-902 não está VIGENTE e confirmada por Vicente",
-   "criterio": "K-007: as decisões do degrau 2 valem só VIGENTES e confirmadas"
+   "saida_contem": "D-902 não está VIGENTE e confirmada pelo curador",
+   "criterio": "as decisões do degrau 2 valem só VIGENTES e confirmadas"
   },
   {
-   "nome": "gatilho: sem o caso-piloto no acervo, fechado",
+   "nome": "gatilho: sem CLB no acervo, fechado",
    "espera": "reprova",
    "comando": [
     "scripts/gatilho_fase2.py",
@@ -261,8 +261,8 @@
     "testes/clv02-planejamento/raiz-fechada",
     "--falhar"
    ],
-   "saida_contem": "CL-0001 não está no acervo",
-   "criterio": "K-007: a condição 1 pede a CLB do caso-piloto no acervo"
+   "saida_contem": "condição 1 (uma CLB do bruto à ficha): não atende; nenhuma CLB no acervo",
+   "criterio": "a condição 1 pede uma CLB do bruto à ficha no acervo"
   },
   {
    "nome": "gatilho: lê o projeto e diz o estado",

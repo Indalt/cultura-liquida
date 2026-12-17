@@ -1,4 +1,4 @@
-"""Adaptador Tainacan (l. 430; K-112, insumo 73): a busca pela API REST do Tainacan, o repositório em
+"""Adaptador Tainacan: a busca pela API REST do Tainacan, o repositório em
 WordPress que o IPHAN usa no Banco de Bens Culturais Registrados (BCR, AM-0061).
 
 Um adaptador por protocolo: outro acervo em Tainacan entra com uma linha em `ambientes/adaptadores.json`
@@ -7,7 +7,7 @@ A busca do Tainacan é a do WordPress: as palavras de um pedido se somam (E), se
 a tradução de cada Consulta para o ambiente é uma **lista de buscas** (`buscas`, uma por forma do Termo
 ou por par classe + descritor), testada pelo rastreador; o adaptador roda uma após a outra, e o cursor
 diz qual busca e qual página ("i:p"). O mesmo item achado por duas buscas é a mesma Entrada (`deduplicar`).
-Pede só `id`, `title`, `url` e `collection_id` (nada de autoria; l. 596). O total de cada busca vem do
+Pede só `id`, `title`, `url` e `collection_id` (nada de autoria). O total de cada busca vem do
 cabeçalho `X-WP-Total`; o total informado do Recorte é a soma das buscas (com repetidos), pedida na
 primeira página (`perpage=1` para as outras buscas).
 Sem filtro de data na API: o período é sempre "todo", e a resposta nunca é tratada como saturada.

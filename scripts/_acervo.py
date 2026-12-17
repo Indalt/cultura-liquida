@@ -1,10 +1,10 @@
-"""Funções comuns aos scripts do núcleo (bloco 3): leitura do acervo, índice por ID,
+"""Funções comuns aos scripts do núcleo: leitura do acervo, índice por ID,
 esquema de cada prefixo e o próximo ID da faixa do gravador.
 
 Layout (esquemas/valores-provisorios.json, valor "layout"; ambientes/adaptadores.json é configuração
-dos adaptadores, K-107): ambientes/<id>.json,
+dos adaptadores): ambientes/<id>.json,
 ambientes/consultas/, ambientes/recortes/, entrada/, acervo/<tipo>/. As pastas nascem
-no passo em que entram (l. 723): pasta ausente não é erro.
+no passo em que entram: pasta ausente não é erro.
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ ESQUEMA_POR_PREFIXO = {
     "TR": "trecho", "EV": "evidencia", "PR": "proposicao", "CL": "clb", "EL": "elemento",
     "IN": "insumo-x", "PC": "processo", "CP": "compreensao-local", "TF": "transformacao",
     "AR": "aresta", "TE": "termo", "LU": "lugar", "F": "falta", "P": "pessoa",
-    "IL": "ilustracao",  # a ilustração técnica (§5.8, Passo 8; CLV02, frente produto, K-120)
+    "IL": "ilustracao",  # a ilustração técnica (frente produto)
 }
 PASTAS_ACERVO = ["ambientes", "entrada", "acervo"]
 RE_ID = re.compile(r"^([A-Z]{1,2})-([0-9]{4,})$")
@@ -81,7 +81,7 @@ def faixas() -> dict[str, list[int]]:
 
 def gravador_atual() -> str:
     """O gravador desta execução: "conversa" (padrão) ou o da variável CL_GRAVADOR (as rotinas do
-    workflow gravam com CL_GRAVADOR=rotina, para nunca colidir com a conversa; K-112)."""
+    workflow gravam com CL_GRAVADOR=rotina, para nunca colidir com a conversa)."""
     return os.environ.get("CL_GRAVADOR") or "conversa"
 
 

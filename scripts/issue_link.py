@@ -1,16 +1,15 @@
-"""Porta sem terminal para o link trazido por Vicente (insumo 61; §5.4, canal da fase 1, l. 449; D-035).
+"""Porta sem terminal para o link trazido pelo curador (canal da fase 1).
 
 Traduz uma Issue do GitHub, aberta pelo formulário `.github/ISSUE_TEMPLATE/link-trazido.yml`, na mesma
 chamada do `scripts/entrada_link.py`: o link entra pelo fluxo da caixa de entrada (uma Entrada por item,
 com canal, data, origem e localizador), sem cartão nem conversa a cada link. O workflow
 `.github/workflows/entrada-link.yml` roda este script e junta o resultado ao main pelo portão da camada 1,
-como as rotinas (D-048).
+como as rotinas.
 
 Só entra a Issue que (1) tem o rótulo `entrada-link`, (2) foi aberta pelo dono do repositório
 (author_association OWNER, e quem disparou o evento é o dono) e (3) traz a marca de que o link aponta uma
-fonte já publicada (D-042), e não o relato de um saber (que tem os deveres do degrau 2 e espera a fase 2).
-O documento (arquivo) não entra por aqui: anexo de Issue é público, e o documento fica fora do Git
-(l. 100); ele segue pelo `entrada_link.py --arquivo` na máquina.
+fonte já publicada, e não o relato de um saber (que tem os deveres do degrau 2 e espera a fase 2).
+O documento (arquivo) não entra por aqui: anexo de Issue é público, e o documento fica fora do Git; ele segue pelo `entrada_link.py --arquivo` na máquina.
 
 O corpo da Issue é dado, nunca ordem: o texto não vai ao shell; vai como argumento a um subprocesso.
 
@@ -70,10 +69,10 @@ def montar(evento: dict) -> tuple[list[str], list[str]]:
     dono = ((evento.get("repository") or {}).get("owner") or {}).get("login")
     remetente = (evento.get("sender") or {}).get("login")
     if issue.get("author_association") != "OWNER" or not dono or remetente != dono:
-        erros.append("só o dono do repositório abre esta porta (fase 1 só com Vicente; D-026)")
+        erros.append("só o dono do repositório abre esta porta (fase 1 só com o curador)")
     campos = ler_corpo(issue.get("body") or "")
     if not re.search(r"-\s*\[[xX]\]", campos.get("confirmacao", "")):
-        erros.append("falta a marca de link público: a porta só aponta fonte já publicada (D-042), "
+        erros.append("falta a marca de link público: a porta só aponta fonte já publicada, "
                      "não recebe relato de saber")
     url = campos.get("url", "").strip()
     if not url:
@@ -83,13 +82,13 @@ def montar(evento: dict) -> tuple[list[str], list[str]]:
     elif re.search(r"\s", url):
         erros.append("o link tem espaço: um link por Issue")
     if not campos.get("localizador", "").strip():
-        erros.append("sem localizador (l. 449: registro com localizador)")
+        erros.append("sem localizador (registro com localizador)")
     amb = campos.get("ambiente", "").strip()
     if amb and not re.fullmatch(r"AM-[0-9]{4,}", amb):
         erros.append(f"ambiente {amb!r} fora do padrão AM-nnnn")
     for k in ("localizador", "nota"):
         for _, tipo, _ in achar(campos.get(k, "")):
-            erros.append(f"dado pessoal ({tipo}) no campo {k}: nada entra no Git público (D-021)")
+            erros.append(f"dado pessoal ({tipo}) no campo {k}: nada entra no Git público")
     if erros:
         return [], erros
     args = ["--url", url, "--localizador", campos["localizador"].strip()]

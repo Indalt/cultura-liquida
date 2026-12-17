@@ -1,20 +1,19 @@
-"""Relatório calculado do dia e das frentes de trabalho da l. 512 (as linhas de coleta e de
-processamento: a CLB do piloto, os vácuos por região e período; não são as três frentes da D-036).
-Abre cada conversa de trabalho a partir do bloco 5 e, a partir do bloco 10, cada rotina (l. 505, 512).
+"""Relatório calculado do dia e das frentes de trabalho (as linhas de coleta e de
+processamento: as CLB em curso, os vácuos por região e período).
+Abre cada conversa de trabalho e cada rotina.
 
 Calcula, sem IA: as Entradas novas do dia (por canal e ambiente) e o total; os Recortes por estado;
 as Faltas (abertas e novas do dia); o estado dos Ambientes calculado dos Recortes e da agenda das rotinas
-(`estado_ambientes.py`; insumo 137); a fila de curadoria (cartões que esperam Vicente, contra 15 por
+(`estado_ambientes.py`); a fila de curadoria (cartões que esperam o curador, contra 15 por
 semana); as propostas das rotinas à espera de junção, com o resultado do portão (ramificações
-`claude/`; A-10, D-038); a Matriz de Pegadas e Vácuos (vácuos de busca); o consumo da semana da conta
-(tabela do checklist do piloto; D-040); a guarda das Entradas (D-045): as pegadas por estado da
-pré-triagem e o alarme de tamanho; e avisa quando o gancho de pre-commit está desligado na cópia (K-111, insumo 35) (arquivos e MB do que o Git versiona, contra `guarda_alarme`). Vácuos por região e período do conhecimento são do grafo
-(bloco 8): aqui, só o que a coleta mostra.
+`claude/`); a Matriz de Pegadas e Vácuos (vácuos de busca); o consumo da semana da conta
+(tabela do checklist de operação); a guarda das Entradas: as pegadas por estado da
+pré-triagem e o alarme de tamanho; e avisa quando o gancho de pre-commit está desligado na cópia (arquivos e MB do que o Git versiona, contra `guarda_alarme`). Vácuos por região e período do conhecimento são do grafo: aqui, só o que a coleta mostra.
 
 Uso:
     python scripts/relatorio_dia.py [--data AAAA-MM-DD] [--saida <arquivo.md>] [--raiz <pasta>] [--commit-da-rodada]
 `--commit-da-rodada` (a rotina_diaria.py o passa): a ramificação das rotinas à frente do main conta o commit
-que a própria rodada vai fazer (insumo 111).
+que a própria rodada vai fazer.
 """
 from __future__ import annotations
 
@@ -26,14 +25,14 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _comum import RAIZ, carregar_json  # noqa: E402
+from _comum import RAIZ, carregar_json, checklist_operacao  # noqa: E402
 import fila_curadoria  # noqa: E402
 import medida  # noqa: E402  (o leitor único da tabela "Semana da conta")
 import guarda  # noqa: E402
 import pegadas  # noqa: E402
 import estado_ambientes  # noqa: E402
 
-VERSAO = "relatorio-dia-0.4.2"  # 0.4.1: insumos 111 e 137 (CLV02); 0.4.2: a semana pelo medida.py, sem o teto suspenso (CLV02, trava); o "relatorio-dia-0.4" dos casos antigos segue no texto
+VERSAO = "relatorio-dia-0.4.2"  # 0.4.2: a semana pelo medida.py, sem o teto suspenso; o "relatorio-dia-0.4" dos casos antigos segue no texto
 
 
 def ramificacoes_claude(raiz: Path) -> list[str]:
@@ -50,12 +49,12 @@ def _git(raiz: Path, *args: str) -> subprocess.CompletedProcess:
 
 
 def ramificacao_rotinas(raiz: Path, commit_da_rodada: bool = False) -> str | None:
-    """Commits da ramificação das rotinas que o main ainda não tem (K-112; D-048).
+    """Commits da ramificação das rotinas que o main ainda não tem.
 
     Na rodada (`commit_da_rodada`, como a rotina_diaria.py chama), o relatório se escreve antes do commit
     da própria rodada, na cópia em `rotinas` (com a junção do main já feita ali e ainda não enviada):
     conta-se o que a cópia tem à frente do main, mais o commit que a rodada vai fazer quando houver o que
-    gravar (insumo 111: a contagem antiga, pela ramificação enviada, dizia um a menos)."""
+    gravar (a contagem antiga, pela ramificação enviada, dizia um a menos)."""
     if commit_da_rodada:
         ramo = _git(raiz, "rev-parse", "--abbrev-ref", "HEAD")
         conta = _git(raiz, "rev-list", "--count", "origin/main..HEAD")
@@ -103,7 +102,7 @@ def main() -> int:
     ap.add_argument("--saida", type=Path)
     ap.add_argument("--raiz", type=Path, default=RAIZ)
     ap.add_argument("--commit-da-rodada", action="store_true",
-                    help="na rodada da rotina: conta o commit que a rodada vai fazer (insumo 111)")
+                    help="na rodada da rotina: conta o commit que a rodada vai fazer")
     a = ap.parse_args()
     raiz = a.raiz if a.raiz.is_absolute() else RAIZ / a.raiz
     hoje = a.data or date.today().isoformat()
@@ -111,8 +110,8 @@ def main() -> int:
     novas = [e for e in ents if e.get("data_entrada") == hoje]
     rcs, vacuos = pegadas.matriz(raiz)
     faltas = fila_curadoria.registros(raiz, "acervo/faltas")
-    ls = [f"# Relatório do dia {hoje}", "", f"Calculado por `scripts/relatorio_dia.py` ({VERSAO}), sem IA (l. 512).", ""]
-    # K-111, insumo 35: o gancho de pre-commit é versionado, mas a ligação é de cada cópia
+    ls = [f"# Relatório do dia {hoje}", "", f"Calculado por `scripts/relatorio_dia.py` ({VERSAO}), sem IA.", ""]
+    # o gancho de pre-commit é versionado, mas a ligação é de cada cópia
     r = subprocess.run(["git", "config", "core.hooksPath"], cwd=raiz, capture_output=True, text=True)
     if r.stdout.strip() != ".githooks":
         ls += ["## AVISO: gancho de pre-commit desligado nesta cópia",
@@ -127,11 +126,11 @@ def main() -> int:
     peg = guarda.Pegadas(raiz)
     tri = Counter(p["triagem"] for v in peg.por_recorte.values() for p in v)
     m = guarda.medir(raiz)
-    ls += ["", f"## Guarda das Entradas (D-045): {peg.total()} pegada(s) em {len(peg.por_recorte)} Recorte(s)",
+    ls += ["", f"## Guarda das Entradas: {peg.total()} pegada(s) em {len(peg.por_recorte)} Recorte(s)",
            "- por pré-triagem: " + (", ".join(f"{k} {v}" for k, v in sorted(tri.items())) or "nenhuma"),
            f"- hoje: {sum(1 for v in peg.por_recorte.values() for p in v if p['data'] == hoje)} pegada(s) nova(s)",
            f"- tamanho: {m['arquivos']} arquivos, {m['mb']} MB (alarme acima de {m['limite']['arquivos']} arquivos ou {m['limite']['mb']} MB)"]
-    ls += [f"- **ALARME:** {av}; as pegadas de Recortes fechados há muito podem ser comprimidas (D-045, item 4)" for av in m["avisos"]]
+    ls += [f"- **ALARME:** {av}; as pegadas de Recortes fechados há muito podem ser comprimidas" for av in m["avisos"]]
     ls += ["", f"## Recortes: {len(rcs)}"]
     ls += [f"- {k}: {v}" for k, v in sorted(Counter(r["estado"] for r in rcs).items())] or ["- nenhum"]
     amb = estado_ambientes.calcular(raiz)
@@ -146,11 +145,11 @@ def main() -> int:
     quadro = raiz / "trilhas" / "planejamento" / "quadro.md"
     if quadro.exists():
         _, _, linhas = fila_curadoria.tabela_operacao(quadro.read_text(encoding="utf-8"))
-        fila = [x for x in fila_curadoria.abertos(linhas) if fila_curadoria.chama_vicente(x)]
-        ls += ["", f"## Fila de curadoria: {len(fila)} cartão(ões) à espera de Vicente, para {fila_curadoria.LIMITE} por semana"
+        fila = [x for x in fila_curadoria.abertos(linhas) if fila_curadoria.chama_curador(x)]
+        ls += ["", f"## Fila de curadoria: {len(fila)} cartão(ões) à espera do curador, para {fila_curadoria.LIMITE} por semana"
                + (" — a fila passa de uma semana" if len(fila) > fila_curadoria.LIMITE else "")]
         ls += [f"- {x.split('|')[2].strip()[:140]}" for x in fila]
-        pend = len(fila_curadoria.pendencias(raiz, fila_curadoria.TERMOS_PILOTO))
+        pend = len(fila_curadoria.pendencias(raiz))
         ls.append(f"- itens no acervo que pedem cartão: {pend} (os novos se abrem com `fila_curadoria.py --abrir-cartoes`)")
     ls += secao_rotina(raiz, hoje, novas)
     ram = ramificacoes_claude(raiz)
@@ -158,11 +157,11 @@ def main() -> int:
     if rot:
         ls += ["", f"## Ramificação das rotinas (camada 1): {rot}"]
     ls += ["", f"## Propostas das rotinas à espera de junção: {len(ram)}"]
-    ls += [f"- {x}: portão não rodado (o portão é do bloco 10)" for x in ram] or ["- nenhuma (as da camada 2 são do K-113)"]
+    ls += [f"- {x}: portão não rodado (o portão é do bloco 10)" for x in ram] or ["- nenhuma"]
     ls += ["", f"## Vácuos de busca: {len(vacuos)} (Matriz de Pegadas e Vácuos, `scripts/pegadas.py`)"]
     ls += [f"- {v}" for v in vacuos[:20]] + ([f"- … mais {len(vacuos) - 20}"] if len(vacuos) > 20 else [])
-    ck = raiz / "trilhas" / "2026-10-17_execucao-piloto.md"
-    ls += ["", "## Consumo da semana da conta (D-040)"]
+    ck = checklist_operacao(raiz)
+    ls += ["", "## Consumo da semana da conta"]
     if ck.exists():
         linhas = medida.linhas_semana(ck)
         if linhas:
@@ -173,9 +172,9 @@ def main() -> int:
                       f"{medida.fmt(s['estimado'])} pp; pelo leitor {medida.VERSAO} (os tetos de 50 e 60 pp estão suspensos desde 14/11)")
             ls += [f"- {x}" for x in s["avisos"] + s["ilegiveis"]]
         else:
-            ls.append("- sem a tabela \"Semana da conta\" no checklist do piloto")
+            ls.append("- sem a tabela \"Semana da conta\" no checklist de operação")
     else:
-        ls.append("- sem o checklist do piloto")
+        ls.append("- sem o checklist de operação")
     t = "\n".join(ls) + "\n"
     if a.saida:
         s = a.saida if a.saida.is_absolute() else RAIZ / a.saida

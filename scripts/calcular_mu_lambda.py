@@ -1,18 +1,17 @@
-"""Calcula μ e λ por linhagens independentes e gera o grafo (bloco 3; l. 116-117, 547-549, 602;
+"""Calcula μ e λ por linhagens independentes e gera o grafo (547-549, 602;
 valor mu_lambda de esquemas/valores-provisorios.json).
 
 Linhagem = componente conexo do grafo de deriva_de entre as Fontes (dez textos que copiam o
 mesmo autor contam como um). Para cada Proposição, só contam as Evidências ativas (não
 retiradas) com o Trecho "localizado" (eixo 2) e leitura fiel (eixo 3 sem "leitura divergente");
-as outras ficam visíveis em fora_da_conta, com o motivo (D-041). Elas dão as linhagens a favor
+as outras ficam visíveis em fora_da_conta, com o motivo. Elas dão as linhagens a favor
 e as divergentes, pelas Fontes dos seus Trechos; cada linhagem conta uma vez, e a que tem
 Evidência a favor e divergente é tensão interna sinalizada (tensao_interna) e não pesa em
-nenhum lado (D-041). μ = min(1, só a favor / 2); λ = min(1, só divergentes / 2);
+nenhum lado. μ = min(1, só a favor / 2); λ = min(1, só divergentes / 2);
 Dc = μ − λ; Dct = μ + λ − 1; o estado pelos limites do registro.
-Nenhum peso por tipo de fonte (D-039). O estado "inconsistente" é a tensão que abre o cartão de
-conflito (D-037; bloco 5). A Aresta soma as Evidências das suas Proposições, menos as da
-Proposição marcada "sem termo" (sem_termo, gravada por scripts/clb_sem_termo.py --marcar; R-SEMTERMO,
-insumo 97): essas ficam em fora_da_conta da Aresta, com o motivo, e a Proposição fica visível com os
+Nenhum peso por tipo de fonte. O estado "inconsistente" é a tensão que abre o cartão de
+conflito. A Aresta soma as Evidências das suas Proposições, menos as da
+Proposição marcada "sem termo" (sem_termo, gravada por scripts/clb_sem_termo.py --marcar; R-SEMTERMO): essas ficam em fora_da_conta da Aresta, com o motivo, e a Proposição fica visível com os
 seus μ e λ, fora da conta da CLB. A W não captada
 (uma Falta no lugar da Compreensão local) entra no grafo como "paracompleto".
 
@@ -71,7 +70,7 @@ def estado(mu: float, lam: float) -> tuple[str, str | None]:
         return "inconsistente", None
     if dct <= -LT + EPS and abs(dc) < LC - EPS:
         return "paracompleto", None
-    # intermediário: o quadrante, como no para-analisador de 12 estados (Anexo C, F-12, secundária)
+    # intermediário: o quadrante, como no para-analisador de 12 estados (Anexo C, secundária)
     if dc >= 0:
         if dct >= 0:
             nome = "quase-verdadeiro tendendo ao inconsistente" if dc >= dct else "inconsistente tendendo ao verdadeiro"
@@ -103,7 +102,7 @@ def graus(evs: list[str], indice: dict, lin: dict, fora_antes: dict | None = Non
             fora[ev] = "fonte fora do acervo"
             continue
         (favor if e.get("sentido") == "a favor" else contra).add(lin[fo])
-    mista = favor & contra  # tensão interna: não pesa em nenhum lado (D-041)
+    mista = favor & contra  # tensão interna: não pesa em nenhum lado
     favor, contra = favor - mista, contra - mista
     mu, lam = min(1.0, len(favor) / SAT), min(1.0, len(contra) / SAT)
     est, det = estado(mu, lam)
@@ -226,7 +225,7 @@ def main() -> int:
         print("tensões (abrem cartão de conflito):", ", ".join(sorted(tensoes)))
     internas = [i for i, g in res.items() if g["tensao_interna"]]
     if internas:
-        print("tensões internas de linhagem (sinalizadas, fora de μ e λ; D-041):", ", ".join(sorted(internas)))
+        print("tensões internas de linhagem (sinalizadas, fora de μ e λ):", ", ".join(sorted(internas)))
     if not a.sem_grafo:
         gerar_grafo(raiz, indice, res)
     for d in divergencias:

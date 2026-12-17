@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""A fila da revisão de essencialidade (K-009; D-025; Fundação l. 681), com o seu gatilho. Sem IA.
+"""A fila da revisão de essencialidade, com o seu gatilho. Sem IA.
 
 Regra essencialidade-0.1 (valor `essencialidade` de esquemas/valores-provisorios.json). A revisão em si é
 de leitura e só acontece "depois das coletas e verificações da fase 1"; aqui fica pronta a fila e o critério:
   - as regras de organização: cada valor do registro de valores provisórios;
   - as regras jurídicas fixas: cada lista de esquemas/triagem-fixa.json (os casos óbvios do Jurídico);
   - as barreiras jurídicas: cada Falta impedimento_juridico de acervo/faltas/, com a norma e o caminho de
-    liberação (D-025: toda barreira traz porquê e caminho).
-Cada linha diz se cita norma (o padrão `norma` da regra, na base, na linha da Fundação ou na Falta): a que
-cita é obrigação legal possível e não sai sem a leitura da norma (D-025: obrigação legal nunca se despreza).
+    liberação (toda barreira traz porquê e caminho).
+Cada linha diz se cita norma (o padrão `norma` da regra, na base): a que
+cita é obrigação legal possível e não sai sem a leitura da norma (obrigação legal nunca se despreza).
 O gatilho: nenhuma Entrada no eixo 1 em "bruto" (só o campo de estado de cada Entrada se lê, como no
 relatório do dia; nunca o texto).
 

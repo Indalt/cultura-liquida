@@ -1,14 +1,14 @@
-"""A Falta de busca (l. 427, 432): "busca interrompida por teto" e "total desconhecido", com tipo próprio
+"""A Falta de busca (432): "busca interrompida por teto" e "total desconhecido", com tipo próprio
 no contrato da Falta (`busca_incompleta`, com `subtipo_busca`) e encerrada, com trilha, quando o Recorte a
-resolve (insumos 45 e 55, CLV02). Sem IA.
+resolve. Sem IA.
 
 - Enquanto vale, a Falta de busca é dita, uma só por Recorte e subtipo: a rodada que bate no teto de novo
   não abre outra (o `recorte.py` acha a aberta e a mantém).
-- Encerra-se quando o que faltava passou a existir pela própria busca, nunca por inferência (D-018):
+- Encerra-se quando o que faltava passou a existir pela própria busca, nunca por inferência:
   a "busca interrompida por teto", quando o Recorte fica "percorrido pela busca" ou "lido por inteiro";
   o "total desconhecido", quando a fonte passa a informar o total do Recorte. A Falta encerrada fica no
   acervo, com o campo `encerramento` (data, motivo, quem encerrou e a versão da regra): a quarentena não
-  descarta (princípio 10), e "Falta resolvida" é o que reabre o Recorte (l. 592).
+  descarta, e "Falta resolvida" é o que reabre o Recorte.
 - As Faltas de busca gravadas antes do tipo próprio têm tipo "outro" e se reconhecem só pelo começo do
   texto; `--migrar` as passa ao tipo próprio, uma vez, sem mudar o texto, e `--conferir` reprova a que
   ficar com o tipo antigo.
@@ -17,7 +17,7 @@ Uso:
     python scripts/faltas_busca.py --conferir [--raiz <pasta>]          # código 1 com problema
     python scripts/faltas_busca.py --migrar [--simular] [--raiz <pasta>]
     python scripts/faltas_busca.py --encerrar [--simular] [--raiz <pasta>]
-Uso como biblioteca (recorte.py): TIPO, TETO, TOTAL, carregar(), resolve(), encerrar().
+Uso como biblioteca (recorte.py): TIPO, TETO, TOTAL, carregar, resolve, encerrar.
 """
 from __future__ import annotations
 
@@ -86,7 +86,7 @@ def conferir(raiz: Path) -> list[str]:
     rcs = recortes(raiz)
     for fid, (_, f) in carregar(raiz).items():
         if s := subtipo_legado(f):
-            problemas.append(f"{fid} é Falta de busca com tipo 'outro' ({s}): passe ao tipo {TIPO} com --migrar (insumo 45)")
+            problemas.append(f"{fid} é Falta de busca com tipo 'outro' ({s}): passe ao tipo {TIPO} com --migrar")
             continue
         if f.get("tipo") != TIPO:
             continue
@@ -96,7 +96,7 @@ def conferir(raiz: Path) -> list[str]:
         elif aberta(f) and (m := resolve(f.get("subtipo_busca", ""), rcs.get(rc, {}))):
             problemas.append(f"{fid} segue aberta, e o Recorte {rc} está "
                              + (f"'{rcs[rc]['estado']}'" if f.get("subtipo_busca") == TETO else "com o total informado")
-                             + f": {m} (insumo 55)")
+                             + f": {m}")
     return problemas
 
 
@@ -115,7 +115,7 @@ def main() -> int:
     sim = " (simulado)" if a.simular else ""
     ex = None
     if a.migrar or a.encerrar:
-        ex = Execucao("script", f"Faltas de busca: tipo próprio e encerramento ({VERSAO}; insumos 45 e 55)", simular=a.simular)
+        ex = Execucao("script", f"Faltas de busca: tipo próprio e encerramento ({VERSAO})", simular=a.simular)
     if a.migrar:
         n = 0
         for fid, (arq, f) in carregar(raiz).items():

@@ -1,23 +1,23 @@
 """Manutenção da casa do projeto (manutencao-0.1; sem IA): olha a pasta e diz o que pede arrumação.
 
 O que é: uma vistoria da **casa** (a pasta, o quadro, o harness, o Git), não da base de conhecimento.
-A base não tem revisão de rotina (D-037): quem a confere é o validador, o portão e a amostra do auditor.
+A base não tem revisão de rotina: quem a confere é o validador, o portão e a amostra do auditor.
 Esta ferramenta responde a outra pergunta: "a pasta ainda diz a verdade sobre si mesma, e quanto custa
 abri-la?". Cada olhar é uma regra mecânica, com versão; nenhum usa IA, rede ou biblioteca de fora
-(só Python e Git), para continuar funcionando seja qual for a IA que opere o projeto (princípio 11).
+(só Python e Git), para continuar funcionando seja qual for a IA que opere o projeto.
 
-O que ela **nunca** faz: apagar, mover, corrigir ou decidir (princípio 12; D-024: nada se apaga).
-Ela propõe; quem arruma é a sessão de trabalho ou Vicente ("quem propõe não aprova", D-038).
+O que ela **nunca** faz: apagar, mover, corrigir ou decidir (nada se apaga).
+Ela propõe; quem arruma é a sessão de trabalho ou o curador ("quem propõe não aprova").
 A única escrita é o relatório, e só com `--gravar`.
 
 Os olhares (um por regra; `--olhar a,b` escolhe):
 - raiz        o que está na raiz da pasta e não é esperado ali (arquivo solto, saída de comando).
 - sobras      arquivo vazio, cópia de segurança, temporário ou de nome estranho dentro do Git.
-- tamanho     arquivos e megabytes do que o Git versiona, contra o alarme da D-045 (registro de valores).
+- tamanho     arquivos e megabytes do que o Git versiona, contra o alarme do registro de valores.
 - contexto    o peso do que toda conversa e todo agente carregam ao abrir (AGENTS.md e CLAUDE.md) e o da
               seção "Passo corrente": histórico ali é custo repetido; o lugar dele é o checklist.
 - decisoes    cada decisão do registro (`trilhas/decisoes/`) tem a linha de essência no AGENTS.md, e o inverso.
-- quadro      mais de um cartão "Fazendo" no desenvolvimento (D-035: um por vez); cartão repetido.
+- quadro      mais de um cartão "Fazendo" no desenvolvimento (um por vez); cartão repetido.
 - retomar     o RETOMAR.md fala de um cartão que ainda está em "Fazendo"?
 - harness     o modelo de cada agente no frontmatter bate com a tabela do AGENTS.md; toda habilidade tem
               SKILL.md e `exemplos/`.
@@ -27,11 +27,11 @@ Os olhares (um por regra; `--olhar a,b` escolhe):
 - logs        dia em que o hook viu agente terminar (`_desconhecido`) e nenhum agente tem o log completo.
 - git         arquivo fora do Git, mudança sem commit, commit sem envio, ramificação remota parada.
 - agenda      workflow com `schedule:` ativo e o repositório perto dos 60 dias sem atividade que fazem o GitHub
-              desligar o agendamento em repositório público (insumo 104; registro, agenda_github): conta só os
+              desligar o agendamento em repositório público (registro, agenda_github): conta só os
               commits que não são das rotinas, porque a documentação não diz se o commit do workflow conta.
 
 Graus: **arrumar** (a regra foi quebrada), **olhar** (pode ser falso alarme; alguém decide), e o silêncio
-(nada a dizer). Os limites são provisórios (D-034) e ficam na tabela LIMITES, com a versão da regra.
+(nada a dizer). Os limites são provisórios e ficam na tabela LIMITES, com a versão da regra.
 
 Uso:
     python scripts/manutencao.py                      # vistoria inteira, na tela
@@ -58,7 +58,7 @@ if hasattr(sys.stdout, "reconfigure"):
 VERSAO = "manutencao-0.2"
 RAIZ_PADRAO = Path(__file__).resolve().parent.parent
 
-# Limites provisórios (D-034), no registro de valores (vistoria_casa; K-127, insumo 135): mudar lá muda a regra.
+# Limites provisórios, no registro de valores (vistoria_casa): mudar lá muda a regra.
 LIMITES = {k: v for k, v in json.loads((RAIZ_PADRAO / "esquemas" / "valores-provisorios.json").read_text(encoding="utf-8"))
            ["valores"]["vistoria_casa"]["valor"].items() if k != "regra"}
 AGENDA = json.loads((RAIZ_PADRAO / "esquemas" / "valores-provisorios.json").read_text(encoding="utf-8"))["valores"]["agenda_github"]["valor"]
@@ -67,11 +67,11 @@ ESPERADOS_RAIZ = {
     "00_Fundacao_Cultura_Liquida.md", "AGENTS.md", "CLAUDE.md", "GLOSSARIO.md", "README.md", "RETOMAR.md", "requirements.txt",
     ".git", ".gitignore", ".gitattributes", ".githooks", ".github", ".claude", ".venv", ".env", ".vscode",
     "acervo", "ambientes", "campo_de_acao", "entrada", "esquemas", "grafo", "legado", "scripts", "testes", "trilhas", "wiki-local",
-    # CLV02 (14/12/2026): o leia-me da versão, o relatório e as decisões, o contrato em Lean e o teste dele
+    # CLV02: o leia-me da versão, o relatório e as decisões, o contrato em Lean e o teste dele
     "CLV02.md", "clv02", "contratos", "testes_clv02",
-    "Jogo",  # o protótipo do jogo, no Git a pedido de Vicente (commit 6f18058e)
+    "Jogo",  # o protótipo do jogo, no Git a pedido do curador (commit 6f18058e)
     ".saida-testes",  # saída da suíte, no .gitignore
-    "legado-etapa-a",  # inventário e textos do legado (K-117, scripts/legado.py), no .gitignore
+    "legado-etapa-a",  # inventário e textos do legado (scripts/legado.py), no .gitignore
 }
 RAMIFICACOES_FIXAS = {"origin/main", "origin/HEAD", "origin/rotinas"}
 # Caminhos citados de propósito como coisa que não existe ou que fica fora da pasta
@@ -173,9 +173,9 @@ def olhar_tamanho(raiz: Path) -> list[dict]:
                         for k, (c, b) in sorted(pastas.items(), key=lambda x: -x[1][0])[:4])
     texto = f"{len(nomes)} arquivos e {mb:.1f} MB (alarme: {lim_arq} ou {lim_mb} MB; {fr:.0%} do alarme). Maiores: {maiores}"
     if fr >= 1:
-        return [achado("tamanho", "arrumar", texto, "", "comprimir as pegadas de Recortes fechados (D-045) ou levar ao planejamento")]
+        return [achado("tamanho", "arrumar", texto, "", "comprimir as pegadas de Recortes fechados ou levar ao planejamento")]
     if fr >= LIMITES["tamanho_aviso_fracao"]:
-        return [achado("tamanho", "olhar", texto, "", "acompanhar; a D-045 permite comprimir pegadas antigas")]
+        return [achado("tamanho", "olhar", texto, "", "acompanhar; o registro permite comprimir pegadas antigas")]
     return [achado("tamanho", "nota", texto)]
 
 
@@ -221,7 +221,7 @@ def olhar_quadro(raiz: Path) -> list[dict]:
     fazendo = [k for f, col, k in cs if f.startswith("Desenvolvimento") and col.lower().startswith("fazendo")]
     if len(fazendo) > 1:
         saida.append(achado("quadro", "arrumar", f"{len(fazendo)} cartões em Fazendo no desenvolvimento: {', '.join(fazendo)}",
-                            "trilhas/planejamento/quadro.md", "um cartão por vez (D-035): fechar ou devolver a A fazer"))
+                            "trilhas/planejamento/quadro.md", "um cartão por vez: fechar ou devolver a A fazer"))
     vistos, repetidos = set(), set()
     for _, _, k in cs:
         (repetidos if k in vistos else vistos).add(k)
@@ -370,7 +370,7 @@ def olhar_git(raiz: Path) -> list[dict]:
 
 
 def olhar_agenda(raiz: Path) -> list[dict]:
-    """manutencao-0.2 (insumo 104): o schedule ativo e os dias desde o último commit que não é de rotina."""
+    """manutencao-0.2: o schedule ativo e os dias desde o último commit que não é de rotina."""
     pasta = raiz / ".github" / "workflows"
     ativos = sorted(p.name for p in pasta.glob("*.y*ml")
                     if any(x.lstrip().startswith("schedule:") for x in ler(p).splitlines())) if pasta.is_dir() else []

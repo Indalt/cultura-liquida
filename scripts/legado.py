@@ -1,6 +1,6 @@
-"""O legado como ambiente (K-117; Passo 3, l. 728-737; §3, l. 153; §5.2, l. 417): o sistema anterior, exportado
+"""O legado como ambiente: o sistema anterior, exportado
 do Drive em .docx para `legado/` (fora do Git, só leitura), passa pelas mesmas conferências de qualquer fonte.
-Regra legado-0.1 (valor provisório `legado_ambiente`; D-024; D-034).
+Regra legado-0.1 (valor provisório `legado_ambiente`).
 
 Etapa A, por script e sem IA:
   - `inventario`: 100% dos arquivos da pasta, com tamanho e hash; os .docx viram texto (só a biblioteca
@@ -10,17 +10,17 @@ Etapa A, por script e sem IA:
     legado; com `--saida`, o inventário completo e os textos vão para fora do Git (`legado-etapa-a/`).
   - `reconciliar`: os verbetes (um arquivo por verbete, na pasta do valor `verbetes_em`) contra as bebidas
     do Feed (títulos e primeira coluna das tabelas do arquivo `feed_bebidas`), com as contagens declaradas
-    na Fundação (45 e 69, §3.2): em ambos, só nos verbetes, só no Feed.
+    na Fundação (45 e 69): em ambos, só nos verbetes, só no Feed.
   - `links`: cada link externo citado, uma vez: abre? (o mesmo cliente da coleta: robô identificado,
     robots.txt, 1 pedido por segundo; proteção anti-robô não se contorna e fica "barrado ao robô"); e,
-    para o que não abre e não barra robô, há cópia no Wayback? (só a captura que já existe, D-043; nada
+    para o que não abre e não barra robô, há cópia no Wayback? (só a captura que já existe; nada
     se consulta com Falta jurídica aberta que barre o wayback.py).
 Semear (só com `--gravar` grava; sem ele, mostra o que gravaria, já validado pelos esquemas):
   - `semear`: o próprio legado entra no Registro de Ambientes (um ambiente, uma vez); os nomes dos verbetes
     e das bebidas entram como Termos **candidatos** com `do_legado` (servem de busca até ganharem abonação;
     nome que já é forma de um Termo não se repete); os hosts das fontes citadas entram como ambientes
     "proposto" (host que já está no Registro não se repete; link do próprio legado não é fonte; perfil de
-    pessoa em rede social nunca entra, D-021).
+    pessoa em rede social nunca entra).
 Etapa B (a leitura com IA fica para o pipeline; aqui só o sorteio e a conta):
   - `amostra`: sorteia, com semente registrada, os itens que a leitura vai conferir (tamanho do valor
     `amostra_sorteada`); o resto recebe o selo NAO_VERIFICADO. `--conferir` refaz o sorteio.
@@ -235,9 +235,9 @@ def registros_do_acervo(raiz: Path, pasta: str, prefixo: str) -> list[dict]:
 def ficha_do_legado(inv: dict, hoje: str) -> dict:
     r = resumo_inventario(inv)
     return {"nome": VALOR["ambiente_nome"], "tipo": VALOR["ambiente_tipo_detalhe"],
-            "acesso": "arquivo local, só leitura, fora do Git (D-021, D-024); as planilhas com dado pessoal não vieram e ficam no Drive",
+            "acesso": "arquivo local, só leitura, fora do Git; as planilhas com dado pessoal não vieram e ficam no Drive",
             "como_buscar": "inventário de 100% dos arquivos e conversão dos .docx a texto por scripts/legado.py; sem busca por termo",
-            "endpoint": "legado/ (pasta local na máquina de Vicente)",
+            "endpoint": "legado/ (pasta local na máquina do curador)",
             "link_permanente": "não há: caminho relativo em legado/ e o hash SHA-256 do arquivo, no inventário fora do Git",
             "texto_integral": ".docx convertido a texto por script; outros formatos contados, convertidos na leitura da fonte",
             "termos": "material do próprio projeto, não publicado: o conteúdo fica fora do Git; só os nomes dos verbetes (Termos "
@@ -247,7 +247,7 @@ def ficha_do_legado(inv: dict, hoje: str) -> dict:
             "teste": {"data": hoje, "pedido": "python scripts/legado.py inventario",
                       "resposta": f"{r['arquivos']} arquivos; {r['lidos']} lidos; {r['nao_abertos_dado_pessoal']} não abertos (dado "
                                   f"pessoal); {r['links_externos']} links externos"},
-            "decisao": "ambiente do Registro (Passo 3): o que ele traz passa pelas mesmas conferências de qualquer fonte; "
+            "decisao": "ambiente do Registro: o que ele traz passa pelas mesmas conferências de qualquer fonte; "
                        "nada do legado se apaga"}
 
 
@@ -264,7 +264,7 @@ def semear(inv: dict, raiz: Path, execucao: str, hoje: str) -> tuple[list[tuple[
               "tipo_detalhe": VALOR["ambiente_tipo_detalhe"], "via_protocolo": VALOR["ambiente_via"],
               "estado_escavacao": "mapeando", "estado_monitoramento": "não iniciado", "ultima_visita": hoje,
               "ficha_de_acesso": ficha_do_legado(inv, hoje), "origem_registro": origem,
-              "nota": "Passo 3 (D-024): só entra no acervo o que for verificável e condizente com as regras novas; o resto "
+              "nota": "Passo 3: só entra no acervo o que for verificável e condizente com as regras novas; o resto "
                       "não se apaga e fica no Drive e em legado/, só leitura. Monitoramento não se aplica: o legado não recebe "
                       f"itens novos. Etapa A por scripts/legado.py; {len(inv['arquivos'])} arquivos no inventário de {hoje}."}
         ids_am.append(am["id"])
@@ -296,7 +296,7 @@ def semear(inv: dict, raiz: Path, execucao: str, hoje: str) -> tuple[list[tuple[
         if interno(u):
             continue
         if achar(u):
-            avisos.append("link de perfil ou com dado pessoal: não vira ambiente (D-021)")
+            avisos.append("link de perfil ou com dado pessoal: não vira ambiente")
             continue
         por_host.setdefault(host(u), []).append(u)
     for h, us in sorted(por_host.items()):
@@ -305,7 +305,7 @@ def semear(inv: dict, raiz: Path, execucao: str, hoje: str) -> tuple[list[tuple[
             continue
         am = {"id": proximo_id("AM", ids_am), "nome": h, "tipo": "outro",
               "tipo_detalhe": "fonte citada no legado (a classificar na ficha de acesso)",
-              "via_protocolo": "a definir na ficha de acesso (Passo 4)", "estado_escavacao": "proposto",
+              "via_protocolo": "a definir na ficha de acesso", "estado_escavacao": "proposto",
               "estado_monitoramento": "não iniciado", "origem_registro": origem,
               "nota": f"semeado do legado (Passo 3): {len(us)} link(s) citados no legado; endereço de exemplo: {us[0]}"}
         ids_am.append(am["id"])
@@ -402,11 +402,11 @@ def main() -> int:
         print(f"a amostra bate com a semente {am['semente']} ({len(refeito)} itens de {len(am['universo'])})")
         return 0
     if not a.pasta.is_dir():
-        print(f"ERRO: a pasta do legado não existe: {a.pasta} (o legado fica fora do Git, na máquina de Vicente; §3.5)")
+        print(f"ERRO: a pasta do legado não existe: {a.pasta} (o legado fica fora do Git, na máquina do curador)")
         return 1
     if a.saida and dentro_do_repositorio(a.saida):
         print(f"ERRO: {a.saida} está dentro do repositório público; o conteúdo do legado fica fora do Git "
-              f"(D-021): use {VALOR['saida_fora_do_git']}")
+              f"(nada pessoal no Git): use {VALOR['saida_fora_do_git']}")
         return 1
     inv = inventario(a.pasta)
 

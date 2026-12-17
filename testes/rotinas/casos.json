@@ -89,8 +89,8 @@
         "scripts/gerar_termo.py",
         "--gerais"
       ],
-      "saida_contem": "já gravada: bebida + descritores processuais do piloto",
-      "criterio": "a Consulta geral CO-0008 já gravada não se propõe de novo (consultas-gerais-0.1)"
+      "saida_contem": "já gravada: bebida + descritores processuais (só descritores)",
+      "criterio": "a Consulta geral já gravada não se propõe de novo"
     },
     {
       "nome": "api-cursor: OpenAlex e Scrape API pela mesma regra (respostas sintéticas)",
@@ -131,6 +131,16 @@
       ],
       "saida_contem": "a cópia não se consulta",
       "criterio": "no acervo real, a F-0034 (termos do Internet Archive não lidos, vale agora) barra a consulta da cópia pela regra do wayback.py; quando for liberada, este caso muda"
+    },
+    {
+      "nome": "rotina diária: nomes novos de bebida vão à lista das CLB candidatas",
+      "espera": "passa",
+      "comando": [
+        "testes/rotinas/teste_rotina_nomes.py",
+        "nomes-novos-na-rotina"
+      ],
+      "saida_contem": "pôs \"crivichaça\" na lista das CLB candidatas",
+      "criterio": "a rotina procura CLB em geral: com Entrada nova, o detector sem IA leva o nome novo à lista; sem Entrada nova, a lista não muda"
     }
   ]
 }

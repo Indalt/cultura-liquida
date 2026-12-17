@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ilustrações técnicas com a origem dita (K-120; §5.8 e Passo 8 da Fundação; D-014), sem IA.
+"""Ilustrações técnicas com a origem dita, sem IA.
 Regra ilustracao-0.1 (valor ilustracao_tecnica de esquemas/valores-provisorios.json).
 
 Como uma ilustração entra no acervo:
@@ -12,7 +12,7 @@ imagem mostra e como foi feita, o autor só por código (P-nnnn, o script, o age
 FO-nnnn"; nunca o nome de uma pessoa), a licença (SPDX ou "não conferido", e a atribuição), a Fonte quando
 reproduz uma e o modelo quando é IA. A validação diz o estado (não conferida, conferida contra a ficha ou
 diverge da ficha); a "conferida contra a ficha" lista as Proposições da própria CLB contra as quais foi
-conferida e quem conferiu, que não é quem fez (quem propõe não aprova, D-038).
+conferida e quem conferiu, que não é quem fez (quem propõe não aprova).
 
 O que este script barra (código 1, uma linha por problema):
   - arquivo de imagem sem o registro de origem ao lado; registro sem o arquivo; formato fora da lista;
@@ -55,8 +55,7 @@ def _sha(p: Path) -> str:
 
 
 def checar(raiz: Path, indice: dict | None = None, esquema: bool = True) -> tuple[list[str], dict[str, list[str]]]:
-    """Devolve (erros, problemas por IL). Com esquema=False não repete a validação pelo esquema (o
-    validar_acervo.py já a faz no item 1)."""
+    """Devolve (erros, problemas por IL). Com esquema=False não repete a validação pelo esquema."""
     pasta = raiz / PASTA
     erros: list[str] = []
     por_il: dict[str, list[str]] = {}
@@ -141,7 +140,7 @@ def checar(raiz: Path, indice: dict | None = None, esquema: bool = True) -> tupl
             if not quem:
                 erro(il, "conferida sem dizer quem conferiu")
             elif quem.casefold() == (origem.get("autor") or "").strip().casefold():
-                erro(il, f"conferida pelo próprio autor ({quem}): quem propõe não aprova (D-038)")
+                erro(il, f"conferida pelo próprio autor ({quem}): quem propõe não aprova")
     return erros, por_il
 
 

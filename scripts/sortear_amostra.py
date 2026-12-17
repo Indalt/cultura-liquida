@@ -1,18 +1,16 @@
-"""Sorteia a amostra da segunda leitura, com semente registrada (bloco 3; D-026; padrão A-04,
-D-038; valor amostra_sorteada de esquemas/valores-provisorios.json). Regra amostra-0.3.
+"""Sorteia a amostra da segunda leitura, com semente registrada (valor amostra_sorteada de esquemas/valores-provisorios.json). Regra amostra-0.3.
 
 Universo: o que a ferramenta produziu desde a amostra anterior, em entrada/ e acervo/ (por
-exemplo Entradas, Trechos, Evidências, Faltas e CLB situadas; D-017): os registros que
-nenhuma amostra anterior de <raiz>/trilhas/amostras/ teve no universo (regra amostra-0.2;
-achado A-013 do K-105). Retirados ficam fora. O item marcado por sustentar aviso, saúde
-ou política sai do sorteio e vai à lista "lidos todos, fora da amostra" (D-038).
-Amostra de um lote (amostra-0.3; insumo 70; valor amostra_por_lote): com `--lote R --universo <lista>`,
+exemplo Entradas, Trechos, Evidências, Faltas e CLB situadas): os registros que
+nenhuma amostra anterior de <raiz>/trilhas/amostras/ teve no universo (regra amostra-0.2). Retirados ficam fora. O item marcado por sustentar aviso, saúde
+ou política sai do sorteio e vai à lista "lidos todos, fora da amostra".
+Amostra de um lote (amostra-0.3; valor amostra_por_lote): com `--lote R --universo <lista>`,
 o universo é só o que aquele lote gravou (a lista de caminhos de `entrada/` e `acervo/` que o lote mudou,
 feita por script), e não o acúmulo desde a amostra anterior: as Entradas que a coleta da camada 1 trouxe
 no meio ficam fora, e cada lote tem a sua amostra, gravada em `<data>_amostra-<R>.json` (dois lotes no
 mesmo dia não se sobrescrevem). O portão da camada 2 confere isso (portao_camada2.py, checagem 6).
 Sorteio: random.Random(semente).sample(universo em ordem, min(itens, tamanho)). A amostra
-audita a ferramenta (D-037, diretriz 2) e é lida pelo auditor, fora da cota de Vicente.
+audita a ferramenta (diretriz 2) e é lida pelo auditor, fora da cota do curador.
 
 Uso:
     python scripts/sortear_amostra.py [--raiz <pasta>] [--semente N] [--gravar]
@@ -45,7 +43,7 @@ def sortear(universo: list[str], semente: int) -> list[str]:
 
 def ja_vistos(raiz: Path) -> tuple[str | None, set[str]]:
     """A data da última amostra e os IDs que já entraram no universo (ou na leitura de todos)
-    de alguma amostra anterior: o novo universo é o resto (achado A-013 do K-105)."""
+    de alguma amostra anterior: o novo universo é o resto."""
     pasta = raiz / "trilhas" / "amostras"
     ams = [carregar_json(p) for p in sorted(pasta.glob("*_amostra*.json"))] if pasta.exists() else []
     vistos = {i for a in ams for i in a.get("universo", []) + a.get("lidos_todos_fora_da_amostra", [])}
@@ -54,7 +52,7 @@ def ja_vistos(raiz: Path) -> tuple[str | None, set[str]]:
 
 def universo_do_lote(raiz: Path, lista: Path, indice: dict, onde: dict) -> list[str]:
     """Os IDs dos registros que o lote gravou: cada caminho da lista (relativo à raiz) em `entrada/` ou
-    `acervo/` que existe e é registro do acervo (insumo 70)."""
+    `acervo/` que existe e é registro do acervo."""
     caminhos = {x.strip() for x in lista.read_text(encoding="utf-8").splitlines() if x.strip()}
     ids = []
     for i in indice:
@@ -76,7 +74,7 @@ def main() -> int:
     ap.add_argument("--universo", type=Path, help="lista dos caminhos que o lote gravou, um por linha")
     a = ap.parse_args()
     if bool(a.lote) != bool(a.universo):
-        print("--lote e --universo andam juntos (insumo 70)")
+        print("--lote e --universo andam juntos")
         return 1
     if a.conferir:
         am = carregar_json(a.conferir if a.conferir.is_absolute() else RAIZ / a.conferir)
@@ -104,9 +102,9 @@ def main() -> int:
     am = {"data": date.today().isoformat(), "versao_regra": VERSAO, "semente": semente, "corte": corte,
           "tamanho_regra": ITENS, "universo": universo, "itens": itens,
           "lidos_todos_fora_da_amostra": marcados,
-          **({"lote": a.lote, "universo_de": "o que o lote gravou (insumo 70): os caminhos de entrada/ e acervo/ que ele mudou"}
+          **({"lote": a.lote, "universo_de": "o que o lote gravou: os caminhos de entrada/ e acervo/ que ele mudou"}
              if a.lote else {}),
-          "nota": "lida pelo auditor depois dos scripts; audita a ferramenta (D-037, diretriz 2); sem achado também vira linha de log"}
+          "nota": "lida pelo auditor depois dos scripts; audita a ferramenta (diretriz 2); sem achado também vira linha de log"}
     print(json.dumps(am, ensure_ascii=False, indent=2))
     if a.gravar:
         pasta = raiz / "trilhas" / "amostras"

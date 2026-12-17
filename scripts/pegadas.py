@@ -1,12 +1,12 @@
-"""Matriz de Pegadas e Vácuos (l. 416; P89): gerada das Execuções e dos Recortes, com todos os
+"""Matriz de Pegadas e Vácuos (P89): gerada das Execuções e dos Recortes, com todos os
 critérios menos o tempo (ambiente × Consulta × período × modo), para que, ao voltar ao mesmo local e
 período, se pegue o que ainda não foi visto.
 
 - **Pegada:** só a passada completa e não saturada ("percorrido pela busca" ou "lido por inteiro").
-- **Vácuo de busca:** a combinação ambiente × Consulta das fontes do piloto (linhas de
+- **Vácuo de busca:** a combinação ambiente × Consulta das fontes (linhas de
   `ambientes/adaptadores.json` × `ambientes/consultas/`) sem pegada, com o porquê (não rodado,
   em curso, interrompido por teto, via humana). Não se confunde com os vácuos de conhecimento da
-  matriz X×Y (§5.7), que são do grafo.
+  matriz X×Y, que são do grafo.
 - A última Execução de cada Recorte vem dos logs (`trilhas/logs/*.jsonl`, campo `recortes`).
 
 Uso:
@@ -58,7 +58,7 @@ def matriz(raiz: Path) -> tuple[list[dict], list[str]]:
                 motivo = f"via humana (modo assistido): {c.get('motivo', '')}" if c.get("adaptador") == "assistido" else "não rodado"
                 vacuos.append(f"{am} × {co}: {motivo}")
                 continue
-            # cada janela vale por si (l. 416, 432): a dividida é coberta pelas metades, e toda outra sem pegada é vácuo (A-004)
+            # cada janela vale por si (432): a dividida é coberta pelas metades, e toda outra sem pegada é vácuo
             for r in doam:
                 if r["estado"] in FINAIS or str(r.get("saturacao", "")).startswith("saturada:"):
                     continue
@@ -68,7 +68,7 @@ def matriz(raiz: Path) -> tuple[list[dict], list[str]]:
 
 def texto(rcs: list[dict], vacuos: list[str]) -> str:
     ls = ["# Matriz de Pegadas e Vácuos", "",
-          f"Gerada por `scripts/pegadas.py` ({VERSAO}) das Execuções e dos Recortes; todos os critérios menos o tempo (l. 416).", "",
+          f"Gerada por `scripts/pegadas.py` ({VERSAO}) das Execuções e dos Recortes; todos os critérios menos o tempo.", "",
           "| Recorte | Ambiente | Consulta | Período | Modo | Estado | Visto / informado | Pegada | Última Execução |",
           "|---|---|---|---|---|---|---|---|---|"]
     for r in sorted(rcs, key=lambda r: (r.get("ambiente", ""), r.get("consulta", ""), r.get("periodo", ""))):

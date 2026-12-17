@@ -1,4 +1,4 @@
-"""Lê o texto das Fontes de um lote na pasta temporária, fora do repositório (bloco 7; l. 100; K-109).
+"""Lê o texto das Fontes de um lote na pasta temporária, fora do repositório.
 
 Para cada Entrada pedida, abre a página do item (o `url_ou_arquivo` da Entrada) pelo cliente da coleta
 (robô identificado, robots.txt de cada host, 1 pedido por segundo; proteção anti-robô nunca se contorna),
@@ -14,15 +14,15 @@ fica a página. Grava na pasta temporária das fontes (a mesma do `localizar_tre
 Nada disso entra no Git: a pasta temporária fica fora do repositório, e o script recusa o contrário.
 Ao fim do lote, `--apagar <rotulo>` apaga os arquivos do lote (o texto integral não fica).
 
-**Cópia arquivada, só na falha (D-048; ler-fonte-0.2):** quando a página não abre por erro que não é
+**Cópia arquivada, só na falha (ler-fonte-0.2):** quando a página não abre por erro que não é
 bloqueio (HTTP 404, 410, 5xx, rede), o script consulta a captura que já existe no Wayback (Availability
-API; nunca pede captura nova, D-043) e lê a cópia (`/web/<data>id_/<url>`). Nunca quando a falha é
-bloqueio contra robô (403, captcha, verificação de navegador; D-044) ou o robots.txt, nunca para link de
-host cuja ficha registra barreira, e nunca em Entrada com proteção (D-043, 2; `wayback.protecao_barra`).
-O Internet Archive recebe no máximo 1 pedido a cada 10 s (valor provisório; insumos 78 e 96), e o
+API; nunca pede captura nova) e lê a cópia (`/web/<data>id_/<url>`). Nunca quando a falha é
+bloqueio contra robô (403, captcha, verificação de navegador) ou o robots.txt, nunca para link de
+host cuja ficha registra barreira, e nunca em Entrada com proteção (2; `wayback.protecao_barra`).
+O Internet Archive recebe no máximo 1 pedido a cada 10 s (valor provisório), e o
 primeiro HTTP 429 encerra a consulta de cópias no lote. O manifesto diz "via" (direto ou a cópia).
 
-**Cada repositório pela via que ele dá, e o que não se lê, dito (ler-fonte-0.3; insumos 68 e 130, CLV02;
+**Cada repositório pela via que ele dá, e o que não se lê, dito (ler-fonte-0.3;
 valor leitura_fonte):**
   - DSpace 7 (página em Angular, com `<ds-app>`, sem o link do PDF): o PDF vem da API REST do próprio
     repositório (`/server/api/pid/find?id=hdl:<handle>`, o pacote ORIGINAL, o primeiro PDF), pelo mesmo
@@ -30,12 +30,12 @@ valor leitura_fonte):**
   - a página que não traz a obra (casca de aplicação, página de verificação: HTML sem PDF, sem meta de
     metadados da obra e com pouco texto) nunca é gravada como texto da fonte; o PDF que é imagem (sem
     texto legível) também não: ambos ficam ditos, sem texto, e não vão à cópia arquivada;
-  - os termos de uso que proíbem o acesso automatizado (ficha de acesso; D-042; insumo 52) barram o
+  - os termos de uso que proíbem o acesso automatizado (ficha de acesso) barram o
     pedido antes do robots.txt, e a cópia arquivada também não se lê;
   - **toda Entrada não lida vira Falta "fonte inacessível" com o caminho** (via humana, transcrição
     marcada, outra via, repetir mais tarde), uma só por Entrada enquanto vale, encerrada com a trilha
     quando a leitura seguinte acha o texto. Com `--fixtures`, a Falta só se diz (simulada);
-  - o texto com troca de caracteres do PDF (`localizar_trecho.trocas`; insumo 69) vai com aviso no
+  - o texto com troca de caracteres do PDF (`localizar_trecho.trocas`) vai com aviso no
     manifesto (`caracteres_trocados`).
 
 O que não faz: não cria Fonte nem Trecho (é o avaliador, com o `localizar_trecho.py`, e o curador
@@ -72,16 +72,16 @@ MIN_PAGINA = int(LEITURA["min_caracteres_pagina_sem_metadados"])
 METAS_OBRA = {m.lower() for m in LEITURA["metadados_da_obra"]}
 NAO_LIDO = "texto da fonte não lido"
 CAMINHO = {
-    "bloqueio": ("via humana: Vicente abre o item no navegador e traz o PDF ou o trecho (canal 'link ou documento "
-                 "trazido por Vicente'); a via automática não se contorna (l. 419; D-042; D-044)"),
-    "imagem": ("transcrição marcada (localizar_trecho.py --transcricao-ia, com --link-imagem da página; l. 598) "
+    "bloqueio": ("via humana: o curador abre o item no navegador e traz o PDF ou o trecho (canal 'link ou documento "
+                 "trazido pelo curador'); a via automática não se contorna"),
+    "imagem": ("transcrição marcada (localizar_trecho.py --transcricao-ia, com --link-imagem da página) "
                "ou leitura humana"),
     "casca": ("ler pela via que a ficha de acesso do repositório mostra (API, OAI-PMH, link do PDF) ou via humana: "
               "a página lida não traz a obra"),
     "sem_pdf": "via humana: o repositório não dá ao robô o PDF do item",
     "erro": "repetir a leitura mais tarde; sem cópia arquivada que já exista, via humana",
 }
-IA_INTERVALO_S = float(carregar_valores()["valores"]["ritmo_internet_archive"]["valor"]["intervalo_s"])  # registro de valores (K-127; insumo 102)
+IA_INTERVALO_S = float(carregar_valores()["valores"]["ritmo_internet_archive"]["valor"]["intervalo_s"])  # registro de valores
 
 
 class _Links(HTMLParser):
@@ -135,7 +135,7 @@ class SemTexto(Exception):
 
 def pdf_dspace7(cli: Cliente, url: str) -> str:
     """O link do PDF do item pela API REST do DSpace 7 (/server/api): o handle leva ao item, o item ao pacote
-    ORIGINAL, e o pacote ao primeiro PDF. Sem ele, SemTexto (insumo 68)."""
+    ORIGINAL, e o pacote ao primeiro PDF. Sem ele, SemTexto."""
     p = urllib.parse.urlsplit(url)
     base = f"{p.scheme}://{p.netloc}"
     if m := RE_HANDLE.search(p.path):
@@ -200,7 +200,7 @@ def ler(cli: Cliente, rotulo: str, url: str, pasta: Path, max_mb: int, copia: bo
         else:
             pagina = analisar(r.corpo)
             pdf = achar_pdf(r.corpo, r.url)
-            if not pdf and pagina.dspace7:  # DSpace 7 em Angular: o PDF pela API REST (insumo 68)
+            if not pdf and pagina.dspace7:  # DSpace 7 em Angular: o PDF pela API REST
                 pdf = pdf_dspace7(cli, r.url)
                 item["via_pdf"] = "API REST do DSpace 7"
             if pdf:
@@ -221,7 +221,7 @@ def ler(cli: Cliente, rotulo: str, url: str, pasta: Path, max_mb: int, copia: bo
         (pasta / f"{rotulo}.txt").write_text(texto_com_paginas(texto, inicios), encoding="utf-8", errors="replace")
         item.update(tipo=tipo, paginas=len(inicios), caracteres=len(texto), hash_texto=sha256(texto),
                     arquivo=str(arq))
-        if ws := trocas(texto):  # aviso: o trecho daqui não localiza onde há troca (insumo 69)
+        if ws := trocas(texto):  # aviso: o trecho daqui não localiza onde há troca
             item["caracteres_trocados"] = ws[:10]
     except SemTexto as e:
         item.update(erro=str(e), caminho=CAMINHO[e.tipo], sem_texto=e.tipo)
@@ -247,11 +247,11 @@ class CopiaArquivada:
         if item.get("caracteres"):
             return "a fonte abriu"
         if "anti-robô" in erro or "robots.txt" in erro or "HTTP 403" in erro or "termos de uso" in erro:
-            return "a falha é bloqueio (anti-robô, robots.txt ou termos de uso): não se lê cópia (D-042; D-044)"
+            return "a falha é bloqueio (anti-robô, robots.txt ou termos de uso): não se lê cópia"
         if item.get("sem_texto") in ("imagem", "casca", "sem_pdf"):
             return "a fonte abriu sem o texto da obra: a cópia arquivada traria o mesmo"
         if entrada and (m := wayback.protecao_barra(entrada)):
-            return f"Entrada com proteção ({m}; D-043, 2)"
+            return f"Entrada com proteção ({m})"
         if m := wayback.barrado(self.raiz, (entrada or {}).get("ambiente"), item["pagina"]):
             return m
         if f := wayback.falta_que_barra(self.raiz):
@@ -297,8 +297,7 @@ def falta_de_leitura(fid: str, en: str, item: dict, ex_id: str) -> dict:
 
 
 def dizer_faltas(itens: list[dict], entradas: dict[str, dict], raiz: Path, ex: Execucao, simular: bool) -> list[str]:
-    """Toda Entrada não lida vira Falta com o caminho (uma só por Entrada enquanto vale); a lida encerra a sua
-    (insumo 68). Simulado: só diz. Devolve as linhas a mostrar."""
+    """Toda Entrada não lida vira Falta com o caminho (uma só por Entrada enquanto vale); a lida encerra a sua. Simulado: só diz. Devolve as linhas a mostrar."""
     linhas, sufixo = [], " (simulada)" if simular else ""
     abertas = faltas_de_leitura(raiz)
     ids = set(carregar_acervo(raiz)[0]) | {f["id"] for _, f in abertas.values()}
@@ -381,7 +380,7 @@ def main() -> int:
         rot, _, url = u.partition("=")
         alvos.append((rot, url))
     ex = Execucao("script", f"leitura das Fontes do lote {a.rotulo} ({VERSAO})", simular=bool(a.fixtures))
-    cli = Cliente(fixtures=a.fixtures, raiz=barreiras)  # os termos de uso barram antes do robots.txt (insumo 52)
+    cli = Cliente(fixtures=a.fixtures, raiz=barreiras)  # os termos de uso barram antes do robots.txt
     copias = CopiaArquivada(fixtures=a.fixtures, raiz=barreiras)
     itens = []
     for rot, url in alvos:
@@ -407,7 +406,7 @@ def main() -> int:
     ex.erros = [f"{i['id']}: {i['erro']}" for i in sem]
     ex.resultados += linhas_faltas
     avisos = [f"{i['id']}: caracteres trocados no texto extraído ({', '.join(i['caracteres_trocados'][:3])}): "
-              "o trecho daqui não se localiza onde há troca (insumo 69)" for i in itens if i.get("caracteres_trocados")]
+              "o trecho daqui não se localiza onde há troca" for i in itens if i.get("caracteres_trocados")]
     ex.fora += avisos
     print(ex.gravar_log() if not a.fixtures else "teste com respostas gravadas: log não gravado")
     for i in itens:

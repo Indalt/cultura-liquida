@@ -1,11 +1,11 @@
-"""A pegada reabre se a regra mudar (D-045, item 2; achado A-003 do K-108b).
+"""A pegada reabre se a regra mudar.
 
 Relê, pela versão corrente da pré-triagem (`pretriagem.py`), as pegadas "fora do escopo pela regra"
 gravadas com outra versão da regra (ou todas, com `--forcar`), com o título e o resumo do cache local
 (`metadados.py`, fora do Git) e a Consulta do Recorte de cada pegada:
 - se agora segue, o item volta a Entrada de trabalho, com o mesmo EN-nnnn quando a pegada o guardava
   (`deduplicar.registrar`), e a pegada passa a "segue", com o motivo e a versão nova;
-- se continua fora, a pegada fica com o motivo e a versão nova (nada se apaga; princípio 10);
+- se continua fora, a pegada fica com o motivo e a versão nova (nada se apaga);
 - sem metadados no cache, a pegada fica como está, e o relatório o diz.
 
 Uso:
@@ -36,7 +36,7 @@ def main() -> int:
     ap.add_argument("--cache", type=Path)
     ap.add_argument("--raiz", type=Path, default=RAIZ)
     ap.add_argument("--em-copia", action="store_true")
-    ap.add_argument("--entrada-ref", default="reabertura das pegadas pela regra corrente (D-045, item 2)")
+    ap.add_argument("--entrada-ref", default="reabertura das pegadas pela regra corrente")
     a = ap.parse_args()
     raiz = a.raiz if a.raiz.is_absolute() else RAIZ / a.raiz
     if a.em_copia:
@@ -91,7 +91,7 @@ def main() -> int:
     ex.resultados.insert(0, f"{reabertas} pegada(s) reaberta(s) como Entrada; {mantidas} continuam fora, com a regra {pretriagem.VERSAO_CORRENTE}; "
                          f"{sem_meta} sem metadados no cache, como estavam")
     ex.decisoes.append({"item": "reabertura das pegadas fora do escopo", "decisao": "aceito",
-                        "motivo": f"regra {pretriagem.VERSAO_CORRENTE} (D-045)", "versao_regra": pretriagem.VERSAO_CORRENTE})
+                        "motivo": f"regra {pretriagem.VERSAO_CORRENTE}", "versao_regra": pretriagem.VERSAO_CORRENTE})
     ex.olhado.append(f"{peg.total()} pegada(s) em {len(peg.por_recorte)} Recorte(s); cache com {len(cache)} registro(s)")
     if sem_meta:
         ex.fora.append(f"{sem_meta} pegada(s) sem metadados no cache: não relidas")

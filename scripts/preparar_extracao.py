@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Passos determinísticos da habilidade extrair-evidencia (insumo 148).
+"""Passos determinísticos da habilidade extrair-evidencia.
 
 Regra preparar-extracao-0.1. Antes de o avaliador ler, o script prepara o
 que não pede leitura, por Entrada do lote:
@@ -17,7 +17,7 @@ gravado nas Entradas (vindo da leitura) e lista as diferenças.
 Não grava nada.
 
 Uso:
-  python3 scripts/preparar_extracao.py --entradas EN-0001 EN-0002 [--clb CL-0001] [--json] [--raiz DIR]
+  python3 scripts/preparar_extracao.py --entradas EN-0001 EN-0002 [--clb CL-nnnn] [--json] [--raiz DIR]
   python3 scripts/preparar_extracao.py --conferir-valencias [--raiz DIR]
 Sai 1 se uma Entrada pedida não existe, ou, com --conferir-valencias,
 se o script e o gravado divergem sem caso de leitura.

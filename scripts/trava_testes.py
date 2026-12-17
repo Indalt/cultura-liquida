@@ -1,6 +1,6 @@
 """Trava dos testes (trava-testes-0.1; sem IA): caso de teste mudado ou tirado só entra com confirmação.
 
-Por quê (D-059, 20/11/2026): quando uma mudança faz um teste deixar de passar, ela não entra sem
+Por quê: quando uma mudança faz um teste deixar de passar, ela não entra sem
 verificação e confirmação. O caminho circular é mudar o teste para ele passar: o conserto por cima
 esconde o problema e faz nascer outro. A suíte (rodar_testes.py) já reprova o caso que falha; esta
 trava fecha o outro caminho: guarda a impressão digital de cada caso e reprova quando um caso muda ou
@@ -13,7 +13,7 @@ teste confere, rodando. Fim de linha CRLF conta como LF (a mesma impressão no W
 
 - Caso novo: entra na trava com --gravar-novos. Acrescentar teste fortalece; não pede confirmação.
 - Caso mudado ou tirado: reprova até haver confirmação em testes/confirmacoes-testes.jsonl, gravada
-  por --confirmar: o motivo, quem verificou (não quem mudou; D-038) e a confirmação de Vicente, com
+  por --confirmar: o motivo, quem verificou (não quem mudou) e a confirmação do curador, com
   onde ele confirmou. A confirmação grava a impressão nova na trava; a linha antiga fica (nada se apaga).
 - --pre-commit: além de conferir, olha o que vai no commit: impressão da trava mudada ou tirada sem
   linha nova de confirmação no mesmo commit reprova (a trava não se muda à mão); e linha nova em
@@ -23,7 +23,7 @@ Uso:
     python scripts/trava_testes.py                     # confere; código 1 se algo mudou sem confirmação
     python scripts/trava_testes.py --gravar-novos      # põe na trava só os casos novos
     python scripts/trava_testes.py --confirmar --caso "<arquivo>::<nome>" --motivo "..." \\
-        --verificado-por "<quem conferiu por que mudou>" --confirmado-por vicente --onde "<onde Vicente confirmou>"
+        --verificado-por "<quem conferiu por que mudou>" --confirmado-por curador --onde "<onde o curador confirmou>"
     python scripts/trava_testes.py --pre-commit        # o que o gancho de pre-commit roda
     python scripts/trava_testes.py --raiz <pasta>      # outra pasta (os casos de teste da própria trava)
 """
@@ -105,7 +105,7 @@ def ler_trava(raiz: Path) -> dict[str, str]:
 def gravar_trava(raiz: Path, casos: dict[str, str]) -> None:
     dados = {"versao": VERSAO,
              "nota": "Impressão de cada caso de teste. Não se edita à mão: casos novos entram por "
-                     "trava_testes.py --gravar-novos; caso mudado ou tirado, por --confirmar (D-059).",
+                     "trava_testes.py --gravar-novos; caso mudado ou tirado, por --confirmar.",
              "casos": dict(sorted(casos.items()))}
     (raiz / TRAVA).write_text(json.dumps(dados, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
@@ -154,7 +154,7 @@ FALHAS_CONHECIDAS = Path("testes") / "falhas-conhecidas.txt"
 
 
 def conferir_falhas_conhecidas(raiz: Path) -> list[str]:
-    """A lista de falhas conhecidas só diminui: linha nova no commit reprova (D-059)."""
+    """A lista de falhas conhecidas só diminui: linha nova no commit reprova."""
     antes = _git(raiz, "show", f"HEAD:{FALHAS_CONHECIDAS.as_posix()}")
     agora = _git(raiz, "show", f":{FALHAS_CONHECIDAS.as_posix()}")
     if antes is None or agora is None:
@@ -164,8 +164,8 @@ def conferir_falhas_conhecidas(raiz: Path) -> list[str]:
 
 
 def confirmar(raiz: Path, a: argparse.Namespace) -> int:
-    if (a.confirmado_por or "").strip().lower() != "vicente":
-        print("a confirmação de mudança de teste é de Vicente (D-059): --confirmado-por vicente e --onde")
+    if (a.confirmado_por or "").strip().lower() != "curador":
+        print("a confirmação de mudança de teste é do curador: --confirmado-por curador e --onde")
         return 1
     if not (a.motivo and a.verificado_por and a.onde):
         print("faltam --motivo, --verificado-por ou --onde")
@@ -176,7 +176,7 @@ def confirmar(raiz: Path, a: argparse.Namespace) -> int:
         return 1
     linha = {"data": datetime.now().astimezone().isoformat(timespec="seconds"), "versao": VERSAO,
              "caso": a.caso, "antes": trava.get(a.caso), "depois": atual.get(a.caso),
-             "motivo": a.motivo, "verificado_por": a.verificado_por, "confirmado_por": "vicente", "onde": a.onde}
+             "motivo": a.motivo, "verificado_por": a.verificado_por, "confirmado_por": "curador", "onde": a.onde}
     with (raiz / CONFIRMACOES).open("a", encoding="utf-8") as f:
         f.write(json.dumps(linha, ensure_ascii=False) + "\n")
     if atual.get(a.caso) is None:
@@ -216,7 +216,7 @@ def main() -> int:
         print("TRAVA:", p)
     n = len(impressoes(raiz))
     print(f"{VERSAO}: {n} casos; " + (f"{len(problemas)} problema(s): verificar e confirmar antes de admitir "
-                                       "a mudança (D-059), ou desfazer a mudança" if problemas else "em ordem"))
+                                       "a mudança, ou desfazer a mudança" if problemas else "em ordem"))
     return 1 if problemas else 0
 
 

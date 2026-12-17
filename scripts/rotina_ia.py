@@ -1,13 +1,13 @@
-"""As partes sem IA da rotina com IA (bloco 10b, camada 2; K-113; D-050, D-053). A rotina do Claude Code
-(na assinatura de Vicente) roda estes passos e chama os agentes só onde a habilidade pede IA.
+"""As partes sem IA da rotina com IA (camada 2). A rotina do Claude Code
+(na assinatura do curador) roda estes passos e chama os agentes só onde a habilidade pede IA.
 
-A chave (D-058; O3 do Sprint 2): `preparar` só prepara lote com a leitura em bruto ligada em
+A chave (O3 do Sprint 2): `preparar` só prepara lote com a leitura em bruto ligada em
 `ambientes/rotinas-ia/rotinas.json` (`leitura_em_bruto.ligada` da rotina do Claude; `--rotina gemini` para a
 do workflow do Gemini, que fica como estava). Desligada, para sem gravar nada. A configuração fica pronta e testada com dados de exemplo; ligar é mudar esse campo.
 
 Subcomandos:
   preparar --rotulo R [--lote N]    escolhe o lote pela fila (`fila_ia.py`, regra fila-ia-0.1: as faixas 1 a
-                                    3, o caju como termo e como insumo, primeiro; D-031), lê o texto das
+                                    3, o Termo de bebida e o de insumo, primeiro), lê o texto das
                                     fontes (`ler_fonte.py`, pasta temporária, fora do Git) e escreve o pedido
                                     ao avaliador (extrair-evidencia) na pasta temporária; grava
                                     `trilhas/rotina-ia/R/lote.json`. Sem --lote, o tamanho vem do registro
@@ -15,29 +15,28 @@ Subcomandos:
                                     que `fonte_longa.paginas_por_parte`) sai do lote e vai a
                                     `trilhas/rotina-ia/R/fontes-longas.json`, com as partes e quantos lotes pede.
   preparar --rotulo R --longa EN    um lote só da fonte longa, dividida em partes (`<tmp>/<EN>.parte-k.txt`),
-                                    lidas uma por vez (insumos 75 e 132).
+                                    lidas uma por vez.
   dimensionar [--gravar|--conferir] o tamanho do lote e o número de lotes por rodada, calculados do custo
-                                    medido (insumo 132) e do teto da D-050 (20% da semana), na conversão em pp
+                                    medido e do teto da rotina (20% da semana), na conversão em pp
                                     do registro (`orcamento`); grava ou confere `lote_rotina_ia`.
   medir --rotulo R --execucoes EX,EX
-                                    a medida da rodada (insumos 132, 38 e 127): soma os tokens e chamadas dos
+                                    a medida da rodada (38 e 127): soma os tokens e chamadas dos
                                     agentes pelos logs, converte em pp, diz o que ficou sem medida (a sessão
                                     da rotina na nuvem) e grava `trilhas/rotina-ia/R/medida.json` e a linha
                                     de log da sessão (`registrar_log.py`, fonte "rotina").
   enviar                            envia a ramificação da rotina com IA ao GitHub, só se ela for
-                                    `claude/rotina-ia-*`; no main ou noutra ramificação, recusa (insumo 126;
-                                    a junção ao main é do portão da camada 2).
-  filtrar --rotulo R                separa a Entrada com Evidência de outra CLB (fica para a conversa; D-039).
+                                    `claude/rotina-ia-*`; no main ou noutra ramificação, recusa (a junção ao main é do portão da camada 2).
+  filtrar --rotulo R                separa a Entrada com Evidência de outra CLB (fica para a conversa).
                                     A Entrada com pessoa citada por rótulo (`voz.rotulo_pessoa`) segue para a
                                     gravação com `gravar_extracao.py --sem-tabela`: código provisório por
                                     Entrada, nenhum nome; a tabela código → nome segue fora do Git e fora da
-                                    nuvem (D-021; K-110) e `ligar_pessoas.py` faz a ligação na máquina local
-                                    (insumo 128, regra R-PES-PROVISORIO; rotina-ia-0.5).
+                                    nuvem e `ligar_pessoas.py` faz a ligação na máquina local
+                                    (regra R-PES-PROVISORIO; rotina-ia-0.5).
   amostra --rotulo R                lista o que o lote gravou e sorteia a amostra da segunda leitura só
                                     entre isso (`sortear_amostra.py --lote R --universo`, regra amostra-0.3,
-                                    semente gravada; insumo 70) e escreve o pedido ao auditor. Sem mudanças
+                                    semente gravada) e escreve o pedido ao auditor. Sem mudanças
                                     por gravar, o lote é o que a ramificação mudou desde o main.
-  reler --rotulo R                  relê as fontes do lote já proposto (rotina da segunda leitura, D-055).
+  reler --rotulo R                  relê as fontes do lote já proposto (rotina da segunda leitura).
   fechar --rotulo R --execucao EX --auditor EX --veredito V
                                     grava `trilhas/rotina-ia/R/segunda-leitura.json` (o que o portão da
                                     camada 2 confere) e o relatório do lote (`fila_curadoria.py`).
@@ -45,12 +44,12 @@ A pasta temporária é `$CL_FONTES_TMP` (padrão do `localizar_trecho.py`); a de
 em `<tmp>/rotina-ia/R/`. Nada de texto de fonte no Git.
 
 Uso:
-    python scripts/rotina_ia.py preparar --rotulo RIA-2026-11-13 [--lote 15]
-    python scripts/rotina_ia.py filtrar --rotulo RIA-2026-11-13
-    python scripts/rotina_ia.py amostra --rotulo RIA-2026-11-13
-    python scripts/rotina_ia.py fechar --rotulo RIA-2026-11-13 --execucao EX-50100 --auditor EX-50101 --veredito serve
+    python scripts/rotina_ia.py preparar --rotulo RIA-AAAA-MM-DD [--lote 15]
+    python scripts/rotina_ia.py filtrar --rotulo RIA-AAAA-MM-DD
+    python scripts/rotina_ia.py amostra --rotulo RIA-AAAA-MM-DD
+    python scripts/rotina_ia.py fechar --rotulo RIA-AAAA-MM-DD --execucao EX-50100 --auditor EX-50101 --veredito serve
     python scripts/rotina_ia.py dimensionar --conferir
-    python scripts/rotina_ia.py medir --rotulo RIA-2026-11-13 --execucoes EX-100000,EX-100001
+    python scripts/rotina_ia.py medir --rotulo RIA-AAAA-MM-DD --execucoes EX-100000,EX-100001
     python scripts/rotina_ia.py enviar
 Os subcomandos aceitam `--raiz <pasta>` (padrão: o repositório) para os casos de teste com dados de exemplo;
 `preparar --textos <pasta>` usa textos já lidos (`<EN>.txt`) no lugar do `ler_fonte.py`, sem rede.
@@ -82,7 +81,7 @@ RAMO_DA_ROTINA = re.compile(r"^claude/rotina-ia-[\w.-]+$")
 
 
 class SemLote(Exception):
-    """Nem um lote cabe no teto (insumo 132): a rotina não roda, em vez de rodar um lote menor que o medido."""
+    """Nem um lote cabe no teto: a rotina não roda, em vez de rodar um lote menor que o medido."""
 
 
 def tmp() -> Path:
@@ -107,10 +106,10 @@ def rodar(*cmd: str) -> subprocess.CompletedProcess:
     return r
 
 
-PEDIDO_AVALIADOR = """# Pedido ao avaliador — rotina com IA (K-113), lote {rotulo}
+PEDIDO_AVALIADOR = """# Pedido ao avaliador — rotina com IA, lote {rotulo}
 
 Habilidade: extrair-evidencia (leia `.claude/skills/extrair-evidencia/SKILL.md` antes de tudo). Modelo: o
-da rodada (`ambientes/rotinas-ia/rotinas.json`; K-115a, D-054). Teto: 45 chamadas, contadas como o harness conta; perto do teto,
+da rodada (`ambientes/rotinas-ia/rotinas.json`). Teto: 45 chamadas, contadas como o harness conta; perto do teto,
 grave o que tiver, junte, valide e devolva.
 
 Entradas do lote (cada uma em `entrada/<EN>.json`): {ids}.
@@ -129,7 +128,7 @@ quarentena, sem Evidência (anti-robô nunca se contorna). Pessoa citada só por
 
 Grave um arquivo pequeno por Entrada em `{trab}/itens/<EN>.json` (um objeto do formato abaixo) e, no fim,
 `{py} scripts/juntar_saida.py {trab}/itens --saida {trab}/saida-avaliador.json --chave entradas --base {trab}/base.json`.
-Formato de cada Entrada (o do bloco 7):
+Formato de cada Entrada:
 {{"entrada": "EN-nnnn", "estado": "aceito" | "quarentena",
  "valencias": {{"lastro": 0 a 2, "trecho_localizado": 0 a 2, "voz": 0 ou 1, "versao_regra": "valencias-0.1", "criterio_em_falta": []}},
  "sustenta_aviso_saude_politica": true | false,
@@ -141,18 +140,18 @@ Formato de cada Entrada (o do bloco 7):
 Domínios (escala `escala_valencias` de `esquemas/valores-provisorios.json`, valencias-0.1): `voz` só 0 ou 1;
 `criterio_em_falta` só com os nomes `"lastro"`, `"trecho_localizado"` e `"voz"` (os que ficaram em 0), sem texto livre;
 o motivo vai ao log. Entrada sem texto lido: os três em 0, estado "quarentena", `criterio_em_falta` com os três.
-A Evidência de outra CLB (outro termo; D-039) leva `"clb": "outra: <termo>"` e fica para o cartão de lista.
+A Evidência de outra CLB (outro termo) leva `"clb": "outra: <termo>"` e fica para o cartão de lista.
 
 Validação (tem de passar): `{py} scripts/gravar_extracao.py {trab}/saida-avaliador.json --execucao EX-0000 --simular --manifestos {tmp} --sem-tabela`.
 Termine com o resultado da validação e o bloco LOG (agente avaliador, habilidade extrair-evidencia, decisões por Entrada, alcance).
 """
 
-PEDIDO_AUDITOR = """# Pedido ao auditor — segunda leitura da rotina com IA (K-113), lote {rotulo}
+PEDIDO_AUDITOR = """# Pedido ao auditor — segunda leitura da rotina com IA, lote {rotulo}
 
-Habilidade: conferir-fato (olhar mecânico; quem produz não confere; D-026). Modelo: o da rodada (`ambientes/rotinas-ia/rotinas.json`; D-054). Teto: 30 chamadas.
+Habilidade: conferir-fato (olhar mecânico; quem produz não confere). Modelo: o da rodada (`ambientes/rotinas-ia/rotinas.json`). Teto: 30 chamadas.
 Leia: a amostra `{amostra}` (semente e itens sorteados entre o que o lote gravou; regra amostra-0.3), o que o lote gravou nesta
 rodada (a lista em `{trab}/gravado.txt`, feita por script, e os arquivos novos de `acervo/` que ela aponta) e, fora da amostra,
-todo item marcado "sustenta aviso, saúde ou política" (D-038). Para cada Trecho lido, confira contra o arquivo lido
+todo item marcado "sustenta aviso, saúde ou política". Para cada Trecho lido, confira contra o arquivo lido
 da fonte (o campo `arquivo` da Entrada em `{tmp}/lote-{rotulo}.json`, o `.pdf` ou o `.html`; nunca o `.txt`):
 `{py} scripts/localizar_trecho.py conferir <TR.json> --fonte <arquivo>`
 e a leitura fiel (a Evidência diz o que o trecho diz; negação e sentido contrário). Sem web.
@@ -166,7 +165,7 @@ AGREGADORES = {"AM-0022": "https://oasisbr.ibict.br/vufind/api/v1/record"}
 
 
 def original_do_agregador(en: dict) -> str | None:
-    """O Oasisbr é agregador (insumo 116), e a página do registro pede verificação de navegador (ficha do
+    """O Oasisbr é agregador, e a página do registro pede verificação de navegador (ficha do
     AM-0022; nunca se contorna). O link do texto vem pela API do VuFind (a via da ficha): o primeiro `urls`
     do registro, no repositório de origem. Sem link, a Entrada vai pela página (e fica sem texto)."""
     from _coleta import Cliente  # noqa: E402
@@ -183,7 +182,7 @@ def original_do_agregador(en: dict) -> str | None:
 
 
 def leitura_ligada(raiz: Path, chave: str = "claude") -> tuple[bool, str]:
-    """A chave da leitura em bruto (D-058; O3): o campo `leitura_em_bruto` da rotina (`chave`) em
+    """A chave da leitura em bruto (O3): o campo `leitura_em_bruto` da rotina (`chave`) em
     `ambientes/rotinas-ia/rotinas.json`. Sem a rotina ou sem o campo, desligada."""
     arq = raiz / "ambientes" / "rotinas-ia" / "rotinas.json"
     try:
@@ -204,8 +203,7 @@ def paginas(texto: str) -> int:
 
 
 def partes(texto: str, por_parte: int) -> list[list[int]]:
-    """As faixas de páginas [primeira, última] em que a fonte se divide, de até `por_parte` páginas cada
-    (insumos 75 e 132). Texto sem marca de página não se divide: lista vazia (lido inteiro)."""
+    """As faixas de páginas [primeira, última] em que a fonte se divide, de até `por_parte` páginas cada. Texto sem marca de página não se divide: lista vazia (lido inteiro)."""
     n = paginas(texto)
     return [[i, min(i + por_parte - 1, n)] for i in range(1, n + 1, por_parte)] if n else []
 
@@ -240,7 +238,7 @@ def usar_textos(rotulo: str, ids: list[str], pasta: Path) -> None:
 def preparar(a) -> int:
     ligada, porque = leitura_ligada(RAIZ_RIA, a.rotina)
     if not ligada:
-        print(f"{VERSAO}: chave da leitura em bruto desligada (D-058; ambientes/rotinas-ia/rotinas.json, "
+        print(f"{VERSAO}: chave da leitura em bruto desligada (ambientes/rotinas-ia/rotinas.json, "
               f"leitura_em_bruto): nenhum lote preparado. {porque}".strip())
         return 1
     import fila_ia
@@ -253,7 +251,7 @@ def preparar(a) -> int:
         if en.get("estado") != "bruto":
             print(f"{a.longa} não está em bruto ({en.get('estado')}): nada a fazer")
             return 1
-        escolha = [{"id": a.longa, "faixa": None, "ambiente": en.get("ambiente"), "motivo": "fonte longa, lote só dela (insumo 75)"}]
+        escolha = [{"id": a.longa, "faixa": None, "ambiente": en.get("ambiente"), "motivo": "fonte longa, lote só dela"}]
         na_fila = None
     else:
         toda = fila_ia.fila(RAIZ_RIA)
@@ -269,7 +267,7 @@ def preparar(a) -> int:
         codigo = 0
     else:
         codigo = ler_fontes(a.rotulo, ids).returncode
-    # a fonte longa sai do lote comum e pede lotes só dela, por partes (insumos 75 e 132)
+    # a fonte longa sai do lote comum e pede lotes só dela, por partes
     longas, divididas = [], {}
     for en_id in ids:
         txt = tmp() / f"{en_id}.txt"
@@ -291,7 +289,7 @@ def preparar(a) -> int:
         (trilha(a.rotulo) / "fontes-longas.json").write_text(json.dumps(
             {"versao_regra": VERSAO, "paginas_por_parte": por_parte,
              "regra": "a fonte com mais páginas que paginas_por_parte sai do lote comum (fica em bruto, na fila) e se lê "
-                      "num lote só dela, uma parte por lote (registro de valores, fonte_longa; insumos 75 e 132)",
+                      "num lote só dela, uma parte por lote (registro de valores, fonte_longa)",
              "entradas": longas}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if not ids:
         print(f"{VERSAO}: o lote só tinha fonte longa ({', '.join(sorted(fora))}): leia-a com --longa")
@@ -299,7 +297,7 @@ def preparar(a) -> int:
     t = trabalho(a.rotulo)
     (t / "itens").mkdir(exist_ok=True)
     (t / "trechos").mkdir(exist_ok=True)
-    (t / "base.json").write_text(json.dumps({"lote": a.rotulo}) + "\n", encoding="utf-8")
+    (t / "base.json").write_text(json.dumps({"lote": a.rotulo, **({"termo": a.termo} if a.termo else {})}) + "\n", encoding="utf-8")
     pedido = t / "pedido-avaliador.md"
     texto_pedido = PEDIDO_AVALIADOR.format(rotulo=a.rotulo, ids=", ".join(ids), tmp=tmp().as_posix(),
                                            trab=t.as_posix(), py=Path(PY).as_posix())
@@ -315,7 +313,7 @@ def preparar(a) -> int:
 
 
 PEDIDO_PARTES = """
-## Fonte longa: {en}, em {n} partes (insumos 75 e 132)
+## Fonte longa: {en}, em {n} partes
 A fonte não cabe num lote: está dividida em partes de até {por_parte} páginas, em `{tmp}`: {lista}.
 Leia uma parte por vez, na ordem, e grave os itens de cada parte antes de abrir a seguinte; a página citada é a
 da marca `[[p. n]]` (a de origem). O Trecho se localiza no `arquivo` do manifesto, como sempre. Perto do teto,
@@ -326,7 +324,7 @@ grave o que tiver e diga no LOG as partes que ficaram sem leitura: a Entrada seg
 def dimensionar_lote(teto_semana_pp: float, sessao_pp: float, pp_por_100mil: float, avaliador_tokens: int,
                      avaliador_chamadas: int, entradas_medidas: int, auditor_tokens: int,
                      teto_chamadas_avaliador: int) -> dict:
-    """O tamanho do lote (n) e os lotes por rodada (L) que mais Entradas leem dentro do teto (insumo 132):
+    """O tamanho do lote (n) e os lotes por rodada (L) que mais Entradas leem dentro do teto:
     - tokens disponíveis = (teto da semana − a sessão) ÷ pp por 100 mil × 100 mil;
     - custo de um lote = n × (tokens do avaliador por Entrada, o maior medido) + o auditor (por lote: ele lê a amostra);
     - n não passa do que o teto de chamadas do avaliador deixa (chamadas por Entrada medidas);
@@ -343,7 +341,7 @@ def dimensionar_lote(teto_semana_pp: float, sessao_pp: float, pp_por_100mil: flo
             melhor = (chave, n, lotes, custo)
     if melhor is None:
         raise SemLote(f"nem um lote cabe: {max(disponiveis, 0)} tokens disponíveis para a rodada, e um lote de 1 Entrada "
-                      f"custa {math.ceil(por_entrada + auditor_tokens)} (D-050; insumo 132)")
+                      f"custa {math.ceil(por_entrada + auditor_tokens)} (teto da rotina)")
     _, n, lotes, custo = melhor
     return {"lote": n, "lotes_por_rodada": lotes, "entradas_por_rodada": n * lotes,
             "tokens_previstos": math.ceil(lotes * custo), "tokens_disponiveis": disponiveis,
@@ -382,7 +380,7 @@ def dimensionar(a) -> int:
 
 
 def medir(a) -> int:
-    """A medida da rodada (insumos 132, 38 e 127): o que os agentes informaram, em tokens e em pp, e o que
+    """A medida da rodada (38 e 127): o que os agentes informaram, em tokens e em pp, e o que
     ficou sem medida, dito. A linha de log é da sessão da rotina (fonte "rotina", tokens null com o motivo)."""
     import registrar_log as rl
     orc = valor("orcamento")
@@ -408,7 +406,7 @@ def medir(a) -> int:
         duracao = None
     sessao = {"estado": "sem medida", "estimativa_pp": orc["conversa_principal_pp"],
               "porque": "a sessão da rotina na nuvem não informa o próprio consumo e a linha de uso do hook não a vê "
-                        "(insumos 38 e 127); a estimativa é a da conversa principal no registro (orcamento)"}
+                        "; a estimativa é a da conversa principal no registro (orcamento)"}
     med = {"versao_regra": VERSAO, "lote": a.rotulo, "execucoes": ids, "sem_log": faltam,
            "tokens_agentes": tokens, "chamadas_agentes": chamadas, "pp_agentes": pp,
            "pp_rodada_estimado": round(pp + orc["conversa_principal_pp"], 2), "sessao": sessao,
@@ -421,7 +419,7 @@ def medir(a) -> int:
                      "resultados": [f"agentes: {tokens} tokens e {chamadas} chamadas ({pp} pp), pelas Execuções {', '.join(ids)}",
                                     f"rodada estimada em {med['pp_rodada_estimado']} pp com a sessão (sem medida)"],
                      "decisoes": [], "tokens": None, "chamadas": None,
-                     "motivo_sem_consumo": "a sessão da rotina na nuvem não informa o próprio consumo (insumos 38 e 127)",
+                     "motivo_sem_consumo": "a sessão da rotina na nuvem não informa o próprio consumo",
                      "duracao_s": duracao, "erros": [f"sem log: {x}" for x in faltam], "fonte_do_registro": "rotina",
                      "alcance": {"olhado": [f"logs em {rl.PASTA_LOGS.name}/ das Execuções {', '.join(ids)}"],
                                  "fora": ["o consumo da própria sessão da rotina e a leitura da conta em pp"]}})
@@ -436,13 +434,13 @@ def medir(a) -> int:
 
 
 def enviar(a) -> int:
-    """Envia a ramificação da rotina com IA, só se ela for claude/rotina-ia-* (insumo 126)."""
+    """Envia a ramificação da rotina com IA, só se ela for claude/rotina-ia-*."""
     repo = Path(a.repo) if a.repo else RAIZ
     r = subprocess.run(["git", "branch", "--show-current"], cwd=repo, capture_output=True, text=True, encoding="utf-8")
     ramo = r.stdout.strip()
     if not RAMO_DA_ROTINA.match(ramo):
         print(f"{VERSAO}: envio recusado: a ramificação '{ramo or '(nenhuma)'}' não é claude/rotina-ia-*; a rotina com "
-              "IA propõe só na ramificação própria e quem junta ao main é o portão da camada 2 (D-038; insumo 126)")
+              "IA propõe só na ramificação própria e quem junta ao main é o portão da camada 2")
         return 1
     env = dict(os.environ, CL_GRAVADOR="rotina-ia")  # o gancho pre-push confere de novo
     r = subprocess.run(["git", "push", "-u", "origin", f"HEAD:refs/heads/{ramo}"], cwd=repo, env=env)
@@ -464,7 +462,7 @@ def ler_fontes(rotulo: str, ids: list[str]) -> subprocess.CompletedProcess:
 
 
 def reler(a) -> int:
-    """Na rotina da segunda leitura (D-055): relê as fontes do lote já proposto (o texto não vai ao Git)."""
+    """Na rotina da segunda leitura: relê as fontes do lote já proposto (o texto não vai ao Git)."""
     ids = [x["id"] for x in json.loads((trilha(a.rotulo) / "lote.json").read_text(encoding="utf-8"))["lote"]]
     r = ler_fontes(a.rotulo, ids)
     trabalho(a.rotulo)
@@ -479,11 +477,11 @@ def filtrar(a) -> int:
     fica, outra = [], []
     for en in s.get("entradas", []):
         evs = en.get("evidencias", [])
-        # Pessoa citada por rótulo (insumo 128, regra R-PES-PROVISORIO em clv02/regras/REGRAS.md): a Entrada segue
+        # Pessoa citada por rótulo (regra R-PES-PROVISORIO em clv02/regras/REGRAS.md): a Entrada segue
         # para a gravação com `--sem-tabela` (código provisório por Entrada, sem nome); a ligação à tabela local
-        # fica para `ligar_pessoas.py`, na máquina de Vicente. Não fica mais em bruto à espera da conversa.
-        # Evidência de outra CLB (D-039): não entra na CLB do lote; a Entrada fica para a conversa, que grava com
-        # `--clb` na CLB candidata e manda o detalhe de povo nomeado à pasta local (D-043, 3; rodada de 13/11)
+        # fica para `ligar_pessoas.py`, na máquina do curador. Não fica mais em bruto à espera da conversa.
+        # Evidência de outra CLB: não entra na CLB do lote; a Entrada fica para a conversa, que grava com
+        # `--clb` na CLB candidata e manda o detalhe de povo nomeado à pasta local (3; rodada de 13/11)
         if any(str(ev.get("clb", "")).startswith("outra") for ev in evs):
             outra.append(en["entrada"])
         else:
@@ -496,8 +494,8 @@ def filtrar(a) -> int:
         {"versao_regra": VERSAO, "motivo": "pessoa citada por rótulo: grava com código provisório (--sem-tabela, "
          "R-PES-PROVISORIO); a ligação à tabela código → nome fica para ligar_pessoas.py, fora do Git e fora da nuvem",
          "entradas": [], "com_pessoa_provisoria": com_pessoa,
-         "outra_clb": outra, "motivo_outra_clb": "Evidência de outra CLB (D-039): a conversa grava com --clb e manda o "
-         "detalhe de povo nomeado à pasta local (D-043, 3)"}, ensure_ascii=False, indent=1) + "\n",
+         "outra_clb": outra, "motivo_outra_clb": "Evidência de outra CLB: a conversa grava com --clb e manda o "
+         "detalhe de povo nomeado à pasta local (3)"}, ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8")
     print(f"{VERSAO}: {len(fica)} Entrada(s) seguem para a gravação ({len(com_pessoa)} com pessoa citada, código "
           f"provisório); {len(outra)} ficam para a conversa ({', '.join(outra) or '-'})")
@@ -508,15 +506,15 @@ def filtrar(a) -> int:
 
 def amostra(a) -> int:
     t = trabalho(a.rotulo)
-    # o que o lote gravou (o executor do Gemini não tem git; K-125): arquivos mudados ou novos do acervo e de entrada/
+    # o que o lote gravou (o executor do Gemini não tem git): arquivos mudados ou novos do acervo e de entrada/
     g = subprocess.run(["git", "status", "--porcelain", "-uall"], cwd=RAIZ_RIA, capture_output=True, text=True, encoding="utf-8")
     gravado = [x[3:] for x in g.stdout.splitlines() if x[3:].startswith(("acervo/", "entrada/"))]
-    if not gravado:  # proposta já enviada (rotina da segunda leitura, D-055): o que a ramificação mudou desde o main
+    if not gravado:  # proposta já enviada (rotina da segunda leitura): o que a ramificação mudou desde o main
         g = subprocess.run(["git", "diff", "--name-only", "origin/main...HEAD"], cwd=RAIZ_RIA, capture_output=True,
                            text=True, encoding="utf-8")
         gravado = [x for x in g.stdout.splitlines() if x.startswith(("acervo/", "entrada/"))]
     (t / "gravado.txt").write_text("\n".join(gravado) + "\n", encoding="utf-8")
-    # a amostra audita só este lote (amostra-0.3; insumo 70): o universo é o que ele gravou
+    # a amostra audita só este lote (amostra-0.3): o universo é o que ele gravou
     r = rodar(str(S / "sortear_amostra.py"), "--raiz", str(RAIZ_RIA), "--gravar", "--lote", a.rotulo,
               "--universo", str(t / "gravado.txt"))
     if r.returncode:
@@ -556,6 +554,7 @@ def main() -> int:
     p.add_argument("--longa", help="um lote só desta Entrada de fonte longa, por partes")
     p.add_argument("--rotina", default="claude", help="a rotina de ambientes/rotinas-ia/rotinas.json (chave) cuja leitura em bruto vale")
     p.add_argument("--textos", help="textos já lidos (<EN>.txt), sem rede: dados de exemplo dos testes")
+    p.add_argument("--termo", help="o termo do lote: as Evidências vão para a CLB dele na gravação")
     for nome in ("filtrar", "amostra", "reler"):
         sub.add_parser(nome).add_argument("--rotulo", required=True)
     f = sub.add_parser("fechar")

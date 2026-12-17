@@ -1,6 +1,6 @@
-"""Valida o acervo inteiro: os esquemas e as ligações (bloco 3; l. 707). Regra acervo-0.2 (0.1 + achados A-003 a A-005, A-012 e A-014 do auditor no K-105).
+"""Valida o acervo inteiro: os esquemas e as ligações. Regra acervo-0.2.
 
-Confere, em ambientes/, entrada/ e acervo/ (pasta ausente não é erro; l. 723):
+Confere, em ambientes/, entrada/ e acervo/ (pasta ausente não é erro):
   1. cada registro no esquema do seu prefixo (esquemas/<tipo>.schema.json);
   2. IDs: um ID num só arquivo (colisão reprova; valor numeracao_id); no acervo real,
      nenhum ID da faixa "exemplos de esquema";
@@ -9,7 +9,7 @@ Confere, em ambientes/, entrada/ e acervo/ (pasta ausente não é erro; l. 723):
   5. Proposição com ao menos uma Evidência;
   6. Termo atestado só com abonação localizada (Evidência cujo Trecho está "localizado");
      Evidência de "leitura divergente" não abona o Termo nem a variante (regra R-ABON de
-     clv02/regras/REGRAS.md, insumo 123; como na conta de μ e λ, D-041: fica visível e fora);
+     clv02/regras/REGRAS.md; como na conta de μ e λ, fica visível e fora);
      forma de OCR ou grafia truncada nunca é variante, só forma de busca;
   7. W (Compreensão local) só com a voz de quem pratica, pelo papel da Pessoa
      (PAPEIS_DE_QUEM_PRATICA) ou pelo papel dito na voz da Evidência;
@@ -19,20 +19,20 @@ Confere, em ambientes/, entrada/ e acervo/ (pasta ausente não é erro; l. 723):
      Proposição que existe. Ficam fora: títulos, comentários e as seções de título exato
      Fontes, Como citar e Faltas. O formato da ficha se fecha no bloco 8 (montar-ficha);
   10. deriva_de sem auto-referência e sem ciclo;
-  11. as pegadas (ambientes/pegadas/RC-nnnn.jsonl; D-045): cada linha no esquema da pegada, num
+  11. as pegadas (ambientes/pegadas/RC-nnnn.jsonl): cada linha no esquema da pegada, num
       Recorte que existe, sem dado pessoal; o EN-nnnn que só uma pegada guarda conta como registro
       existente nas referências (o item fora do escopo pela regra não se apaga).
-  12. (acervo-0.4, K-111) a forma que nomeia mais de um Termo ativo é termo ambíguo (D-039): cada Termo
-      que a usa o marca (insumos 26 e 88);
-  13. (acervo-0.4, K-111) a Evidência ativa marcada por aviso, saúde ou política leva a marca à
-      Proposição que ela sustenta (insumo 72, A3);
-  14. (acervo-0.4, K-111) a camada Educação (acervo/fichas/educacao/*.md; insumo 80): cada item de
+  12. (acervo-0.4) a forma que nomeia mais de um Termo ativo é termo ambíguo: cada Termo
+      que a usa o marca;
+  13. (acervo-0.4) a Evidência ativa marcada por aviso, saúde ou política leva a marca à
+      Proposição que ela sustenta (A3);
+  14. (acervo-0.4) a camada Educação (acervo/fichas/educacao/*.md): cada item de
       lista das seções de conteúdo termina com a marca da Proposição; cada habilidade da BNCC com o
       código, o texto literal entre aspas e a página do PDF oficial (checar_educacao).
-  15. (CLV02, frente produto, K-120) as ilustrações (acervo/ilustracoes/): cada imagem com o registro de
+  15. (frente produto) as ilustrações (acervo/ilustracoes/): cada imagem com o registro de
       origem ao lado, o sha256 batendo, o autor só por código, a licença, e a conferência contra a ficha por
-      outro papel e contra Proposições da própria CLB (scripts/ilustracoes.py; o esquema já é o item 1).
-A Falta sem valor e a Falta jurídica com norma e caminho são do falta.schema.json (item 1).
+      outro papel e contra Proposições da própria CLB (scripts/ilustracoes.py).
+A Falta sem valor e a Falta jurídica com norma e caminho são do falta.schema.json.
 
 Uso:
     python scripts/validar_acervo.py [--raiz <pasta>]
@@ -76,7 +76,7 @@ def checar_termo(t: dict) -> list[str]:
 
 
 def checar_ambiguos(indice: dict, rel) -> list[str]:
-    """Item 12 (acervo-0.4; K-111, insumos 26 e 88; D-039): a forma que nomeia mais de um Termo ativo
+    """Item 12 (acervo-0.4): a forma que nomeia mais de um Termo ativo
     (designação ou variante) é termo ambíguo, e cada Termo que a usa o diz: na variante, no
     tipo_variacao; na designação, na nota."""
     usos: dict[str, list[tuple[str, str]]] = {}
@@ -95,7 +95,7 @@ def checar_ambiguos(indice: dict, rel) -> list[str]:
         for i, marca in lista:
             if "ambígu" not in marca.casefold():
                 erros.append(f"{rel(i)}: a forma {forma!r} nomeia também {', '.join(o for o in outros if o != i)}: "
-                             "termo ambíguo (D-039) sem a marca (na variante, no tipo_variacao; na designação, na nota)")
+                             "termo ambíguo sem a marca (na variante, no tipo_variacao; na designação, na nota)")
     return erros
 
 
@@ -104,7 +104,7 @@ URL_BNCC = "https://www.gov.br/mec/pt-br/cne/arquivos/bncc_ensino_medio.pdf"
 
 
 def checar_educacao(arq: Path, indice: dict, padrao: str) -> list[str]:
-    """Item 14 (acervo-0.4; K-111, insumo 80; regra educacao-0.1): a camada Educação
+    """Item 14 (acervo-0.4; regra educacao-0.1): a camada Educação
     (acervo/fichas/educacao/*.md). Nas seções de conteúdo (as de título numerado que não são de
     público, de habilidades, de Faltas nem de Fontes), cada item de lista sobre a CLB termina com a marca
     de uma Proposição que existe; a pergunta para a aula fica fora. Na seção das habilidades da BNCC,
@@ -255,14 +255,14 @@ def validar(raiz: Path) -> list[str]:
         elif p == "PR" and not r.get("evidencias"):
             erros.append(f"{rel(id_)}: Proposição sem Evidência")
         elif p == "PR" and not r.get("sustenta_aviso_saude_politica"):
-            # item 13 (acervo-0.4; K-111, insumo 72, achado A3 do K-109): a marca de aviso, saúde ou política
+            # item 13 (acervo-0.4): a marca de aviso, saúde ou política
             # de uma Evidência ativa vale para a Proposição que ela sustenta
             marcadas = [ev for ev in r["evidencias"] if _ativo(indice.get(ev, {})) and indice.get(ev, {}).get("sustenta_aviso_saude_politica")]
             if marcadas:
                 erros.append(f"{rel(id_)}: Evidência marcada por aviso, saúde ou política ({', '.join(marcadas)}) e a Proposição sem a marca")
         elif p == "TE":
             erros += [f"{rel(id_)}: {e}" for e in checar_termo(r)]
-            # item 6 (R-ABON, insumo 123): a Evidência de leitura divergente não abona (D-041)
+            # item 6 (R-ABON): a Evidência de leitura divergente não abona
             abon = list(r.get("abonacoes", [])) + [ev for v in r.get("variantes", []) or [] for ev in (v.get("abonacoes") or [])]
             div = sorted({ev for ev in abon if indice.get(ev, {}).get("estado") == "leitura divergente"})
             if div:
@@ -289,7 +289,7 @@ def validar(raiz: Path) -> list[str]:
             erros += [f"{arq.relative_to(raiz)}: {e}" for e in checar_ficha(arq, indice, padrao)]
         for arq in sorted((fichas / "educacao").glob("*.md")):
             erros += [f"{arq.relative_to(raiz)}: {e}" for e in checar_educacao(arq, indice, padrao)]
-    # item 15 (K-120): as ilustrações e os arquivos delas
+    # item 15: as ilustrações e os arquivos delas
     from ilustracoes import checar as checar_ilustracoes
     erros += checar_ilustracoes(raiz, indice, esquema=False)[0]
     return erros

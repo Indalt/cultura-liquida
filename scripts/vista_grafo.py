@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vista navegável do grafo 4D de uma CLB (K-119; Passo 7 e §5.7 da Fundação), em HTML e SVG estáticos,
+"""Vista navegável do grafo 4D de uma CLB, em HTML e SVG estáticos,
 sem IA, sem script e sem nada de fora: lê o grafo que já existe e não desenha nada à mão.
 Regra vista-grafo-0.1.
 
@@ -8,7 +8,7 @@ X (acervo/insumos-x), Y (acervo/processos) e W (acervo/compreensoes-locais), as 
 Trechos do acervo, a marca de tensão das Arestas (acervo/arestas, campo tensao) e as tensões formais de
 scripts/tensoes_formais.py (a favor e divergente no mesmo lugar; a mesma afirmação dita de modos opostos).
 
-O que a vista mostra (Passo 7):
+O que a vista mostra:
   - o desenho: Y (processo) nas colunas, Z (período, como a fonte o diz) nas linhas; cada nó é um
     Elemento, com a cor pela W (captada; Falta, como nó vazio); as arestas com o estado de μ e λ, e as de
     tensão em destaque; cada nó leva à Proposição na ficha, e a ficha leva ao nó (o clique de ida e volta);
@@ -24,8 +24,8 @@ diz ano fica por último); o período aparece sempre como a fonte o diz.
 a vista é leitura dos dados, e a que foi mexida à mão reprova.
 
 Uso:
-  python3 scripts/vista_grafo.py --clb CL-0001 --saida <arquivo.html> [--raiz <pasta>] [--ficha-url CL-0001.html]
-  python3 scripts/vista_grafo.py --clb CL-0001 --conferir <arquivo.html> [--raiz <pasta>]
+  python3 scripts/vista_grafo.py --clb CL-nnnn --saida <arquivo.html> [--raiz <pasta>] [--ficha-url CL-nnnn.html]
+  python3 scripts/vista_grafo.py --clb CL-nnnn --conferir <arquivo.html> [--raiz <pasta>]
 Sai 1 se a CLB não existe ou não tem nó no grafo, ou se a conferência acha diferença.
 """
 from __future__ import annotations

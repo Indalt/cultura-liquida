@@ -1,7 +1,7 @@
-"""Teste da ficha de acesso no lugar de execução (bloco 10a; l. 418): antes de ligar um ambiente na
+"""Teste da ficha de acesso no lugar de execução: antes de ligar um ambiente na
 rotina, o mesmo pedido de teste roda na máquina do GitHub Actions (outro endereço de rede) e o resultado
 entra na ficha. Resultado diferente do da conversa entra na ficha e, se barrar, o ambiente fica fora da
-rotina (via assistida ou a Falta "fonte inacessível"; l. 419).
+rotina (via assistida ou a Falta "fonte inacessível").
 
 O pedido de teste de cada ambiente vem de `ambientes/adaptadores.json` (campo `teste`) ou, sem ele, do
 protocolo: VuFind, a busca com `limit=0`; OAI-PMH, o verbo `Identify`. O cliente é o da coleta (robô
@@ -32,7 +32,7 @@ def pedido_de_teste(cfg: dict) -> str | None:
     if cfg.get("teste"):
         return cfg["teste"]
     if cfg["adaptador"] == "vufind":
-        return cfg["base"] + "?lookfor=cajuina&type=AllFields&limit=0"
+        return cfg["base"] + "?lookfor=bebida&type=AllFields&limit=0"
     if cfg["adaptador"] == "oai-pmh":
         return cfg["base"] + "?verb=Identify"
     return None

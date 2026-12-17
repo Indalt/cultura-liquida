@@ -1,6 +1,6 @@
-"""A cadência das rotinas sem IA calibrada pelo rendimento medido (calibrar-cadencia-0.1; insumo 101; D-048).
+"""A cadência das rotinas sem IA calibrada pelo rendimento medido (calibrar-cadencia-0.1).
 
-A D-048 pede que a cadência de cada ambiente saia do rendimento medido; a agenda-0.1 começou com números
+A cadência de cada ambiente saia do rendimento medido; a agenda-0.1 começou com números
 da ficha (o mínimo de cada linha de `ambientes/rotinas.json`) sem conferência pelos primeiros dias. Este
 script lê as rodadas gravadas (`trilhas/relatorios/rodadas.jsonl`) e calcula, por ambiente:
 

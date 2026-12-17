@@ -1,10 +1,10 @@
-"""Adaptador OAI-PMH (l. 430, 431): a colheita de um repositório pelo protocolo OAI-PMH (no piloto,
-a Infoteca-e, AM-0029, cuja busca por texto o robots.txt veda ao robô).
+"""Adaptador OAI-PMH (431): a colheita de um repositório pelo protocolo OAI-PMH (exemplo: um
+repositório cuja busca por texto o robots.txt veda ao robô).
 
 O OAI-PMH não busca por texto: a colheita traz a lista inteira (ListRecords, oai_dc, página a página
 pelo resumptionToken), e o filtro das Consultas é local, nos campos título, assunto e descrição,
 que ficam só na memória (o texto não vai ao Git). O título e a descrição vão também, em separado, à
-pré-triagem por regra (D-045; `pretriagem.py`); o hash é a soma SHA-256 do registro como a fonte o deu. Uma colheita serve a todas as Consultas da rodada.
+pré-triagem por regra (`pretriagem.py`); o hash é a soma SHA-256 do registro como a fonte o deu. Uma colheita serve a todas as Consultas da rodada.
 O total informado é o completeListSize da lista, e o total visto, os registros colhidos.
 Registros apagados (status="deleted") contam como vistos e não geram Entrada.
 
@@ -89,7 +89,7 @@ def _acha(texto: str, formas: list[str]) -> bool:
 
 def casa(texto: str, formas: list[str], descritores: list[str], tipo: str) -> bool:
     """termo: uma forma; mista: uma forma E um descritor; só descritores: um descritor e, quando a
-    Consulta traz a classe da CLB em `variantes` (Consultas gerais, consultas-gerais-0.1; K-112), a
+    Consulta traz a classe da CLB em `variantes` (Consultas gerais, consultas-gerais-0.1), a
     classe E um descritor."""
     if tipo == "termo":
         return _acha(texto, formas)

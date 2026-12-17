@@ -1,4 +1,4 @@
-"""Modo assistido (l. 429): a busca manual de Vicente onde a fonte barra robôs (Hemeroteca, 403) ou a
+"""Modo assistido: a busca manual do curador onde a fonte barra robôs (Hemeroteca, 403) ou a
 via automática não existe, registrada como Recorte com "pessoa" como executor.
 
 Dois passos:
@@ -7,12 +7,12 @@ Dois passos:
    versionada até ser registrado (padrão: a pasta temporária do layout).
 2. `registrar`: confere o formulário preenchido e grava o Recorte (cursor = a última página vista;
    total informado e visto; estado) e uma Entrada por item, canal "busca assistida", cada uma com
-   o link permanente da página e o localizador. O log da Execução é de pessoa (Vicente), sem IA.
+   o link permanente da página e o localizador. O log da Execução é de pessoa (o curador), sem IA.
    Reprova (código 1, nada gravado) se faltar o link permanente ou o localizador de um item, ou o
    link permanente de uma página.
 
 Formulário:
-    {"ambiente": "AM-0001", "consulta": "CO-0002", "periodo": "todo", "sintaxe": "...",
+    {"ambiente": "AM-nnnn", "consulta": "CO-nnnn", "periodo": "todo", "sintaxe": "...",
      "data": "AAAA-MM-DD", "total_informado": 12 | null, "terminou": true | false,
      "paginas": [{"pagina": 1, "link_permanente": "https://...", "resultados_vistos": 12,
                   "itens": [{"link_permanente": "https://...", "id_na_fonte": "opcional",
@@ -20,7 +20,7 @@ Formulário:
      "observacoes": "texto livre, sem nome de pessoa"}
 
 Uso:
-    python scripts/assistido.py modelo --ambiente AM-0001 --consulta CO-0002 [--periodo todo] [--saida <arq>]
+    python scripts/assistido.py modelo --ambiente AM-nnnn --consulta CO-nnnn [--periodo todo] [--saida <arq>]
     python scripts/assistido.py registrar <formulario.json> [--raiz <pasta>] [--simular]
 """
 from __future__ import annotations
@@ -39,7 +39,7 @@ import deduplicar  # noqa: E402
 from recorte import Registro, carregar_consulta, fechar, modo_da  # noqa: E402
 
 VERSAO = "assistido-0.1"
-EXECUTOR = "Vicente (pessoa), busca assistida"
+EXECUTOR = "o curador (pessoa), busca assistida"
 
 
 def modelo(raiz: Path, ambiente: str, consulta: str, periodo: str) -> dict:
@@ -79,7 +79,7 @@ def registrar(raiz: Path, f: dict, simular: bool) -> int:
         for e in erros:
             print("    -", e)
         return 1
-    ex = Execucao("assistido", f"busca assistida de Vicente: {f['ambiente']} × {f['consulta']} ({f.get('periodo', 'todo')}), {f['data']}", simular=simular)
+    ex = Execucao("assistido", f"busca assistida do curador: {f['ambiente']} × {f['consulta']} ({f.get('periodo', 'todo')}), {f['data']}", simular=simular)
     reg = Registro(raiz, ex, gravar=not simular)
     c = carregar_consulta(raiz, f["consulta"])
     r = reg.recorte(f["ambiente"], f["consulta"], f.get("periodo", "todo"), modo_da(c), {"chamadas": max(1, len(f["paginas"]))})
@@ -106,7 +106,7 @@ def registrar(raiz: Path, f: dict, simular: bool) -> int:
         r["proxima_acao"] = f"busca assistida: seguir da {r['cursor']}"
         reg.salvar(r)
     ex.acoes.append(f"scripts/assistido.py registrar (formulário de {f['data']})")
-    ex.olhado.append(f"{f['ambiente']} × {f['consulta']}: {len(f['paginas'])} página(s) da busca de Vicente, "
+    ex.olhado.append(f"{f['ambiente']} × {f['consulta']}: {len(f['paginas'])} página(s) da busca do curador, "
                      f"{vistos} resultado(s) vistos de {f.get('total_informado')}")
     if not acabou:
         ex.fora.append(f"{r['id']}: {r['proxima_acao']}")

@@ -16,13 +16,13 @@ Que o texto de trabalho registre o **sentido** do que Vicente decidiu, confirmad
 
 ## Entradas e saídas
 - **Entrada:** a fala de Vicente (na conversa) e onde ela fica guardada na trilha.
-- **Saída:** um objeto válido em `esquemas/decisao.schema.json`: `id`, `data`, `essencia`, `diretriz`, `confirmada_por_vicente: true`, `data_confirmacao`, `fala_original_ref`, `palavras_conferidas`, `substitui` (se for o caso), `marcador`. Depois, a entrada vai para o §9 da Fundação na próxima versão (acordo 5).
+- **Saída:** um objeto válido em `esquemas/decisao.schema.json`: `id`, `data`, `essencia`, `diretriz`, `confirmada_pelo_curador: true`, `data_confirmacao`, `fala_original_ref`, `palavras_conferidas`, `substitui` (se for o caso), `marcador`. Depois, a entrada vai para o §9 da Fundação na próxima versão (acordo 5).
 
 ## Passos
 1. **Capte a essência** em uma ou duas frases, no vocabulário do projeto.
 2. **Confira as palavras ambíguas.** "Por princípio" pode ser "de início" (caso real, D-025); "talvez" é hipótese, não decisão; "privado" e "público" mudam regras (caso real, D-021). Anote cada uma em `palavras_conferidas`.
 3. **Devolva a Vicente** o que entendeu e peça confirmação, com uma pergunta para compreender (acordo 1), nunca binária para direcionar.
-4. **Só depois da confirmação**, escreva a diretriz (o que muda na prática) e preencha `confirmada_por_vicente: true` e `data_confirmacao`.
+4. **Só depois da confirmação**, escreva a diretriz (o que muda na prática) e preencha `confirmada_pelo_curador: true` e `data_confirmacao`.
 5. Se a decisão substitui outra, preencha `substitui` e registre o conflito no checklist.
 6. Grave a fala original na trilha (checklist ou diário) e aponte-a em `fala_original_ref` (arquivo e seção).
 7. Valide: `python scripts/validar.py decisao <arquivo>`. Grave o log.

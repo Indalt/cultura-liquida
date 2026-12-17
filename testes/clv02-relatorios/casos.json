@@ -28,7 +28,7 @@
    "criterio": "insumo 139: uma célula que não é número, estimado nem marca de vazio ('cinco') não some calada da soma"
   },
   {
-   "nome": "orcamento e relatorio_piloto leem a tabela pelo mesmo leitor",
+   "nome": "orcamento e relatorio_numeros leem a tabela pelo mesmo leitor",
    "espera": "passa",
    "comando": [
     "scripts/medida.py",
@@ -37,7 +37,7 @@
     "testes/clv02-relatorios/medida/checklist.md"
    ],
    "saida_contem": "mesma leitura",
-   "criterio": "insumo 139: as duas leituras da tabela (a do relatório do dia, pelo medida.py, e a do relatorio_piloto.py) dão os mesmos números, linha a linha"
+   "criterio": "as duas leituras da tabela (a do relatório do dia, pelo medida.py, e a do relatorio_numeros.py) dão os mesmos números, linha a linha"
   },
   {
    "nome": "medida.py: a soma da semana só conta o medido",

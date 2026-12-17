@@ -1,4 +1,4 @@
-"""Monta um programa de aulas do campo de ação a partir de blocos escritos pela IA (habilidade planejar-aulas; D-063).
+"""Monta um programa de aulas do campo de ação a partir de blocos escritos pela IA (habilidade planejar-aulas).
 
 A IA escreve só o texto dos blocos; este script faz o resto, sem IA:
   material  prepara, para cada bloco, o material fechado: só as afirmações do bloco, com o grau em
@@ -7,7 +7,7 @@ A IA escreve só o texto dos blocos; este script faz o resto, sem IA:
             referências de cada aula, e grava a nota do educador (rastreio, cuidados, carimbo,
             espaço para anotar) e o kit do professor com as referências. Cada aula leva uma só
             previsão de duração (a soma das previsões dos blocos), sem aviso: o tempo é proposta
-            para organizar e submeter o plano, e na sala é elástico (D-064).
+            para organizar e submeter o plano, e na sala é elástico.
   conferir  barra a invenção: toda marca <!-- PR-nnnn --> existe no acervo e pertence ao material do
             bloco; toda data, número e nome próprio do bloco aparece no material; nenhum dado pessoal.
   pdf       converte os .md de uma pasta montada (aulas, nota, kit) em HTML e PDF para imprimir ou
@@ -15,7 +15,7 @@ A IA escreve só o texto dos blocos; este script faz o resto, sem IA:
             Chrome ou Chromium, sem janela); sem navegador, sai só o HTML, que abre em qualquer um.
 
 O programa é um JSON na pasta do programa (programa.json):
-  {"clb": "CL-0001", "titulo": "...", "minutos_por_aula": 50,
+  {"clb": "CL-nnnn", "titulo": "...", "minutos_por_aula": 50,
    "carimbo": {"versao_ficha": "...", "nivel": "...", "data": "AAAA-MM-DD", "como_citar": "..."},
    "cuidados": ["texto simples", ...], "faltas": ["F-nnnn: o que falta", ...],
    "blocos": [{"id": "abertura", "titulo": "...", "minutos": 15, "proposicoes": ["PR-nnnn", ...]}, ...],

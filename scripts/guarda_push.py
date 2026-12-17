@@ -1,15 +1,15 @@
-"""Guarda do envio da rotina com IA (insumo 126, com o 113; K-113; D-038): o gancho `pre-push` chama este
+"""Guarda do envio da rotina com IA (com o 113): o gancho `pre-push` chama este
 script, e ele recusa que a camada 2 envie ao main.
 
-Quem propõe não aprova (D-038): a rotina com IA propõe numa ramificação `claude/rotina-ia-*` e quem junta
+Quem propõe não aprova: a rotina com IA propõe numa ramificação `claude/rotina-ia-*` e quem junta
 ao main é o portão da camada 2 (`.github/workflows/rotina-ia-juncao.yml`). A proteção do main no GitHub não
-pode barrar a rotina sem barrar também o dono, porque o envio sai com a mesma identidade (insumo 126); por
+pode barrar a rotina sem barrar também o dono, porque o envio sai com a mesma identidade; por
 isso a barreira fica aqui, na própria cópia em que a rotina trabalha: com `CL_GRAVADOR=rotina-ia` (o
-gravador da camada 2, insumo 129), todo envio a outra referência que não `refs/heads/claude/rotina-ia-*`
+gravador da camada 2), todo envio a outra referência que não `refs/heads/claude/rotina-ia-*`
 (ou `claude/rotina-ia-gemini-*`) é recusado antes de sair. Sem esse gravador (as conversas de trabalho, a
 rotina diária sem IA), o script deixa passar sem olhar.
 
-Instalação: `git config core.hooksPath .githooks` (o roteiro da rotina com IA faz isso no passo 1; o
+Instalação: `git config core.hooksPath .githooks` (o
 `scripts/rotina_ia.py enviar` também se recusa a enviar sem a ramificação própria).
 
 Uso (pelo Git, no gancho `pre-push`): python scripts/guarda_push.py <remoto> <url>  < linhas do Git
@@ -42,7 +42,7 @@ def main() -> int:
     fora = recusadas(sys.stdin.read().splitlines())
     if fora:
         print(f"{VERSAO}: envio recusado: a rotina com IA (CL_GRAVADOR={GRAVADOR_DA_CAMADA_2}) só envia a "
-              f"refs/heads/claude/rotina-ia-*; quem junta ao main é o portão da camada 2 (D-038; insumo 126). "
+              f"refs/heads/claude/rotina-ia-*; quem junta ao main é o portão da camada 2. "
               f"Recusadas: {', '.join(fora)}", file=sys.stderr)
         return 1
     print(f"{VERSAO}: envio à ramificação própria da rotina com IA; pode seguir")

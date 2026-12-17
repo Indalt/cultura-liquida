@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Confere o gatilho da fase 2 (K-007): as três condições da Fundação, l. 676-679, juntas. Sem IA.
+"""Confere o gatilho da fase 2: as três condições juntas. Sem IA.
 
 Regra gatilho-fase2-0.1 (valor `gatilho_fase2` de esquemas/valores-provisorios.json):
-  1. a CLB do caso-piloto foi do bruto à ficha: estado editorial "ficha montada" ou "publicada" e o arquivo
+  1. uma CLB do acervo foi do bruto à ficha: estado editorial "ficha montada" ou "publicada" e o arquivo
      da ficha existe;
-  2. as horas reais de 4 semanas couberam em 1 a 3 h: as últimas 4 linhas da tabela "Horas de Vicente" do
-     checklist do piloto, lidas por scripts/medida.py (horas_semanas), todas medidas e nenhuma acima de 3 h;
-  3. as decisões do degrau 2 do §5.4 (licença, aviso de privacidade, canal com o titular) estão tomadas:
-     cada uma aponta, no registro, para uma D-nnn de trilhas/decisoes/ VIGENTE e confirmada por Vicente.
+  2. as horas reais de 4 semanas couberam em 1 a 3 h: as últimas 4 linhas da tabela de horas do curador
+     (valor checklist_operacao), lidas por scripts/medida.py (horas_semanas), todas medidas e nenhuma acima de 3 h;
+  3. as decisões do degrau 2 (licença, aviso de privacidade, canal com o titular) estão tomadas:
+     cada uma aponta, no registro, para uma decisão de trilhas/decisoes/ VIGENTE e confirmada pelo curador.
 Cada condição sai "atende", "não atende" ou "não medida", com o motivo. O gatilho só fica "aberto" com as
 três "atende". O script diz o estado e não abre nada.
 
@@ -24,17 +24,16 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _comum import RAIZ  # noqa: E402
+from _comum import RAIZ, checklist_operacao  # noqa: E402
 import medida  # noqa: E402
 
 VERSAO = "gatilho-fase2-0.1"
-CHECKLIST = Path("trilhas") / "2026-10-17_execucao-piloto.md"
 DECISOES = Path("trilhas") / "decisoes"
 def _h(x: float) -> str:
     return f"{x:g}".replace(".", ",")
 
 
-ROTULOS = {"1_caso_piloto_do_bruto_a_ficha": "o caso-piloto do bruto à ficha",
+ROTULOS = {"1_clb_do_bruto_a_ficha": "uma CLB do bruto à ficha",
            "2_horas_reais_4_semanas": "as horas reais de 4 semanas",
            "3_decisoes_degrau_2": "as decisões do degrau 2"}
 
@@ -47,16 +46,22 @@ def regra(raiz: Path) -> dict:
 
 
 def cond_ficha(raiz: Path, r: dict) -> dict:
-    clb = raiz / "acervo" / "clb" / f"{r['clb_piloto']}.json"
-    if not clb.is_file():
-        return {"estado": "não atende", "motivo": f"{r['clb_piloto']} não está no acervo"}
-    d = json.loads(clb.read_text(encoding="utf-8"))
-    ficha = d.get("ficha")
-    if d.get("estado") not in r["estados_ficha"]:
-        return {"estado": "não atende", "motivo": f"{r['clb_piloto']} no estado {d.get('estado')!r}"}
-    if not ficha or not (raiz / ficha).is_file():
-        return {"estado": "não atende", "motivo": f"{r['clb_piloto']} sem o arquivo da ficha ({ficha})"}
-    return {"estado": "atende", "motivo": f"{r['clb_piloto']} em {d.get('estado')!r}, ficha em {ficha}"}
+    pasta = raiz / "acervo" / "clb"
+    clbs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(pasta.glob("*.json"))] if pasta.is_dir() else []
+    if not clbs:
+        return {"estado": "não atende", "motivo": "nenhuma CLB no acervo"}
+    sem_arquivo = []
+    for d in clbs:
+        if d.get("estado") in r["estados_ficha"] and not d.get("retirado"):
+            ficha = d.get("ficha")
+            if ficha and (raiz / ficha).is_file():
+                return {"estado": "atende", "motivo": f"{d['id']} em {d.get('estado')!r}, ficha em {ficha}"}
+            sem_arquivo.append(f"{d['id']} ({ficha})")
+    if sem_arquivo:
+        return {"estado": "não atende", "motivo": f"CLB sem o arquivo da ficha: {', '.join(sem_arquivo)}"}
+    estados = " ou ".join(repr(e) for e in r["estados_ficha"])
+    vistos = ", ".join(f"{d['id']} {d.get('estado')!r}" for d in clbs)
+    return {"estado": "não atende", "motivo": f"nenhuma CLB em {estados} ({vistos})"}
 
 
 def cond_horas(checklist: Path, r: dict) -> dict:
@@ -88,8 +93,8 @@ def cond_degrau2(decisoes: Path, r: dict) -> dict:
             faltam.append(f"{item}: {did} não existe")
             continue
         d = json.loads(p.read_text(encoding="utf-8"))
-        if d.get("marcador") != "VIGENTE" or d.get("confirmada_por_vicente") is not True:
-            faltam.append(f"{item}: {did} não está VIGENTE e confirmada por Vicente")
+        if d.get("marcador") != "VIGENTE" or d.get("confirmada_pelo_curador") is not True:
+            faltam.append(f"{item}: {did} não está VIGENTE e confirmada pelo curador")
     if faltam:
         return {"estado": "não atende", "motivo": "; ".join(faltam)}
     return {"estado": "atende", "motivo": ", ".join(f"{k}: {v}" for k, v in r["degrau2"].items())}
@@ -97,8 +102,8 @@ def cond_degrau2(decisoes: Path, r: dict) -> dict:
 
 def avaliar(raiz: Path, checklist: Path | None = None, decisoes: Path | None = None) -> dict:
     r = regra(raiz)
-    conds = {"1_caso_piloto_do_bruto_a_ficha": cond_ficha(raiz, r),
-             "2_horas_reais_4_semanas": cond_horas(checklist or raiz / CHECKLIST, r),
+    conds = {"1_clb_do_bruto_a_ficha": cond_ficha(raiz, r),
+             "2_horas_reais_4_semanas": cond_horas(checklist or checklist_operacao(raiz), r),
              "3_decisoes_degrau_2": cond_degrau2(decisoes or raiz / DECISOES, r)}
     aberto = all(c["estado"] == "atende" for c in conds.values())
     return {"versao_regra": r["versao_regra"], "aberto": aberto, "condicoes": conds}

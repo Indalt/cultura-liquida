@@ -1,4 +1,4 @@
-"""Grava um insumo para o planejamento de melhorias (habilidade registrar-melhoria; K-103).
+"""Grava um insumo para o planejamento de melhorias (habilidade registrar-melhoria).
 
 O insumo vem num objeto no formato de esquemas/insumo.schema.json. O script dá o número
 seguinte e grava duas linhas: uma na tabela de trilhas/insumos-planejamento.md e outra na
@@ -48,7 +48,7 @@ def ultimo_numero(linhas: list[str], rx: re.Pattern) -> tuple[int, int]:
 
 
 def secao_6(linhas: list[str]) -> tuple[int, int]:
-    """Devolve (índice do título da seção 6, índice da última linha de tabela dela)."""
+    """Devolve (índice da última linha de tabela dela)."""
     ini = next((i for i, l in enumerate(linhas) if TITULO_MAPA.match(l)), -1)
     if ini < 0:
         return -1, -1

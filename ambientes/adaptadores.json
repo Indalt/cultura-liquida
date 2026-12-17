@@ -63,6 +63,6 @@
   "AM-0070": {
     "adaptador": "feed",
     "base": null,
-    "a_conferir": "se o arquivo do grupo é público e publica feed, e o que dizem o robots.txt e os termos de groups.google.com (não abriu desta sessão em 17/12/2026); sem feed público, a linha vira 'assistido'"
+    "a_conferir": "lê o arquivo público do grupo no próprio site (groups.google.com/g/nimuendaju, que não abriu desta sessão em 17/12/2026): primeiro o robots.txt e os termos; com feed público, este leitor; sem feed, um leitor das páginas públicas do arquivo, feito depois de medir o formato delas. Em qualquer caso, a Entrada leva só título, data, link permanente e obra citada, sem o texto das mensagens, os anexos nem quem escreveu; nenhuma via pelo e-mail"
   }
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Site público estático do acervo (K-118; Passo 6 e §5.7 da Fundação), gerado por script, só com a biblioteca
+"""Site público estático do acervo, gerado por script, só com a biblioteca
 padrão, sem IA e sem nada de fora. Regra site-publico-0.1.
 
 O que pode sair é da política de publicação (--politica; padrão esquemas/politica-publicacao.json, da frente
@@ -11,7 +11,7 @@ saem), licenca ({"id": SPDX, "atribuicao": texto}), aviso_legal (texto) e fontes
 Uma ficha (acervo/fichas/CL-nnnn.md) sai só se:
   - o estado do título ("— estado: <valor>") está em status_publicaveis;
   - passa na checagem das fichas do validar_acervo.py (toda frase factual com a marca da Proposição que
-    existe; Passo 6: "o validador reprova toda frase factual de ficha sem marcação de Proposição").
+    existe; "o validador reprova toda frase factual de ficha sem marcação de Proposição").
 O que não sai de jeito nenhum: os campos de campos_proibidos, em qualquer nível dos dados abertos, da tabela
 de Proposições, do grafo e das Evidências, e a linha da ficha rotulada com o nome de um deles
 ("- **<campo>:** ..."); os comentários internos da ficha (<!-- -->).

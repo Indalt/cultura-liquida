@@ -1,23 +1,26 @@
-"""Rotina diária sem IA (bloco 10a, camada 1; D-048): agenda, buscas, deduplicação, pegadas, feed,
+"""Rotina diária sem IA (camada 1): agenda, buscas, deduplicação, pegadas, feed,
 checagem de links e o relatório do dia. Roda no GitHub Actions (`.github/workflows/rotinas.yml`) e,
-à mão, numa conversa de trabalho; não depende de nada da máquina de Vicente (D-048).
+à mão, numa conversa de trabalho; não depende de nada da máquina do curador.
 
 Passos:
 1. O plano do dia (`agendar.py`, agenda-0.2): que ambientes rodam, com que Consultas e teto; a porta
-   nova só abre com a fila de curadoria abaixo de uma semana (l. 472).
-2. Para cada ambiente do plano, `recorte.py` (busca ou colheita, deduplicação e pré-triagem por regra;
-   D-045). Erro da fonte (anti-robô, robots.txt, HTTP 5xx) fica na linha da rodada e não para a rotina.
-3. **Só grava com novidade (D-048):** novidade é Entrada nova, pegada nova (ID não visto) ou o cursor
+   nova só abre com a fila de curadoria abaixo de uma semana.
+2. Para cada ambiente do plano, `recorte.py` (busca ou colheita, deduplicação e pré-triagem por regra). Erro da fonte (anti-robô, robots.txt, HTTP 5xx) fica na linha da rodada e não para a rotina.
+3. **Só grava com novidade:** novidade é Entrada nova, pegada nova (ID não visto) ou o cursor
    de um Recorte não terminado que avançou (o que falta ver). Sem novidade naquele ambiente, com
    `--descartar-sem-novidade` (só no workflow), o que a rodada mudou no Git volta ao estado anterior, e
    fica só a linha da rodada em `trilhas/relatorios/rodadas.jsonl`.
 4. O feed de novidades por ID não visto (`feed.py`) e a checagem de uma amostra de links
    (`verificar_links.py`).
+4a. Com Entrada nova no dia, os nomes novos de bebida no texto das Entradas (`detectar_clb.py --lista`,
+   regra detectar-clb-0.1, sem IA) vão à lista das CLB candidatas (`trilhas/planejamento/clb-candidatas.md`):
+   a rotina procura CLB em geral. Sem Entrada nova, não há
+   texto novo a ler, e a lista fica como está.
 5. O relatório do dia, gravado em `trilhas/relatorios/AAAA-MM-DD.md` (`relatorio_dia.py`), sempre.
-6. A vistoria da casa (`manutencao.py --json`, sem IA; insumo 135), com os olhares do registro de valores
+6. A vistoria da casa (`manutencao.py --json`, sem IA), com os olhares do registro de valores
    (`vistoria_rotina`): uma linha em `trilhas/relatorios/vistorias.jsonl` e a contagem na saída. Só avisa:
    falha da vistoria fica dita e nunca para a rotina.
-A consulta da captura no Wayback não está aqui (D-048): só o `ler_fonte.py` a usa, quando a fonte não abre.
+A consulta da captura no Wayback não está aqui: só o `ler_fonte.py` a usa, quando a fonte não abre.
 
 Uso:
     python scripts/rotina_diaria.py [--data AAAA-MM-DD] [--descartar-sem-novidade] [--simular]
@@ -39,7 +42,7 @@ from _comum import RAIZ, carregar_json, carregar_valores  # noqa: E402
 import agendar  # noqa: E402
 import guarda  # noqa: E402
 
-VERSAO = "rotina-diaria-0.2"
+VERSAO = "rotina-diaria-0.3"
 PY = sys.executable
 CAMINHOS_DA_RODADA = ["ambientes/recortes", "ambientes/pegadas", "entrada", "acervo/faltas", "trilhas/logs"]
 
@@ -50,7 +53,7 @@ def fila_atual(raiz: Path) -> int | None:
     if not quadro.exists():
         return None
     _, _, linhas = fila_curadoria.tabela_operacao(quadro.read_text(encoding="utf-8"))
-    return sum(1 for x in fila_curadoria.abertos(linhas) if fila_curadoria.chama_vicente(x))
+    return sum(1 for x in fila_curadoria.abertos(linhas) if fila_curadoria.chama_curador(x))
 
 
 def estado_recortes(raiz: Path) -> dict[str, tuple]:
@@ -86,7 +89,7 @@ def descartar(raiz: Path) -> None:
 def rodar_ambiente(raiz: Path, it: dict, simular: bool, fixtures: Path | None = None) -> dict:
     cmd = [PY, str(Path(__file__).resolve().parent / "recorte.py"), "--ambiente", it["ambiente"],
            "--consulta", ",".join(it["consultas"]), "--teto-chamadas", str(it["teto_chamadas"]),
-           "--raiz", str(raiz), "--entrada-ref", f"rotina diária ({VERSAO}; K-112, bloco 10a)"]
+           "--raiz", str(raiz), "--entrada-ref", f"rotina diária ({VERSAO})"]
     if simular:
         cmd.append("--simular")
     if fixtures:
@@ -99,7 +102,7 @@ def rodar_ambiente(raiz: Path, it: dict, simular: bool, fixtures: Path | None = 
 
 
 def vistoria(raiz: Path, hoje: date) -> str:
-    """A vistoria da casa na rotina (insumo 135): grava a linha e devolve o resumo; nunca levanta erro."""
+    """A vistoria da casa na rotina: grava a linha e devolve o resumo; nunca levanta erro."""
     try:
         olhares = carregar_valores()["valores"]["vistoria_rotina"]["valor"]["olhares"]
         r = subprocess.run([PY, str(Path(__file__).resolve().parent / "manutencao.py"), "--raiz", str(raiz),
@@ -168,11 +171,13 @@ def main() -> int:
             for x in linhas:
                 f.write(json.dumps(x, ensure_ascii=False) + "\n")
         scripts = Path(__file__).resolve().parent
-        for cmd in ([PY, str(scripts / "feed.py"), "--data", hoje.isoformat(), "--raiz", str(raiz)],
+        nomes = ([[PY, str(scripts / "detectar_clb.py"), "--raiz", str(raiz), "--lista"]]
+                 if any(x["entradas_novas"] for x in linhas) else [])
+        for cmd in (*nomes, [PY, str(scripts / "feed.py"), "--data", hoje.isoformat(), "--raiz", str(raiz)],
                     [PY, str(scripts / "verificar_links.py"), "--max", str(a.links), "--data", hoje.isoformat(), "--raiz", str(raiz)],
                     [PY, str(scripts / "relatorio_dia.py"), "--data", hoje.isoformat(), "--raiz", str(raiz),
                      "--saida", str(raiz / "trilhas" / "relatorios" / f"{hoje.isoformat()}.md"),
-                     "--commit-da-rodada"]):  # a contagem de rotinas à frente do main com o commit da rodada (insumo 111)
+                     "--commit-da-rodada"]):  # a contagem de rotinas à frente do main com o commit da rodada
             r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
             print((r.stdout or "")[-1500:] + (r.stderr or "")[-1500:])
             if r.returncode != 0:

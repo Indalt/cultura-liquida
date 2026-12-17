@@ -1,24 +1,24 @@
-"""Números do relatório do piloto (K-116; brief de execuções, bloco 14, "Antes da v0.3"), sem IA.
+"""Números do acervo e da operação, sem IA.
 
 Lê o acervo, as Entradas, os ambientes, os Recortes, as pegadas, o grafo, as Faltas, os logs e as tabelas
-do checklist do piloto, e grava os números num JSON e num Markdown, para o redator escrever e o auditor
+do checklist de operação (valor checklist_operacao), e grava os números num JSON e num Markdown, para o redator escrever e o auditor
 conferir. Não muda nada fora da pasta de saída.
 
-Regras da conta (0.3: as duas leituras de consumo pelo leitor único, scripts/medida.py; insumos 136 e 139):
+Regras da conta (0.3: as duas leituras de consumo pelo leitor único, scripts/medida.py):
   - tokens e chamadas: uma medida por linha de log. Produção = lote novo de agente + agente retomado +
     consumo próprio declarado; a linha do curador sem o campo `medida` agrega os subagentes da conversa, que
-    já têm linha própria (achado A1 do auditor no K-116), e fica à parte, em "agregados_do_curador", sem
-    somar; workflow (outra conta, insumo 15), não medido e linhas com 0 (não rodou ou sem número) ficam à
+    já têm linha própria, e fica à parte, em "agregados_do_curador", sem
+    somar; workflow (outra conta), não medido e linhas com 0 (não rodou ou sem número) ficam à
     parte; a linha mínima do hook SubagentStop não conta;
-  - os registros de teste de modelo (entrada_ref com "[teste de modelo]", D-051) ficam à parte, fora da
+  - os registros de teste de modelo (entrada_ref com "[teste de modelo]") ficam à parte, fora da
     medida de produção, separados por família (claude, gemini);
   - pp por frente: a soma da coluna pp da tabela "Semana da conta" do checklist, só o medido; o estimado
     ("~4 (estimado...)", "8 (estimado; ...)") fica à parte, no seu campo; a célula ilegível é listada;
   - Ambientes: além do estado registrado em cada AM, o estado calculado dos Recortes e da agenda das
-    rotinas (scripts/estado_ambientes.py; insumo 137).
+    rotinas (scripts/estado_ambientes.py).
 
 Uso:
-    python scripts/relatorio_piloto.py [--saida trilhas/2026-11-14_relatorio-piloto]
+    python scripts/relatorio_numeros.py --saida <pasta>
 """
 import argparse
 import collections
@@ -30,12 +30,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import medida  # noqa: E402  (o leitor único da tabela da conta e dos logs; insumos 136 e 139)
-import estado_ambientes  # noqa: E402  (o estado dos Ambientes calculado dos Recortes; insumo 137)
+import medida  # noqa: E402  (o leitor único da tabela da conta e dos logs)
+import estado_ambientes  # noqa: E402  (o estado dos Ambientes calculado dos Recortes)
+import gatilho_fase2  # noqa: E402
+from _comum import checklist_operacao  # noqa: E402
 
-VERSAO = "relatorio-piloto-0.3"
+VERSAO = "relatorio-numeros-0.4"
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CHECKLIST = "trilhas/2026-10-17_execucao-piloto.md"
 
 
 def ler(caminho):
@@ -70,7 +71,7 @@ def json_dir(padrao):
 
 def numero(s):
     """Um número com separador de milhar (ex.: os totais dos Recortes, "1.306"); não lê a tabela da conta,
-    que tem leitor único em scripts/medida.py (insumo 139)."""
+    que tem leitor único em scripts/medida.py."""
     s = (s or "").strip().replace(".", "").replace(",", ".")
     m = re.match(r"^-?\d+(\.\d+)?", s)
     return float(m.group(0)) if m else None
@@ -99,7 +100,7 @@ def tabela_md(texto, cabecalho_inicio):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--saida", default="trilhas/2026-11-14_relatorio-piloto")
+    ap.add_argument("--saida", required=True)
     a = ap.parse_args()
     r = {"versao": VERSAO, "alcance": {"olhado": [], "fora": []}}
 
@@ -161,7 +162,7 @@ def main():
             peg_linhas += sum(1 for l in h if l.strip())
     r["pegadas"] = {"arquivos": len(arquivos("ambientes/pegadas/*.jsonl")), "itens_vistos": peg_linhas}
     r["alcance"]["olhado"].append("entrada/EN-*.json e ambientes/pegadas/*.jsonl (contagem)")
-    r["alcance"]["fora"].append("o bruto fora do Git (D-045) e o wiki local")
+    r["alcance"]["fora"].append("o bruto fora do Git e o wiki local")
 
     # Ambientes e Recortes
     ams = json_dir("ambientes/AM-*.json")
@@ -257,12 +258,12 @@ def main():
     }
     r["alcance"]["olhado"].append("trilhas/logs/*.jsonl (todas as linhas)")
     r["logs"]["gerado_em"] = __import__("datetime").datetime.now().isoformat(timespec="minutes")
-    r["alcance"]["fora"].append("tokens da conversa principal (não registrados por linha; só os pp da tabela) e o consumo do Gemini (contador próprio do K-125)")
+    r["alcance"]["fora"].append("tokens da conversa principal (não registrados por linha; só os pp da tabela) e o consumo do Gemini (contador próprio)")
 
     # Checklist: Semana da conta e horas
-    with open(os.path.join(RAIZ, CHECKLIST), encoding="utf-8") as h:
-        ck = h.read()
-    sem = medida.linhas_semana(Path(RAIZ) / CHECKLIST)
+    chk = checklist_operacao()
+    ck = chk.read_text(encoding="utf-8")
+    sem = medida.linhas_semana(chk)
     pp = collections.defaultdict(float)
     estimados = [{"semana": l["semana"], "frente": l["frente"], "cartao": l["cartao"], "pp": l["celula"],
                   "pp_estimado": l["pp_estimado"]} for l in sem if l["pp_estimado"] is not None]
@@ -278,17 +279,11 @@ def main():
         "pp_por_semana_e_frente": {f"{s} | {fr}": round(v, 2) for (s, fr), v in pp.items()},
         "pp_por_frente": {fr: round(sum(v for (s2, f2), v in pp.items() if f2 == fr), 2) for fr in sorted({f for _, f in pp})},
     }
-    r["horas_de_vicente"] = tabela_md(ck, "| Semana | Revisões (h)")
-    r["alcance"]["olhado"].append(f"{CHECKLIST}: tabelas 'Semana da conta' e 'Horas de Vicente'")
+    r["horas_do_curador"] = tabela_md(ck, "| Semana | Revisões (h)")
+    r["alcance"]["olhado"].append(f"{chk.relative_to(RAIZ).as_posix()}: tabelas 'Semana da conta' e de horas do curador")
 
-    # Gatilho da fase 2 (Fundação, l. 676-679): só os dados; a avaliação é do relatório
-    cl1 = next((c for c in json_dir("acervo/clb/*.json") if c.get("id") == "CL-0001"), {})
-    r["gatilho_fase2_dados"] = {
-        "1_caso_piloto_do_bruto_a_ficha": {"CL-0001_estado": cl1.get("estado"), "ficha": cl1.get("ficha")},
-        "2_horas_reais_4_semanas": {"semanas_com_linha": len(r["horas_de_vicente"]),
-                                     "valores": [l.get("Revisões (h)") for l in r["horas_de_vicente"]]},
-        "3_decisoes_degrau_2": "sem campo no acervo; conferir no §5.4 e nas decisões (licença, aviso de privacidade, canal com o titular)",
-    }
+    # Gatilho da fase 2: o estado de cada condição, pelo gatilho_fase2.py
+    r["gatilho_fase2"] = gatilho_fase2.avaliar(Path(RAIZ))
 
     out = os.path.join(RAIZ, a.saida)
     os.makedirs(out, exist_ok=True)

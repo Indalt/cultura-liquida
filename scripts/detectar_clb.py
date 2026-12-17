@@ -1,25 +1,25 @@
-"""Detector de CLB candidatas novas no texto das Entradas (insumo 140, com 21 e 103; D-030, D-039), sem IA.
+"""Detector de CLB candidatas novas no texto das Entradas (com 21 e 103), sem IA.
 Regra detectar-clb-0.1.
 
 Lê o título e a citação do resumo de cada Entrada (entrada/EN-*.json) e procura, frase a frase, os padrões
 de nomeação de bebida. São padrões da língua e do registro, não listas de nomes:
-  - **nomeação**: a palavra da classe ("bebida", o que toda CLB é; Fundação, §1) seguida, na mesma frase,
+  - **nomeação**: a palavra da classe ("bebida", o que toda CLB é) seguida, na mesma frase,
     de um verbo de nomear (chamada, denominada, conhecida como, designada, de nome) e do nome;
   - **aposto**: um nome logo antes da palavra da classe, depois de um artigo e ligado por vírgula, travessão
     ou "é/são" ("a cerveja é a bebida...", "o X, bebida fermentada..."), ou abrindo a frase com "é/são";
   - **aspas**: um nome entre aspas numa frase que tem a palavra da classe;
   - **molde de Termo**: a cabeça de uma designação de várias palavras de um Termo do registro (de
-    "vinho de caju", a cabeça "vinho"), seguida de "de" e de outro insumo ("vinho de jenipapo"): o nome
+    "vinho de <fruta>", a cabeça "vinho"), seguida de "de" e de outro insumo ("vinho de <outra fruta>"): o nome
     nasce do jeito que as fontes já nomearam uma CLB registrada, de baixo para cima;
   - **descrição**: a palavra da classe com um insumo ("bebida de pitaia", "bebida à base de soro"), sem
-    nome. Não identifica CLB (a CLB se identifica pelo termo, D-039): fica só no relatório, para leitura.
+    nome. Não identifica CLB (a CLB se identifica pelo termo): fica só no relatório, para leitura.
 O nome que já é forma de um Termo do registro conta como "já registrada" e não é candidata nova. Nada se
 conclui: toda candidata nova pede leitura. Nenhum Termo nem CLB nasce aqui: pela regra do
 `mencoes_incidentais.py`, só nasce Termo candidato quando o nome está no texto exato de um Trecho
 localizado, e o título ou o resumo da Entrada não é Trecho.
 
 Com `--lista`, grava as candidatas com nome no cartão de lista das CLB candidatas
-(`trilhas/planejamento/clb-candidatas.md`, K-207, D-039), num bloco próprio, uma linha por candidata,
+(`trilhas/planejamento/clb-candidatas.md`), num bloco próprio, uma linha por candidata,
 com a origem; o bloco se refaz a cada rodada e o resto do arquivo fica como está (o `fila_curadoria.py
 --abrir-cartoes` reescreve o arquivo: rodar o detector depois dele).
 
@@ -44,7 +44,7 @@ from _comum import RAIZ, carregar_json  # noqa: E402
 from gerar_termo import formas  # noqa: E402
 
 VERSAO = "detectar-clb-0.1"
-CLASSE = "bebida"  # o que toda CLB é (Fundação, §1); a mesma de gerar_termo.py
+CLASSE = "bebida"  # o que toda CLB é; a mesma de gerar_termo.py
 PALAVRA = r"[^\W\d_][\w-]*"
 NOMEAR = r"(?:chamad[ao]s?|denominad[ao]s?|conhecid[ao]s?\s+(?:como|por)|designad[ao]s?|de\s+nome)"
 ABRE, FECHA = "\"“«‘", "\"”»’"
@@ -138,11 +138,11 @@ def linha(c: dict) -> str:
     ens = ", ".join(c["entradas"][:5]) + (f" e mais {len(c['entradas']) - 5}" if len(c["entradas"]) > 5 else "")
     return (f"- sem CL: nome \"{c['nome']}\" (sem Termo); origem: {VERSAO} no texto de {ens} "
             f"({', '.join(sorted(set(c['onde'])))}), padrão {', '.join(c['padroes'])}; pede leitura: o nome não está num Trecho "
-            "localizado, e o Termo candidato só nasce dele (D-039)")
+            "localizado, e o Termo candidato só nasce dele")
 
 
 def gravar_lista(arq: Path, d: dict, simular: bool = False) -> None:
-    texto = arq.read_text(encoding="utf-8") if arq.exists() else "# CLB candidatas de outro termo (D-039)\n\n"
+    texto = arq.read_text(encoding="utf-8") if arq.exists() else "# CLB candidatas de outro termo\n\n"
     if INICIO in texto:
         antes, resto = texto.split(INICIO, 1)
         depois = resto.split(FIM, 1)[1] if FIM in resto else ""

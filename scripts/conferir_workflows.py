@@ -1,4 +1,4 @@
-"""Conferência dos workflows da rotina com IA (conferir-workflows-0.1; insumos 126 e 113; D-038, D-056).
+"""Conferência dos workflows da rotina com IA (conferir-workflows-0.1).
 
 A rotina com IA propõe e não junta: grava só na ramificação própria `claude/rotina-ia-*`, e quem leva a
 proposta ao main é a junção (`rotina-ia-juncao.yml`), depois do portão da camada 2. A proteção do main por
@@ -8,7 +8,7 @@ lendo os workflows linha a linha (sem IA, sem biblioteca de fora):
 - workflow da rotina com IA (nome `rotina-ia-*`, ou que chama `rotina_ia.py`, `gemini_agente.py` ou usa a
   chave do Gemini), fora a junção: nenhum `git push` ao main; nenhum `git push` solto (o envio é pelo
   `rotina_ia.py enviar`, que recusa ramificação que não seja `claude/rotina-ia-*`); sem o `ROTINAS_TOKEN`
-  (o token que grava no main); `CL_GRAVADOR`, quando posto, é `rotina-ia` (a faixa da camada 2; insumo 129);
+  (o token que grava no main); `CL_GRAVADOR`, quando posto, é `rotina-ia` (a faixa da camada 2);
 - a junção (o workflow que roda `portao_camada2.py`): o passo que envia ao main só roda com o portão
   passando (`if:` com `steps.portao.outputs.passa == '1'`).
 
@@ -71,7 +71,7 @@ def conferir(arq: Path) -> list[str]:
         for n, x in vivas:
             if PUSH.search(x):
                 if AO_MAIN.search(x):
-                    erros.append(f"{arq.name}:{n}: a rotina com IA envia ao main (só a junção, depois do portão; insumo 126)")
+                    erros.append(f"{arq.name}:{n}: a rotina com IA envia ao main (só a junção, depois do portão)")
                 else:
                     erros.append(f"{arq.name}:{n}: git push solto; o envio da rotina com IA é pelo rotina_ia.py enviar "
                                  "(só claude/rotina-ia-*)")
@@ -79,7 +79,7 @@ def conferir(arq: Path) -> list[str]:
                 erros.append(f"{arq.name}:{n}: a rotina com IA usa o ROTINAS_TOKEN, que grava no main")
             m = re.search(r"CL_GRAVADOR:\s*\"?([\w-]+)", x)
             if m and m.group(1) != "rotina-ia":
-                erros.append(f"{arq.name}:{n}: CL_GRAVADOR {m.group(1)}; a rotina com IA grava na faixa rotina-ia (insumo 129)")
+                erros.append(f"{arq.name}:{n}: CL_GRAVADOR {m.group(1)}; a rotina com IA grava na faixa rotina-ia")
     if juncao:
         for passo in passos(linhas):
             vivos = [(n, sem_comentario(x)) for n, x in passo]

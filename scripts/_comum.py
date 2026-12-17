@@ -28,7 +28,7 @@ def carregar_esquema(nome: str) -> dict:
     """Aceita 'log', 'log.schema.json' ou um caminho. Os $ref para outro arquivo de
     esquemas/ (ex.: "comum.schema.json#/$defs/data" ou "valores-provisorios.json#/valores/...")
     são resolvidos na carga e postos no lugar: o registro de valores provisórios é lido
-    daqui, sem cópia nos esquemas (brief, bloco 2)."""
+    daqui, sem cópia nos esquemas."""
     p = Path(nome)
     if not p.is_file():
         base = nome if nome.endswith(".schema.json") else f"{nome}.schema.json"
@@ -39,6 +39,14 @@ def carregar_esquema(nome: str) -> dict:
 def carregar_valores() -> dict:
     """O registro único de valores provisórios (esquemas/valores-provisorios.json)."""
     return carregar_json(ESQUEMAS / "valores-provisorios.json")
+
+
+def checklist_operacao(raiz: Path | None = None) -> Path:
+    """O arquivo das tabelas de medida (valor checklist_operacao); com --raiz, o registro dela, se houver."""
+    p = (raiz or RAIZ) / "esquemas" / "valores-provisorios.json"
+    valores = carregar_json(p) if p.is_file() else carregar_valores()
+    v = valores["valores"].get("checklist_operacao") or carregar_valores()["valores"]["checklist_operacao"]
+    return (raiz or RAIZ) / v["valor"]["arquivo"]
 
 
 def _ponteiro(raiz, ponteiro: str):

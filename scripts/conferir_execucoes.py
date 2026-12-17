@@ -1,4 +1,4 @@
-"""Confere as Execuções descartadas nos logs e o não reaproveitamento dos IDs que elas deram (insumo 46), sem IA.
+"""Confere as Execuções descartadas nos logs e o não reaproveitamento dos IDs que elas deram, sem IA.
 
 Uma Execução cujas saídas foram descartadas antes do commit continua no log, como trilha (o log não se
 apaga); o que a marca é uma linha posterior com o campo `descarta` (esquema de log 0.1.2), gravada por

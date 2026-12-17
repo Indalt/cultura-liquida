@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Levanta, por script, os passos de cada habilidade (.claude/skills/*/SKILL.md).
 
-Regra levantar-habilidades-0.1 (insumo 148). Para cada passo numerado da
+Regra levantar-habilidades-0.1. Para cada passo numerado da
 seção "## Passos", diz:
   - "tem script": o passo cita um script que existe em scripts/;
   - "cita script ausente": cita um scripts/x.py que não existe;

@@ -1,4 +1,4 @@
-"""Confere o guia de liberação que cada Falta aponta (insumo 124; regra R-CT de clv02/regras/REGRAS.md).
+"""Confere o guia de liberação que cada Falta aponta (regra R-CT de clv02/regras/REGRAS.md).
 
 A Falta com caminho_de_liberacao.guia tem de apontar um guia que existe (um G-... com arquivo em
 trilhas/*/guias/) ou dizer que o guia está "a preparar". O guia que só existe como exemplo da

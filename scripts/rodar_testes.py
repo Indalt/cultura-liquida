@@ -1,5 +1,5 @@
 """Roda os casos de teste de todas as habilidades (.claude/skills/*/exemplos/casos.json e, da rodada B, casos-rodada-b.json)
-e dos contratos do §6 (esquemas/exemplos/casos.json) e dos scripts do núcleo (testes/nucleo/casos.json) da coleta (testes/coleta/casos.json) do bloco 7 (testes/extracao/casos.json) e das menções incidentais (testes/mencoes/casos.json, K-102) e dos scripts do harness 0.2.0 (testes/rodada-b/casos.json, K-111) e das rotinas sem IA (testes/rotinas/casos.json, K-112) e da manutenção da casa (testes/manutencao/casos.json).
+e dos contratos (esquemas/exemplos/casos.json) e dos scripts do núcleo (testes/nucleo/casos.json) da coleta (testes/coleta/casos.json) do bloco 7 (testes/extracao/casos.json) e das menções incidentais (testes/mencoes/casos.json) e dos scripts do harness 0.2.0 (testes/rodada-b/casos.json) e das rotinas sem IA (testes/rotinas/casos.json) e da manutenção da casa (testes/manutencao/casos.json).
 
 Formato de casos.json:
     {"habilidade": "...", "rodada": "A"|"B", "casos": [
@@ -60,8 +60,8 @@ def main() -> int:
     a = ap.parse_args()
     linhas_rel = []
     cont = {"ok": 0, "falha": 0, "pendente": 0}
-    arquivos = arquivos_de_casos(RAIZ)  # a mesma lista que a trava dos testes guarda (D-059)
-    # trava dos testes (D-059): caso mudado ou tirado sem confirmação reprova a suíte inteira
+    arquivos = arquivos_de_casos(RAIZ)  # a mesma lista que a trava dos testes guarda
+    # trava dos testes: caso mudado ou tirado sem confirmação reprova a suíte inteira
     trava = conferir_trava(RAIZ)
     for prob in trava:
         print(f"TRAVA                        {prob}")
@@ -100,12 +100,12 @@ def main() -> int:
             f"**Totais:** {total}.",
             "",
             "\"OK (reprovou como esperado)\" = o caso com erro foi recusado pelo validador, como deve ser.",
-        ] + (["", "**Trava dos testes (D-059):** " + "; ".join(trava)] if trava else [])
+        ] + (["", "**Trava dos testes:** " + "; ".join(trava)] if trava else [])
         a.relatorio.parent.mkdir(parents=True, exist_ok=True)
         a.relatorio.write_text("\n".join(cab + linhas_rel) + "\n", encoding="utf-8")
         print(f"relatório: {a.relatorio}")
     if trava:
-        print(f"TRAVA: {len(trava)} problema(s) na trava dos testes: verificar e confirmar antes de admitir a mudança (D-059)")
+        print(f"TRAVA: {len(trava)} problema(s) na trava dos testes: verificar e confirmar antes de admitir a mudança")
     return 1 if cont["falha"] or trava else 0
 
 

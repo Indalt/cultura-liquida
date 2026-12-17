@@ -1,7 +1,7 @@
 """Hook SubagentStop: grava uma linha mínima de log a cada fim de subagente (rede de segurança).
 
 Configurado em .claude/settings.json. Recebe pela entrada padrão o JSON do Claude Code
-(campos oficiais conferidos em 16/10/2026: session_id, transcript_path, cwd, hook_event_name,
+(transcript_path, cwd, hook_event_name,
 stop_hook_active, agent_id, agent_type, agent_transcript_path, last_assistant_message).
 Esse JSON não traz tokens nem duração; o script tenta somar o uso e contar as chamadas de
 ferramenta pelo transcript do subagente e anota isso como estimativa em `resultados`.

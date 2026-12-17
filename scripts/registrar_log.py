@@ -13,13 +13,12 @@ Uso:
 Preenche `data_hora` (hora local, ISO 8601), `fonte_do_registro` ("curador") e o `id` da
 Execução (EX-nnnn, o próximo número livre da faixa da conversa em trilhas/logs/; prefixo e
 faixa no registro de valores provisórios, esquemas/valores-provisorios.json) se faltarem.
-Na linha do curador sem o campo `medida`, preenche a medida pela regra do leitor único (`scripts/medida.py`;
-insumo 136): "agregado" na linha do agente curador (soma os subagentes, que têm linha própria), "workflow",
-"retomada" (com `retomada_de`), "nao_medido" (tokens null, com o motivo; Bloco 3 do K-004) ou "agente".
+Na linha do curador sem o campo `medida`, preenche a medida pela regra do leitor único (`scripts/medida.py`): "agregado" na linha do agente curador (soma os subagentes, que têm linha própria), "workflow",
+"retomada" (com `retomada_de`), "nao_medido" (tokens null, com o motivo) ou "agente".
 O curador declara "consumo_proprio" quando a linha tem consumo que nenhuma outra tem.
 Reprova (código 1, sem gravar) se:
-  - o objeto não passa no esquema de log (com id, o alcance é obrigatório: D-030);
-  - a marca de Execução descartada (`descarta`; insumo 46) aponta para Execução que não está nos logs, já
+  - o objeto não passa no esquema de log (com id);
+  - a marca de Execução descartada (`descarta`) aponta para Execução que não está nos logs, já
     marcada, ou para a própria linha;
   - aparece dado pessoal de terceiros (scripts/procurar_dado_pessoal.py).
 """
@@ -37,15 +36,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comum import RAIZ, carregar_esquema, carregar_valores, validar_objeto  # noqa: E402
 from procurar_dado_pessoal import achar  # noqa: E402
 
-PASTA_LOGS = Path(os.environ["CL_PASTA_LOGS"]) if os.environ.get("CL_PASTA_LOGS") else RAIZ / "trilhas" / "logs"  # outra pasta só nos testes (K-112)
+PASTA_LOGS = Path(os.environ["CL_PASTA_LOGS"]) if os.environ.get("CL_PASTA_LOGS") else RAIZ / "trilhas" / "logs"  # outra pasta só nos testes
 _VALORES = carregar_valores()["valores"]
-PREFIXO_ID = "EX"  # o prefixo da Execução no registro de valores (prefixos_id; insumo 28)
+PREFIXO_ID = "EX"  # o prefixo da Execução no registro de valores (prefixos_id)
 assert PREFIXO_ID in _VALORES["prefixos_id"]["valor"]["tipos"]
 FAIXAS = _VALORES["numeracao_id"]["valor"]["faixas"]
 
 
 def gravador() -> str:
-    """A conversa, por padrão; a rotina do workflow grava com CL_GRAVADOR=rotina (K-112)."""
+    """A conversa, por padrão; a rotina do workflow grava com CL_GRAVADOR=rotina."""
     return os.environ.get("CL_GRAVADOR") or "conversa"
 
 
@@ -74,7 +73,7 @@ def preparar(entrada: dict) -> dict:
 
 
 def medida_padrao(e: dict) -> str:
-    """A medida que a linha de agente declara, quando o curador não a deu (insumo 136; scripts/medida.py):
+    """A medida que a linha de agente declara, quando o curador não a deu (scripts/medida.py):
     a do curador agrega os subagentes; a de workflow é a outra conta; tokens null é não medido."""
     if e.get("workflow"):
         return "workflow"
@@ -98,7 +97,7 @@ def linhas_dos_logs() -> dict[str, dict]:
 
 
 def conferir_descarte(e: dict) -> list[str]:
-    """A marca de Execução descartada (insumo 46) aponta para Execução que está nos logs e ainda sem marca."""
+    """A marca de Execução descartada aponta para Execução que está nos logs e ainda sem marca."""
     if not e.get("descarta"):
         return []
     todas = linhas_dos_logs()

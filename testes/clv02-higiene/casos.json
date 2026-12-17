@@ -1,0 +1,18 @@
+{"habilidade": "higiene do código", "rodada": "A", "casos": [
+ {"nome": "código sem nome, data de conversa, número de decisão nem fato de teste", "espera": "passa",
+  "comando": ["scripts/conferir_habito.py", "--raiz", "testes/clv02-higiene/raiz-limpa"],
+  "saida_contem": "conferir-habito-0.1: 0 achado(s)",
+  "criterio": "o código diz o que faz; a forma de um Termo vem do acervo"},
+ {"nome": "código com lembretes e fatos de teste reprova", "espera": "reprova",
+  "comando": ["scripts/conferir_habito.py", "--raiz", "testes/clv02-higiene/raiz-suja"],
+  "saida_contem": "conferir-habito-0.1: 11 achado(s)",
+  "criterio": "acha nome de pessoa, data de conversa, número de decisão, de reunião, de insumo, de linha, de seção e fato de teste, no .py e no .sh"},
+ {"nome": "sem a lista de nomes e de fatos de teste, não confere", "espera": "reprova",
+  "comando": ["scripts/conferir_habito.py", "--raiz", "testes/clv02-higiene/raiz-sem-lista"],
+  "saida_contem": "sem trilhas/habito.json",
+  "criterio": "sem a lista no lugar da memória, a conferência não diz que está limpo"},
+ {"nome": "os scripts do projeto passam na higiene", "espera": "passa",
+  "comando": ["scripts/conferir_habito.py"],
+  "saida_contem": "conferir-habito-0.1: 0 achado(s)",
+  "criterio": "nenhum script do projeto traz nome de pessoa, data de conversa, número de decisão ou fato de teste"}
+]}

@@ -1,22 +1,22 @@
-"""Fila da rotina com IA (K-113, bloco 10b; insumos 116 e 118; D-050): que Entradas a rotina lê primeiro.
+"""Fila da rotina com IA: que Entradas a rotina lê primeiro.
 
-Sem IA, pela regra, com a versão gravada (D-038). A rotina com IA tem até 20% da semana (D-050) e lê
-poucas Entradas por rodada; o que não cabe segue na fila, nunca se descarta (princípio 10). A ordem:
+Sem IA, pela regra, com a versão gravada. A rotina com IA tem até 20% da semana e lê
+poucas Entradas por rodada; o que não cabe segue na fila, nunca se descarta. A ordem:
 
-  1. forma de Termo de CLB nomeada (cajuína, mocororó...; Consultas de Termo de bebida), no título ou no
-     resumo: o caso-piloto e as CLB já nomeadas (D-031, D-039);
-  2. a forma "bebida" das Consultas gerais (CLB em geral, D-032), no título;
-  3. forma do Termo do insumo (caju) no título (D-031: o trabalho começa pelo caju);
+  1. forma de Termo de CLB nomeada (Consultas de Termo de bebida), no título ou no
+     resumo: as CLB já nomeadas;
+  2. a forma "bebida" das Consultas gerais (CLB em geral), no título;
+  3. forma do Termo de insumo no título;
   4. a forma "bebida" no resumo, ou a forma do insumo no resumo;
   5. só descritor de processo (Consultas mistas e gerais): espera a pré-triagem das Consultas gerais
-     segurar o que não é bebida (insumo 118: concreto, aço, tratamento de água);
-  e, em qualquer faixa, a forma ou o descritor colado por hífen a outra palavra ("sajor-caju",
-  "pós-colheita") desce para a faixa 5 (insumo 118).
+     segurar o que não é bebida (concreto, aço, tratamento de água);
+  e, em qualquer faixa, a forma ou o descritor colado por hífen a outra palavra ("<x>-<forma>",
+  "pós-colheita") desce para a faixa 5.
 
-Dentro de cada faixa, uma Entrada por ambiente em rodízio (insumo 116: o Oasisbr, agregador, não ocupa
+Dentro de cada faixa, uma Entrada por ambiente em rodízio (o Oasisbr, agregador, não ocupa
 o lote sozinho), e em cada ambiente pelo número da Entrada. Entram só as Entradas em "bruto" com a
 pré-triagem "segue" (ou sem texto, que a regra não decide). O que um Termo é (de bebida ou de insumo)
-vem das CLB do acervo: o Termo que identifica uma CLB (D-039) é de bebida; os outros, de insumo.
+vem das CLB do acervo: o Termo que identifica uma CLB é de bebida; os outros, de insumo.
 
 Uso:
     python scripts/fila_ia.py [--lote 15] [--pular N] [--saida <lista.json>] [--resumo]
@@ -44,7 +44,7 @@ def _n(s: str) -> str:
 
 
 def termos_de_bebida(raiz: Path) -> set[str]:
-    """Os Termos que identificam uma CLB (campo `termo` da CLB; D-039). O resto conta como insumo."""
+    """Os Termos que identificam uma CLB (campo `termo` da CLB). O resto conta como insumo."""
     return {carregar_json(arq).get("termo") for arq in (raiz / "acervo" / "clb").glob("CL-*.json")} - {None}
 
 
@@ -54,8 +54,8 @@ def consultas(raiz: Path) -> dict[str, list[str]]:
 
 
 def colado_por_hifen(texto: str, forma: str) -> bool:
-    """A forma só aparece colada direto a outra palavra por hífen ("sajor-caju", "pós-colheita"). O
-    composto com preposição ("castanha-de-caju", "caju-do-cerrado") conta como a forma solta."""
+    """A forma só aparece colada direto a outra palavra por hífen ("<x>-<forma>", "pós-colheita"). O
+    composto com preposição ("<x>-de-<forma>", "<forma>-do-<lugar>") conta como a forma solta."""
     f = _n(forma)
     t = re.sub(r"-(de|do|da|dos|das)-", r" \1 ", _n(texto))
     e = re.escape(f)
@@ -67,13 +67,13 @@ def colado_por_hifen(texto: str, forma: str) -> bool:
 def faixa(en: dict, bebida: set[str], cons: dict[str, list[str]]) -> tuple[int, str]:
     m = MOTIVO.search(en.get("pretriagem", {}).get("motivo", ""))
     if not m:
-        return 4, "sem texto na fonte: a regra não decide (princípio 4)"
+        return 4, "sem texto na fonte: a regra não decide"
     tipo, forma, onde, co = m.groups()
     texto = en.get("titulo", "") if onde == "título" else en.get("citacao_resumo", "")
     if texto and colado_por_hifen(texto, forma):
-        return 5, f"'{forma}' só colada por hífen (insumo 118)"
+        return 5, f"'{forma}' só colada por hífen"
     if tipo == "descritor":
-        return 5, f"só descritor '{forma}' ({co}; insumo 118)"
+        return 5, f"só descritor '{forma}' ({co})"
     termos = cons.get(co, [])
     if termos and set(termos) <= bebida:
         return 1, f"forma '{forma}' de Termo de bebida no {onde} ({co})"

@@ -1,0 +1,5 @@
+{
+  "descricao": "A lista que scripts/conferir_habito.py usa para achar lembretes no código: os nomes das pessoas do projeto e os fatos do caso de teste (a bebida, os Termos, a CLB e as Consultas do caso usado para provar o sistema). Fica aqui, no lugar da memória, e não no código.",
+  "pessoas": ["Vicente"],
+  "fatos_de_teste": ["caju", "cajuína", "cajuina", "cajueiro", "cajucultura", "piloto", "TE-0001", "TE-0002", "CL-0001", "CO-0001", "CO-0002", "CO-0003", "CO-0004", "CO-0005"]
+}

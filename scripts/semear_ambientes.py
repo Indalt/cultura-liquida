@@ -1,15 +1,15 @@
-"""Semeia ambientes/ com um arquivo por linha do Anexo E, em estado "proposto" (bloco 3; l. 415).
+"""Semeia ambientes/ com um arquivo por linha do Anexo E, em estado "proposto".
 
-Lê os mesmos dados do gerar_anexo_e.py (o catálogo da pesquisa de 15/10), na mesma ordem e com
+Lê o catálogo da pesquisa (--catalogo, os mesmos JSON que o gerar_anexo_e.py lê), na mesma ordem e com
 a mesma junção das repetidas, e grava ambientes/AM-nnnn.json (esquemas/ambiente.schema.json):
 nome, tipo (o enum do contrato quando o tipo do catálogo cabe nele; senão "outro"), o tipo do
 catálogo em tipo_detalhe, via de acesso, estado_escavacao "proposto", estado_monitoramento
 "não iniciado" e a linha do Anexo E. Uso, nível, link e termos de uso do catálogo vão na nota,
-até a ficha de acesso testada (bloco 4). A contagem tem de bater com a tabela do Anexo E da
+até a ficha de acesso testada. A contagem tem de bater com a tabela do Anexo E da
 Fundação.
 
 Uso:
-    python scripts/semear_ambientes.py --execucao EX-nnnn [--gravar]
+    python scripts/semear_ambientes.py --catalogo A.json [B.json ...] --execucao EX-nnnn [--gravar]
     python scripts/semear_ambientes.py --conferir [--pasta <pasta>]
 Sem --gravar, só mostra. --gravar recusa sobrescrever ambiente que já não esteja "proposto".
 --conferir: os ambientes da pasta validam e a contagem bate com o Anexo E; código 1 se não.
@@ -25,7 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comum import RAIZ, carregar_esquema, carregar_json, validar_objeto  # noqa: E402
-from gerar_anexo_e import ARQUIVOS, PASTA, celula, fontes  # noqa: E402
+from gerar_anexo_e import celula, fontes  # noqa: E402
 
 FUNDACAO = RAIZ / "00_Fundacao_Cultura_Liquida.md"
 TIPOS = [  # (padrão no tipo do catálogo, tipo do contrato); o primeiro que casa vale
@@ -48,11 +48,12 @@ def linhas_anexo_e_fundacao(fora: set[str] = frozenset()) -> int:
     return sum(1 for l in linhas if l.split("|")[1].strip() not in fora)
 
 
-def catalogo() -> list[dict]:
+def catalogo(arquivos: list[Path]) -> list[dict]:
     saida, vistos = [], set()
-    for nome, origem in ARQUIVOS:
+    for arq in arquivos:
+        origem = arq.name
         achadas: list[dict] = []
-        fontes(json.loads((PASTA / nome).read_text(encoding="utf-8")), achadas)
+        fontes(json.loads(arq.read_text(encoding="utf-8")), achadas)
         for f in achadas:
             chave = celula(f.get("name")).lower()
             if chave not in vistos:
@@ -72,7 +73,7 @@ def ambiente(n: int, f: dict, execucao: str) -> dict:
                                 "execucao": execucao},
             "nota": (f"Anexo E, linha {n} ({f['_origem']}): uso {celula(f.get('use'))}; nível {celula(f.get('level'))}; "
                      f"link {celula(link)}; termos de uso {celula(f.get('terms'))}; como buscar {celula(f.get('how_to_search'))}. "
-                     "Dados do catálogo de 15/10, a conferir na ficha de acesso (bloco 4).")}
+                     "Dados do catálogo da pesquisa, a conferir na ficha de acesso.")}
 
 
 def conferir(pasta: Path) -> int:
@@ -80,7 +81,7 @@ def conferir(pasta: Path) -> int:
     arqs = sorted(pasta.glob("AM-*.json"))
     erros = [f"{p.name}: {e}" for p in arqs for e in validar_objeto(carregar_json(p), esq)]
     # só os semeados do Anexo E contam contra ele: o legado e as fontes que ele cita entram no Registro no
-    # Passo 3 (l. 733; K-117, scripts/legado.py) e fontes registradas depois da semeadura (AM-0070), sem linha do Anexo E
+    # Passo 3 (scripts/legado.py) e fontes registradas depois da semeadura, sem linha do Anexo E
     do_anexo = [p for p in arqs if "linha_anexo_e" in carregar_json(p)]
     depois = {p.stem for p in arqs if p not in do_anexo} | {  # os do registro real também: a tabela sai dele
         p.stem for p in (RAIZ / "ambientes").glob("AM-*.json") if "linha_anexo_e" not in carregar_json(p)}
@@ -98,6 +99,7 @@ def conferir(pasta: Path) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--execucao")
+    ap.add_argument("--catalogo", type=Path, nargs="+", help="o catálogo da pesquisa (JSON com 'sources')")
     ap.add_argument("--gravar", action="store_true")
     ap.add_argument("--conferir", action="store_true")
     ap.add_argument("--pasta", type=Path, default=RAIZ / "ambientes")
@@ -107,8 +109,10 @@ def main() -> int:
         return conferir(pasta)
     if not a.execucao or not re.fullmatch(r"EX-[0-9]{4,}", a.execucao):
         raise SystemExit("informe --execucao EX-nnnn (o id do log da semeadura)")
+    if not a.catalogo:
+        raise SystemExit("informe --catalogo (os JSON da pesquisa, na ordem do Anexo E)")
     esq = carregar_esquema("ambiente")
-    regs = [ambiente(n, f, a.execucao) for n, f in enumerate(catalogo(), 1)]
+    regs = [ambiente(n, f, a.execucao) for n, f in enumerate(catalogo(a.catalogo), 1)]
     for r in regs:
         erros = validar_objeto(r, esq)
         if erros:

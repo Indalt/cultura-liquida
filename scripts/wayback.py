@@ -1,22 +1,21 @@
-"""Cópia no Wayback (l. 509), no piloto só a captura que já existe (D-043, K-124): consulta a
+"""Cópia no Wayback, só a captura que já existe: consulta a
 Availability API do Internet Archive para as Entradas sem cópia e grava na Entrada o endereço da captura
-existente. **Não pede captura nova** ao Save Page Now: a captura nova é cópia além da citação, barra agora
-(F-0004, D-042); pela D-048, a captura nova sai do plano e não volta.
-**Fora das rotinas diárias (D-048, K-112):** a consulta da cópia da página do registro não roda na rotina;
+existente. **Não pede captura nova** ao Save Page Now: a captura nova é cópia além da citação, barra agora; a captura nova não faz parte do plano.
+**Fora das rotinas diárias:** a consulta da cópia da página do registro não roda na rotina;
 o Wayback só é lido pelo `ler_fonte.py`, quando a fonte não abre (as funções daqui são as dele).
 
 - Sem captura existente, a Entrada fica com o link permanente, e o script grava uma Falta "sem cópia
   arquivada", dita (tipo "outro", uma por Entrada, nunca repetida); o trecho, o hash e a data vêm no
-  Trecho do §6 (hash e data_conferencia). Com `--simular`, nada se grava.
-- Antes de consultar, olha a proteção da Entrada (insumo 49): restrição comunitária conhecida, dado
+  Trecho (hash e data_conferencia). Com `--simular`, nada se grava.
+- Antes de consultar, olha a proteção da Entrada: restrição comunitária conhecida, dado
   sensível, criança ou adolescente, pedido de retirada ou Entrada retirada → pula, sem consulta.
 - Não consulta Entrada de ambiente cuja ficha registra barreira contra robô (decisão "falta" com 403,
-  captcha, desafio ou verificação de navegador no teste; l. 419; ler a cópia de quem barra robôs seria
-  contornar a barreira por outro caminho) ou proibição expressa nos termos de uso (D-042; insumos 49 e 52).
-- Nunca roda sem a triagem do juridico sobre a política de cópias arquivadas (Lei 9.610; l. 740): o
+  captcha, desafio ou verificação de navegador no teste; ler a cópia de quem barra robôs seria
+  contornar a barreira por outro caminho) ou proibição expressa nos termos de uso.
+- Nunca roda sem a triagem do juridico sobre a política de cópias arquivadas (Lei 9.610): o
   `--triagem` aponta o arquivo dela. Com uma Falta `impedimento_juridico` aberta (caminho não liberado)
   que aponte `scripts/wayback.py` e não valha só para publicar ("agora", ou "captura", o nome antigo),
-  nada se consulta (D-020, D-025).
+  nada se consulta.
 - O robots.txt do archive.org é respeitado como o de qualquer host; 1 pedido por segundo, no máximo
   `--max` consultas por rodada (padrão 20).
 
@@ -48,7 +47,7 @@ SEM_COPIA = "sem cópia arquivada"
 
 
 def triagem_valida(tri: Path | None) -> bool:
-    """A triagem do juridico sobre esta política: JSON com o item que cita o wayback.py e as oito perguntas (A-010)."""
+    """A triagem do juridico sobre esta política: JSON com o item que cita o wayback.py e as oito perguntas."""
     if not tri or not tri.is_file():
         return False
     try:
@@ -65,13 +64,13 @@ def _ficha(raiz: Path, ambiente: str) -> dict:
 
 def _motivo(ficha: dict) -> str | None:
     """A barreira que a ficha registra, pela regra comum da coleta (`_coleta.barreira_da_ficha`): a decisão
-    da ficha é Falta e o teste traz sinal de proteção contra robô, ou os termos proíbem (insumos 49 e 52)."""
+    da ficha é Falta e o teste traz sinal de proteção contra robô, ou os termos proíbem."""
     return barreira_da_ficha(ficha)
 
 
 def barrado(raiz: Path, ambiente: str | None, url: str = "") -> str | None:
     """O motivo, se a ficha do ambiente registra barreira contra robô ou proibição nos termos; sem ambiente,
-    pelo host do link, contra os hosts das fichas com barreira (A-012)."""
+    pelo host do link, contra os hosts das fichas com barreira."""
     if ambiente and (m := _motivo(_ficha(raiz, ambiente))):
         return f"a ficha de {ambiente} registra {m!r}"
     host = (urllib.parse.urlsplit(url).hostname or "").removeprefix("www.")
@@ -102,7 +101,7 @@ def falta_que_barra(raiz: Path) -> str | None:
 
 
 def protecao_barra(e: dict) -> str | None:
-    """O motivo, se a proteção da Entrada pede que nada se consulte nem se registre (insumo 49; D-043)."""
+    """O motivo, se a proteção da Entrada pede que nada se consulte nem se registre."""
     if e.get("retirado"):
         return "Entrada retirada"
     p = {k: ("" if v is None else v) for k, v in (e.get("protecao") or {}).items()}
@@ -118,7 +117,7 @@ def protecao_barra(e: dict) -> str | None:
 
 
 def captura_existente(cli: Cliente, url: str) -> str | None:
-    """O endereço da captura que já existe no Wayback, ou None. Nunca pede captura nova (D-043)."""
+    """O endereço da captura que já existe no Wayback, ou None. Nunca pede captura nova."""
     r = cli.pedir(DISPONIVEL + urllib.parse.quote(url, safe=""))
     if not 200 <= r.status < 300:
         raise RuntimeError(f"HTTP {r.status} na Availability API")
@@ -146,13 +145,12 @@ def faltas_sem_copia(raiz: Path) -> set[str]:
 def falta_sem_copia(fid: str, entrada: str, hoje: str, execucao: str) -> dict:
     return {"id": fid, "tipo": "outro",
             "o_que_falta": f"{SEM_COPIA}: o Wayback não tem captura da página do item (consulta de {hoje})",
-            "por_que": "No piloto, o wayback.py só registra a captura que já existe e não pede captura nova "
-                       "(D-043; a captura nova é cópia além da citação e barra agora, F-0004). A Availability API "
-                       "não achou captura. Fica o link permanente; o trecho, o hash e a data vêm no Trecho do §6. "
-                       "A captura nova volta no K-010.",
+            "por_que": "O wayback.py só registra a captura que já existe e não pede captura nova "
+                       "(a captura nova é cópia além da citação e barra agora). A Availability API "
+                       "não achou captura. Fica o link permanente; o trecho, o hash e a data vêm no Trecho.",
             "onde_aparece": [f"entrada/{entrada}.json"],
             "criada_por": f"scripts/wayback.py ({VERSAO})", "data": hoje,
-            "nota": f"Execução {execucao}; dita, nunca completada (D-018)."}
+            "nota": f"Execução {execucao}; dita, nunca completada."}
 
 
 def main() -> int:
@@ -167,16 +165,16 @@ def main() -> int:
     raiz = a.raiz if a.raiz.is_absolute() else RAIZ / a.raiz
     tri = (a.triagem if a.triagem.is_absolute() else RAIZ / a.triagem) if a.triagem else None
     if not triagem_valida(tri):
-        print("REPROVA: sem a triagem do juridico sobre a política de cópias arquivadas (Lei 9.610; l. 740): "
+        print("REPROVA: sem a triagem do juridico sobre a política de cópias arquivadas (Lei 9.610): "
               "o arquivo tem de ser a triagem do wayback.py, com as oito perguntas")
         return 1
     if barra := falta_que_barra(raiz):
         print(f"BARRADO: a Falta jurídica {barra} está aberta e vale agora para o wayback.py; nada se consulta, "
-              "e as Entradas ficam com o link permanente (D-020, D-025)")
+              "e as Entradas ficam com o link permanente")
         return 0
     fx = (a.fixtures if a.fixtures.is_absolute() else RAIZ / a.fixtures) if a.fixtures else None
     cli = Cliente(fixtures=fx)
-    ex = Execucao("wayback", f"captura existente no Wayback (D-043), triagem {tri.relative_to(RAIZ).as_posix() if tri.is_relative_to(RAIZ) else tri.name}", simular=a.simular)
+    ex = Execucao("wayback", f"captura existente no Wayback, triagem {tri.relative_to(RAIZ).as_posix() if tri.is_relative_to(RAIZ) else tri.name}", simular=a.simular)
     hoje = date.today().isoformat()
     ja_ditas = faltas_sem_copia(raiz)
     ids = set(carregar_acervo(raiz)[0])
@@ -201,11 +199,11 @@ def main() -> int:
             break
         if motivo := protecao_barra(e):
             puladas += 1
-            ex.fora.append(f"{e['id']}: não consulta: proteção da Entrada ({motivo}); fica o link permanente (insumo 49)")
+            ex.fora.append(f"{e['id']}: não consulta: proteção da Entrada ({motivo}); fica o link permanente")
             continue
         if motivo := barrado(raiz, e.get("ambiente"), e["url_ou_arquivo"]):
             puladas += 1
-            ex.fora.append(f"{e['id']}: não consulta: {motivo}; fica o link permanente (l. 419)")
+            ex.fora.append(f"{e['id']}: não consulta: {motivo}; fica o link permanente")
             continue
         consultas += 1
         try:
@@ -240,11 +238,11 @@ def main() -> int:
             pf.mkdir(parents=True, exist_ok=True)
             gravar_json(pf / f"{f['id']}.json", f)
             ex.saidas.append(f"acervo/faltas/{f['id']}.json")
-    ex.decisoes += [{"item": f["onde_aparece"][0], "decisao": "falta", "motivo": f"{SEM_COPIA} ({f['id']}; D-043)"} for f in faltas]
+    ex.decisoes += [{"item": f["onde_aparece"][0], "decisao": "falta", "motivo": f"{SEM_COPIA} ({f['id']})"} for f in faltas]
     ex.acoes.append(f"scripts/wayback.py --max {a.max}" + (" (fixtures)" if fx else "") + (" --simular" if a.simular else ""))
     ex.olhado.append(f"{len(entradas)} Entrada(s) sem cópia; {consultas} consulta(s) à Availability API: {achadas} com captura "
                      f"existente, {sem} sem; {puladas} pulada(s); {cli.pedidos} pedido(s) HTTP, robots.txt incluído; "
-                     "nenhuma captura nova pedida (D-043)")
+                     "nenhuma captura nova pedida")
     for x in ex.resultados + ex.fora:
         print(x)
     for x in ex.erros:

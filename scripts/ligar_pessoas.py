@@ -1,4 +1,4 @@
-"""Liga o código provisório de pessoa à tabela local código → nome (pessoas-0.1; regra R-PES-PROVISORIO; insumo 128).
+"""Liga o código provisório de pessoa à tabela local código → nome (pessoas-0.1; regra R-PES-PROVISORIO).
 
 Roda na máquina local, onde está a tabela (fora do repositório). A Entrada gravada sem a tabela
 (`gravar_extracao.py --sem-tabela`) tem Pessoa com código provisório por Entrada; quem tem a tabela grava,

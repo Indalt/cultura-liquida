@@ -1,6 +1,6 @@
-"""O estado de cada Ambiente calculado do que a ferramenta faz nele (insumo 137; antes, insumo 47), sem IA.
+"""O estado de cada Ambiente calculado do que a ferramenta faz nele (antes), sem IA.
 
-Os dois eixos de estado do Ambiente (Fundação, l. 415 e l. 590): escavação (proposto → mapeando →
+Os dois eixos de estado do Ambiente: escavação (proposto → mapeando →
 minerando → exaurido, "sempre por Recorte") e monitoramento, "que nunca se exaure". Os campos
 `estado_escavacao` e `estado_monitoramento` de cada `ambientes/AM-*.json` foram escritos à mão quando o
 Ambiente nasceu, e nada os atualizava: os 69 seguiam 'não iniciado' e 'proposto' com a rotina diária
@@ -11,8 +11,8 @@ consultando quatro deles todo dia. Aqui o estado se calcula a cada leitura, pela
   - escavação, pelos Recortes do Ambiente (`ambientes/recortes/`, sem os retirados): "proposto" sem Recorte;
     "mapeando" com Recorte e nenhum item visto ainda; "minerando" com item visto e Recorte por terminar
     (aberto, em curso ou interrompido por teto); "exaurido" com todos os Recortes percorridos pela busca ou
-    lidos por inteiro (vale até uma variante nova reabrir, l. 415).
-Não grava nada: o relatório do dia e o relatório do piloto leem o calculado; o campo do AM fica como o
+    lidos por inteiro (vale até uma variante nova reabrir).
+Não grava nada: o relatório do dia e o relatório de números leem o calculado; o campo do AM fica como o
 registro de quando o Ambiente nasceu.
 
 Uso:

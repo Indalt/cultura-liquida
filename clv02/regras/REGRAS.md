@@ -4,7 +4,7 @@ As regras que a reunião do K-004 (bloco 2) deixou para Vicente dar, decididas p
 
 ## R-TF — Listas da triagem fixa conferidas e medidas (insumo 53)
 
-1. Toda norma citada por um caso ou por um aviso de `esquemas/triagem-fixa.json` tem conferência na fonte oficial, registrada em `clv02/regras/conferencia-normas-2026-12-14.json` (referência, URL, fragmentos lidos, resultado). O `scripts/conferir_normas_triagem.py` reprova a norma sem conferência ou com fragmento lido que não está no trecho guardado. A norma conferida antes (K-105, K-124) aponta a conferência anterior.
+1. Toda norma citada por um caso ou por um aviso de `esquemas/triagem-fixa.json` tem conferência na fonte oficial, registrada em `clv02/regras/conferencia-normas-triagem.json` (referência, URL, fragmentos lidos, resultado). O `scripts/conferir_normas_triagem.py` reprova a norma sem conferência ou com fragmento lido que não está no trecho guardado. A norma conferida antes (K-105, K-124) aponta a conferência anterior.
 2. A Lista E segue a atualização oficial e atual do Anexo I da Portaria SVS/MS 344/1998 (RDC Anvisa 985/2025, atualização n. 96), e não a cópia de 2022: entram *Mitragyna speciosa*, *Papaver somniferum* e *Salvia divinorum*.
 3. A lista de conhecimento tradicional pega as formas que faltavam: `indio*` e `indigena*` (índio, índios, indígena, indígenas).
 4. As listas se medem no acervo pelo `scripts/medir_triagem_fixa.py` (quantos Trechos e Proposições cada palavra pega), com a medida gravada; a medida não muda a lista sozinha. Valor provisório: `listas_triagem_fixa`.

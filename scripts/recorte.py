@@ -1,45 +1,44 @@
-"""Recorte (l. 427, 432): roda um ambiente × Consulta × período pelo adaptador do protocolo e grava o
+"""Recorte (432): roda um ambiente × Consulta × período pelo adaptador do protocolo e grava o
 estado a cada página (cursor, total informado e visto, saturação, erros, próxima ação, teto).
 
-- O adaptador vem de `ambientes/adaptadores.json` (uma linha por ambiente; l. 430). "assistido" não
-  roda aqui: é a busca de Vicente, registrada por `scripts/assistido.py` (l. 429). A linha a que falta
+- O adaptador vem de `ambientes/adaptadores.json` (uma linha por ambiente). "assistido" não
+  roda aqui: é a busca do curador, registrada por `scripts/assistido.py`. A linha a que falta
   o endereço conferido (`falta_na_cfg` do adaptador, como no feed) não pede nada: código 1.
-- **Pré-triagem por regra, na coleta** (D-045; `pretriagem.py`): todo item achado deixa a sua pegada
+- **Pré-triagem por regra, na coleta** (`pretriagem.py`): todo item achado deixa a sua pegada
   no arquivo do Recorte (`ambientes/pegadas/RC-nnnn.jsonl`, uma linha por item; `guarda.py`). Segue
-  para a Entrada (`deduplicar.py`: uma por item, com os Recortes de origem; l. 435) o item que já é
+  para a Entrada (`deduplicar.py`: uma por item, com os Recortes de origem) o item que já é
   Entrada ou que traz no título ou no resumo uma forma ou um descritor da Consulta ou, numa Consulta de
-  Termo de insumo, uma palavra da família do insumo (regra pretriagem-0.2, insumo 58); o resto fica só
+  Termo de insumo, uma palavra da família do insumo (regra pretriagem-0.2); o resto fica só
   como pegada, "fora do escopo pela regra", com a versão da regra, e reabre com o mesmo EN-nnnn, se
   tinha um, quando seguir.
 - **Resposta saturada** (o total passa do limite da fonte): divide a janela do período em duas e
   repete; só a passada completa e não saturada conta como pegada. Ao estourar o teto de chamadas ou
-  de divisões, salva o estado e registra a Falta "busca interrompida por teto" (l. 427, 432).
-- **Página repetida** (a fonte devolve de novo a página anterior, como a BDTD depois do item 1.000 em
-  24/10/2026): a página não conta, e a resposta é tratada como saturada, porque a fonte não entrega
+  de divisões, salva o estado e registra a Falta "busca interrompida por teto" (432).
+- **Página repetida** (a fonte devolve de novo a página anterior): a página não conta, e a resposta é tratada como saturada, porque a fonte não entrega
   tudo o que informa; divide-se a janela, e só os Recortes divididos contam como pegada.
-- **O teto de chamadas vale para a rodada inteira** (insumo 48): as Consultas da rodada repartem o
+- **O teto de chamadas vale para a rodada inteira**: as Consultas da rodada repartem o
   teto, e cada janela dividida recebe a metade do que sobrou (a primeira, arredondado para cima; a
   segunda, o que a primeira não usou), nunca o teto inteiro.
 - **Total desconhecido** (a fonte não informa): a Falta "total desconhecido", e o Recorte nunca
   fica "percorrido pela busca" (contrato do Recorte).
-- **Falta de busca com tipo próprio** (insumos 45 e 55; `faltas_busca.py`): as duas Faltas acima nascem com
+- **Falta de busca com tipo próprio** (`faltas_busca.py`): as duas Faltas acima nascem com
   o tipo `busca_incompleta` e o subtipo, e o caminho (a próxima ação do Recorte). Enquanto valem, são
   uma só por Recorte e subtipo: a rodada que bate no teto de novo mantém a aberta. Quando o Recorte se
   completa (ou a fonte passa a informar o total), a rodada encerra a Falta, com a trilha, sem apagá-la.
-- **Item retirado** (insumo 49; `deduplicar.py`): o item cuja Entrada foi retirada fica só como pegada e
+- **Item retirado** (`deduplicar.py`): o item cuja Entrada foi retirada fica só como pegada e
   não volta a ser Entrada.
-- **Termos de uso** (D-042; insumo 52): o host cuja ficha registra a proibição expressa do acesso
+- **Termos de uso**: o host cuja ficha registra a proibição expressa do acesso
   automatizado não recebe pedido nenhum; o Recorte guarda o erro, e nasce a Falta "fonte inacessível".
 - **robots.txt ou proteção anti-robô:** nunca se contorna; o Recorte guarda o erro, a próxima ação
-  é a via humana (modo assistido) e nasce a Falta "fonte inacessível" (l. 419).
+  é a via humana (modo assistido) e nasce a Falta "fonte inacessível".
 - Um Recorte já percorrido roda de novo do começo (monitoramento): só o não visto vira Entrada nova.
-- O alcance calculado vai ao log (D-030): Recortes previstos e rodados, páginas vistas e total
+- O alcance calculado vai ao log: Recortes previstos e rodados, páginas vistas e total
   informado, ambientes com erro.
 
 Uso:
-    python scripts/recorte.py --ambiente AM-0021 --consulta CO-0002[,CO-0001] [--periodo todo|1900-1950]
+    python scripts/recorte.py --ambiente AM-nnnn --consulta CO-nnnn[,CO-nnnn] [--periodo todo|1900-1950]
         [--teto-chamadas 50] [--teto-divisoes 4] [--fixtures <pasta>] [--gravar-fixtures <pasta>]
-        [--raiz <pasta>] [--simular] [--entrada-ref "K-107 ..."]
+        [--raiz <pasta>] [--simular] [--entrada-ref "<de onde vem a rodada>"]
 Código 0 = rodou (mesmo com teto ou erro registrados no Recorte); 1 = erro de uso ou de contrato.
 """
 from __future__ import annotations
@@ -66,7 +65,7 @@ from gerar_termo import formas  # noqa: E402
 
 VERSAO = "recorte-0.4"
 ADAPTADORES = {m.PROTOCOLO: m for m in (adaptador_vufind, adaptador_oai, adaptador_tainacan, adaptador_cursor, adaptador_feed)}
-INICIO_PERIODO = 1900  # desde 1900 (propósito; §0)
+INICIO_PERIODO = 1900  # desde 1900 (propósito)
 FINAIS = ("percorrido pela busca", "lido por inteiro")
 
 
@@ -80,8 +79,7 @@ def carregar_cfg(raiz: Path, ambiente: str) -> dict:
 
 
 def ids_usados(raiz: Path, prefixo: str) -> set[str]:
-    """IDs já usados: os do acervo e, para a Falta, também os citados na trilha (F-0001 a F-0003
-    nasceram em trilhas/ antes do acervo). Um ID nunca se reaproveita (numeracao_id)."""
+    """IDs já usados: os do acervo e, para a Falta, também os citados na trilha. Um ID nunca se reaproveita (numeracao_id)."""
     ids = {i for i in carregar_acervo(raiz)[0] if i.startswith(prefixo + "-")}
     if prefixo == "F" and (raiz / "trilhas").exists():
         for arq in (raiz / "trilhas").rglob("*.json"):
@@ -102,8 +100,8 @@ class Registro:
                 self.recortes[r["id"]] = r
         self.faltas_ids = ids_usados(raiz, "F")
         self.indice = deduplicar.Indice(raiz)
-        self.fora = 0  # itens que ficaram só como pegada, fora do escopo pela regra (D-045)
-        self.retirados = 0  # itens de Entrada retirada, que ficaram só como pegada (insumo 49)
+        self.fora = 0  # itens que ficaram só como pegada, fora do escopo pela regra
+        self.retirados = 0  # itens de Entrada retirada, que ficaram só como pegada
         self.faltas = faltas_busca.carregar(raiz)  # as Faltas do acervo, para achar a Falta de busca aberta
 
     def salvar(self, r: dict) -> None:
@@ -119,7 +117,7 @@ class Registro:
 
     def falta(self, tipo: str, o_que: str, por_que: str, onde: list[str], subtipo: str | None = None,
               caminho: str | None = None) -> str:
-        if subtipo:  # a Falta de busca é uma só por Recorte e subtipo enquanto vale (insumo 55)
+        if subtipo:  # a Falta de busca é uma só por Recorte e subtipo enquanto vale
             for fid, (_, f) in self.faltas.items():
                 if (f.get("tipo") == faltas_busca.TIPO and f.get("subtipo_busca") == subtipo and faltas_busca.aberta(f)
                         and faltas_busca.recorte_de(f) == onde[0]):
@@ -145,7 +143,7 @@ class Registro:
         return f["id"]
 
     def encerrar_buscas(self, r: dict) -> None:
-        """Encerra, com a trilha, as Faltas de busca abertas que o estado do Recorte resolve (insumo 55)."""
+        """Encerra, com a trilha, as Faltas de busca abertas que o estado do Recorte resolve."""
         for fid, (arq, f) in list(self.faltas.items()):
             if f.get("tipo") != faltas_busca.TIPO or not faltas_busca.aberta(f) or faltas_busca.recorte_de(f) != r["id"]:
                 continue
@@ -208,7 +206,7 @@ def traducao(raiz: Path, co: str, ambiente: str) -> dict:
 
 # --- estado --------------------------------------------------------------------------------------
 def anotar_pagina(r: dict, total, vistos: int, proximo, data: str) -> None:
-    if total is not None or r.get("total_informado") is None:  # página sem total não apaga o já informado (A-002)
+    if total is not None or r.get("total_informado") is None:  # página sem total não apaga o já informado
         r["total_informado"] = total
     r["total_visto"] = r.get("total_visto", 0) + vistos
     r["cursor"] = proximo
@@ -232,7 +230,7 @@ def fechar(reg: Registro, r: dict, *, acabou: bool, teto_estourado: str | None, 
             r["estado"] = "aberto"
     elif erro:
         r["erros"] = r.get("erros", []) + [erro]
-        r["proxima_acao"] = "via humana: busca assistida de Vicente (scripts/assistido.py); a via automática não se contorna"
+        r["proxima_acao"] = "via humana: busca assistida do curador (scripts/assistido.py); a via automática não se contorna"
         r["saturacao"] = f"não exaurido: {r['total_visto']} visto(s) até o erro"
         if r["estado"] == "em curso" and r["cursor"] is None:
             r["estado"] = "aberto"
@@ -255,7 +253,7 @@ def fechar(reg: Registro, r: dict, *, acabou: bool, teto_estourado: str | None, 
                 faltas.append(reg.falta(faltas_busca.TIPO, f"{faltas_busca.TOTAL}: {r['id']} ({r['ambiente']} × {r['consulta']})",
                                         "a fonte não informou o total da consulta", [r["id"]], subtipo=faltas_busca.TOTAL,
                                         caminho=r["proxima_acao"]))
-        elif r["total_visto"] < r["total_informado"]:  # a lista acabou antes do total: não é pegada (A-003)
+        elif r["total_visto"] < r["total_informado"]:  # a lista acabou antes do total: não é pegada
             r["estado"] = "em curso"
             r["saturacao"] = f"não exaurido: a lista acabou com {r['total_visto']} de {r['total_informado']} visto(s)"
             r["proxima_acao"] = "repetir a passada do começo: a fonte entregou menos que o total informado"
@@ -280,11 +278,11 @@ def entradas(reg: Registro, r: dict, itens: list[dict]) -> tuple[int, int]:
     novas = repetidas = 0
     peg = reg.indice.pegadas
     for it in itens:
-        if en_ret := reg.indice.retirado(it["identificador"]):  # o item retirado não volta pela coleta (insumo 49)
+        if en_ret := reg.indice.retirado(it["identificador"]):  # o item retirado não volta pela coleta
             linha = {"id_fonte": str(it.get("id_fonte") or it["identificador"]).replace(" ", "_"),
                      "identificador": it["identificador"], "link": it["url"], "data": date.today().isoformat(),
                      "hash": it.get("hash"), "triagem": pretriagem.FORA,
-                     "motivo": f"Entrada retirada ({en_ret}): o item não volta pela coleta (l. 585; insumo 49)",
+                     "motivo": f"Entrada retirada ({en_ret}): o item não volta pela coleta",
                      "versao_regra": pretriagem.VERSAO_CORRENTE, "entrada": en_ret}
             if peg.acrescentar(r["id"], linha, gravar=reg.gravar):
                 reg.retirados += 1
@@ -388,8 +386,8 @@ def rodar_busca(reg, cli, mod, cfg, ambiente, co, periodo, teto, resumo, cota: i
 
 
 def casa_na_colheita(mod, texto: str, formas: list[str], descritores: list[str], tipo: str, familia: list[str]) -> bool:
-    """O filtro local da colheita nunca é mais estreito que a pré-triagem em uso (pretriagem-0.2, insumo 58):
-    numa Consulta de Termo de insumo, a palavra da família (caju → cajueiro, cajucultura) vale como a forma;
+    """O filtro local da colheita nunca é mais estreito que a pré-triagem em uso (pretriagem-0.2):
+    numa Consulta de Termo de insumo, a palavra da família (<forma> → <forma>eiro, <forma>cultura) vale como a forma;
     na Consulta mista, ainda com um descritor. Sem isso, o item sumiria antes da regra, sem pegada."""
     if mod.casa(texto, formas, descritores, tipo):
         return True
@@ -460,7 +458,7 @@ def main() -> int:
     ap.add_argument("--gravar-fixtures", type=Path)
     ap.add_argument("--raiz", type=Path, default=RAIZ)
     ap.add_argument("--simular", action="store_true", help="roda sem gravar registros nem log")
-    ap.add_argument("--entrada-ref", default="K-107, bloco 5 do brief de execuções")
+    ap.add_argument("--entrada-ref", default="rodada de coleta")
     ap.add_argument("--execucao", help="id da Execução já reservado (senão, o próximo livre)")
     a = ap.parse_args()
     raiz = a.raiz if a.raiz.is_absolute() else RAIZ / a.raiz
@@ -497,7 +495,7 @@ def main() -> int:
     if reg.fora:
         ex.resultados.append(f"{reg.fora} item(ns) só como pegada: {pretriagem.FORA} ({pretriagem.VERSAO_CORRENTE})")
     if reg.retirados:
-        ex.resultados.append(f"{reg.retirados} item(ns) retirado(s): fica(m) só como pegada, sem Entrada nova (insumo 49)")
+        ex.resultados.append(f"{reg.retirados} item(ns) retirado(s): fica(m) só como pegada, sem Entrada nova")
     ex.olhado.append(f"{cli.pedidos} pedido(s) HTTP, robots.txt incluído, robô identificado, 1 por segundo")
     for d in reg.indice.duplicatas:
         ex.erros.append(f"duplicata em entrada/: {d}")

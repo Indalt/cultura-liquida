@@ -1,4 +1,4 @@
-"""Mede as listas da triagem fixa no acervo (insumo 53; regra R-TF; valor provisório listas_triagem_fixa).
+"""Mede as listas da triagem fixa no acervo (regra R-TF; valor provisório listas_triagem_fixa).
 
 Para cada palavra de cada caso e de cada aviso de esquemas/triagem-fixa.json, conta em quantos Trechos
 (texto_exato) e Proposições (valor) do acervo ela casa, pela mesma regra de casar do

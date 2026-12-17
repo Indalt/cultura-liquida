@@ -2,18 +2,19 @@
 
 Confere, por busca exata:
   1. marcadores de status ([VIGENTE], [PROPOSTA], [PENDENTE], [ABERTO], [ADIADO]);
-  2. "Versão 0.2", "Anexo D", "Anexo E", "C.3" e a legenda das P-refs ("buscar `#### Pn`");
-  3. cada decisão D-015 a D-030 (as D-031 em diante valem pelos registros em trilhas/decisoes/ e voltam
-     a ser cobradas no texto quando a próxima versão da Fundação sair; D-035);
-  4. cada entidade do §6 (lista do plano, Implementação, passo 4, mais Recorte, Lugar e papéis);
-  5. opcional (--essencias): para cada D-nnn, a linha que a registra contém os termos-chave da
+  2. os textos exigidos da versão (cabeçalho, anexos, legenda das P-refs);
+  3. cada decisão da lista da versão;
+  4. cada entidade da seção 6;
+  5. opcional (--essencias): para cada decisão, a linha que a registra contém os termos-chave da
      essência confirmada; e não contém transcrição literal da fala original (--falas).
-     --essencias pode vir mais de uma vez (ex.: essencias.json e essencias-d036-d064.json).
+     --essencias pode vir mais de uma vez.
+O que cada versão tem de conter (textos exigidos, decisões, entidades, lugares e vieses) fica em
+esquemas/conferencia-fundacao.json.
 
 Versão 0.3 (cabeçalho "Versão 0.3" nas primeiras linhas; v0.1 e v0.2 seguem conferidas como antes):
-  - "Versão 0.3" no lugar de "Versão 0.2", e as decisões D-015 a D-064 (V-28, V-35);
+  - "Versão 0.3" no lugar de "Versão 0.2", e a lista de decisões da 0.3;
   - em "## 2.", os doze fundamentos (subseção "### " com "fundamentos", itens 1 a 12), o quadro lógico
-    da voz própria nos cinco lugares e a página fixa dos vieses estruturais (D-061, D-062);
+    da voz própria nos cinco lugares e a página fixa dos vieses estruturais;
   - nenhuma palavra de método fora dos Anexos A e B (o texto fala a língua do domínio);
   - opcional (--mapa M.json): cada item {"v","secao","ancora"} tem o trecho dentro da seção que ele muda;
   - opcional (--referencias R.json): cada referência está no Anexo C com o seu nível, e a não conferida
@@ -24,7 +25,7 @@ Código 0 = nenhum achado; 1 = há achados (o que é esperado na v0.1).
 
 Uso:
     python scripts/checar_fundacao.py [arquivo] [--essencias E.json ...] [--falas F.json] [--saida R.json]
-                                      [--so-essencias] [--commit e868a98] [--mapa M.json] [--referencias R.json]
+                                      [--so-essencias] [--commit <commit>] [--mapa M.json] [--referencias R.json]
 """
 from __future__ import annotations
 
@@ -40,35 +41,25 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comum import RAIZ, carregar_json  # noqa: E402
 
-MARCADORES = ["[VIGENTE]", "[PROPOSTA]", "[PENDENTE]", "[ABERTO]", "[ADIADO]"]
-EXIGIDOS = {
-    "versao-0.2": "Versão 0.2",
-    "anexo-d": "Anexo D",
-    "anexo-e": "Anexo E",
-    "anexo-c3": "C.3",
-    "legenda-pref": "#### Pn",
-    "falta": "Falta",
-}
-DECISOES = [f"D-{n:03d}" for n in range(15, 31)]
-# Versão 0.3 (K-004, bloco 9): as decisões registradas até ela, D-015 a D-064, voltam a ser cobradas no texto.
-EXIGIDOS_03 = {**{k: v for k, v in EXIGIDOS.items() if k != "versao-0.2"}, "versao-0.3": "Versão 0.3"}
-DECISOES_03 = [f"D-{n:03d}" for n in range(15, 65)]
-# D-062, item 4 (i): os cinco lugares de trilhas/2026-11-22_logica/base.md, §4
-LUGARES = ["voz própria", "alcance parcial", "rigor com o poder", "normas em conflito", "identidade no tempo"]
-# D-062, item 4 (ii): os vieses estruturais de base.md, §5
-VIESES = ["Lógico", "Nominal", "Do arquivo", "Da língua", "Do tempo", "Do quadro de coordenadas", "Da tradução",
-          "Da lei como definição", "Da contagem", "Da máquina", "Do curador e do caminho", "De valor",
-          "Do que é uma CLB", "Da identidade"]
+# o que cada versão do texto tem de conter fica em dados, não no código
+CONTEUDO = carregar_json(RAIZ / "esquemas" / "conferencia-fundacao.json")
+MARCADORES = CONTEUDO["marcadores"]
+
+
+def _decisoes(v: str) -> list[str]:
+    d = CONTEUDO["versoes"][v]["decisoes"]
+    return [f"{d['prefixo']}{n:03d}" for n in range(d["de"], d["ate"] + 1)]
+
+
+EXIGIDOS, DECISOES = CONTEUDO["versoes"]["0.2"]["exigidos"], _decisoes("0.2")
+EXIGIDOS_03, DECISOES_03 = CONTEUDO["versoes"]["0.3"]["exigidos"], _decisoes("0.3")
+LUGARES = CONTEUDO["lugares_do_quadro_logico"]
+VIESES = CONTEUDO["vieses_estruturais"]
 # palavras de método que não entram no texto da Fundação (a língua é a do domínio)
 # Os nomes vão com um caractere entre colchetes para que este arquivo não contenha as próprias palavras que barra.
 METODO = [r"cyn[e]fin", r"mead[o]ws", r"ash[b]y", r"\bkle[i]n\b", r"good[h]art", r"snow[d]en", r"teoria dos sis[t]emas",
           r"teoria-sis[t]emas", r"alavancagem"]
-ENTIDADES_6 = [
-    "Ambiente", "Consulta", "Execução", "Entrada", "Fonte", "Trecho", "Evidência", "Proposição",
-    "Termo", "CLB situada", "Elemento de prática", "Compreensão local", "Transformação", "Falta",
-    "Insumo", "Aresta", "Recorte", "Lugar", "papéis", "eixos de status", "IDs imutáveis",
-    "campos de proteção",
-]
+ENTIDADES_6 = CONTEUDO["entidades_da_secao_6"]
 
 
 def sem_acento(s: str) -> str:
@@ -94,7 +85,7 @@ def achado(n: int, tipo: str, descricao: str, comando: str, linha=None, trecho=N
 
 
 def ler(caminho: Path, commit: str | None = None) -> str:
-    if commit:  # versão gravada no Git (ex.: a v0.1 em e868a98), para testes estáveis
+    if commit:  # versão gravada no Git, para testes estáveis
         rel = caminho.resolve().relative_to(RAIZ).as_posix()
         r = subprocess.run(["git", "show", f"{commit}:{rel}"], cwd=RAIZ, capture_output=True)
         if r.returncode != 0:
@@ -172,9 +163,9 @@ def _checar_estrutura(linhas, achados, presentes, cmd, primeira, versao: str = "
         rx = re.compile(r"(?<!\w)" + re.escape(ent) + r"(?!\w)")
         ln = next((ini6 + i + 1 for i, l in enumerate(sec6) if rx.search(l)), None)
         if ln:
-            presentes[f"§6:{ent}"] = ln
+            presentes[f"secao 6:{ent}"] = ln
         else:
-            achados.append(achado(len(achados) + 1, "ausencia", f"entidade '{ent}' ausente do §6", cmd))
+            achados.append(achado(len(achados) + 1, "ausencia", f"entidade '{ent}' ausente da seção 6", cmd))
 
 
 def _sub(linhas: list[str], prefixo: str, contem: str = "") -> tuple[int, list[str]]:
@@ -201,38 +192,38 @@ def _checar_v03(linhas, achados, presentes, cmd) -> None:
     ini2, sec2 = secao(linhas, "## 2.")
     if not sec2:
         achados.append(achado(len(achados) + 1, "ausencia", "seção '## 2.' não encontrada", cmd))
-    # os doze fundamentos (D-061; bloco 9 do K-004)
+    # os doze fundamentos
     i_f, sf = _sub(sec2, "### ", "fundamentos")
     if not sf:
-        achados.append(achado(len(achados) + 1, "ausencia", "subseção dos fundamentos ausente do §2", cmd))
+        achados.append(achado(len(achados) + 1, "ausencia", "subseção dos fundamentos ausente da seção 2", cmd))
     numeros = {int(m.group(1)) for l in sf for m in [re.match(r"^(\d+)\.\s", l)] if m}
     for n in range(1, 13):
         if sf and n not in numeros:
             achados.append(achado(len(achados) + 1, "ausencia", f"fundamento {n} ausente da subseção dos fundamentos", cmd))
     if sf:
-        presentes["§2:fundamentos"] = ini2 + i_f + 1
-    # o quadro lógico da voz própria nos cinco lugares (D-062, item 4 i)
+        presentes["secao 2:fundamentos"] = ini2 + i_f + 1
+    # o quadro lógico da voz própria nos cinco lugares
     i_q, sq = _sub(sec2, "### ", "quadro lógico")
     alvo = sem_acento(" ".join(sq))
     if not sq:
-        achados.append(achado(len(achados) + 1, "ausencia", "subseção do quadro lógico ausente do §2", cmd))
+        achados.append(achado(len(achados) + 1, "ausencia", "subseção do quadro lógico ausente da seção 2", cmd))
     for lugar in LUGARES:
         if sq and sem_acento(lugar) not in alvo:
             achados.append(achado(len(achados) + 1, "ausencia", f"quadro lógico sem o lugar '{lugar}'", cmd,
                                   ini2 + i_q + 1, sq[0]))
     if sq:
-        presentes["§2:quadro lógico"] = ini2 + i_q + 1
-    # a página fixa dos vieses estruturais (D-062, item 4 ii)
+        presentes["secao 2:quadro lógico"] = ini2 + i_q + 1
+    # a página fixa dos vieses estruturais
     i_v, sv = _sub(sec2, "### ", "vieses estruturais")
     if not sv:
-        achados.append(achado(len(achados) + 1, "ausencia", "subseção dos vieses estruturais ausente do §2", cmd))
+        achados.append(achado(len(achados) + 1, "ausencia", "subseção dos vieses estruturais ausente da seção 2", cmd))
     alvo = sem_acento(" ".join(sv))
     for v in VIESES:
         if sv and f"**{sem_acento(v)}" not in alvo:
             achados.append(achado(len(achados) + 1, "ausencia", f"viés '{v}' ausente da página dos vieses estruturais", cmd,
                                   ini2 + i_v + 1, sv[0]))
     if sv:
-        presentes["§2:vieses estruturais"] = ini2 + i_v + 1
+        presentes["secao 2:vieses estruturais"] = ini2 + i_v + 1
     # a língua do domínio: nenhuma palavra de método fora dos Anexos A e B (que são verbatim)
     for n, l in _fora_dos_anexos_verbatim(linhas):
         for rx in METODO:
@@ -283,7 +274,7 @@ def _checar_essencias(texto, linhas, achados, cmd, primeira, essencias, falas) -
             ln = next((i + 1 for i, l in enumerate(linhas) if rx_def.match(l)), None) or primeira(e["id"])
             if not ln:
                 continue  # a ausência é registrada pela checagem de estrutura
-            # a linha da decisão e as continuações (até a próxima linha vazia ou próximo D-)
+            # a linha da decisão e as continuações (até a próxima linha vazia ou a próxima decisão)
             bloco = [linhas[ln - 1]]
             for l in linhas[ln:]:
                 if not l.strip() or re.match(r"^\s*[-*|]?\s*\**D-\d{3}", l):
@@ -317,7 +308,7 @@ def main() -> int:
     ap.add_argument("--falas", type=Path)
     ap.add_argument("--saida", type=Path)
     ap.add_argument("--so-essencias", action="store_true",
-                    help="só as checagens de essência e transcrição (para trechos, como uma seção §9)")
+                    help="só as checagens de essência e transcrição (para trechos)")
     ap.add_argument("--commit", help="ler o arquivo como está neste commit (git show), em vez da cópia de trabalho")
     ap.add_argument("--mapa", type=Path, help="itens da próxima versão com o trecho que os aplica (v0.3)")
     ap.add_argument("--referencias", type=Path, help="referências conferidas e o nível de cada uma (v0.3)")

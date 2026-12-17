@@ -1,4 +1,4 @@
-"""Junta a saída de um agente gravada em arquivos pequenos num JSON só (K-111; insumos 29, 71 e 74).
+"""Junta a saída de um agente gravada em arquivos pequenos num JSON só (71 e 74).
 
 Os agentes sem a ferramenta Write gravam por Bash, e no Windows um comando acima de uns 8 mil caracteres
 falha ("unexpected EOF"); heredoc com JSON longo e `python -c` com texto de fonte quebram aspas e barras.

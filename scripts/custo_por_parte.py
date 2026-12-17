@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Custo por parte (leitura, agente, escrita) a partir dos logs (insumo 141).
+"""Custo por parte (leitura, agente, escrita) a partir dos logs.
 
 Regra custo-por-parte-0.1. Os logs de trilhas/logs/ guardam o total de
 tokens e de chamadas de cada execução, sem separar as partes. O script

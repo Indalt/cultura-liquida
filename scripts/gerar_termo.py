@@ -1,34 +1,32 @@
 """Do Termo, os booleanos, o glossário e os links; fecha o laço termo → booleano → Consulta
-nova (bloco 3; princípio 2, l. 103-105). Regra termo-0.2 (K-106, insumo 30: a designação é
+nova. Regra termo-0.2 (a designação é
 um objeto com a forma e, quando a fonte a der, a língua; o booleano não muda).
 
 Para cada Termo ativo (acervo/termos/*.json, ou os arquivos dados):
   - booleanos em sintaxe genérica: as designações, as variantes e as formas de busca, entre
     aspas e unidas por OR; com descritores processuais (--descritores), o mesmo grupo AND
     (descritores). A tradução para a sintaxe de cada Ambiente fica em
-    ambientes/traducao-consultas.json (bloco 4), não aqui;
+    ambientes/traducao-consultas.json, não aqui;
   - o glossário (<raiz>/acervo/termos/glossario.md): conceito, designações, variantes com
     lugar, período e abonações, formas de busca e relações, com links para os registros;
   - a proposta de Consulta nova (esquemas/consulta.schema.json), impressa e, com --gravar,
     gravada em <raiz>/ambientes/consultas/ com ID da faixa da conversa.
 Forma de OCR ou truncada registrada como variante reprova (a mesma regra do validar_acervo.py).
 
-Consultas gerais (--gerais; regra consultas-gerais-0.1; bloco 10a, l. 361; K-112): tira do acervo do
-piloto, sem IA, os descritores processuais e propõe as Consultas por que a ferramenta acha CLB que não
-são as do piloto (princípios 2 e 7; D-032, D-039):
+Consultas gerais (--gerais; regra consultas-gerais-0.2): tira do acervo, sem IA, os descritores
+processuais e propõe as Consultas por que a ferramenta acha CLB de qualquer termo:
   - descritores processuais: o `tipo` de cada Processo (Y) que tem Proposição, menos os genéricos da
     regra (P3: coleta, circulação, adição), e o `tipo` de cada Insumo (X) que nomeia um processo
     ("agente de <processo>" dá "<processo>", se já não estiver);
-  - a classe: "bebida", o que toda CLB é (Fundação, §1);
+  - a classe: "bebida", o que toda CLB é;
   - Consulta só por descritores: a classe (em `variantes`) E um dos descritores (o filtro local da
     colheita e a tradução de cada ambiente pedem os dois);
-  - Consulta mista de CLB em geral: para cada Termo atestado que não é do piloto (--termos-piloto), as
-    formas dele E os descritores; hoje nenhum (as CLB de outro termo nascem candidatas, D-039, e entram
-    aqui quando atestadas).
+  - Consulta mista: para cada Termo atestado, as formas dele E os descritores (as CLB de um termo
+    novo nascem candidatas e entram aqui quando atestadas).
   Consulta igual a uma já gravada (mesmos termos, variantes e descritores) não se repete.
 
 Uso:
-    python scripts/gerar_termo.py --gerais [--termos-piloto TE-0001,TE-0002] [--execucao EX-nnnn] [--gravar]
+    python scripts/gerar_termo.py --gerais [--execucao EX-nnnn] [--gravar]
     python scripts/gerar_termo.py [<termo.json> ...] [--raiz <pasta>] [--descritores "a,b"] \\
         [--execucao EX-nnnn] [--gravar]
 Código 0 = gerado; 1 = Termo com problema (nada é gravado).
@@ -48,9 +46,9 @@ from _comum import RAIZ, carregar_esquema, carregar_json, validar_objeto  # noqa
 from validar_acervo import checar_termo  # noqa: E402
 
 VERSAO = "termo-0.2"
-VERSAO_GERAIS = "consultas-gerais-0.1"
+VERSAO_GERAIS = "consultas-gerais-0.2"
 GENERICOS = {"coleta", "circulação", "adição"}  # tipos de Processo genéricos demais para descritor (P3)
-CLASSE = "bebida"  # o que toda CLB é (Fundação, §1)
+CLASSE = "bebida"  # o que toda CLB é
 
 
 def designacoes(t: dict) -> list[str]:
@@ -116,26 +114,25 @@ def descritores_processuais(indice: dict) -> list[str]:
     return list(dict.fromkeys(ds))
 
 
-def consultas_gerais(indice: dict, piloto: set[str], execucao: str) -> list[dict]:
+def consultas_gerais(indice: dict, execucao: str) -> list[dict]:
     ds = descritores_processuais(indice)
     origem = {"criado_por": "scripts/gerar_termo.py --gerais", "data": date.today().isoformat(),
               "execucao": execucao, "versao_regra": VERSAO_GERAIS}
     bool_ds = " OR ".join(d if " " not in d else f'"{d}"' for d in ds)
-    saida = [{"nome": f"{c} + descritores processuais do piloto (só descritores)", "tipo": "só descritores",
+    saida = [{"nome": f"{c} + descritores processuais (só descritores)", "tipo": "só descritores",
               "variantes": [c], "descritores": ds, "origem_registro": origem,
               "nota": f"Consulta geral ({VERSAO_GERAIS}): a classe E um descritor; booleano: \"{c}\" AND ({bool_ds})"}
              for c in [CLASSE]]
     for i, t in sorted(indice.items()):
-        if prefixo(i) == "TE" and t.get("estado") == "atestado" and i not in piloto and not t.get("retirado"):
-            saida.append({"nome": f"{designacoes(t)[0]} + descritores processuais do piloto ({i})", "tipo": "mista",
+        if prefixo(i) == "TE" and t.get("estado") == "atestado" and not t.get("retirado"):
+            saida.append({"nome": f"{designacoes(t)[0]} + descritores processuais ({i})", "tipo": "mista",
                           "termos": [i], "variantes": [f for f in formas(t) if f not in designacoes(t)],
                           "descritores": ds, "origem_registro": origem,
-                          "nota": f"Consulta geral ({VERSAO_GERAIS}), mista de CLB de outro termo; booleano: {booleanos(t, ds)[-1]}"})
+                          "nota": f"Consulta geral ({VERSAO_GERAIS}), mista; booleano: {booleanos(t, ds)[-1]}"})
     return saida
 
 
 def gerais(a, raiz: Path, indice: dict) -> int:
-    piloto = {x.strip() for x in a.termos_piloto.split(",") if x.strip()}
     pasta = raiz / "ambientes" / "consultas"
     existentes = [carregar_json(p) for p in pasta.glob("CO-*.json")] if pasta.exists() else []
 
@@ -146,7 +143,7 @@ def gerais(a, raiz: Path, indice: dict) -> int:
     ids = set(indice) | {c["id"] for c in existentes}
     esq = carregar_esquema("consulta")
     novas = 0
-    for c in consultas_gerais(indice, piloto, a.execucao):
+    for c in consultas_gerais(indice, a.execucao):
         if chave(c) in ja:
             print(f"já gravada: {c['nome']}")
             continue
@@ -173,8 +170,7 @@ def main() -> int:
     ap.add_argument("--descritores", default="")
     ap.add_argument("--execucao", default="EX-0000")
     ap.add_argument("--gravar", action="store_true")
-    ap.add_argument("--gerais", action="store_true", help="propõe as Consultas gerais (consultas-gerais-0.1)")
-    ap.add_argument("--termos-piloto", default="TE-0001,TE-0002")
+    ap.add_argument("--gerais", action="store_true", help="propõe as Consultas gerais (consultas-gerais-0.2)")
     a = ap.parse_args()
     raiz = a.raiz if a.raiz.is_absolute() else RAIZ / a.raiz
     indice, onde, _ = carregar_acervo(raiz)
@@ -219,7 +215,7 @@ def main() -> int:
             (pc / f"{cid}.json").write_text(json.dumps(consulta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if a.gravar and termos:
         (raiz / "acervo" / "termos").mkdir(parents=True, exist_ok=True)
-        gerados = {t["id"]: t for t, _ in termos}  # o glossário é sempre do acervo inteiro (achado A-007)
+        gerados = {t["id"]: t for t, _ in termos}  # o glossário é sempre do acervo inteiro
         todos = {i: r for i, r in indice.items() if prefixo(i) == "TE" and not r.get("retirado")} | gerados
         (raiz / "acervo" / "termos" / "glossario.md").write_text(glossario(list(todos.values()), raiz) + "\n", encoding="utf-8")
     print(f"{VERSAO}: {len(termos)} Termo(s)")

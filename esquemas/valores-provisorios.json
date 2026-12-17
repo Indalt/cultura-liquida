@@ -806,7 +806,7 @@
       "quem_usa": [
         "scripts/estado_ambientes.py",
         "scripts/relatorio_dia.py",
-        "scripts/relatorio_piloto.py"
+        "scripts/relatorio_numeros.py"
       ],
       "calibracao": "na reunião do K-004 ou quando o primeiro Ambiente chegar a exaurido e uma variante nova o reabrir (l. 415: o gatilho marca 'a reabrir')"
     },
@@ -1154,7 +1154,7 @@
         "arquivo": "esquemas/triagem-fixa.json",
         "versao_regra": "triagem-fixa-0.3.1",
         "medida": "clv02/regras/medida-triagem-fixa.json: 947 registros lidos (texto_exato dos Trechos e valor das Proposições do acervo), 31 de 97 palavras casaram ao menos uma vez; as que nunca casaram estão listadas na medida",
-        "regra": "as listas são as das normas conferidas na fonte oficial (conferência em clv02/regras/conferencia-normas-2026-12-14.json); a medida diz quanto cada palavra pega e não muda a lista sozinha; palavra nova entra pela norma (Lista E da RDC 985/2025) ou por falta medida (índio, indígenas)"
+        "regra": "as listas são as das normas conferidas na fonte oficial (conferência em clv02/regras/conferencia-normas-triagem.json); a medida diz quanto cada palavra pega e não muda a lista sozinha; palavra nova entra pela norma (Lista E da RDC 985/2025) ou por falta medida (índio, indígenas)"
       },
       "linha_fundacao": "l. 695 (triagem fixa do juridico para os casos óbvios)",
       "base": "R-TF de clv02/regras/REGRAS.md (insumos 53 e 67); D-042",
@@ -1232,7 +1232,6 @@
     "gatilho_fase2": {
       "valor": {
         "versao_regra": "gatilho-fase2-0.1",
-        "clb_piloto": "CL-0001",
         "estados_ficha": [
           "ficha montada",
           "publicada"
@@ -1244,7 +1243,7 @@
           "aviso_privacidade": null,
           "canal_titular": null
         },
-        "regra": "A fase 2 abre com as três condições juntas (Fundação l. 676-679). (1) A CLB do caso-piloto tem a ficha no estado editorial 'ficha montada' ou 'publicada' e o arquivo da ficha existe. (2) As últimas 'semanas' linhas da tabela 'Horas de Vicente' do checklist do piloto têm horas medidas (scripts/medida.py, horas_semanas) e nenhuma passa do teto de 'teto_horas_semana' (o 3 de 'caber em 1 a 3 h', D-016); semana sem horas é 'não medida', nunca 'atende'. (3) Cada decisão do degrau 2 do §5.4 (licença, aviso de privacidade, canal com o titular) aponta para uma D-nnn de trilhas/decisoes/ VIGENTE e confirmada por Vicente; null é 'não tomada'. Só as três 'atende' abrem; a ferramenta só diz o estado, não abre nada sozinha."
+        "regra": "A fase 2 abre com as três condições juntas (Fundação l. 676-679). (1) Uma CLB do acervo tem a ficha no estado editorial 'ficha montada' ou 'publicada' e o arquivo da ficha existe. (2) As últimas 'semanas' linhas da tabela 'Horas de Vicente' do checklist do piloto têm horas medidas (scripts/medida.py, horas_semanas) e nenhuma passa do teto de 'teto_horas_semana' (o 3 de 'caber em 1 a 3 h', D-016); semana sem horas é 'não medida', nunca 'atende'. (3) Cada decisão do degrau 2 do §5.4 (licença, aviso de privacidade, canal com o titular) aponta para uma D-nnn de trilhas/decisoes/ VIGENTE e confirmada por Vicente; null é 'não tomada'. Só as três 'atende' abrem; a ferramenta só diz o estado, não abre nada sozinha."
       },
       "linha_fundacao": "l. 676-679 (gatilho [PROPOSTA]); l. 666 (1 a 3 h); l. 442 (a fase 1 não recebe contribuições externas)",
       "base": "D-034 (o [PROPOSTA] vira valor provisório usado); D-016; D-026; K-007",
@@ -1353,6 +1352,22 @@
         "scripts/legado.py"
       ],
       "calibracao": "na primeira passada real da Etapa A, com o legado/ na máquina de Vicente: conferir se os nomes que não se abrem cobrem todas as planilhas com dado pessoal e quais hosts internos aparecem"
+    },
+    "checklist_operacao": {
+      "valor": {
+        "arquivo": "trilhas/2026-10-17_execucao-piloto.md",
+        "regra": "o arquivo das tabelas de uso da conta e de horas do curador, lido por scripts/medida.py e pelos relatórios"
+      },
+      "linha_fundacao": "não se aplica",
+      "base": "lugar das tabelas de medida",
+      "quem_usa": [
+        "scripts/medida.py",
+        "scripts/gatilho_fase2.py",
+        "scripts/relatorio_dia.py",
+        "scripts/relatorio_numeros.py",
+        "scripts/calibrar_numeros.py"
+      ],
+      "calibracao": "muda quando as tabelas mudarem de arquivo"
     }
   }
 }

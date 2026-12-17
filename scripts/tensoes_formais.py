@@ -1,19 +1,18 @@
-"""Tensões formais no acervo e nas regras (insumos 143 e 144; princípio 3; D-041, D-061, D-062), sem IA.
+"""Tensões formais no acervo e nas regras, sem IA.
 Regra tensoes-formais-0.1.
 
-A ferramenta resolve as diferenças situando-as ou predicando a tensão (D-061, fundamento d): este script
-acha, por regra, os pontos em que a tensão é formal e a **marca**, sem apagar nada, sem escolher lado
-(D-019) e sem mexer em μ e λ (que seguem como estão, `calcular_mu_lambda.py`). A tensão marcada é gatilho
-para reler, nunca veredito (D-062, item 5). Quatro pontos de partida (insumo 144), lista aberta (D-017):
+A ferramenta resolve as diferenças situando-as ou predicando a tensão (fundamento d): este script
+acha, por regra, os pontos em que a tensão é formal e a **marca**, sem apagar nada, sem escolher lado e sem mexer em μ e λ (que seguem como estão, `calcular_mu_lambda.py`). A tensão marcada é gatilho
+para reler, nunca veredito. Quatro pontos de partida, lista aberta:
 
 1. **A mesma afirmação a favor e contra no mesmo contexto** (formal):
    a. na mesma Proposição, Evidência a favor e Evidência divergente com o mesmo lugar de prática
       (o período é o da Proposição): o contexto é o mesmo, a tensão fica marcada; se o lugar de uma delas é
       Falta (não captado), o contexto não se compara, e isso se diz;
    b. duas Proposições da mesma CLB, com o mesmo atributo e o mesmo período, cujos valores só diferem por
-      palavra de negação ou de sentido contrário (a lista do registro, `normalizacao_e_limiar`, D-041).
+      palavra de negação ou de sentido contrário (a lista do registro, `normalizacao_e_limiar`).
 2. **Termo ambíguo ao situar as buscas** (formal): a Consulta lê uma forma que o registro de Termos dá a
-   mais de um Termo, ou que um Termo marca "ambígu" (D-039): o que ela traz não se situa numa CLB só.
+   mais de um Termo, ou que um Termo marca "ambígu": o que ela traz não se situa numa CLB só.
 3. **Conflito entre regras** (formal): o mesmo item com decisões automáticas diferentes (aceito, descartado,
    quarentena...) por regras diferentes nos logs (`decisoes` com `automatica` e `versao_regra`).
 4. **Tradução curta (X, Y) contra a compreensão local (W)**: o formal é só a âncora: o Elemento cuja W é
@@ -145,7 +144,7 @@ def tensoes_das_buscas(raiz: Path, indice: dict) -> list[dict]:
             if len(dono.get(k, ())) > 1 or k in marcadas:
                 t.append({"tipo": "termo ambíguo ao situar a busca", "consulta": c["id"], "forma": f,
                           "termos": sorted(dono.get(k, ())),
-                          "marca": "tensão marcada: o que a Consulta traz por esta forma não se situa numa CLB só (D-039)"})
+                          "marca": "tensão marcada: o que a Consulta traz por esta forma não se situa numa CLB só"})
     return t
 
 
@@ -174,7 +173,7 @@ def tensoes_das_regras(raiz: Path) -> list[dict]:
 def markdown(r: dict) -> str:
     l = [f"# Tensões formais (gerado; {r['versao_regra']}, {r['data']})", "",
          "Gerado por `scripts/tensoes_formais.py`, sem IA. Cada tensão fica marcada, sem apagar nada e sem mudar μ e λ; "
-         "é gatilho para reler, nunca veredito (D-062, item 5).", ""]
+         "é gatilho para reler, nunca veredito.", ""]
     for tipo in r["por_tipo"]:
         itens = [x for x in r["tensoes"] if x["tipo"] == tipo]
         l += [f"## {tipo} ({len(itens)})", ""]

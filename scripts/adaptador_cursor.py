@@ -1,6 +1,6 @@
-"""Adaptador "API com cursor" (l. 430; bloco 10a, K-112): a busca numa API em JSON que pagina por um
-cursor opaco (a resposta traz o marcador da página seguinte). No piloto, a OpenAlex (AM-0026) e a busca
-do Internet Archive pela Scrape API (AM-0007); outra API do mesmo tipo entra com uma linha em
+"""Adaptador "API com cursor": a busca numa API em JSON que pagina por um
+cursor opaco (a resposta traz o marcador da página seguinte). Exemplos: a OpenAlex e a busca
+do Internet Archive pela Scrape API; outra API do mesmo tipo entra com uma linha em
 `ambientes/adaptadores.json`, sem código novo:
 
     "adaptador": "api-cursor", "base": <endereço da busca>, "param_busca": <nome do parâmetro da consulta>,
@@ -11,8 +11,8 @@ do Internet Archive pela Scrape API (AM-0007); outra API do mesmo tipo entra com
     "filter=publication_year:{a}-{b}") ou "periodo_na_busca" (um pedaço da consulta, como " AND year:[{a} TO {b}]").
 
 A Consulta vai como a tradução testada (`ambientes/traducao-consultas.json`, o parâmetro de busca do
-pedido testado). Pede só os campos da linha: nada de autoria (l. 596). O título e o resumo servem à
-pré-triagem (D-045) e ficam na memória; um resumo em índice invertido (OpenAlex) é remontado só para ela.
+pedido testado). Pede só os campos da linha: nada de autoria. O título e o resumo servem à
+pré-triagem e ficam na memória; um resumo em índice invertido (OpenAlex) é remontado só para ela.
 O hash é a soma SHA-256 do registro como a fonte o deu. Cursor não tem limite de profundidade: a
 resposta nunca é tratada como saturada, salvo `limite_fonte` na linha.
 

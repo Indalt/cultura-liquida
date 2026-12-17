@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Prepara a tarefa de um cartão do quadro (K-006, habilidade preparar-tarefa). Sem IA; não grava nada.
+"""Prepara a tarefa de um cartão do quadro (habilidade preparar-tarefa). Sem IA; não grava nada.
 
 Regra preparar-tarefa-0.1. Junta, para um cartão, o que a sessão precisa para abrir o trabalho, sem decidir
 nada por ela:
   - o cartão como está no quadro (coluna, título, origem, destino); cartão concluído ou encerrado não vira
     tarefa (reprova);
   - os insumos que a seção 6 do mapa das três frentes aponta para ele;
-  - com --agente e --habilidade: o modelo e o esforço do frontmatter do agente (o que roda; D-060, toda tarefa
+  - com --agente e --habilidade: o modelo e o esforço do frontmatter do agente (o que roda, toda tarefa
     diz modelo e esforço) e a estimativa do lote pela última medida do mesmo agente com a mesma habilidade
     (scripts/medida.py), ou, sem medida, a estimativa do registro (orcamento.estimativa_sem_medida), dita
     como estimativa.

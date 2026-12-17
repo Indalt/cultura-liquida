@@ -1,61 +1,60 @@
 """Leitor único da medida de consumo: as linhas de log (tokens) e a tabela "Semana da conta" do checklist
-do piloto (pp). Sem IA; não grava nada.
+de operação (pp; valor checklist_operacao). Sem IA; não grava nada.
 
-O `relatorio_piloto.py` (os números do piloto) e o `relatorio_dia.py` (o consumo da semana) leem por aqui,
-para que a mesma linha não se conte de dois modos (insumos 15, 43, 136 e 139; Bloco 3 do K-004). Desde a
-medida-0.2 (CLV02, frente trava), o que restava da conta antes de abrir um agente também está aqui: a
+O `relatorio_numeros.py` (os números do acervo e da operação) e o `relatorio_dia.py` (o consumo da semana) leem por aqui,
+para que a mesma linha não se conte de dois modos (43, 136 e 139). Desde a
+medida-0.2 (frente trava), o que restava da conta antes de abrir um agente também está aqui: a
 estimativa do lote pelos logs (`estimativa`) e a leitura oficial da conta (`leitura`). A conta em pp com os
-tetos do projeto e do desenvolvimento saiu do uso com o antigo script da conta (no histórico do Git desde o
-CLV02): Vicente suspendeu os tetos de 50 e 60 pp em 14/11/2026 e retirou as limitações por uso estimado em
-26/11/2026 (só a leitura oficial limita).
+tetos do projeto e do desenvolvimento saiu do uso com o antigo script da conta: os tetos em pp e as limitações
+por uso estimado não valem (só a leitura oficial limita).
 
-**Tabela "Semana da conta"** (coluna pp; insumo 139). Cada célula se lê uma vez só, em três campos:
+**Tabela "Semana da conta"** (coluna pp). Cada célula se lê uma vez só, em três campos:
   - `medido`: a célula só com o número ("5", "2,5", "12.5");
   - `estimado`: o número com "~" na frente ou seguido de um parêntese que diz "estimado"
     ("~4 (estimado: ...)", "8 (estimado; ...)"); também a coluna própria "pp estimado", se a tabela a tiver;
   - sem pp: "—", "-", "a informar", "em curso", "não lido" e a célula vazia.
   Qualquer outra coisa é "ilegível" e vira aviso (com `--conferir`, reprova): nada some calado da soma.
-  A soma da semana usa só o medido; o estimado fica à parte, como já fazia a 0.2 do `relatorio_piloto.py`.
+  A soma da semana usa só o medido; o estimado fica à parte, como no `relatorio_numeros.py`.
 
-**Linhas de log** (tokens; insumos 15, 43 e 136). Cada linha tem uma só medida (o campo `medida` do esquema
+**Linhas de log** (tokens, 43 e 136). Cada linha tem uma só medida (o campo `medida` do esquema
 de log, ou, nas linhas antigas sem o campo, a regra abaixo):
   - `agente`: o número do retorno do Agent, de um lote aberto do zero: é produção e é a base da
     estimativa do lote seguinte do mesmo agente e habilidade;
   - `retomada`: o mesmo agente retomado (campo `retomada_de`): é produção, mas o número inclui a releitura do
-    contexto, e por isso não serve de estimativa de lote novo (insumo 43);
+    contexto, e por isso não serve de estimativa de lote novo;
   - `consumo_proprio`: consumo que só esta linha tem (ex.: o da própria conversa, medido): é produção;
   - `agregado`: a linha do curador que soma os subagentes da conversa, que já têm linha própria: fica à
-    parte e não soma (insumo 136; achado A1 do auditor no K-116). Regra das linhas antigas: agente "curador";
+    parte e não soma. Regra das linhas antigas: agente "curador";
   - `workflow`: o agente rodou num Workflow (campo `workflow`), que conta outra coisa (a entrada do último
-    turno de cada agente, sem a saída: insumo 15), com número ou sem: fica à parte, sem somar com a conta do
+    turno de cada agente), com número ou sem: fica à parte, sem somar com a conta do
     Agent e sem virar estimativa de lote;
   - `nao_medido`: o consumo não foi medido (tokens null com o motivo; ex.: sessão de outra LLM);
   - `zero`: as linhas com 0 (as antigas, de antes de o esquema aceitar o null com o motivo): 0 quer dizer
     "não rodou", "nenhum subagente" ou "não medido", e nunca entra como medida nem como estimativa;
   - fora da medida: a linha mínima do hook SubagentStop (segurança), o teste de modelo (entrada_ref começando
-    por "[teste de modelo]"; D-051, D-053) e as linhas de script, rotina e pessoa sem tokens.
+    por "[teste de modelo]") e as linhas de script, rotina e pessoa sem tokens.
 
-**Workflow × Agent** (`workflow-agent`; insumo 136): as linhas de agentes que rodaram num Workflow e guardam
+**Workflow × Agent** (`workflow-agent`): as linhas de agentes que rodaram num Workflow e guardam
 os dois números, o do agente (último turno do transcrito, com a saída, como o retorno do Agent) e, na frase
 literal "Workflow informou N", o total que o Workflow deu à passada. Por Workflow, a soma dos agentes contra
 o número do Workflow; a razão geral é a soma dos agentes sobre a soma dos Workflow. A razão só descreve a
-diferença (o Workflow não conta a saída do último turno; insumo 15): as linhas de Workflow continuam à parte,
+diferença (o Workflow não conta a saída do último turno): as linhas de Workflow continuam à parte,
 sem somar e sem virar estimativa. Com `--conferir`, reprova se o valor provisório `workflow_agent` do registro
 de valores não bate com a razão dos logs.
 
-**Estimativa do lote** (`estimativa`; D-040, diretriz 5): a última medida de lote novo do mesmo agente com a
+**Estimativa do lote** (`estimativa`, diretriz 5): a última medida de lote novo do mesmo agente com a
 mesma habilidade; sem medida, `estimativa_sem_medida` do registro de valores (`orcamento`).
 
-**Leitura oficial da conta** (`leitura`; D-040 e a fala de 26/11): A0, o uso semanal lido ao abrir, e o uso da
+**Leitura oficial da conta** (`leitura`): A0, o uso semanal lido ao abrir, e o uso da
 janela de 5 h. Na linha da conta (`linha_conta_pct`, 90%) ou acima, não se abre agente: a conta nunca passa
 de 90%. Com a janela acima de `janela_5h_lote_unico_pct` (70%), só um lote, e a conversa fecha com o estado
 salvo. Nenhum número estimado entra nessa decisão.
 
-**Leituras acrescentadas no CLV02 (frente planejamento, 3ª passada do K-005)**, que não mudam as de antes:
+**Leituras acrescentadas no CLV02 (frente planejamento)**, que não mudam as de antes:
   - em cada linha da tabela "Semana da conta", `a0`, `a1` (o número lido, ou None) e `tokens` (a coluna
     "Tokens de agentes": o número sozinho ou seguido de um parêntese sem soma; "—", célula vazia ou soma com
     "+" dão None, porque não dizem um número só);
-  - `horas_semanas()`: a tabela "Horas de Vicente" (bloco 13), uma linha por semana, com o total de horas só
+  - `horas_semanas`: a tabela "Horas do curador", uma linha por semana, com o total de horas só
     quando todas as colunas de horas têm número ou "—" (sem atividade, 0) e ao menos uma tem número; o resto
     ("não informado", "não registrado") é semana sem medida.
 
@@ -80,10 +79,10 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _comum import RAIZ, carregar_valores  # noqa: E402
+from _comum import RAIZ, carregar_valores, checklist_operacao  # noqa: E402
 
 VERSAO = "medida-0.2"
-CHECKLIST = RAIZ / "trilhas" / "2026-10-17_execucao-piloto.md"
+CHECKLIST = checklist_operacao()
 LOGS = RAIZ / "trilhas" / "logs"
 CABECALHO = "| Semana da conta |"
 MARCA_TESTE = "[teste de modelo]"
@@ -162,7 +161,7 @@ CABECALHO_HORAS = "| Semana | Revisões (h)"
 
 
 def horas_semanas(checklist: Path) -> list[dict]:
-    """A tabela "Horas de Vicente": semana, total de horas (None = semana sem medida) e as células lidas."""
+    """A tabela "Horas do curador": semana, total de horas (None = semana sem medida) e as células lidas."""
     out, dentro, cols = [], False, []
     for l in checklist.read_text(encoding="utf-8").splitlines():
         if l.startswith(CABECALHO_HORAS):
@@ -208,7 +207,7 @@ def classificar(d: dict) -> str:
     if m in ("workflow", "nao_medido"):
         return m
     tok = d.get("tokens")
-    if d.get("workflow") and m not in MEDIDAS:  # com número ou sem: a conta do Workflow é outra (insumo 15)
+    if d.get("workflow") and m not in MEDIDAS:  # com número ou sem: a conta do Workflow é outra
         return "workflow"
     if not isinstance(tok, int):
         return "nao_medido" if d.get("fonte_do_registro") in (None, "curador") else "sem_consumo"
@@ -310,9 +309,9 @@ def fmt(x: float) -> str:
     return f"{x:.2f}".replace(".", ",")
 
 
-def _leitura_piloto(checklist: Path) -> list[tuple]:
-    import relatorio_piloto  # a leitura que o relatório do piloto faz da tabela
-    return relatorio_piloto.leitura_semana(checklist)
+def _leitura_relatorio(checklist: Path) -> list[tuple]:
+    import relatorio_numeros  # a leitura que o relatório de números faz da tabela
+    return relatorio_numeros.leitura_semana(checklist)
 
 
 def _leitura_medida(checklist: Path) -> list[tuple]:
@@ -431,11 +430,11 @@ def main() -> int:
         print(f"{VERSAO}: " + ("PODE abrir o agente" if pode else "PARAR: a conta está na linha; salvar o estado, commit e push"))
         return 0 if pode else 1
 
-    # conferir-leitores: o relatório do piloto e este leitor dão o mesmo, linha a linha
-    p, o = _leitura_piloto(chk), _leitura_medida(chk)
-    dif = [f"linha {i + 1}: piloto {x} × medida {y}" for i, (x, y) in enumerate(zip(p, o)) if x != y]
+    # conferir-leitores: o relatório de números e este leitor dão o mesmo, linha a linha
+    p, o = _leitura_relatorio(chk), _leitura_medida(chk)
+    dif = [f"linha {i + 1}: relatório {x} × medida {y}" for i, (x, y) in enumerate(zip(p, o)) if x != y]
     if len(p) != len(o):
-        dif.append(f"{len(p)} linha(s) no piloto × {len(o)} na medida")
+        dif.append(f"{len(p)} linha(s) no relatório × {len(o)} na medida")
     for x in dif:
         print(f"- {x}")
     print(f"{VERSAO}: " + ("mesma leitura" if not dif else f"{len(dif)} divergência(s)")

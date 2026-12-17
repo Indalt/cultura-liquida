@@ -1,0 +1,733 @@
+{
+ "descricao": "Origem de cada script, tirada do próprio código quando ele deixou de citar decisões, reuniões, insumos e linhas da Fundação. O texto inteiro de antes fica no commit indicado (git show <commit>:<arquivo>).",
+ "commit_de_antes": "1f76ea39",
+ "scripts": {
+  "scripts/_acervo.py": [
+   "K-107",
+   "K-112",
+   "K-120",
+   "l. 723",
+   "§5"
+  ],
+  "scripts/_coleta.py": [
+   "A-001",
+   "D-030",
+   "D-042",
+   "K-108",
+   "K-109",
+   "K-112",
+   "insumo 49",
+   "insumo 52",
+   "l. 419",
+   "l. 430",
+   "l. 587"
+  ],
+  "scripts/abonar_termo.py": [
+   "insumo 148"
+  ],
+  "scripts/adaptador_cursor.py": [
+   "D-045",
+   "K-112",
+   "l. 430",
+   "l. 596"
+  ],
+  "scripts/adaptador_feed.py": [
+   "D-045",
+   "F-21",
+   "l. 428",
+   "l. 430",
+   "§5"
+  ],
+  "scripts/adaptador_oai.py": [
+   "D-045",
+   "K-112",
+   "l. 430"
+  ],
+  "scripts/adaptador_tainacan.py": [
+   "K-112",
+   "insumo 73",
+   "l. 430",
+   "l. 596"
+  ],
+  "scripts/adaptador_vufind.py": [
+   "D-045",
+   "insumo 41",
+   "l. 430",
+   "l. 596"
+  ],
+  "scripts/agendar.py": [
+   "D-012",
+   "D-048",
+   "K-112",
+   "K-127",
+   "insumo 101",
+   "l. 472"
+  ],
+  "scripts/alcance_consultas.py": [
+   "D-030",
+   "insumos 140"
+  ],
+  "scripts/assistido.py": [
+   "l. 429"
+  ],
+  "scripts/calcular_mu_lambda.py": [
+   "D-037",
+   "D-039",
+   "D-041",
+   "F-12",
+   "insumo 97",
+   "l. 116"
+  ],
+  "scripts/calibrar_cadencia.py": [
+   "D-048",
+   "insumo 101"
+  ],
+  "scripts/calibrar_numeros.py": [
+   "2026-10-17",
+   "2026-12-14",
+   "D-038",
+   "D-059",
+   "K-004",
+   "K-005",
+   "insumo 138"
+  ],
+  "scripts/checar_cabecalhos.py": [
+   "D-059",
+   "K-127",
+   "insumo 105"
+  ],
+  "scripts/checar_fundacao.py": [
+   "2026-11-22",
+   "D-015",
+   "D-030",
+   "D-031",
+   "D-035",
+   "D-061",
+   "D-062",
+   "D-064",
+   "K-004",
+   "V-28",
+   "V-35",
+   "§2",
+   "§4",
+   "§5",
+   "§6",
+   "§9"
+  ],
+  "scripts/clb_sem_termo.py": [
+   "D-039",
+   "K-111",
+   "insumo 97"
+  ],
+  "scripts/comparar_anexos.py": [
+   "K-004"
+  ],
+  "scripts/conferir_execucoes.py": [
+   "insumo 46"
+  ],
+  "scripts/conferir_guias.py": [
+   "insumo 124"
+  ],
+  "scripts/conferir_normas_triagem.py": [
+   "2026-12-14",
+   "insumo 53"
+  ],
+  "scripts/conferir_quadro.py": [
+   "2026-10-21",
+   "Insumos 1",
+   "K-001",
+   "K-006",
+   "K-115",
+   "K-115a",
+   "K-115b",
+   "K-115c",
+   "insumo 18"
+  ],
+  "scripts/conferir_workflows.py": [
+   "D-038",
+   "D-056",
+   "insumo 126",
+   "insumo 129",
+   "insumos 126"
+  ],
+  "scripts/custo_por_parte.py": [
+   "insumo 141"
+  ],
+  "scripts/deduplicar.py": [
+   "A-001",
+   "A-005",
+   "A-006",
+   "A-007",
+   "D-045",
+   "K-108b",
+   "insumo 49",
+   "l. 435",
+   "l. 585",
+   "l. 596"
+  ],
+  "scripts/detectar_clb.py": [
+   "D-030",
+   "D-039",
+   "K-207",
+   "insumo 140",
+   "§1"
+  ],
+  "scripts/entrada_link.py": [
+   "A-008",
+   "D-035",
+   "l. 100",
+   "l. 435",
+   "l. 449",
+   "§5"
+  ],
+  "scripts/essencialidade.py": [
+   "D-025",
+   "K-009",
+   "l. 681"
+  ],
+  "scripts/estado_ambientes.py": [
+   "insumo 47",
+   "insumo 137",
+   "l. 415",
+   "l. 590"
+  ],
+  "scripts/exportar.py": [
+   "K-122",
+   "l. 103",
+   "l. 674",
+   "§7"
+  ],
+  "scripts/faltas_busca.py": [
+   "D-018",
+   "insumo 45",
+   "insumo 55",
+   "insumos 45",
+   "l. 427",
+   "l. 592"
+  ],
+  "scripts/feed.py": [
+   "D-048",
+   "l. 428",
+   "l. 596"
+  ],
+  "scripts/fila_clb_candidatas.py": [
+   "K-207"
+  ],
+  "scripts/fila_curadoria.py": [
+   "A-05",
+   "A-09",
+   "D-030",
+   "D-032",
+   "D-037",
+   "D-038",
+   "D-039",
+   "F-0003",
+   "K-010",
+   "K-201",
+   "insumo 63",
+   "insumo 140",
+   "l. 512",
+   "l. 638"
+  ],
+  "scripts/fila_ia.py": [
+   "D-031",
+   "D-032",
+   "D-038",
+   "D-039",
+   "D-050",
+   "K-113",
+   "insumo 116",
+   "insumo 118",
+   "insumos 116"
+  ],
+  "scripts/gatilho_fase2.py": [
+   "2026-10-17",
+   "K-007",
+   "l. 676",
+   "§5"
+  ],
+  "scripts/gemini_agente.py": [
+   "D-040",
+   "D-054",
+   "K-125",
+   "insumo 134"
+  ],
+  "scripts/gerar_anexo_e.py": [
+   "2026-10-15",
+   "V-33"
+  ],
+  "scripts/gerar_termo.py": [
+   "A-007",
+   "D-032",
+   "D-039",
+   "K-106",
+   "K-112",
+   "insumo 30",
+   "l. 103",
+   "l. 361",
+   "§1"
+  ],
+  "scripts/gravar_extracao.py": [
+   "D-018",
+   "D-022",
+   "D-031",
+   "D-039",
+   "D-043",
+   "K-104",
+   "K-109",
+   "K-110",
+   "K-111",
+   "insumo 76",
+   "insumo 77",
+   "insumo 92",
+   "insumo 128",
+   "§6"
+  ],
+  "scripts/guarda.py": [
+   "A-004",
+   "D-045",
+   "K-108b"
+  ],
+  "scripts/guarda_push.py": [
+   "D-038",
+   "K-113",
+   "insumo 126",
+   "insumo 129"
+  ],
+  "scripts/hook_subagent_stop.py": [
+   "16/10/2026"
+  ],
+  "scripts/hook_subagent_stop.sh": [
+   "K-112"
+  ],
+  "scripts/ilustracoes.py": [
+   "D-014",
+   "D-038",
+   "K-120",
+   "§5"
+  ],
+  "scripts/issue_link.py": [
+   "D-021",
+   "D-026",
+   "D-035",
+   "D-042",
+   "D-048",
+   "insumo 61",
+   "l. 100",
+   "l. 449",
+   "§5"
+  ],
+  "scripts/juntar_saida.py": [
+   "K-111",
+   "insumos 29"
+  ],
+  "scripts/legado.py": [
+   "D-021",
+   "D-024",
+   "D-034",
+   "D-043",
+   "K-117",
+   "l. 153",
+   "l. 417",
+   "l. 728",
+   "§3",
+   "§5"
+  ],
+  "scripts/ler_fonte.py": [
+   "D-042",
+   "D-043",
+   "D-044",
+   "D-048",
+   "K-109",
+   "K-127",
+   "insumo 52",
+   "insumo 68",
+   "insumo 69",
+   "insumo 102",
+   "insumos 68",
+   "insumos 78",
+   "l. 100",
+   "l. 419",
+   "l. 598"
+  ],
+  "scripts/levantar_habilidades.py": [
+   "insumo 148"
+  ],
+  "scripts/ligar_pessoas.py": [
+   "insumo 128"
+  ],
+  "scripts/localizar_trecho.py": [
+   "D-041",
+   "K-109",
+   "K-111",
+   "insumo 69",
+   "insumo 83",
+   "l. 100",
+   "l. 130",
+   "l. 586",
+   "l. 598"
+  ],
+  "scripts/manutencao.py": [
+   "14/12/2026",
+   "D-024",
+   "D-034",
+   "D-035",
+   "D-037",
+   "D-038",
+   "D-045",
+   "K-117",
+   "K-127",
+   "insumo 104",
+   "insumo 135"
+  ],
+  "scripts/medida.py": [
+   "14/11/2026",
+   "26/11/2026",
+   "2026-10-17",
+   "D-040",
+   "D-051",
+   "D-053",
+   "K-004",
+   "K-005",
+   "K-116",
+   "insumo 15",
+   "insumo 43",
+   "insumo 136",
+   "insumo 139",
+   "insumos 15"
+  ],
+  "scripts/medir_triagem_fixa.py": [
+   "insumo 53"
+  ],
+  "scripts/mencoes_incidentais.py": [
+   "D-030",
+   "D-037",
+   "D-039",
+   "F-0020",
+   "K-102",
+   "insumo 30",
+   "l. 338",
+   "l. 419"
+  ],
+  "scripts/metadados.py": [
+   "D-045",
+   "F-0003",
+   "K-108b",
+   "l. 596"
+  ],
+  "scripts/migrar_entradas.py": [
+   "A-002",
+   "D-045",
+   "K-108b"
+  ],
+  "scripts/montar_grafo.py": [
+   "insumo 97",
+   "insumos 141"
+  ],
+  "scripts/montar_programa.py": [
+   "D-063",
+   "D-064"
+  ],
+  "scripts/nomes_provaveis.py": [
+   "D-042",
+   "K-111",
+   "insumo 76"
+  ],
+  "scripts/pegadas.py": [
+   "A-004",
+   "l. 416",
+   "§5"
+  ],
+  "scripts/politica_publicacao.py": [
+   "D-021",
+   "D-039",
+   "D-061",
+   "F-0003",
+   "F-0025",
+   "K-008",
+   "K-010",
+   "K-118",
+   "§5",
+   "§ 1",
+   "§ 4",
+   "§ 5"
+  ],
+  "scripts/portao.py": [
+   "A-10",
+   "D-038",
+   "D-045",
+   "D-048",
+   "K-112"
+  ],
+  "scripts/portao_camada2.py": [
+   "A-10",
+   "D-026",
+   "D-038",
+   "D-050",
+   "K-113",
+   "insumo 70",
+   "insumo 119",
+   "insumo 129"
+  ],
+  "scripts/preparar_extracao.py": [
+   "insumo 148"
+  ],
+  "scripts/preparar_tarefa.py": [
+   "D-060",
+   "K-006"
+  ],
+  "scripts/pretriagem.py": [
+   "D-031",
+   "D-039",
+   "D-045",
+   "F-0003",
+   "K-108b",
+   "insumo 58"
+  ],
+  "scripts/procurar_dado_pessoal.py": [
+   "D-021",
+   "K-008",
+   "K-110",
+   "K-125"
+  ],
+  "scripts/reavaliar_pegadas.py": [
+   "A-003",
+   "D-045",
+   "K-108b"
+  ],
+  "scripts/recorte.py": [
+   "24/10/2026",
+   "A-002",
+   "A-003",
+   "D-030",
+   "D-042",
+   "D-045",
+   "F-0001",
+   "F-0003",
+   "K-107",
+   "insumo 48",
+   "insumo 49",
+   "insumo 52",
+   "insumo 55",
+   "insumo 58",
+   "insumos 45",
+   "l. 419",
+   "l. 427",
+   "l. 429",
+   "l. 430",
+   "l. 435",
+   "l. 585",
+   "§0"
+  ],
+  "scripts/registrar_log.py": [
+   "D-030",
+   "K-004",
+   "K-112",
+   "insumo 28",
+   "insumo 46",
+   "insumo 136"
+  ],
+  "scripts/registrar_melhoria.py": [
+   "Insumos 1",
+   "K-103"
+  ],
+  "scripts/relatorio_dia.py": [
+   "2026-10-17",
+   "A-10",
+   "D-036",
+   "D-038",
+   "D-040",
+   "D-045",
+   "D-048",
+   "K-111",
+   "K-112",
+   "K-113",
+   "insumo 35",
+   "insumo 111",
+   "insumo 137",
+   "insumos 111",
+   "l. 505",
+   "l. 512"
+  ],
+  "scripts/relatorio_piloto.py": [
+   "2026-10-17",
+   "2026-11-14",
+   "D-045",
+   "D-051",
+   "K-116",
+   "K-125",
+   "insumo 15",
+   "insumo 137",
+   "insumo 139",
+   "insumos 136",
+   "l. 676",
+   "§5"
+  ],
+  "scripts/rodar_testes.py": [
+   "D-059",
+   "K-102",
+   "K-111",
+   "K-112",
+   "§6"
+  ],
+  "scripts/rotina_diaria.py": [
+   "D-031",
+   "D-032",
+   "D-045",
+   "D-048",
+   "K-112",
+   "insumo 111",
+   "insumo 135",
+   "l. 472",
+   "§5"
+  ],
+  "scripts/rotina_ia.py": [
+   "2026-11-13",
+   "D-021",
+   "D-026",
+   "D-031",
+   "D-038",
+   "D-039",
+   "D-043",
+   "D-050",
+   "D-053",
+   "D-054",
+   "D-055",
+   "D-058",
+   "K-110",
+   "K-113",
+   "K-115a",
+   "K-125",
+   "insumo 70",
+   "insumo 75",
+   "insumo 116",
+   "insumo 126",
+   "insumo 128",
+   "insumo 132",
+   "insumos 38",
+   "insumos 75",
+   "insumos 132"
+  ],
+  "scripts/semear_ambientes.py": [
+   "K-117",
+   "l. 415",
+   "l. 733"
+  ],
+  "scripts/site_publico.py": [
+   "K-118",
+   "§5"
+  ],
+  "scripts/sortear_amostra.py": [
+   "A-04",
+   "A-013",
+   "D-017",
+   "D-026",
+   "D-037",
+   "D-038",
+   "K-105",
+   "insumo 70"
+  ],
+  "scripts/tensoes_formais.py": [
+   "D-017",
+   "D-019",
+   "D-039",
+   "D-041",
+   "D-061",
+   "D-062",
+   "insumo 144",
+   "insumos 143"
+  ],
+  "scripts/testar_no_runner.py": [
+   "l. 418",
+   "l. 419"
+  ],
+  "scripts/transcricao_oral.py": [
+   "D-016",
+   "D-018",
+   "D-021",
+   "D-041",
+   "insumo 62",
+   "l. 100",
+   "l. 130",
+   "l. 463",
+   "l. 586",
+   "l. 598",
+   "§5"
+  ],
+  "scripts/trava_testes.py": [
+   "20/11/2026",
+   "D-038",
+   "D-059"
+  ],
+  "scripts/triagem_fixa.py": [
+   "D-020",
+   "D-025",
+   "D-042",
+   "K-124",
+   "l. 695"
+  ],
+  "scripts/triar_contribuicao.py": [
+   "2026-12-14",
+   "D-038",
+   "K-008",
+   "l. 442",
+   "§5"
+  ],
+  "scripts/validar.py": [
+   "l. 592",
+   "§6"
+  ],
+  "scripts/validar_acervo.py": [
+   "A-003",
+   "A-005",
+   "A-012",
+   "A-014",
+   "D-039",
+   "D-041",
+   "D-045",
+   "K-105",
+   "K-109",
+   "K-111",
+   "K-120",
+   "insumo 72",
+   "insumo 80",
+   "insumo 123",
+   "insumos 26",
+   "l. 707",
+   "l. 723"
+  ],
+  "scripts/verificar_links.py": [
+   "D-048"
+  ],
+  "scripts/via_de_acesso.py": [
+   "D-042",
+   "D-044",
+   "D-049",
+   "insumos 109"
+  ],
+  "scripts/vista_grafo.py": [
+   "K-119",
+   "§5"
+  ],
+  "scripts/wayback.py": [
+   "A-010",
+   "A-012",
+   "D-018",
+   "D-020",
+   "D-025",
+   "D-042",
+   "D-043",
+   "D-048",
+   "F-0004",
+   "K-010",
+   "K-112",
+   "K-124",
+   "insumo 49",
+   "insumos 49",
+   "l. 419",
+   "l. 509",
+   "l. 740",
+   "§6"
+  ]
+ }
+}

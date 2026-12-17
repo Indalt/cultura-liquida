@@ -1,13 +1,12 @@
 """Proposição cujo trecho não nomeia termo e cujo contexto aponta outra CLB (clb-sem-termo-0.1; regra
-R-SEMTERMO de clv02/regras/REGRAS.md; insumo 97). Sem IA.
+R-SEMTERMO de clv02/regras/REGRAS.md). Sem IA.
 
 Ler o contexto é trabalho semântico: quem lê (avaliador ou curador) declara, por Proposição, a CLB que o
 contexto aponta e onde leu (`base`, obrigatória; o contexto pode estar na pasta local e não vem ao Git).
-O script decide pelo que o trecho diz, igual às Evidências separadas "sem termo" (a5-31 a a5-34 do
-K-111): o nome não se infere do contexto.
+O script decide pelo que o trecho diz, igual às Evidências separadas "sem termo": o nome não se infere do contexto.
   - o trecho nomeia uma forma de um Termo da CLB da Proposição (os termos da CLB e os Termos
     relacionados que não são termo de outra CLB, como o insumo): fica na CLB;
-  - o trecho nomeia uma forma do Termo da CLB que o contexto aponta: vai a ela (D-039);
+  - o trecho nomeia uma forma do Termo da CLB que o contexto aponta: vai a ela;
   - o trecho não nomeia termo: "sem termo": sai da conta da CLB sem ir à outra; a Proposição fica
     visível, como a Evidência separada sem termo.
 Sem opção, o script não grava: diz a decisão por Proposição. A marca "sem termo" no acervo (campo
@@ -104,7 +103,7 @@ def main() -> int:
                   + (f"; nomeia também {', '.join(dela)}" if dela else ""))
         elif dela:
             conta["vai"] += 1
-            print(f"{pr_id}: vai à {outra} (o trecho nomeia {', '.join(dela)}; D-039)")
+            print(f"{pr_id}: vai à {outra} (o trecho nomeia {', '.join(dela)})")
         else:
             conta["sem termo"] += 1
             print(f"{pr_id}: sem termo: sai da conta da {clb} sem ir à {outra} (o trecho não nomeia termo; "

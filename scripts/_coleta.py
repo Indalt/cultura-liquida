@@ -1,19 +1,19 @@
-"""Funções comuns aos scripts de coleta (bloco 5): o cliente HTTP, a Execução e o log com alcance.
+"""Funções comuns aos scripts de coleta: o cliente HTTP, a Execução e o log com alcance.
 
 - Cliente: identifica o robô, respeita o robots.txt de cada host e faz no máximo 1 pedido por
-  segundo (brief, bloco 5; Fundação l. 430). Proteção anti-robô (403, captcha, verificação de
+  segundo. Proteção anti-robô (403, captcha, verificação de
   navegador) nunca se contorna: o pedido para e o erro vai ao Recorte e ao log. A proibição expressa
-  dos termos de uso (D-042) também barra o pedido, como o robots.txt: o cliente a lê da ficha de acesso
+  dos termos de uso também barra o pedido, como o robots.txt: o cliente a lê da ficha de acesso
   de cada Ambiente (`ficha_de_acesso.proibicao_expressa`, com os hosts a que vale) e não pede nada ao
-  host vedado, sem leitura humana a cada rodada (insumo 52, CLV02).
+  host vedado, sem leitura humana a cada rodada.
 - A barreira registrada na ficha (`barreira_da_ficha`): a decisão da ficha é Falta ("falta...") e a
   resposta literal do teste ou o acesso trazem um sinal de proteção contra robô do mesmo vocabulário
-  do cliente, ou os termos proíbem o acesso automatizado (insumo 49, S-07: um vocabulário só).
+  do cliente, ou os termos proíbem o acesso automatizado (S-07: um vocabulário só).
   Com `fixtures`, responde de arquivos gravados (testes, sem rede); com `gravar_fixtures`, grava as
   respostas reais para virar teste (o curador tira delas todo nome de pessoa antes de versionar).
 - Execucao: reserva o id da Execução (EX-nnnn, faixa da conversa; registrar_log.py) antes de gravar
-  qualquer registro, porque todo registro traz a Execução na origem (l. 587), e grava no fim o log
-  com o alcance calculado (D-030): o que se olhou e o que ficou fora.
+  qualquer registro, porque todo registro traz a Execução na origem, e grava no fim o log
+  com o alcance calculado: o que se olhou e o que ficou fora.
 """
 from __future__ import annotations
 
@@ -32,11 +32,11 @@ from _comum import RAIZ, carregar_json
 import registrar_log
 
 ROBO = "CulturaLiquida-coleta/0.1 (+https://github.com/Indalt/cultura-liquida)"
-INTERVALO_S = 1.0  # 1 pedido por segundo (brief, bloco 5)
-CABECALHOS_GRAVADOS = {"x-wp-total", "x-wp-totalpages", "content-type"}  # os que os adaptadores leem (K-112)
+INTERVALO_S = 1.0  # 1 pedido por segundo
+CABECALHOS_GRAVADOS = {"x-wp-total", "x-wp-totalpages", "content-type"}  # os que os adaptadores leem
 SINAIS_ANTIROBO = ("captcha", "cf-chl", "challenge-platform", "just a moment", "verificação de navegador",
                    "checking your browser", "verify you are human", "ddos-guard")  # no corpo da resposta
-# na ficha de acesso, além dos sinais do corpo: o código e os nomes que o rastreador anota (insumo 49, S-07)
+# na ficha de acesso, além dos sinais do corpo: o código e os nomes que o rastreador anota (S-07)
 SINAIS_FICHA = SINAIS_ANTIROBO + ("cloudflare", "cf-mitigated", "desafio", "anti-robô", "antirrobô")
 PROIBE = "proíbe o acesso automatizado"
 
@@ -46,11 +46,11 @@ class BloqueioRobos(Exception):
 
 
 class BloqueioAntiRobo(Exception):
-    """403, captcha ou verificação de navegador: não se contorna (l. 419)."""
+    """403, captcha ou verificação de navegador: não se contorna."""
 
 
 class BloqueioTermos(BloqueioRobos):
-    """Os termos de uso do host proíbem expressamente o acesso automatizado: barra agora (D-042)."""
+    """Os termos de uso do host proíbem expressamente o acesso automatizado: barra agora."""
 
 
 def _host(url: str) -> str:
@@ -86,7 +86,7 @@ def termos_proibem(proibidos: dict[str, tuple[str, str]], url: str) -> str | Non
     for alvo, (am, trecho) in proibidos.items():
         if h == alvo or h.endswith("." + alvo):
             return (f"os termos de uso de {h} proíbem o acesso automatizado (ficha de {am}: \"{trecho}\"); "
-                    "barra agora, não se contorna (D-042)")
+                    "barra agora, não se contorna")
     return None
 
 
@@ -94,7 +94,7 @@ def barreira_da_ficha(ficha: dict) -> str | None:
     """O sinal, se a ficha registra barreira à via automática: a decisão é Falta e a resposta do teste
     (ou o acesso) traz um sinal de proteção contra robô; ou os termos proíbem o acesso automatizado.
     Lê a decisão da própria ficha, e não palavra solta: "sem desafio, captcha nem 403" numa ficha
-    aceita não é barreira (insumo 49, S-07)."""
+    aceita não é barreira (S-07)."""
     p = ficha.get("proibicao_expressa") or {}
     if p.get("estado") == PROIBE:
         return "proibição expressa nos termos de uso"
@@ -110,7 +110,7 @@ def barreira_da_ficha(ficha: dict) -> str | None:
 class Resposta:
     def __init__(self, url: str, status: int, headers: dict, corpo: str, bruto: bytes | None = None):
         self.url, self.status, self.headers, self.corpo = url, status, headers, corpo
-        self.bruto = bruto if bruto is not None else corpo.encode("utf-8")  # os bytes lidos (PDF; K-109)
+        self.bruto = bruto if bruto is not None else corpo.encode("utf-8")  # os bytes lidos (PDF)
 
     def json(self):
         return json.loads(self.corpo)
@@ -124,7 +124,7 @@ class Cliente:
     def __init__(self, fixtures: Path | None = None, gravar_fixtures: Path | None = None,
                  intervalo_s: float = INTERVALO_S, raiz: Path | None = RAIZ):
         self.fixtures, self.gravar_fixtures = fixtures, gravar_fixtures
-        self.raiz = raiz  # de onde vêm as fichas com a proibição expressa dos termos (insumo 52)
+        self.raiz = raiz  # de onde vêm as fichas com a proibição expressa dos termos
         self._proibidos: dict[str, tuple[str, str]] | None = None
         self.intervalo_s = 0.0 if fixtures else intervalo_s
         self._ultimo = 0.0
@@ -171,7 +171,7 @@ class Cliente:
             r = self._bruto("GET", base + "/robots.txt")
             if any(s in r.corpo[:4000].lower() for s in SINAIS_ANTIROBO):
                 raise BloqueioAntiRobo(f"HTTP {r.status} no robots.txt de {base}: proteção anti-robô, não se contorna")
-            if r.status >= 500 or r.status == 429:  # erro da fonte, não regra: repete-se mais tarde, sem guardar (K-108)
+            if r.status >= 500 or r.status == 429:  # erro da fonte, não regra: repete-se mais tarde, sem guardar
                 raise RuntimeError(f"HTTP {r.status} no robots.txt de {base}: erro da fonte, nada pedido além dele")
             if r.status >= 400:
                 rp.parse([])  # sem robots.txt (404): tudo permitido, como manda o protocolo
@@ -182,7 +182,7 @@ class Cliente:
             self._robots[base] = rp
         return self._robots[base].can_fetch(ROBO, url)
 
-    # --- termos de uso (D-042; insumo 52) ---
+    # --- termos de uso ---
     def termos(self, url: str) -> str | None:
         if self.raiz is None:
             return None
@@ -198,7 +198,7 @@ class Cliente:
         r = self._bruto(metodo, url, dados)
         baixo = r.corpo[:4000].lower()
         mitigado = any(k.lower() == "cf-mitigated" for k in r.headers)
-        if r.status == 403 or mitigado or any(s in baixo for s in SINAIS_ANTIROBO):  # também o desafio entregue com 200 (A-001)
+        if r.status == 403 or mitigado or any(s in baixo for s in SINAIS_ANTIROBO):  # também o desafio entregue com 200
             raise BloqueioAntiRobo(f"HTTP {r.status} em {url}: proteção anti-robô, não se contorna")
         if r.url != url:  # o destino do redirecionamento também passa pelos termos e pelo robots.txt
             if m := self.termos(r.url):
@@ -238,7 +238,7 @@ class Execucao:
             "entrada_ref": self.entrada_ref, "acoes": self.acoes or ["nenhuma"],
             "resultados": self.resultados or ["nenhum"], "saidas": self.saidas, "decisoes": self.decisoes,
             "tokens": None, "chamadas": None,
-            "motivo_sem_consumo": "script sem IA" if fonte == "script" else "registro de pessoa (Vicente), sem IA",
+            "motivo_sem_consumo": "script sem IA" if fonte == "script" else "registro de pessoa (o curador), sem IA",
             "duracao_s": round(time.monotonic() - self.inicio), "erros": self.erros,
             "alcance": {"olhado": self.olhado or ["nada"], "fora": self.fora},
             "fonte_do_registro": fonte,

@@ -1,10 +1,10 @@
-"""Feed de novidades por ID não visto (Fundação l. 428; bloco 10a): o Atom das Entradas novas, em
+"""Feed de novidades por ID não visto: o Atom das Entradas novas, em
 `entrada/feed.xml`, gerado por script próprio, sem servidor de RSS de terceiros.
 
-**Novidade é um ID ainda não visto, nunca uma data** (l. 428): a Entrada só existe quando o
+**Novidade é um ID ainda não visto, nunca uma data**: a Entrada só existe quando o
 identificador dela não estava no índice (`deduplicar.py`). O feed traz as últimas Entradas pela ordem
 de chegada (data de entrada e ID), com o título, o link e a Consulta de origem (os Recortes); nada de
-autoria (l. 596). Só se regrava quando há Entrada nova no dia (D-048: só grava com novidade).
+autoria. Só se regrava quando há Entrada nova no dia (só grava com novidade).
 
 Uso:
     python scripts/feed.py [--data AAAA-MM-DD] [--max 100] [--forcar] [--raiz <pasta>]

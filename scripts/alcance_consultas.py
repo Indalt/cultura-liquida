@@ -1,4 +1,4 @@
-"""O alcance de cada Consulta, medido e dito (insumos 140 e 57; D-030), sem IA. Regra alcance-consultas-0.1.
+"""O alcance de cada Consulta, medido e dito, sem IA. Regra alcance-consultas-0.1.
 
 Para cada Consulta (ambientes/consultas/) e cada fonte (Ambiente) em que ela rodou, a partir do que está
 gravado em ambientes/ e entrada/:
@@ -9,7 +9,7 @@ gravado em ambientes/ e entrada/:
     título ou na citação do resumo uma forma da própria Consulta (Termos, variantes, descritores) e quantas
     não mostram (a fonte alcançou o item por outro campo: texto completo, assunto, radical); e quantas dessas
     Entradas outra Consulta da mesma fonte também trouxe (a sobreposição, que responde se a busca de
-    'cajuína' traz coisa diferente da de 'caju');
+    de uma bebida traz coisa diferente da do seu insumo);
   - a sintaxe e a perda da tradução da Consulta para a fonte (ambientes/traducao-consultas.json).
 Fala só do que se olhou: a pegada "fora" não guarda título nem resumo, e o texto das Entradas é só o
 título e a citação curta do resumo (o resumo inteiro fica fora do Git). Os números não julgam a fonte nem a
@@ -136,7 +136,7 @@ def leitura(f: dict) -> str:
 
 def markdown(m: dict) -> str:
     l = [f"# Alcance de cada Consulta (gerado; {m['versao_regra']}, {m['data']})", "",
-         "Gerado por `scripts/alcance_consultas.py`, sem IA, do que está em `ambientes/` e `entrada/` (D-030; insumos 140 e 57). "
+         "Gerado por `scripts/alcance_consultas.py`, sem IA, do que está em `ambientes/` e `entrada/`. "
          "Diz o que cada busca alcançou em cada fonte, não o que a CLB é.", ""]
     for c in m["consultas"]:
         l += [f"## {c['consulta']} — {c['nome']} ({c['tipo']})", "",

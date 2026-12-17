@@ -1,6 +1,6 @@
-"""Grava no acervo a saída de um lote do avaliador (extrair-evidencia; bloco 7; K-109). Sem IA.
+"""Grava no acervo a saída de um lote do avaliador (extrair-evidencia). Sem IA.
 
-O avaliador não escreve no repositório: devolve um JSON por lote (formato do pedido do K-109) e os
+O avaliador não escreve no repositório: devolve um JSON por lote e os
 arquivos do `localizar_trecho.py --saida` na pasta temporária. Este script, do curador:
   - dá os IDs pela faixa da conversa (valor numeracao_id) e grava em `acervo/<tipo>/`;
   - cria a Fonte de cada Entrada (referência, link permanente, a Entrada de origem, a proteção da Entrada),
@@ -12,12 +12,13 @@ arquivos do `localizar_trecho.py --saida` na pasta temporária. Este script, do 
     (`acervo/lugares/ibge/`), o nome da UF como UF; o que não casa entra como nível "outro", sem
     inferência; o lugar que a fonte não diz vira uma Falta por papel (prática, publicação, pesquisa),
     uma só, com todos os lugares onde aparece;
-  - garante a CLB da cajuína (CL-0001, termo TE-0002), em "ficha em montagem", com os quatro critérios
-    de prática cultural em Falta até o bloco 8 (montar-ficha), que os preenche ou mantém;
+  - grava as Evidências na CLB do lote: a dada por `--clb`, ou a CLB do termo do lote (`--termo`, ou a
+    chave `termo` da saída do avaliador); se o termo ainda não tem CLB, ela nasce em "ficha em montagem",
+    com os quatro critérios de prática cultural em Falta até a montagem da ficha (montar-ficha);
   - atualiza a Entrada: estado (eixo 1: "extraído" com Evidência, "aceito" sem, "quarentena"), valências,
     selo e motivo da quarentena, marca de aviso, saúde ou política e `gera`.
 Confere o hash do Trecho contra o manifesto do `ler_fonte.py` e roda o esquema de cada registro.
-Pessoas (K-110; padrão do K-104, valor tabela_codigo_nome): a voz de pessoa citada vem do avaliador
+Pessoas (valor tabela_codigo_nome): a voz de pessoa citada vem do avaliador
 só por rótulo local (`voz.rotulo_pessoa`, ex.: "V01"); o nome fica no arquivo de rótulos que o
 avaliador grava fora do Git (`--pessoas`). O script dá o código opaco P-nnnn (o mesmo nome reaproveita
 o código), grava a Pessoa em `acervo/pessoas/` só com código e papéis, e a tabela código → nome na
@@ -26,14 +27,14 @@ texto exato traz um nome da tabela reprova; no "antes" e no "depois", o contexto
 e também num tratamento seguido de nome próprio ("Dona", "D.", "seu", "tia"...), que pega a pessoa
 que a fonte nomeia sem falar (sem rótulo). `--recortar-contextos` aplica o corte aos Trechos já
 gravados (o contexto é só seletor de citação: o hash e o localizador não mudam).
-Junção de formas do nome (pessoas-0.1, regra R-PES-JUNCAO de clv02/regras/REGRAS.md, insumo 77): uma
+Junção de formas do nome (pessoas-0.1, regra R-PES-JUNCAO de clv02/regras/REGRAS.md): uma
 forma em `outras_formas` só se junta ao nome quando é parte dele (as palavras da forma, fora os
 tratamentos, estão todas no nome: "Dona Fulana" de "Fulana de Teste") ou quando o rótulo traz em
 `juncao_fonte` o trecho da fonte que diz as duas formas juntas. Idade, data e município iguais não
 juntam pessoas: sem o trecho, o script reprova e nada grava; o trecho fica no arquivo de rótulos,
 fora do Git, e só se copia para a tabela local.
-Sem a tabela (`--sem-tabela`; pessoas-0.1, regra R-PES-PROVISORIO, insumo 128): a tabela código → nome
-fica na máquina de Vicente e a rotina não a alcança. Com `--sem-tabela`, o script não lê nem grava a
+Sem a tabela (`--sem-tabela`; pessoas-0.1, regra R-PES-PROVISORIO): a tabela código → nome
+fica na máquina do curador e a rotina não a alcança. Com `--sem-tabela`, o script não lê nem grava a
 tabela: dá um código P-nnnn provisório por Entrada e rótulo, com a nota "código provisório por Entrada",
 e nunca grava nome; os rótulos, se dados, só servem para cortar o contexto e recusar o trecho com nome.
 A ligação ao código da tabela se faz depois, na máquina local (scripts/ligar_pessoas.py).
@@ -43,10 +44,10 @@ Uso:
         [--raiz <pasta>] [--manifestos <pasta>] [--pessoas <rótulos fora do Git> ...] [--privado <pasta>] [--clb CL-nnnn]
 `--sem-tabela`: grava sem a tabela local, com código provisório por Entrada (não vai com `--privado`).
 `--execucao` é a Execução do avaliador (o log dele, gravado antes pelo curador).
-`--clb CL-nnnn` (0.3, K-111, insumo 92): as Evidências que um lote separou como de outra CLB (D-039) vão
+`--clb CL-nnnn` (0.3): as Evidências que um lote separou como de outra CLB vão
 à CLB candidata dada, que já existe (nasce pela regra das menções); a Fonte já gravada fica como está, e a
 Entrada só ganha os Trechos novos. O que a Falta de conhecimento tradicional marca não entra no arquivo
-de saída: fica na pasta local (D-043, 3).
+de saída: fica na pasta local (3).
 Código 0 = gravou (ou simulou) sem erro; 1 = algum registro reprova (nada se grava).
 """
 from __future__ import annotations
@@ -127,7 +128,7 @@ def palavras_do_nome(t: str) -> set[str]:
 
 
 def juncao_sem_base(rotulo: str, info: dict) -> list[str]:
-    """Formas de `outras_formas` que não podem se juntar ao nome (regra pessoas-0.1, insumo 77)."""
+    """Formas de `outras_formas` que não podem se juntar ao nome (regra pessoas-0.1)."""
     nome = info.get("nome") or ""
     base = info.get("juncao_fonte") or {}
     erros = []
@@ -146,7 +147,7 @@ def juncao_sem_base(rotulo: str, info: dict) -> list[str]:
 
 def cortar_nome(contexto: str, formas: list[str], lado: str) -> str:
     """Corta o "antes" depois do último nome achado e o "depois" antes do primeiro (o contexto é só seletor).
-    Desde a 0.3 (K-111, insumo 76), corta também no nome provável da regra nomes-0.1, que não depende da
+    Desde a 0.3, corta também no nome provável da regra nomes-0.1, que não depende da
     leitura: o contexto perde só o pedaço, e o hash e o localizador do Trecho não mudam."""
     for f in formas:
         baixo = contexto.lower()
@@ -232,7 +233,7 @@ class Gravador:
         return cod
 
     def pessoa_provisoria(self, rotulo: str, onde: str) -> str:
-        """Sem a tabela: um código provisório por Entrada e rótulo; nenhum nome se grava (insumo 128)."""
+        """Sem a tabela: um código provisório por Entrada e rótulo; nenhum nome se grava."""
         k = (self.entrada_atual, rotulo)
         cod = self.provisorios.get(k)
         if not cod:
@@ -274,7 +275,7 @@ class Gravador:
         if not reg:
             i = self.novo_id("F")
             reg = {"id": i, "tipo": "outro", "o_que_falta": texto,
-                   "por_que": "A Evidência pede o lugar da prática, da publicação e da pesquisa (§6); quando a fonte não o diz, fica a Falta, dita e nunca completada por inferência (D-018).",
+                   "por_que": "A Evidência pede o lugar da prática, da publicação e da pesquisa; quando a fonte não o diz, fica a Falta, dita e nunca completada por inferência.",
                    "onde_aparece": [], "criada_por": f"scripts/gravar_extracao.py ({VERSAO})", "data": self.hoje}
         if onde not in reg["onde_aparece"]:
             reg["onde_aparece"].append(onde)
@@ -306,28 +307,34 @@ class Gravador:
         self.novos[i] = reg
         return i
 
-    def clb_cajuina(self) -> str:
-        i = self.por("CL", lambda r: r.get("termo") == "TE-0002")
+    def clb_do_termo(self, termo: str) -> str:
+        if termo not in self.indice:
+            raise SystemExit(f"--termo {termo}: o Termo não existe no acervo")
+        i = self.por("CL", lambda r: r.get("termo") == termo)
         if i:
             return i
         i = self.novo_id("CL")
         f = self.novo_id("F")
-        self.novos[f] = {"id": f, "tipo": "outro", "o_que_falta": "critério de prática cultural ainda não avaliado (D-022)",
-                         "por_que": "Os quatro critérios (identidade ou memória, reconhecimento pelo grupo, transmissão entre gerações, recriação) se avaliam na montagem da ficha (bloco 8, montar-ficha), com as Evidências do bloco 7; até lá, Falta dita.",
+        self.novos[f] = {"id": f, "tipo": "outro", "o_que_falta": "critério de prática cultural ainda não avaliado",
+                         "por_que": "Os quatro critérios (identidade ou memória, reconhecimento pelo grupo, transmissão entre gerações, recriação) se avaliam na montagem da ficha (montar-ficha), com as Evidências gravadas; até lá, Falta dita.",
                          "onde_aparece": [f"acervo/clb/{i}.json"], "criada_por": f"scripts/gravar_extracao.py ({VERSAO})", "data": self.hoje}
         prot = {"licenca": "não conferido", "consentimento": "não se aplica", "restricao_comunitaria": "nenhuma conhecida",
                 "precisao_lugar": "UF", "dado_sensivel": False, "crianca_ou_adolescente": False, "pedido_de_retirada": "nenhum"}
-        self.novos[i] = {"id": i, "termo": "TE-0002", "termos": ["TE-0002"], "situacoes": [],
+        self.novos[i] = {"id": i, "termo": termo, "termos": [termo], "situacoes": [],
                          "criterios": {k: {"falta": f} for k in ("identidade_ou_memoria", "reconhecimento_pelo_grupo", "transmissao_entre_geracoes", "recriacao")},
                          "estado": "ficha em montagem", "protecao": prot,
-                         "nota": "a CLB do caso-piloto (D-031), identificada pelo termo (D-039); nasce para ligar as Proposições do bloco 7; as situações e os critérios entram no bloco 8",
+                         "nota": "CLB identificada pelo termo; nasce para ligar as Proposições das Evidências gravadas; as situações e os critérios entram na montagem da ficha",
                          "origem_registro": self.origem()}
         return i
 
-    def gravar_lote(self, saida: dict, manifestos: dict[str, dict], clb_destino: str | None = None) -> list[str]:
+    def gravar_lote(self, saida: dict, manifestos: dict[str, dict], clb_destino: str | None = None,
+                    termo: str | None = None) -> list[str]:
         if clb_destino and clb_destino not in self.indice:
             raise SystemExit(f"--clb {clb_destino}: a CLB não existe no acervo (nasce pela regra das menções, mencoes_incidentais.py)")
-        clb = clb_destino or self.clb_cajuina()
+        termo = termo or saida.get("termo")
+        if not clb_destino and not termo:
+            raise SystemExit("sem a CLB do lote: diga --clb, --termo ou a chave `termo` na saída do avaliador")
+        clb = clb_destino or self.clb_do_termo(termo)
         props: dict[str, str] = {}
         for item in saida["entradas"]:
             en_id = item["entrada"]
@@ -428,7 +435,7 @@ class Gravador:
                 en["estado"] = "extraído" if temas or en.get("estado") == "extraído" else "aceito"
                 en.pop("selo", None)
                 en.pop("motivo_quarentena", None)
-            # uma fonte longa se lê em mais de um lote (K-110, o dossiê do IPHAN): os Trechos se somam
+            # uma fonte longa se lê em mais de um lote (o dossiê do IPHAN): os Trechos se somam
             trechos = list(dict.fromkeys([*(en.get("gera") or {}).get("trechos", []), *trechos]))
             en["gera"] = {"fontes": [fo_id], **({"trechos": trechos} if trechos else {})}
             en["nota"] = (en.get("nota", "").rstrip(". ") + f". Triagem pela extrair-evidencia ({saida.get('lote')}, {self.execucao}, valencias-0.1).").strip()
@@ -467,8 +474,9 @@ def main() -> int:
                     help="rótulos locais → nome, gravados pelo avaliador fora do Git (vários lotes: os rótulos se somam)")
     ap.add_argument("--privado", type=Path, help="pasta da tabela código → nome (padrão: CL_PRIVADO ou o caminho do registro)")
     ap.add_argument("--sem-tabela", action="store_true",
-                    help="grava sem a tabela local: código provisório por Entrada, nenhum nome (pessoas-0.1, insumo 128)")
-    ap.add_argument("--clb", help="CLB candidata de destino das Evidências separadas como outra CLB (insumo 92; K-111)")
+                    help="grava sem a tabela local: código provisório por Entrada, nenhum nome (pessoas-0.1)")
+    ap.add_argument("--clb", help="CLB candidata de destino das Evidências separadas como outra CLB")
+    ap.add_argument("--termo", help="o termo do lote: as Evidências vão para a CLB dele (padrão: a chave `termo` da saída)")
     a = ap.parse_args()
     rotulos = {}
     for arq in a.pessoas:
@@ -496,7 +504,7 @@ def main() -> int:
             if it.get("caracteres") or it["id"] not in manifestos:
                 manifestos[it["id"]] = it
     g = Gravador(a.execucao, a.raiz, rotulos, a.privado, a.sem_tabela)
-    erros = g.gravar_lote(saida, manifestos, a.clb)
+    erros = g.gravar_lote(saida, manifestos, a.clb, a.termo)
     if erros:
         print("REPROVA (nada gravado):", *erros, sep="\n  ")
         return 1

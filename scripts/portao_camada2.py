@@ -1,9 +1,9 @@
-"""Portão da camada 2 (bloco 10b, K-113; padrão A-10, D-038; D-050): as checagens sem IA que a proposta
+"""Portão da camada 2: as checagens sem IA que a proposta
 da rotina com IA (uma ramificação `claude/...`) passa antes de a ferramenta juntá-la ao main.
 
-Quem propõe não aprova (D-038): a rotina propõe; este script, rodado pelo GitHub Actions a partir do
+Quem propõe não aprova: a rotina propõe; este script, rodado pelo GitHub Actions a partir do
 **main** (nunca da cópia da proposta), decide; a junção é do workflow `rotina-ia-juncao.yml`. O portão
-não depende de registro que a rotina muda (insumo 119): o código e as regras vêm do main, e a suíte de
+não depende de registro que a rotina muda: o código e as regras vêm do main, e a suíte de
 casos com registros reais (`rodar_testes.py`) não entra; no lugar, checagens sobre a própria proposta.
 
 Checagens (todas sem IA, com a versão gravada):
@@ -11,16 +11,15 @@ Checagens (todas sem IA, com a versão gravada):
      as Entradas já existentes em `entrada/` (nenhuma nova), `trilhas/logs/`, `trilhas/rotina-ia/` e
      `trilhas/amostras/`; nada em `scripts/`, `esquemas/`, `.claude/`, `.github/`, `ambientes/` nem
      nos textos do plano. Nenhum arquivo apagado;
-  2. **faixa**: todo registro novo do acervo tem número na faixa do gravador `rotina-ia` (numeracao_id;
-     insumo 129): a camada 2 tem faixa própria, que não sobrepõe a da camada 1 (`rotina`) nem a da
+  2. **faixa**: todo registro novo do acervo tem número na faixa do gravador `rotina-ia` (numeracao_id): a camada 2 tem faixa própria, que não sobrepõe a da camada 1 (`rotina`) nem a da
      conversa, e a colisão entre as camadas deixa de depender do horário; o `validar_acervo.py` na
      árvore já juntada segue pegando qualquer colisão;
   3. `validar_acervo.py --raiz <proposta>` (o acervo e as Entradas no contrato, sem colisão de ID);
   4. `deduplicar.py --conferir --raiz <proposta>`;
   5. `procurar_dado_pessoal.py` nos arquivos que a proposta muda (nenhum dado pessoal de terceiros);
-  6. **segunda leitura** (D-026): `trilhas/rotina-ia/<lote>/segunda-leitura.json` com o auditor
+  6. **segunda leitura**: `trilhas/rotina-ia/<lote>/segunda-leitura.json` com o auditor
      (a Execução dele em `trilhas/logs/`), a semente da amostra gravada (`trilhas/amostras/`) e
-     `sortear_amostra.py --conferir` batendo; a amostra é **do lote** (amostra-0.3; insumo 70): traz o
+     `sortear_amostra.py --conferir` batendo; a amostra é **do lote** (amostra-0.3): traz o
      rótulo do lote e o universo dela é só o que a proposta mudou em `entrada/` e `acervo/`, sem
      Entrada da camada 1 nem o acúmulo desde a amostra anterior; o veredito do auditor "serve" ou "serve com ressalvas"
      (com ressalvas, os achados vão ao insumo; "não serve" reprova);
@@ -89,21 +88,21 @@ def checar_faixa(ms: list[tuple[str, str]]) -> list[str]:
         if estado == "A" and c.startswith("acervo/"):
             m = re.search(r"/[A-Z]{1,3}-(\d+)\.json$", c)
             if m and not ini <= int(m.group(1)) <= fim:
-                erros.append(f"registro novo fora da faixa rotina-ia ({ini}-{fim}; insumo 129): {c}")
+                erros.append(f"registro novo fora da faixa rotina-ia ({ini}-{fim}): {c}")
     return erros
 
 
 def checar_amostra_do_lote(prop: Path, ms: list[tuple[str, str]], am: str, lote: str) -> list[str]:
-    """A amostra da segunda leitura audita só o lote (insumo 70): traz o rótulo dele e o universo é o
+    """A amostra da segunda leitura audita só o lote: traz o rótulo dele e o universo é o
     conjunto dos registros que a proposta mudou em entrada/ e acervo/ (pelo nome do arquivo, que é o ID)."""
     d = json.loads((prop / am).read_text(encoding="utf-8"))
     erros = []
     if d.get("lote") != lote:
-        erros.append(f"{am}: a amostra não é do lote {lote} (lote '{d.get('lote')}'; sortear_amostra.py --lote; insumo 70)")
+        erros.append(f"{am}: a amostra não é do lote {lote} (lote '{d.get('lote')}'; sortear_amostra.py --lote)")
     mudados = {Path(c).stem for e, c in ms if e != "D" and c.startswith(("entrada/", "acervo/")) and c.endswith(".json")}
     fora = sorted(set(d.get("universo", [])) - mudados)
     if fora:
-        erros.append(f"{am}: o universo da amostra tem o que o lote não gravou (camada 1 ou anterior; insumo 70): "
+        erros.append(f"{am}: o universo da amostra tem o que o lote não gravou (camada 1 ou anterior): "
                      f"{', '.join(fora[:10])}")
     return erros
 

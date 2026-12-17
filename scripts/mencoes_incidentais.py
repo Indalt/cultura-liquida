@@ -1,32 +1,30 @@
-"""Menções incidentais a outras CLB (K-102; brief, l. 338-344; D-037, diretriz 4; D-039), sem IA.
+"""Menções incidentais a outras CLB (diretriz 4), sem IA.
 Regra mencoes-0.1.
 
 Dois atos e uma conferência:
-- **Candidatas** (`--separadas <arq.json>`): as Evidências que um lote separou como de outra CLB
-  (brief, l. 419 b). O arquivo traz `termos_declarados`: a forma, o sentido, os Trechos do acervo em
+- **Candidatas** (`--separadas <arq.json>`): as Evidências que um lote separou como de outra CLB. O arquivo traz `termos_declarados`: a forma, o sentido, os Trechos do acervo em
   que a forma está (`abonado_em`) e, para o termo ambíguo, o Termo com que ele divide a forma
   (`ambiguo_com`). Pela regra: a forma tem de estar no texto exato de um Trecho localizado (eixo 3),
   senão nada se grava (código 1); a forma que o registro não tem nasce como Termo candidato e CLB
-  candidata; a forma que o registro já tem num Termo declarado ambíguo (`ambiguo_com`) se desdobra
-  (D-039) em Termo candidato e CLB candidata novos, com a relação ao Termo de origem; a forma que o
+  candidata; a forma que o registro já tem num Termo declarado ambíguo (`ambiguo_com`) se desdobra em Termo candidato e CLB candidata novos, com a relação ao Termo de origem; a forma que o
   registro já tem, sem desdobramento declarado, não gera nada. A CLB candidata nasce com os quatro
-  critérios em Falta (F-0020), sem situação, e com a origem na nota, que o `fila_curadoria.py` põe
-  na linha do cartão de lista das CLB candidatas (um só cartão; D-039). Atestar fica com o arquivista.
+  critérios em Falta, sem situação, e com a origem na nota, que o `fila_curadoria.py` põe
+  na linha do cartão de lista das CLB candidatas. Atestar fica com o arquivista.
 - **Varredura** (`--textos <pasta>`): compara o texto que o processamento leu (a pasta temporária
   das fontes, fora do Git) com o registro de Termos do momento: as designações e as variantes de
   todo Termo não retirado (as formas de busca ficam fora: são de busca, não do termo). Cada texto
   EN-nnnn.txt é da CLB das Proposições ligadas às Fontes dessa Entrada. Para cada forma achada
   (a mais longa, sem distinguir maiúscula): termo ambíguo (a forma está em mais de um Termo, ou a
-  variante diz "ambíguo") → menção marcada, sem ligação automática (D-039); termo de uma CLB que não é
+  variante diz "ambíguo") → menção marcada, sem ligação automática; termo de uma CLB que não é
   a do texto → ligação no grafo (`grafo/mencoes-incidentais.json`); a própria CLB, Termo sem CLB
-  (caju, que é insumo) ou texto sem CLB de origem → só contagem. Grava só IDs, a forma, contagens e localizadores (página e
+  (Termo de insumo) ou texto sem CLB de origem → só contagem. Grava só IDs, a forma, contagens e localizadores (página e
   caracteres do texto normalizado): nunca o texto da fonte.
 - `--conferir`: refaz a varredura em memória e reprova (código 1) se uma menção a outra CLB não tem
   ligação no arquivo (`--arquivo`), se uma ligação aponta para CLB que não existe, se um termo
   ambíguo aparece ligado, se uma CLB candidata não tem linha com a menção de origem no cartão de lista
   (`--lista`) ou se o quadro (`--quadro`) tem cartão por CLB no lugar da linha, ou mais de um cartão
   de lista aberto.
-Alcance (D-030): o script só vê as CLB cujo termo está no registro de Termos do momento; o log diz
+Alcance: o script só vê as CLB cujo termo está no registro de Termos do momento; o log diz
 quantos Termos e textos olhou e que o que não está registrado ficou fora.
 
 Uso:
@@ -52,12 +50,12 @@ from localizar_trecho import VERSAO as NORMALIZACAO, normalizar  # noqa: E402
 
 VERSAO = "mencoes-0.1"
 CRITERIOS = ("identidade_ou_memoria", "reconhecimento_pelo_grupo", "transmissao_entre_geracoes", "recriacao")
-FALTA_CRITERIO = "F-0020"
+FALTA_CRITERIO = "critério de prática cultural ainda não avaliado"  # a Falta comum dos critérios da CLB nova
 PROTECAO = {"licenca": "não conferido", "consentimento": "não se aplica", "restricao_comunitaria": "nenhuma conhecida",
             "precisao_lugar": "não se aplica", "dado_sensivel": False, "crianca_ou_adolescente": False,
             "pedido_de_retirada": "nenhum"}
 RE_PAG = re.compile(r"\[\[p\. ?(\d+)\]\]")
-MARCA_AMBIGUA = "termo ambíguo (D-039): sem ligação automática"
+MARCA_AMBIGUA = "termo ambíguo: sem ligação automática"
 
 
 def rel(p: Path) -> str:
@@ -91,6 +89,8 @@ class Registro:
                 self.formas.setdefault(chave(v["forma"]), set()).add(te)
                 if "ambígu" in v.get("tipo_variacao", "").casefold():
                     self.ambiguas.add(chave(v["forma"]))
+        self.falta_criterio = next((i for i, r in sorted(vivos.items()) if prefixo(i) == "F"
+                                    and str(r.get("o_que_falta", "")).startswith(FALTA_CRITERIO)), None)
         self.clb_do_termo: dict[str, set[str]] = {}
         for cl, c in self.clbs.items():
             for te in set(c.get("termos", [])) | ({c["termo"]} if c.get("termo") else set()):
@@ -177,6 +177,8 @@ def candidatas(reg: Registro, arq: Path, ex: Execucao) -> tuple[list[dict], list
     sep = json.loads(arq.read_text(encoding="utf-8"))
     novos, erros, ids = [], [], set(reg.indice)
     esq_te, esq_cl = carregar_esquema("termo"), carregar_esquema("clb")
+    if sep.get("termos_declarados") and not reg.falta_criterio:
+        raise SystemExit(f"sem a Falta '{FALTA_CRITERIO}' no acervo: a CLB nova não tem a que apontar nos critérios")
     for d in sep.get("termos_declarados", []):
         forma, k = d["forma"], chave(d["forma"])
         achados = [tr for tr in d.get("abonado_em", [])
@@ -193,7 +195,7 @@ def candidatas(reg: Registro, arq: Path, ex: Execucao) -> tuple[list[dict], list
             continue
         if origem_amb:
             if origem_amb not in no_registro or not reg.ambigua(k):
-                erros.append(f"{forma!r}: desdobramento declarado de {origem_amb}, mas a forma não está nele como termo ambíguo (D-039)")
+                erros.append(f"{forma!r}: desdobramento declarado de {origem_amb}, mas a forma não está nele como termo ambíguo")
                 continue
             if len(no_registro) > 1:
                 ex.decisoes.append({"item": forma, "decisao": "descartado", "automatica": True, "versao_regra": VERSAO,
@@ -205,19 +207,19 @@ def candidatas(reg: Registro, arq: Path, ex: Execucao) -> tuple[list[dict], list
         ids.add(cl)
         separadas = ", ".join(d.get("evidencias_separadas", [])) or "nenhuma com a forma no trecho"
         origem = (f"Evidências separadas como outra CLB em {rel(arq)} ({separadas}); a forma no texto exato de "
-                  f"{', '.join(achados)}" + (f"; desdobramento do termo ambíguo de {origem_amb} (D-039)" if origem_amb else ""))
+                  f"{', '.join(achados)}" + (f"; desdobramento do termo ambíguo de {origem_amb}" if origem_amb else ""))
         termo = {"id": te, "conceito": d["sentido"], "designacoes": [{"forma": forma}], "estado": "candidato",
-                 "nota": f"Nasce candidato pela regra {VERSAO} (brief, l. 419 b; D-039; K-102): {origem}. Atestar fica com o "
-                         "arquivista (registrar-termo), fora do K-102. Sem língua: nenhuma fonte a dá (insumo 30).",
+                 "nota": f"Nasce candidato pela regra {VERSAO}: {origem}. Atestar fica com o "
+                         "arquivista (registrar-termo), fora desta varredura. Sem língua: nenhuma fonte a dá.",
                  "protecao": d.get("protecao", PROTECAO),
                  "origem_registro": ex.origem(f"scripts/mencoes_incidentais.py ({VERSAO})", VERSAO)}
         if origem_amb:
             termo["relacoes"] = [{"tipo": "relacionado", "termo": origem_amb}]
         clb = {"id": cl, "termo": te, "termos": [te], "situacoes": [],
-               "criterios": {c: {"falta": FALTA_CRITERIO} for c in CRITERIOS}, "estado": "candidata",
+               "criterios": {c: {"falta": reg.falta_criterio} for c in CRITERIOS}, "estado": "candidata",
                "protecao": d.get("protecao", PROTECAO),
-               "nota": f"origem: {origem}. CLB de outro termo pela regra {VERSAO} (D-039); os critérios esperam a triagem "
-                       "(F-0020); a situação, as Evidências gravadas no acervo.",
+               "nota": f"origem: {origem}. CLB de outro termo pela regra {VERSAO}; os critérios esperam a triagem; "
+                       "a situação, as Evidências gravadas no acervo.",
                "origem_registro": ex.origem(f"scripts/mencoes_incidentais.py ({VERSAO})", VERSAO)}
         if origem_amb:
             clb["desdobrada_de"] = origem_amb
@@ -239,7 +241,7 @@ def conferir(reg: Registro, atual: dict, salvo: dict, lista: Path | None, quadro
         if l["para"] not in reg.clbs or any(c not in reg.clbs for c in l.get("de", [])):
             p.append(f"ligação para CLB que não existe: {l.get('de')} → {l['para']}")
         if reg.ambigua(chave(l["forma"])):
-            p.append(f"termo ambíguo ligado automaticamente: {l['forma']} → {l['para']} (D-039)")
+            p.append(f"termo ambíguo ligado automaticamente: {l['forma']} → {l['para']}")
     candidatas_ = [c for c in reg.clbs.values() if c.get("estado") == "candidata"]
     linhas = lista.read_text(encoding="utf-8").splitlines() if lista and lista.exists() else []
     for c in candidatas_:
@@ -252,10 +254,10 @@ def conferir(reg: Registro, atual: dict, salvo: dict, lista: Path | None, quadro
         abertos = [x for x in quadro.read_text(encoding="utf-8").splitlines() if x.startswith(("| A fazer", "| Fazendo"))]
         listas = [x for x in abertos if "Lista das CLB candidatas" in x]
         if len(listas) > 1:
-            p.append(f"{len(listas)} cartões de lista das CLB candidatas abertos (D-039: um só)")
+            p.append(f"{len(listas)} cartões de lista das CLB candidatas abertos (deve haver um só)")
         for c in candidatas_:
             if any(re.search(rf"(?<![\w-]){re.escape(c['id'])}(?![\w-])", x) for x in abertos if x not in listas):
-                p.append(f"cartão por CLB para {c['id']} no lugar da linha no cartão de lista (D-039)")
+                p.append(f"cartão por CLB para {c['id']} no lugar da linha no cartão de lista")
     return p
 
 
@@ -299,7 +301,7 @@ def main() -> int:
         ex.resultados.append(f"{len(novos) // 2} Termo(s) candidato(s) e CLB candidata(s)")
         ex.olhado += [f"{len(reg.termos)} Termo(s) do registro", f"os termos declarados de {rel(sep)}"]
         ex.fora += ["as Evidências separadas sem termo no trecho (o nome não se infere)",
-                    "atestar os Termos candidatos (arquivista, fora do K-102)"]
+                    "atestar os Termos candidatos (arquivista)"]
         if not a.simular:
             print(f"log: {ex.gravar_log()}")
         print(f"{VERSAO}: {len(novos) // 2} candidata(s) {'simulada(s)' if a.simular else 'gravada(s)'}")
@@ -334,7 +336,7 @@ def main() -> int:
                      "motivo": f"menção a '{l['forma']}' ({l['termo']}), de CLB que não é a do texto: ligação"} for l in atual["ligacoes"]]
     ex.olhado += [f"{len(atual['textos'])} texto(s) da pasta temporária das fontes", f"{len(reg.termos)} Termo(s) do registro "
                   f"({', '.join(atual['dicionario']['termos'])}) e {len(atual['dicionario']['formas'])} forma(s) (designações e variantes)"]
-    ex.fora += ["toda CLB cujo termo não está no registro de Termos do momento (D-030)", "as formas de busca (OCR, grafia)",
+    ex.fora += ["toda CLB cujo termo não está no registro de Termos do momento", "as formas de busca (OCR, grafia)",
                 "a flexão (plural) das formas, que só bate se estiver no registro",
                 f"{atual['contagens']['textos_sem_clb']} texto(s) sem CLB de origem (sem Entrada ou sem Proposição): as menções contam, sem ligação"]
     if not a.simular:

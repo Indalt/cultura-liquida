@@ -500,7 +500,7 @@
       "criterio": "o Trecho gravado pela regra antiga não se sustenta na regra nova"
     },
     {
-      "nome": "calcular_mu_lambda: linhagem mista sinalizada e fora da conta (A-010 do K-105; D-041)",
+      "nome": "calcular_mu_lambda: linhagem mista sinalizada e fora da conta",
       "espera": "passa",
       "comando": [
         "scripts/calcular_mu_lambda.py",
@@ -509,7 +509,7 @@
         "--conferir",
         "--sem-grafo"
       ],
-      "saida_contem": "tensões internas de linhagem (sinalizadas, fora de μ e λ; D-041): PR-900003",
+      "saida_contem": "tensões internas de linhagem (sinalizadas, fora de μ e λ): PR-900003",
       "criterio": "mu-lambda-0.2: a linhagem com Evidência a favor e divergente não pesa em nenhum lado; o trecho não verificável e a leitura divergente ficam em fora_da_conta"
     },
     {

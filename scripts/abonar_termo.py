@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Passos determinísticos da habilidade registrar-termo (insumo 148).
+"""Passos determinísticos da habilidade registrar-termo.
 
 Regra abonar-termo-0.1. Dada uma forma, o script faz o que não pede leitura:
   passo 1 — procura o conceito existente: os Termos que já têm a forma
@@ -19,7 +19,7 @@ Os passos 3 (língua, só quando a fonte a dá), 5 (gerar_termo.py) e 7 (LOG)
 ficam onde estão. Não grava nada no acervo.
 
 Uso:
-  python3 scripts/abonar_termo.py --forma "cajuína" [--json] [--falhar] [--raiz DIR]
+  python3 scripts/abonar_termo.py --forma "<forma do Termo>" [--json] [--falhar] [--raiz DIR]
 Sai 1 com --falhar quando a forma está em mais de um Termo e algum deles
 não tem a marca de ambíguo.
 """

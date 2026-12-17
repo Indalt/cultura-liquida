@@ -1,4 +1,4 @@
-"""Exportações da fase 2 (K-122; §7, l. 674; princípio 2, l. 103): o vocabulário dos Termos em SKOS, a
+"""Exportações da fase 2: o vocabulário dos Termos em SKOS, a
 terminologia em TBX e a proveniência das Evidências e Proposições em PROV, mais a ponte com a Wikidata.
 Sem IA e sem rede: tudo sai do acervo por script (regra exportar-0.1).
 

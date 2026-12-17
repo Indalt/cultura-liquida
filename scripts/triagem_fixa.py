@@ -1,4 +1,4 @@
-"""Triagem fixa do Jurídico para os casos óbvios (bloco 3; Fundação l. 695; D-020; D-042).
+"""Triagem fixa do Jurídico para os casos óbvios.
 
 Para cada registro (Entrada, Fonte, Trecho, Evidência ou outro com campos de proteção), aplica
 as regras de esquemas/triagem-fixa.json (versão da regra no próprio arquivo), para o ato pedido
@@ -16,7 +16,7 @@ as regras de esquemas/triagem-fixa.json (versão da regra no próprio arquivo), 
     preparar (Lei 11.343, art. 33);
   - criança ou adolescente (protecao.crianca_ou_adolescente = true; palavras da regra; barra agora).
 Ler, localizar, linkar e citar trecho curto de informação pública e acessível não gera Falta (regra
-de Vicente, D-042, não parecer de licitude): sem caso, a saída diz "sem Falta pela regra".
+do curador, não parecer de licitude): sem caso, a saída diz "sem Falta pela regra".
 Avisos (regras R-CT e R-ALC de clv02/regras/REGRAS.md; bloco "avisos" da regra): o aviso não é Falta,
 não barra nenhum ato e não diz "pode"; diz a lei e o que fazer em cada uso que a ferramenta propõe
 (educação, pesquisa, campo de ação, publicação). O aviso de conhecimento tradicional sai sempre que o
@@ -31,7 +31,7 @@ Uso:
     python scripts/triagem_fixa.py <registro.json> [...] [--ato ler|copiar|publicar] [--raiz <pasta>]
         [--normas <arquivo>] [--gravar] [--portao]
 --gravar grava as Faltas em <raiz>/acervo/faltas/ com IDs da faixa da conversa.
---portao: o portão do ato (K-124): código 1 se alguma Falta barra o ato agora (vale_para "agora"; no
+--portao: o portão do ato: código 1 se alguma Falta barra o ato agora (vale_para "agora"; no
 ato publicar, qualquer Falta).
 Código 0 = triagem feita (com ou sem Faltas, todas válidas) e, com --portao, nada barra o ato;
 1 = regra ou Falta inválida, ou, com --portao, ato barrado.
@@ -193,7 +193,7 @@ def main() -> int:
                  "o_que_falta": c["o_que_falta"],
                  "por_que": f"{motivo}. Precaução pela norma citada; apoio: {'; '.join(c.get('apoio', [])) or 'nenhum'}. "
                             + (f"{c['nota']} " if c.get("nota") else "")
-                            + f"Regra {versao}, ato {a.ato}; o script não autoriza (D-020).",
+                            + f"Regra {versao}, ato {a.ato}; o script não autoriza.",
                  "vale_para": vale,
                  "onde_aparece": [onde],
                  "norma": {k: c["norma"][k] for k in ("referencia", "trecho", "url", "nivel")},
@@ -212,7 +212,7 @@ def main() -> int:
             (pasta / f"{f['id']}.json").write_text(json.dumps(f, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(faltas, ensure_ascii=False, indent=2))
     if not faltas:
-        print(f"sem Falta pela regra {versao} (ato: {a.ato}; D-042)")
+        print(f"sem Falta pela regra {versao} (ato: {a.ato})")
     print(f"{versao}: {len(a.registros)} registro(s), {len(faltas)} Falta(s) jurídica(s)"
           f"{'' if not invalidas else f', {invalidas} inválida(s)'}, {n_avisos} aviso(s)")
     if invalidas:
@@ -221,7 +221,7 @@ def main() -> int:
         barra = [f for f in faltas if f["vale_para"] == "agora" or a.ato == "publicar"]
         if barra:
             print(f"BARRA: o ato {a.ato} fica parado pelas Faltas {', '.join(f['id'] for f in barra)} "
-                  "(a Falta é dita e o caminho de liberação, apontado; D-020, D-025)")
+                  "(a Falta é dita e o caminho de liberação, apontado)")
             return 1
         print(f"PORTÃO: nenhuma Falta barra o ato {a.ato} agora"
               + (f"; {len(faltas)} Falta(s) só para a publicação, ditas" if faltas else ""))

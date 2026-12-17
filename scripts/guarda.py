@@ -1,6 +1,6 @@
-"""A guarda das Entradas em escala (D-045; K-108b): as pegadas por Recorte e o alarme de tamanho.
+"""A guarda das Entradas em escala: as pegadas por Recorte e o alarme de tamanho.
 
-Três camadas (D-045, item 1):
+Três camadas:
 - **a pegada**, sempre e compacta: uma linha por item visto, num arquivo por Recorte
   (`ambientes/pegadas/RC-nnnn.jsonl`; esquemas/pegada.schema.json), com o ID na fonte, o link, a data,
   o hash do registro de metadados da fonte, o estado da pré-triagem, o motivo e a versão da regra, e a
@@ -9,12 +9,12 @@ Três camadas (D-045, item 1):
 - **o bruto** fora do Git: a fonte o guarda e o Recorte o refaz; o cache local de `metadados.py` fica
   fora da pasta versionada durante o processamento.
 
-O alarme (D-045, item 4): conta os arquivos e soma o tamanho do que o Git versiona ou vai versionar
+O alarme: conta os arquivos e soma o tamanho do que o Git versiona ou vai versionar
 (`git ls-files -co --exclude-standard`) e avisa acima dos valores do registro (`guarda_alarme`:
 20 mil arquivos ou 200 MB, provisórios). A compressão das pegadas de Recortes fechados há muito é
-permitida pela D-045 e não está feita: o alarme diz quando ela passa a valer a pena.
+permitida e não está feita: o alarme diz quando ela passa a valer a pena.
 
-Uso como biblioteca: Pegadas, indice_pegadas(), medir().
+Uso como biblioteca: Pegadas, indice_pegadas, medir.
 Uso como script:
     python scripts/guarda.py --medir [--raiz <pasta>] [--limite-arquivos N] [--limite-mb M]   # contagem, tamanho e alarme
 """
@@ -45,7 +45,7 @@ class Pegadas:
     def __init__(self, raiz: Path = RAIZ):
         self.pasta = raiz / PASTA
         self.por_recorte: dict[str, list[dict]] = {}
-        self.ids_por_recorte: dict[str, set[str]] = {}  # A-004: busca constante, não linear
+        self.ids_por_recorte: dict[str, set[str]] = {}  # busca constante, não linear
         self.en_por_identificador: dict[str, str] = {}
         self.ens: set[str] = set()
         self.esquema = carregar_esquema("pegada")

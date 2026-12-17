@@ -6,7 +6,7 @@
     "prova": {
       "arquivos": [
         "esquemas/triagem-fixa.json",
-        "clv02/regras/conferencia-normas-2026-12-14.json",
+        "clv02/regras/conferencia-normas-triagem.json",
         "clv02/regras/medida-triagem-fixa.json",
         "scripts/conferir_normas_triagem.py",
         "scripts/medir_triagem_fixa.py"

@@ -1,16 +1,16 @@
-"""Metadados das Entradas num cache local, fora da pasta versionada (D-045, camada 3; K-108b).
+"""Metadados das Entradas num cache local, fora da pasta versionada (camada 3).
 
 Busca na fonte o título, o ano e o resumo de cada Entrada coletada por programa e grava uma linha por
 item em `<TEMP>/cultura-liquida/cache/metadados/<ambiente>.jsonl` (ou `CL_CACHE_TMP`). O cache serve à
 pré-triagem por regra (`pretriagem.py`) e ao resumo da coleta; nada dele vai ao Git: o título só
-entra na Entrada que passa, como metadado, e o resumo só como citação curta (padrão da F-0003).
-Nunca guarda autoria (l. 596): no VuFind, só os campos id, title, publicationDates, summary e urls;
+entra na Entrada que passa, como metadado, e o resumo só como citação curta.
+Nunca guarda autoria: no VuFind, só os campos id, title, publicationDates, summary e urls;
 no OAI-PMH, só dc:title, dc:date e dc:description.
 
 - **VuFind (BDTD):** refaz as buscas dos Recortes percorridos (uma por Consulta × período), com os
   campos de metadados, e casa cada item com a Entrada pela chave da deduplicação.
 - **OAI-PMH (Infoteca-e):** um GetRecord por Entrada, pelo identificador OAI.
-- O `hash` é a soma SHA-256 do registro de metadados como a fonte o deu (D-045, b).
+- O `hash` é a soma SHA-256 do registro de metadados como a fonte o deu (b).
 - Retoma: o que já está no cache não se pede de novo. Robô identificado, robots.txt, 1 pedido por
   segundo (`_coleta.Cliente`); `--max` limita os pedidos da rodada.
 
@@ -152,7 +152,7 @@ def main() -> int:
     ap.add_argument("--fixtures", type=Path)
     ap.add_argument("--raiz", type=Path, default=RAIZ)
     ap.add_argument("--simular", action="store_true")
-    ap.add_argument("--entrada-ref", default="K-108b, metadados das Entradas no cache local (D-045)")
+    ap.add_argument("--entrada-ref", default="metadados das Entradas no cache local")
     a = ap.parse_args()
     raiz = a.raiz if a.raiz.is_absolute() else RAIZ / a.raiz
     cfg = carregar_json(raiz / "ambientes" / "adaptadores.json").get(a.ambiente)

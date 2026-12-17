@@ -1,4 +1,4 @@
-"""Executor de habilidade pela API do Gemini, sem o Claude (K-125; D-054). gemini-agente-0.1.
+"""Executor de habilidade pela API do Gemini, sem o Claude. gemini-agente-0.1.
 
 Roda um pedido de uma habilidade do projeto (o SKILL.md e o agente em `.claude/`) num modelo do Gemini, com um
 laço de ferramentas restritas, um teto de chamadas e o contador de tokens que a API informa (`usageMetadata`).
@@ -12,15 +12,15 @@ Ferramentas que o modelo recebe (e só estas):
 - `rodar_script(script, argumentos)`: só os scripts de `scripts/` liberados em `--scripts`, com o Python desta
   execução, sem shell.
 
-Contador (D-054): cada rodada grava uma linha em `--registro` (padrão `trilhas/rotina-ia/consumo-gemini.jsonl`):
+Contador: cada rodada grava uma linha em `--registro` (padrão `trilhas/rotina-ia/consumo-gemini.jsonl`):
 tokens de entrada (prompt + ferramentas) e de saída (resposta + pensamento), chamadas à API e às ferramentas.
-A semana é a do projeto (D-040: de quarta, 23h de Brasília, a quarta seguinte). Antes de cada pedido à API, a
+A semana é a do projeto (de quarta, 23h de Brasília, a quarta seguinte). Antes de cada pedido à API, a
 rodada para se a semana somada à rodada, mais o próximo pedido estimado, passar do teto (1 milhão de entrada,
-2 milhões de saída), com o estado `teto_semana`; quem chamou avisa Vicente (Issue do relatório do dia).
+2 milhões de saída), com o estado `teto_semana`; quem chamou avisa o curador (Issue do relatório do dia).
 Os testes de modelo (`--tipo teste`) entram na soma: o teto é da chave, e contar a mais é o lado seguro.
 
 A chave vem de `GEMINI_API_KEY` (ambiente ou `.env` da raiz, fora do Git); nunca é escrita em arquivo, log ou
-mensagem (vai no cabeçalho, não na URL). O gemini-4-carbon nunca roda (D-054).
+mensagem (vai no cabeçalho, não na URL). O gemini-4-carbon nunca roda.
 
 Uso:
     python scripts/gemini_agente.py --modelo gemini-4-hydrogen --agente avaliador --habilidade extrair-evidencia \
@@ -33,7 +33,7 @@ Uso:
 `--log`: grava o log da Execução (`registrar_log.py`, formato de `esquemas/log.schema.json`) com os tokens da API;
 o EX dado vai ao resumo (`execucao`) e à última linha impressa (`EX: EX-nnnn`).
 Código de saída: 0 = o modelo terminou; 2 = teto de chamadas; 3 = teto da semana; 4 = cota diária da API
-(nível gratuito: 20 pedidos por dia, por projeto e por modelo; K-125, 13/11) ou modelo sem cota; 1 = erro.
+(nível gratuito: 20 pedidos por dia, por projeto e por modelo, 13/11) ou modelo sem cota; 1 = erro.
 Ritmo (0.4): `--limites` (padrão `ambientes/rotinas-ia/limites-gemini.json`, a tela do dono) dá, por modelo, os
 pedidos por minuto, os tokens de entrada por minuto e os pedidos por dia; o executor espera antes de passar do
 minuto e para (estado `cota_dia`) antes de passar do dia, contando cada tentativa HTTP (`pedidos_http`).
@@ -93,7 +93,7 @@ FERRAMENTAS = [{"functionDeclarations": [
              "required": ["script", "argumentos"]}}}, "required": ["execucoes"]}},
 ]}]
 
-PONTE = """# Como trabalhar nesta execução (executor {versao}, API do Gemini; K-125, D-054)
+PONTE = """# Como trabalhar nesta execução (executor {versao}, API do Gemini)
 Você roda fora do Claude Code. As ferramentas que o pedido cita (Bash, Read, Write, Grep, Glob) **não existem aqui**; use as sete ferramentas desta execução:
 - ler arquivo por faixa: `ler_arquivo`; **vários arquivos de uma vez: `ler_varios`** (uma chamada só); procurar: `grep`; ver pasta: `listar`;
 - **várias execuções de script de uma vez: `rodar_varios`** (uma chamada só; por exemplo, todos os `localizar_trecho.py` de um lote);
@@ -124,7 +124,7 @@ def sem_frontmatter(texto: str) -> str:
 
 
 def inicio_semana(agora: datetime) -> datetime:
-    """Semana do projeto (D-040): começa na quarta, 23h de Brasília."""
+    """Semana do projeto: começa na quarta, 23h de Brasília."""
     local = agora.astimezone(BRT)
     base = local.replace(hour=23, minute=0, second=0, microsecond=0)
     recuo = (local.weekday() - 2) % 7
@@ -372,7 +372,7 @@ def pedir(modelo: str, corpo: dict, chave: str, ritmo: Ritmo | None = None, toke
 
 def compactar(conteudo: list, manter: int = 2, limite: int = 600) -> int:
     """Encurta os resultados de ferramenta dos turnos antigos (todos menos os `manter` últimos), que voltariam
-    inteiros à API a cada pedido (insumo 134: a entrada cresce com o histórico). As partes do modelo ficam
+    inteiros à API a cada pedido (a entrada cresce com o histórico). As partes do modelo ficam
     intactas (assinaturas de pensamento). Devolve quantos caracteres se tiraram."""
     turnos = [c for c in conteudo if c.get("role") == "user" and any("functionResponse" in p for p in c["parts"])]
     tirado = 0
@@ -402,7 +402,7 @@ def uso(resp: dict) -> tuple[int, int, int, int]:
 def executar(a) -> int:
     carregar_env()
     if "carbon" in a.modelo.lower():
-        print("ERRO: o gemini-4-carbon nunca roda (D-054).")
+        print("ERRO: o gemini-4-carbon nunca roda.")
         return 1
     ritmo = Ritmo(a.modelo, Path(a.registro), Path(a.limites))
     if ritmo.rpd == 0:
@@ -447,7 +447,7 @@ def executar(a) -> int:
             resp = pedir(a.modelo, corpo, chave, ritmo, prox)
             chamadas_api += 1
             e_, s_, p_, c_ = uso(resp)
-            tot["em_cache"] += c_  # já contados na entrada; ficam à parte para a calibração (insumo do K-125)
+            tot["em_cache"] += c_  # já contados na entrada; ficam à parte para a calibração
             tot["entrada"] += e_
             tot["saida"] += s_
             tot["pensamento"] += p_

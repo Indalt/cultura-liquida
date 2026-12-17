@@ -1,7 +1,7 @@
-"""Agenda das rotinas sem IA (bloco 10a; D-048): o que roda em cada dia, por ambiente.
+"""Agenda das rotinas sem IA: o que roda em cada dia, por ambiente.
 
-A D-048 troca o "cada ambiente toda semana" da D-012 por **cada fonte no ritmo que aceita e que rende
-novidade, medido pela ferramenta**. A regra (agenda-0.1; os números são provisórios, insumo do K-112):
+A cadência não é "cada ambiente toda semana": é **cada fonte no ritmo que aceita e que rende
+novidade, medido pela ferramenta**. A regra (agenda-0.1; os números são provisórios):
 
 - **O que a fonte aceita** vem da linha do ambiente em `ambientes/rotinas.json`, tirada da ficha de
   acesso: `cadencia_min_dias` (o menor intervalo; 1 sem limite publicado, maior quando uma passada
@@ -12,9 +12,9 @@ novidade, medido pela ferramenta**. A regra (agenda-0.1; os números são provis
   mínimo; uma rodada com novidade (Entrada nova ou pegada nova) o leva de volta ao mínimo; uma rodada
   sem novidade o dobra, até o máximo; uma rodada com erro da fonte o mantém e a repete no dia seguinte.
 - O ambiente roda no dia em que `hoje − última rodada ≥ intervalo`. Ambiente sem rodada anterior é
-  **porta nova**: só abre com a fila de curadoria abaixo de uma semana (l. 472; `fila_curadoria`).
+  **porta nova**: só abre com a fila de curadoria abaixo de uma semana (`fila_curadoria`).
 - Ambiente com `ligado: false` não roda (o motivo fica na linha e no relatório).
-- **agenda-0.2 (insumo 101):** o mínimo medido (`calibrar_cadencia.py`, registro `cadencia_rotinas_medida`)
+- **agenda-0.2:** o mínimo medido (`calibrar_cadencia.py`, registro `cadencia_rotinas_medida`)
   substitui o da ficha quando é maior e a linha do ambiente é a mesma com que se mediu (mesmo mínimo e
   máximo); linha mudada, vale a ficha até a próxima calibração.
 
@@ -33,7 +33,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comum import RAIZ, carregar_json, carregar_valores  # noqa: E402
 
-CADENCIA = carregar_valores()["valores"]["cadencia_rotinas"]["valor"]  # registro de valores (K-127; insumo 101)
+CADENCIA = carregar_valores()["valores"]["cadencia_rotinas"]["valor"]  # registro de valores
 MEDIDA = carregar_valores()["valores"].get("cadencia_rotinas_medida", {}).get("valor", {}).get("ambientes", {})
 
 VERSAO = "agenda-0.2"
@@ -66,7 +66,7 @@ def intervalo(linha: dict, hist: list[dict]) -> int:
 
 
 def com_medida(am: str, linha: dict) -> dict:
-    """A linha com o mínimo medido, se ele vale para ela (agenda-0.2; insumo 101)."""
+    """A linha com o mínimo medido, se ele vale para ela (agenda-0.2)."""
     m = MEDIDA.get(am)
     mini = int(linha.get("cadencia_min_dias", CADENCIA["min_dias_padrao"]))
     maxi = max(mini, int(linha.get("cadencia_max_dias", CADENCIA["max_dias_padrao"])))
@@ -92,7 +92,7 @@ def plano(raiz: Path, hoje: date, fila: int | None = None, fila_max: int = 15) -
             item["motivo"] = "sem Consulta na linha"
         elif not hist:
             if fila is not None and fila > fila_max:
-                item["motivo"] = f"porta nova fechada: fila cheia ({fila} cartões, acima de {fila_max}; l. 472)"
+                item["motivo"] = f"porta nova fechada: fila cheia ({fila} cartões, acima de {fila_max})"
             else:
                 item.update(roda=True, motivo="porta nova: primeira rodada", intervalo=int(linha.get("cadencia_min_dias", CADENCIA["min_dias_padrao"])))
         else:

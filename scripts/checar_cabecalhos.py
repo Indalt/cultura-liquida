@@ -1,6 +1,6 @@
 """Cabeçalhos de agentes e habilidades (cabecalhos-0.1; sem IA): reprova o que o Claude Code não carregaria.
 
-Por quê (insumo 105; D-059, K-127): em 30/10 as descrições do rastreador e da guia-de-liberacao ganharam
+Por quê: em 30/10 as descrições do rastreador e da guia-de-liberacao ganharam
 dois-pontos sem aspas no cabeçalho YAML, o Claude Code deixou de carregá-los, e a suíte não viu. Esta
 checagem roda na suíte (rodar_testes.py), logo no pre-commit, na validação do GitHub e no portão da rotina.
 

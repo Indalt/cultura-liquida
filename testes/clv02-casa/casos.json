@@ -14,8 +14,8 @@
         "--raiz",
         "testes/coleta/raiz"
       ],
-      "criterio": "a Issue do dono, com o rótulo próprio, vira a mesma chamada do scripts/entrada_link.py (insumo 61; §5.4, l. 449)",
-      "saida_contem": "Entrada nova, canal link ou documento trazido por Vicente"
+      "criterio": "a Issue do dono, com o rótulo próprio, vira a mesma chamada do scripts/entrada_link.py",
+      "saida_contem": "Entrada nova, canal link ou documento trazido pelo curador"
     },
     {
       "nome": "issue_link: a chamada traduzida é a do entrada_link.py",

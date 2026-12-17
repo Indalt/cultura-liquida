@@ -1,19 +1,19 @@
-"""Liga a transcrição de uma fala gravada à fonte de áudio ou vídeo (insumo 62; Fundação, l. 463 e 598).
+"""Liga a transcrição de uma fala gravada à fonte de áudio ou vídeo.
 
-A oralidade gravada em acervo público é porta aberta (§5.4), com o localizador `t=início,fim` em
+A oralidade gravada em acervo público é porta aberta, com o localizador `t=início,fim` em
 segundos (W3C Media Fragments) e a transcrição. A ferramenta não transcreve e não chama serviço de
 transcrição: a transcrição vem pronta, feita por qualquer ferramenta ou à mão, com marca de tempo.
 Este script, sem IA:
   ligar   acha o trecho na transcrição pela mesma regra do `localizar_trecho.py` (normalização e limiar
-          do registro de valores; D-041) e devolve o Trecho localizável: o texto, um pedaço antes e outro
+          do registro de valores) e devolve o Trecho localizável: o texto, um pedaço antes e outro
           depois, o localizador `t=início,fim` e o link da mídia com a marca de tempo; quem fala, só por
-          código (P-nnnn). O áudio nunca é republicado: entra o link (l. 463). A transcrição não se grava
-          no repositório (texto integral fora do Git, l. 100); fica o hash do texto lido.
-          Origem do texto (l. 598): `--feita-por acervo` (a transcrição publicada pelo próprio acervo, com
+          código (P-nnnn). O áudio nunca é republicado: entra o link. A transcrição não se grava
+          no repositório (texto integral fora do Git); fica o hash do texto lido.
+          Origem do texto: `--feita-por acervo` (a transcrição publicada pelo próprio acervo, com
           --link-transcricao) é texto da fonte; `--feita-por ia` entra marcada como transcrição por IA,
           com o link da mídia no tempo no lugar do link da imagem da página; `--feita-por pessoa` (à mão)
           não está entre as origens do Trecho: o trecho sai localizável, mas como Falta "não verificável
-          por máquina", com o caminho (a escuta na cota humana, D-016, ou a decisão que inclua a origem).
+          por máquina", com o caminho (a escuta na cota humana, ou a decisão que inclua a origem).
   falta   sem transcrição: a Falta "trecho não verificável por máquina", dita e nunca completada, com o
           caminho (transcrever com marca de tempo e rodar `ligar`).
 
@@ -142,11 +142,11 @@ def _id_falta(a) -> str:
 def cmd_ligar(a) -> int:
     erros = []
     if not a.link.startswith("http"):
-        erros.append("o link da mídia não começa por http: o áudio nunca é republicado, entra o link (l. 463)")
+        erros.append("o link da mídia não começa por http: o áudio nunca é republicado, entra o link")
     if a.feita_por == "acervo" and not (a.link_transcricao or "").startswith("http"):
         erros.append("transcrição do próprio acervo pede --link-transcricao (o link dela, para conferir)")
     if a.feita_por == "ia" and not a.ferramenta:
-        erros.append("transcrição por IA pede --ferramenta (qual, para ficar marcada; l. 598)")
+        erros.append("transcrição por IA pede --ferramenta (qual, para ficar marcada)")
     caminho = Path(a.transcricao) if Path(a.transcricao).is_absolute() else RAIZ / a.transcricao
     segs, e = ler_transcricao(caminho.read_text(encoding="utf-8"))
     erros += e
@@ -172,27 +172,27 @@ def cmd_ligar(a) -> int:
         r["origem_texto"] = "transcrição por IA"
         r["link_imagem"] = midia
         quem = f"transcrição por IA ({a.ferramenta})"
-    else:  # à mão: nenhuma origem do Trecho serve (l. 598); o registro completo não sai, só a Falta
+    else:  # à mão: nenhuma origem do Trecho serve; o registro completo não sai, só a Falta
         quem = f"transcrição feita por pessoa{f' ({a.ferramenta})' if a.ferramenta else ''}"
     r["nota"] = f"fala gravada: {midia}; {quem}; falante: {', '.join(falantes) or 'não marcado'} ({VERSAO})"
     for _, tipo, _ in achar(" ".join([r["texto_exato"], r.get("antes", ""), r.get("depois", "")])):
-        print(f"REPROVA: dado pessoal ({tipo}) no trecho; nada gerado (D-021).")
+        print(f"REPROVA: dado pessoal ({tipo}) no trecho; nada gerado.")
         return 1
     motivo = None
     if r["estado"] != "localizado":
         motivo = f"semelhança {r['grau_semelhanca']} abaixo do limiar {LIMIAR} na transcrição ({VERSAO_NORM})"
-        caminho_f = "conferir a fala na escuta, no tempo indicado (cota humana, D-016), ou trazer outra transcrição"
+        caminho_f = "conferir a fala na escuta, no tempo indicado (cota humana), ou trazer outra transcrição"
     elif a.feita_por == "pessoa":
         motivo = (f"transcrição feita por pessoa: a origem não está entre as do Trecho (fonte, Wayback ou transcrição "
-                  f"por IA; Fundação, l. 598); o trecho foi achado na transcrição em {t}, grau {r['grau_semelhanca']}")
-        caminho_f = ("conferir a fala na escuta, no tempo indicado (cota humana, D-016); ou a transcrição publicada "
-                     "pelo acervo (--feita-por acervo); ou a decisão de Vicente que inclua a transcrição por pessoa "
+                  f"por IA); o trecho foi achado na transcrição em {t}, grau {r['grau_semelhanca']}")
+        caminho_f = ("conferir a fala na escuta, no tempo indicado (cota humana); ou a transcrição publicada "
+                     "pelo acervo (--feita-por acervo); ou a decisão do curador que inclua a transcrição por pessoa "
                      "entre as origens do Trecho")
         r.update(estado="não verificável por máquina")
     saida: dict = {"trecho": r}
     if a.id and a.id_fonte and a.execucao and a.feita_por != "pessoa":
         if not a.protecao:
-            raise SystemExit("o registro completo pede --protecao (l. 586)")
+            raise SystemExit("o registro completo pede --protecao")
         reg = {"id": a.id, "fonte": a.id_fonte, **r, "protecao": json.loads(a.protecao),
                "origem_registro": {"criado_por": "scripts/transcricao_oral.py", "data": date.today().isoformat(),
                                    "execucao": a.execucao, "versao_regra": VERSAO_NORM}}
@@ -226,7 +226,7 @@ def cmd_falta(a) -> int:
                "e rodar scripts/transcricao_oral.py ligar, ou achar a transcrição publicada pelo acervo")
     f = _falta(_id_falta(a), onde, "transcrição da fala gravada",
                "a ferramenta não transcreve: sem texto, o trecho da fala não se confere por máquina "
-               "(Fundação, l. 130 e 598); a fala de quem pratica fica dita como Falta, nunca completada (D-018)", caminho)
+               "; a fala de quem pratica fica dita como Falta, nunca completada", caminho)
     erros = validar_objeto(f, carregar_esquema("falta"))
     js = json.dumps({"falta": f}, ensure_ascii=False, indent=2)
     if a.saida:

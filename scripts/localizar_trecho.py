@@ -1,4 +1,4 @@
-"""Localiza um trecho na fonte, pela regra versionada (bloco 3; l. 130, 598; valor
+"""Localiza um trecho na fonte, pela regra versionada (598; valor
 normalizacao_e_limiar de esquemas/valores-provisorios.json).
 
 Lê a fonte (arquivo local, URL ou a captura datada do Wayback) em memória ou na pasta
@@ -7,18 +7,18 @@ PDF (pypdf) ou do HTML, normaliza, calcula o hash SHA-256 do texto lido e acha o
 exato ou mede a semelhança (difflib.SequenceMatcher.ratio com a melhor janela). Devolve o
 trecho, um pedaço antes e outro depois (seletor de citação da W3C), o localizador e o grau.
 Abaixo do limiar, o estado é "não verificável por máquina" e sai a Falta "trecho não
-verificável por máquina", dita e nunca completada. Pela D-041 (normalizacao-0.2), a semelhança
+verificável por máquina", dita e nunca completada. Pela normalizacao-0.2, a semelhança
 tolera só OCR e grafia: se uma palavra de negação ou de sentido contrário (palavras_exatas do
 registro) não bate entre o trecho e a janela achada, o trecho nunca passa por semelhança e sai
 a mesma Falta, com o motivo. PDF sem texto legível vira essa Falta;
 a transcrição por IA entra marcada (--transcricao-ia, com --link-imagem).
-**Troca de caracteres do PDF** (troca-caracteres-0.1, valor troca_caracteres_pdf; insumo 69): o PDF com o
+**Troca de caracteres do PDF** (troca-caracteres-0.1, valor troca_caracteres_pdf): o PDF com o
 mapa de fonte errado dá texto com sinais no lugar das letras acentuadas ('pedœnculo', 'entªo', 'Ø'). O
 texto não se corrige: o trecho cuja janela tem troca nunca fica localizado, nem exato; sai a Falta "trecho
 não verificável por máquina" com o motivo, e o caminho é a transcrição marcada com o link da imagem da
 página. A reconferência (`conferir`) reprova o Trecho localizado com troca, e `varrer` lista os Trechos do
 acervo que entraram assim, sem mudá-los.
-Nunca grava o texto integral no repositório (l. 100): a pasta temporária precisa ficar fora dele.
+Nunca grava o texto integral no repositório: a pasta temporária precisa ficar fora dele.
 
 Uso:
     python scripts/localizar_trecho.py localizar --fonte <arquivo|URL> --trecho "..." \\
@@ -29,7 +29,7 @@ Uso:
 "localizar": código 0 = localizado (exato ou por semelhança); 2 = abaixo do limiar (Falta emitida).
 "conferir": relê a mesma captura, compara o hash e relocaliza; código 0 = o Trecho se sustenta (o texto
 exato gravado é o literal da fonte; achado por semelhança, ele relê 1.0 e o grau gravado, o da leitura do
-agente, acima do limiar, não é diferença: K-111, insumo 83);
+agente, acima do limiar);
 1 = não se sustenta (hash diferente, texto que não está na fonte, estado ou grau que não batem).
 """
 from __future__ import annotations
@@ -71,7 +71,7 @@ USER_AGENT = "cultura-liquida/0.1 (+https://github.com/Indalt/cultura-liquida)"
 def normalizar(t: str) -> str:
     """A regra normalizacao-0.1, na ordem do registro."""
     # o pypdf pode devolver pares substitutos soltos (letras matemáticas): junta o par e troca o
-    # substituto isolado por U+FFFD, para o texto ter UTF-8 válido (K-109; só muda texto que antes quebrava)
+    # substituto isolado por U+FFFD, para o texto ter UTF-8 válido (só muda texto que antes quebrava)
     t = t.encode("utf-16", "surrogatepass").decode("utf-16", "replace")
     t = unicodedata.normalize("NFC", t)
     t = re.sub(r"([^\W\d_])-[ \t]*\r?\n[ \t]*([^\W\d_])", r"\1\2", t)  # hífen de fim de linha entre letras
@@ -108,7 +108,7 @@ class _Texto(HTMLParser):
 def pasta_temporaria() -> Path:
     p = Path(os.environ.get("CL_FONTES_TMP") or Path(tempfile.gettempdir()) / "cultura-liquida" / "fontes")
     if p.resolve().is_relative_to(RAIZ.resolve()):
-        raise SystemExit("a pasta temporária das fontes não pode ficar dentro do repositório (l. 100)")
+        raise SystemExit("a pasta temporária das fontes não pode ficar dentro do repositório")
     p.mkdir(parents=True, exist_ok=True)
     return p
 
@@ -193,7 +193,7 @@ _EXATAS_SA = {_sem_acento(p) for p in EXATAS}
 
 def palavras_exatas_diferentes(alvo: str, janela: str) -> list[str]:
     """As palavras de negação e de sentido contrário cuja contagem difere entre o trecho e a
-    janela (sem maiúsculas e sem acentos: a perda de acento é OCR ou grafia; D-041)."""
+    janela (sem maiúsculas e sem acentos: a perda de acento é OCR ou grafia)."""
     def conta(t: str) -> dict[str, int]:
         c: dict[str, int] = {}
         for w in re.findall(r"[^\W\d_]+", _sem_acento(t)):
@@ -205,7 +205,7 @@ def palavras_exatas_diferentes(alvo: str, janela: str) -> list[str]:
 
 
 def trocas(texto: str) -> list[str]:
-    """As palavras com troca de caracteres do PDF (regra troca_caracteres_pdf; insumo 69), sem repetição."""
+    """As palavras com troca de caracteres do PDF (regra troca_caracteres_pdf), sem repetição."""
     saida = []
     for m in RE_TROCA.finditer(texto):
         a = max(texto.rfind(" ", 0, m.start()) + 1, 0)
@@ -219,7 +219,7 @@ def trocas(texto: str) -> list[str]:
 def motivo_troca(ws: list[str]) -> str:
     return (f"caracteres trocados no texto extraído ({', '.join(repr(w) for w in ws[:5])}): o mapa de fonte do PDF põe "
             f"sinais no lugar das letras; o texto não se corrige por inferência ({VERSAO_TROCA}); caminho: transcrição "
-            f"marcada, com o link da imagem da página (l. 598)")
+            f"marcada, com o link da imagem da página")
 
 
 def localizar(texto: str, inicios: list[int], trecho: str) -> dict:
@@ -259,7 +259,7 @@ def cmd_localizar(a) -> int:
     dados, tipo, origem = ler_bytes(a.fonte, a.wayback)
     if a.transcricao_ia:
         if not a.link_imagem:
-            raise SystemExit("transcrição por IA pede --link-imagem (l. 598)")
+            raise SystemExit("transcrição por IA pede --link-imagem")
         texto, inicios, origem = normalizar(Path(a.transcricao_ia).read_text(encoding="utf-8")), [], "transcrição por IA"
     else:
         texto, inicios = extrair_texto(dados, tipo)
@@ -275,7 +275,7 @@ def cmd_localizar(a) -> int:
             motivo = motivo_troca(trocadas)
         elif difere:
             motivo = (f"palavra de negação ou de sentido contrário diferente da fonte ({', '.join(difere)}): "
-                      f"não passa por semelhança, grau {r['grau_semelhanca']} ({VERSAO}; D-041)")
+                      f"não passa por semelhança, grau {r['grau_semelhanca']} ({VERSAO})")
         else:
             motivo = f"semelhança {r['grau_semelhanca']} abaixo do limiar {LIMIAR} ({VERSAO})"
     r["origem_texto"] = origem
@@ -284,7 +284,7 @@ def cmd_localizar(a) -> int:
     saida: dict = {"trecho": r}
     if a.id and a.id_fonte and a.execucao:
         if not a.protecao:
-            raise SystemExit("o registro completo pede --protecao (l. 586)")
+            raise SystemExit("o registro completo pede --protecao")
         reg = {"id": a.id, "fonte": a.id_fonte, **r, "protecao": json.loads(a.protecao),
                "origem_registro": {"criado_por": "scripts/localizar_trecho.py", "data": date.today().isoformat(),
                                    "execucao": a.execucao, "versao_regra": VERSAO}}
@@ -320,16 +320,16 @@ def cmd_conferir(a) -> int:
     novo = localizar(texto, inicios, reg.get("texto_exato", ""))
     if reg.get("estado") == "localizado":
         if novo.get("caracteres_trocados"):
-            problemas.append(motivo_troca(novo["caracteres_trocados"]) + " (insumo 69)")
+            problemas.append(motivo_troca(novo["caracteres_trocados"]))
         elif novo.get("palavras_exatas_diferentes"):
             problemas.append("marcado como localizado, mas palavra de negação ou de sentido contrário difere da fonte: "
-                             + ", ".join(novo["palavras_exatas_diferentes"]) + " (D-041)")
+                             + ", ".join(novo["palavras_exatas_diferentes"]))
         elif novo["estado"] != "localizado":
             problemas.append(f"marcado como localizado, mas o grau relido é {novo['grau_semelhanca']} (< {LIMIAR})")
         elif reg.get("grau_semelhanca") == 1.0 and novo["grau_semelhanca"] < 1.0:
             problemas.append(f"marcado como exato (1.0), mas o texto não está literal na fonte (grau {novo['grau_semelhanca']})")
         elif novo["grau_semelhanca"] == 1.0 and (reg.get("grau_semelhanca") or 0) >= LIMIAR:
-            pass  # K-111, insumo 83: o texto exato gravado é o literal da fonte (relido 1.0); o grau gravado
+            pass  # o texto exato gravado é o literal da fonte (relido 1.0); o grau gravado
             # é o da leitura do agente, localizada por semelhança (a ligadura 'ﬁ' lida como 'fi', por exemplo)
         elif abs((reg.get("grau_semelhanca") or 0) - novo["grau_semelhanca"]) > 0.001:
             problemas.append(f"grau registrado {reg.get('grau_semelhanca')} ≠ relido {novo['grau_semelhanca']}")

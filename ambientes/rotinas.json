@@ -29,7 +29,7 @@
     "cadencia_min_dias": 7,
     "cadencia_max_dias": 28,
     "fonte_da_cadencia": "ficha de acesso de 23/10/2026: a busca por texto é vedada ao robô e a via é a colheita OAI-PMH inteira (cerca de 600 páginas, 59.365 registros em 24/10); sem limite publicado, a passada inteira não se repete antes de 7 dias (valor provisório)",
-    "nota_consultas": "CO-0008 (Consulta geral, só descritores: bebida E um descritor processual do piloto) entra pelo filtro local da colheita, sem pedido por Consulta"
+    "nota_consultas": "CO-0008 (Consulta geral, só descritores: bebida E um descritor processual) entra pelo filtro local da colheita, sem pedido por Consulta"
   },
   "AM-0001": {
     "ligado": false,
@@ -90,7 +90,7 @@
       "CO-0005",
       "CO-0008"
     ],
-    "motivo": "acesso ainda não medido: o endereço do feed não está conferido (ambientes/adaptadores.json); liga depois da ficha de acesso testada, com teto e cadência tirados dela"
+    "motivo": "acesso ainda não medido: o arquivo público do grupo se lê no próprio site, guardando só título, data, link e obra citada (ambientes/adaptadores.json); liga depois da ficha de acesso testada, com teto e cadência tirados dela"
   },
   "AM-0011": {
     "ligado": false,

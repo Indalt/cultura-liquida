@@ -1,11 +1,11 @@
-"""Adaptador VuFind (l. 430): a busca pela API v1 de um catálogo VuFind (no piloto, a BDTD, AM-0021).
+"""Adaptador VuFind: a busca pela API v1 de um catálogo VuFind.
 
 Um adaptador por protocolo, não por fonte: um ambiente novo com VuFind entra com uma linha em
 `ambientes/adaptadores.json` (base da API, tamanho da página, limite da fonte, se houver).
 A Consulta vai como a tradução testada (`ambientes/traducao-consultas.json`, o `lookfor` do pedido
-testado), em UTF-8 percent-encoded (com Latin-1 a BDTD ignora a consulta; insumo 41).
-Pede só os campos `id`, `urls`, `title`, `publicationDates` e `summary`: nada de autoria (l. 596).
-O título e o resumo servem à pré-triagem por regra (D-045; `pretriagem.py`) e ficam na memória; o hash
+testado), em UTF-8 percent-encoded (com Latin-1 a BDTD ignora a consulta).
+Pede só os campos `id`, `urls`, `title`, `publicationDates` e `summary`: nada de autoria.
+O título e o resumo servem à pré-triagem por regra (`pretriagem.py`) e ficam na memória; o hash
 é a soma SHA-256 do registro de metadados como a fonte o deu.
 O período vira o filtro `publishDate:[A TO B]`, quando não é "todo".
 

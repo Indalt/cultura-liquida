@@ -1,0 +1,89 @@
+{
+  "descricao": "O que a conferência mecânica da Fundação cobra em cada versão do texto (scripts/checar_fundacao.py). A versão do texto se lê no cabeçalho; mudar a lista é mudar o que a Fundação tem de conter.",
+  "marcadores": [
+    "[VIGENTE]",
+    "[PROPOSTA]",
+    "[PENDENTE]",
+    "[ABERTO]",
+    "[ADIADO]"
+  ],
+  "versoes": {
+    "0.2": {
+      "exigidos": {
+        "versao-0.2": "Versão 0.2",
+        "anexo-d": "Anexo D",
+        "anexo-e": "Anexo E",
+        "anexo-c3": "C.3",
+        "legenda-pref": "#### Pn",
+        "falta": "Falta"
+      },
+      "decisoes": {
+        "prefixo": "D-",
+        "de": 15,
+        "ate": 30
+      }
+    },
+    "0.3": {
+      "exigidos": {
+        "anexo-d": "Anexo D",
+        "anexo-e": "Anexo E",
+        "anexo-c3": "C.3",
+        "legenda-pref": "#### Pn",
+        "falta": "Falta",
+        "versao-0.3": "Versão 0.3"
+      },
+      "decisoes": {
+        "prefixo": "D-",
+        "de": 15,
+        "ate": 64
+      }
+    }
+  },
+  "lugares_do_quadro_logico": [
+    "voz própria",
+    "alcance parcial",
+    "rigor com o poder",
+    "normas em conflito",
+    "identidade no tempo"
+  ],
+  "vieses_estruturais": [
+    "Lógico",
+    "Nominal",
+    "Do arquivo",
+    "Da língua",
+    "Do tempo",
+    "Do quadro de coordenadas",
+    "Da tradução",
+    "Da lei como definição",
+    "Da contagem",
+    "Da máquina",
+    "Do curador e do caminho",
+    "De valor",
+    "Do que é uma CLB",
+    "Da identidade"
+  ],
+  "entidades_da_secao_6": [
+    "Ambiente",
+    "Consulta",
+    "Execução",
+    "Entrada",
+    "Fonte",
+    "Trecho",
+    "Evidência",
+    "Proposição",
+    "Termo",
+    "CLB situada",
+    "Elemento de prática",
+    "Compreensão local",
+    "Transformação",
+    "Falta",
+    "Insumo",
+    "Aresta",
+    "Recorte",
+    "Lugar",
+    "papéis",
+    "eixos de status",
+    "IDs imutáveis",
+    "campos de proteção"
+  ]
+}

@@ -1,11 +1,11 @@
-"""Portão da camada 1 (bloco 10a; D-048; padrão A-10, D-038): as checagens por script que a
-ramificação das rotinas passa antes de a ferramenta juntá-la ao main, sem esperar Vicente.
+"""Portão da camada 1: as checagens por script que a
+ramificação das rotinas passa antes de a ferramenta juntá-la ao main, sem esperar o curador.
 
 Checagens (todas sem IA, com log): `validar_acervo.py` (o acervo e as Entradas no contrato),
 `deduplicar.py --conferir` (nenhuma Entrada duplicada; pegadas ligadas), `procurar_dado_pessoal.py --git`
 (nenhum dado pessoal de terceiros no que o Git versiona) e, com `--testes`, `rodar_testes.py` (a suíte
-inteira). O alarme da guarda (D-045) não reprova: vai ao relatório do dia.
-Quem propõe não aprova (D-038): o portão é script, e a versão dele vai no log de cada junção.
+inteira). O alarme da guarda não reprova: vai ao relatório do dia.
+Quem propõe não aprova: o portão é script, e a versão dele vai no log de cada junção.
 
 Uso:
     python scripts/portao.py [--testes] [--entrada-ref "..."] [--simular]
@@ -31,7 +31,7 @@ S = Path(__file__).resolve().parent
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--testes", action="store_true")
-    ap.add_argument("--entrada-ref", default="portão da camada 1 da rotina diária (K-112, bloco 10a)")
+    ap.add_argument("--entrada-ref", default="portão da camada 1 da rotina diária")
     ap.add_argument("--simular", action="store_true")
     a = ap.parse_args()
     checagens = [("validar_acervo", [PY, str(S / "validar_acervo.py")]),
@@ -60,7 +60,7 @@ def main() -> int:
                         "versao_regra": VERSAO})
     if not a.testes:
         ex.fora.append("a suíte rodar_testes.py (só com --testes)")
-    if not nomes_privados():  # na rotina, a tabela de pessoas não existe (D-048)
+    if not nomes_privados():  # na rotina, a tabela de pessoas não existe
         ex.fora.append("os nomes da tabela privada de pessoas, que não está nesta máquina: a busca de dado "
                        "pessoal olhou e-mail, telefone, CPF e @perfil, não os nomes")
     print(f"{VERSAO}: {'REPROVA' if reprovou else 'PASSA'}; {ex.gravar_log()}")

@@ -1,4 +1,4 @@
-"""Uma Entrada por item (l. 435): a deduplicação de `entrada/` pelo identificador do item.
+"""Uma Entrada por item: a deduplicação de `entrada/` pelo identificador do item.
 
 A chave é o identificador: DOI, handle ou o ID na fonte, nessa ordem (doi:<DOI>, hdl:<handle>,
 <ambiente>:<ID>). Um handle só vale como chave global quando é resolvível no hdl.handle.net, ou
@@ -7,20 +7,19 @@ repositórios mantêm); senão, a chave é a do ambiente com o handle local e o 
 (<ambiente>:<host>/handle/<handle>, sem porta nem www.: dois registros da BDTD que apontam para o mesmo
 handle num espelho do repositório são o mesmo item) e, sem handle, o ID na fonte. Quando várias Consultas acham o mesmo item, a
 Entrada é uma só, com todos os Recortes de origem; o rendimento de cada Consulta (itens achados e
-descobertas, isto é, itens que ela achou primeiro) sai das Entradas. A Entrada não guarda autoria
-(l. 596).
+descobertas, isto é, itens que ela achou primeiro) sai das Entradas. A Entrada não guarda autoria.
 
-Depois do K-108b (D-045), o item que não segue na pré-triagem fica só como pegada
+O item que não segue na pré-triagem fica só como pegada
 (`ambientes/pegadas/`): os EN-nnnn que as pegadas guardam contam como usados (um ID nunca se
 reaproveita), e o item que reabre volta com o mesmo EN-nnnn. `--conferir` reprova também a pegada que
 aponta para uma Entrada de outro identificador e a Entrada de trabalho sem a pegada do seu Recorte.
 
-**Retirada (l. 585; insumo 49, deduplicacao-0.3):** a Entrada retirada guarda o identificador (a chave do
+**Retirada (deduplicacao-0.3):** a Entrada retirada guarda o identificador (a chave do
 item), sem o conteúdo. A coleta seguinte não recria o item: o `Indice` guarda as chaves retiradas, e
-`registrar()` devolve o EN-nnnn retirado, sem Entrada nova; a Entrada fundida (`fundido_em`) leva a chave
+`registrar` devolve o EN-nnnn retirado, sem Entrada nova; a Entrada fundida (`fundido_em`) leva a chave
 à Entrada em que foi fundida. `--conferir` reprova a Entrada ativa que recria um item retirado.
 
-Uso como biblioteca (recorte.py, assistido.py, entrada_link.py): chave(), Indice, registrar().
+Uso como biblioteca (recorte.py, assistido.py, entrada_link.py): chave, Indice, registrar.
 Uso como script:
     python scripts/deduplicar.py --conferir [--raiz <pasta>]   # reprova (código 1) se houver duplicata
     python scripts/deduplicar.py --rendimento [--raiz <pasta>]  # itens e descobertas por Consulta
@@ -46,7 +45,7 @@ PROTECAO_PADRAO = {
     "precisao_lugar": "não se aplica", "dado_sensivel": False, "crianca_ou_adolescente": False,
     "pedido_de_retirada": "nenhum",
 }
-RE_DOI = re.compile(r"(10\.\d{4,9}/[^\s?#]+)", re.I)  # sem a query nem o fragmento do link (A-006)
+RE_DOI = re.compile(r"(10\.\d{4,9}/[^\s?#]+)", re.I)  # sem a query nem o fragmento do link
 RE_HANDLE = re.compile(r"(?:hdl\.handle\.net/|/handle/)([^/?#\s]+/[^/?#\s]+)")
 
 
@@ -64,7 +63,7 @@ def chave(ambiente: str, id_fonte: str, urls: list[str] = (), doi: str | None = 
         h = m.group(1)
         prefixo_h = h.split("/")[0]
         global_ = prefixo_h.replace(".", "").isdigit() and ("." in prefixo_h or len(prefixo_h) >= 4) and prefixo_h != "123456789"
-        if "hdl.handle.net/" in u or global_:  # prefixos curtos (1, 2...) são locais do DSpace (A-005)
+        if "hdl.handle.net/" in u or global_:  # prefixos curtos (1, 2...) são locais do DSpace
             return "hdl:" + h
     for u in urls:  # handle local: o item é o handle naquele repositório (host sem porta nem www.)
         if m := RE_HANDLE.search(u):
@@ -86,7 +85,7 @@ class Indice:
         self.por_url: dict[str, tuple[Path, dict]] = {}
         self.ids: set[str] = set()
         self.duplicatas: list[str] = []
-        self.retirados: dict[str, str] = {}  # identificador → EN-nnnn da Entrada retirada (insumo 49)
+        self.retirados: dict[str, str] = {}  # identificador → EN-nnnn da Entrada retirada
         self.fundidos: dict[str, str] = {}  # identificador → EN-nnnn em que a Entrada foi fundida
         if self.pasta.exists():
             for arq in sorted(self.pasta.glob("*.json")):
@@ -117,10 +116,10 @@ class Indice:
         if identificador and (alvo := self.fundidos.get(identificador)):  # a Entrada fundida leva à outra
             if achada := next(((a, x) for a, x in [*self.por_chave.values(), *self.por_url.values()] if x["id"] == alvo), None):
                 return achada
-        return self.por_url.get(normalizar_url(url))  # o mesmo link é o mesmo item, com ou sem chave (A-007)
+        return self.por_url.get(normalizar_url(url))  # o mesmo link é o mesmo item, com ou sem chave
 
     def retirado(self, identificador: str | None) -> str | None:
-        """O EN-nnnn da Entrada retirada com esta chave, se houver: o item não volta pela coleta (insumo 49)."""
+        """O EN-nnnn da Entrada retirada com esta chave, se houver: o item não volta pela coleta."""
         return self.retirados.get(identificador) if identificador else None
 
 
@@ -131,8 +130,8 @@ def registrar(ind: Indice, *, identificador: str | None, url: str, canal: str, o
     """Grava a Entrada do item ou acrescenta o Recorte à que já existe. Devolve (id, nova?).
     Sem identificador (link trazido sem DOI, handle nem ambiente), a chave é o próprio link.
     `id_` reabre um item com o EN-nnnn que a pegada guardava; `extra` traz o título, o ano, a
-    pré-triagem e a citação curta do resumo (D-045). O item retirado não volta: devolve o EN-nnnn
-    retirado, sem Entrada nova nem Recorte acrescentado (insumo 49)."""
+    pré-triagem e a citação curta do resumo. O item retirado não volta: devolve o EN-nnnn
+    retirado, sem Entrada nova nem Recorte acrescentado."""
     if en_retirado := ind.retirado(identificador):
         return en_retirado, False
     if achada := ind.achar(identificador, url):
@@ -159,7 +158,7 @@ def registrar(ind: Indice, *, identificador: str | None, url: str, canal: str, o
                 gravar_json(arq, e)
         return e["id"], False
     if id_ and (em_entrada or (id_ in ind.ids and ind.pegadas.en_por_identificador.get(identificador or "") != id_)):
-        raise ValueError(f"{id_} já é de outro item: só se reabre com o EN-nnnn da pegada do mesmo identificador (A-001)")
+        raise ValueError(f"{id_} já é de outro item: só se reabre com o EN-nnnn da pegada do mesmo identificador")
     e = {"id": id_ or proximo_id("EN", ind.ids), "canal": canal}
     if ambiente:
         e["ambiente"] = ambiente
@@ -174,7 +173,7 @@ def registrar(ind: Indice, *, identificador: str | None, url: str, canal: str, o
         if v not in (None, ""):
             e[k] = v
     e.update(estado="bruto", sustenta_aviso_saude_politica=False, protecao=dict(PROTECAO_PADRAO))
-    e["nota"] = nota or ("a marca de aviso, saúde ou política é posta na triagem (bloco 7); "
+    e["nota"] = nota or ("a marca de aviso, saúde ou política é posta na triagem; "
                          "licença e proteção a conferir na triagem")
     e["origem_registro"] = origem
     erros = validar_objeto(e, carregar_esquema("entrada"))
@@ -206,7 +205,7 @@ def rendimento(raiz: Path) -> dict[str, dict[str, int]]:
 
 
 def conferir_retirados(ind: Indice) -> list[str]:
-    """A Entrada ativa com a chave de um item retirado é o item que voltou pela coleta (insumo 49)."""
+    """A Entrada ativa com a chave de um item retirado é o item que voltou pela coleta."""
     return [f"{e['id']} recria o item retirado {ind.retirados[k]} ({k})"
             for k, (_, e) in sorted(ind.por_chave.items()) if k in ind.retirados]
 
@@ -218,7 +217,7 @@ def conferir_pegadas(ind: Indice) -> list[str]:
     por_id = {x["id"]: x for _, x in [*ind.por_chave.values(), *ind.por_url.values()]}
     ids_entradas = set(por_id)
 
-    def pelo_link(en: str, p: dict) -> bool:  # outro registro do mesmo item, achado pelo link (A-007)
+    def pelo_link(en: str, p: dict) -> bool:  # outro registro do mesmo item, achado pelo link
         x = por_id.get(en)
         return bool(x) and normalizar_url(p.get("link") or "") == normalizar_url(x["url_ou_arquivo"])
 
@@ -232,11 +231,11 @@ def conferir_pegadas(ind: Indice) -> list[str]:
             e = ind.por_chave.get(p["identificador"])
             if e and e[1]["id"] != en:
                 erros.append(f"pegada de {p['identificador']} em {rc} aponta {en}, e a Entrada é {e[1]['id']}")
-            if p["triagem"] == "segue" and not e and en not in ids_entradas:  # achada pelo link vale (A-007)
+            if p["triagem"] == "segue" and not e and en not in ids_entradas:  # achada pelo link vale
                 erros.append(f"pegada 'segue' de {p['identificador']} em {rc} sem a Entrada {en}")
     for k, (_, e) in ind.por_chave.items():
         for rc in e.get("recortes", []):
-            # a pegada pode vir de outro registro do mesmo item, achado pelo link (A-007): ela aponta a Entrada
+            # a pegada pode vir de outro registro do mesmo item, achado pelo link: ela aponta a Entrada
             if rc in ind.pegadas.por_recorte and not ind.pegadas.tem(rc, k) and not any(
                     p.get("entrada") == e["id"] for p in ind.pegadas.por_recorte[rc]):
                 erros.append(f"{e['id']} sem pegada em {rc}")
