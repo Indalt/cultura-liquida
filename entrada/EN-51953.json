@@ -3,7 +3,8 @@
   "canal": "monitoramento e escavação",
   "ambiente": "AM-0022",
   "recortes": [
-    "RC-50028"
+    "RC-50028",
+    "RC-50032"
   ],
   "data_entrada": "2026-12-07",
   "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/VERACRUZ-0_fbbdde380e0539a06905d4836df56e25",

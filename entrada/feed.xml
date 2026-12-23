@@ -3,8 +3,22 @@
   <title>Cultura Líquida — Entradas novas</title>
   <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/feed.xml</id>
   <link href="https://github.com/Indalt/cultura-liquida/tree/main/entrada"/>
-  <updated>2026-12-09T00:00:00Z</updated>
+  <updated>2026-12-23T00:00:00Z</updated>
   <generator>scripts/feed.py (feed-0.1)</generator>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-52174.json</id>
+    <title>EN-52174 — Estruturação do PCM em uma linha de envase de um empresa de bebidas</title>
+    <link href="http://hdl.handle.net/10737/5782"/>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0008</summary>
+  </entry>
+  <entry>
+    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-52173.json</id>
+    <title>EN-52173 — Perceptions of local food consumption and sensory acceptance of cashew products among tourists in Ceará, Brazil.</title>
+    <link href="http://www.alice.cnptia.embrapa.br/alice/handle/doc/1183674"/>
+    <updated>2026-12-23T00:00:00Z</updated>
+    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0002</summary>
+  </entry>
   <entry>
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-52172.json</id>
     <title>EN-52172 — Lignocellulosic biomass of Panicum Maximum Jacq forage grass produced in simulated future climate conditions: a potential source of fermentable sugars for bioenergy</title>
@@ -688,20 +702,6 @@
     <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-52075.json</id>
     <title>EN-52075 — Produção, extração e caracterização parcial do biossurfactante produzido por Yarrowia lipolytica a partir de fontes renováveis</title>
     <link href="http://hdl.handle.net/11422/23817"/>
-    <updated>2026-12-09T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-52074.json</id>
-    <title>EN-52074 — Desenvolvimento e aceitação de barra de cereal sabor umbu (Spondias tuberosa).</title>
-    <link href="http://www.alice.cnptia.embrapa.br/alice/handle/doc/1047008"/>
-    <updated>2026-12-09T00:00:00Z</updated>
-    <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
-  </entry>
-  <entry>
-    <id>https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-52073.json</id>
-    <title>EN-52073 — PÃES INTEGRAIS RICOS EM FIBRAS E PROTEÍNAS: QUALIDADE FÍSICA, NUTRICIONAL E SENSORIAL</title>
-    <link href="https://oasisbr.ibict.br/vufind/Record/UECE-0_7383005c5044c5a0078b0b930cf075cf"/>
     <updated>2026-12-09T00:00:00Z</updated>
     <summary>AM-0022; canal monitoramento e escavação; Consulta de origem: CO-0001</summary>
   </entry>

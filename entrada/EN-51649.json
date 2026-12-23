@@ -3,7 +3,8 @@
   "canal": "monitoramento e escavação",
   "ambiente": "AM-0022",
   "recortes": [
-    "RC-50013"
+    "RC-50013",
+    "RC-50030"
   ],
   "data_entrada": "2026-11-30",
   "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/USP_f8ee0ae991ec998b4bb6c2523a5c94a0",

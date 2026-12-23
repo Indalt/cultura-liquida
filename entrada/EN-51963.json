@@ -3,7 +3,9 @@
   "canal": "monitoramento e escavação",
   "ambiente": "AM-0022",
   "recortes": [
-    "RC-50027"
+    "RC-50027",
+    "RC-50014",
+    "RC-50031"
   ],
   "data_entrada": "2026-12-08",
   "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UFBA-3_57a71fe00e2dbeda953aa7c05392f4b6",
