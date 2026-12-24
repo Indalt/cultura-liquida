@@ -1,0 +1,88 @@
+{
+ "nota": "Pontos em que a Fundação v0.3 conta como o sistema está. Conferidos por scripts/checar_fundacao.py --coerencia: 'sistema' é o que o arquivo do sistema tem de dizer; 'texto_diz' é o trecho da Fundação que conta isso; 'texto_nao_diz' são as frases antigas que o contradiziam. Se um lado mudar, a conferência reprova e se acerta o outro. Nasceu do achado 41 de trilhas/clv02/conferencia-2026-12-24.md.",
+ "pontos": [
+  {
+   "ponto": "Falta F-0003 (o repositório público como publicação)",
+   "sistema": [
+    {
+     "arquivo": "trilhas/2026-10-17_verificacao/falta-F-0003.json",
+     "campo": "caminho_de_liberacao/estado",
+     "valor": "liberado"
+    },
+    {
+     "arquivo": "trilhas/decisoes/D-065.json",
+     "campo": "diretriz",
+     "contem": "trilhas/clv02/decisoes/) passam a valer"
+    }
+   ],
+   "texto_diz": "**liberada com condições**",
+   "texto_nao_diz": [
+    "Nada fica liberado por essa Falta",
+    "até onde o que está no Git já é publicação é a Falta",
+    "até onde o conteúdo do Git já está no degrau 3 do §5\\.4"
+   ]
+  },
+  {
+   "ponto": "nome do autor da obra na Fonte",
+   "sistema": [
+    {
+     "arquivo": "esquemas/fonte.schema.json",
+     "campo": "properties/referencia/properties/autores"
+    },
+    {
+     "arquivo": "esquemas/valores-provisorios.json",
+     "campo": "valores/fonte_no_git/valor",
+     "contem": "o nome do autor da obra como está impresso nela"
+    }
+   ],
+   "texto_diz": "a Fonte leva o nome do autor da obra, como está impresso nela",
+   "texto_nao_diz": [
+    "[Aa] Fonte não leva nome de pessoa"
+   ]
+  },
+  {
+   "ponto": "proteção do main",
+   "sistema": [
+    {
+     "arquivo": ".github/workflows/rotinas.yml",
+     "contem": "push origin rotinas:main"
+    },
+    {
+     "arquivo": ".github/workflows/rotina-ia-vigia.yml",
+     "contem": "a proteção do main não exige pull request"
+    }
+   ],
+   "texto_diz": "não exige *pull request* nem aprovação",
+   "texto_nao_diz": [
+    "Proteção do `main` \\[VIGENTE\\]:\\*\\* exige revisão"
+   ]
+  },
+  {
+   "ponto": "tamanho do lote de máquina",
+   "sistema": [
+    {
+     "arquivo": "esquemas/valores-provisorios.json",
+     "campo": "valores/lote_maquina/valor"
+    }
+   ],
+   "texto_diz": "valor `lote_maquina`",
+   "texto_nao_diz": [
+    "lote de máquina de \\d+"
+   ]
+  },
+  {
+   "ponto": "precedência da Fundação",
+   "sistema": [
+    {
+     "arquivo": "AGENTS.md",
+     "nao_contem": "valem sobre a Fundação"
+    },
+    {
+     "arquivo": "README.md",
+     "nao_contem": "com as exceções que o `AGENTS.md` diz"
+    }
+   ],
+   "texto_diz": "acaba a exceção pela qual o roteiro e o brief de execuções valiam sobre o texto"
+  }
+ ]
+}

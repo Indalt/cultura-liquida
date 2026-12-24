@@ -1,0 +1,15 @@
+{
+  "pontos": [
+    {
+      "ponto": "tamanho do lote",
+      "sistema": [
+        {
+          "arquivo": "testes/clv02-fundacao/fixtures/sistema.json",
+          "campo": "valores/lote/valor",
+          "valor": 16
+        }
+      ],
+      "texto_diz": "o lote de que este texto não fala"
+    }
+  ]
+}

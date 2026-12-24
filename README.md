@@ -22,7 +22,7 @@ As regras do projeto estão na **Fundação** (`00_Fundacao_Cultura_Liquida.md`)
 
 | Pasta ou arquivo | O que guarda |
 |---|---|
-| `00_Fundacao_Cultura_Liquida.md` | A Fundação: o plano e as regras. Vale sobre tudo, com as exceções que o `AGENTS.md` diz. |
+| `00_Fundacao_Cultura_Liquida.md` | A Fundação: o plano e as regras. Vale sobre tudo. |
 | `AGENTS.md`, `CLAUDE.md` | As regras em vigor e as notas para quem opera os agentes. |
 | `regras/`, `legal/` | As regras da triagem e as conferências legais, com o aviso de privacidade. |
 | `ambientes/` | Os lugares de busca (`AM-nnnn`), as consultas (`consultas/`), as passadas de busca (`recortes/`) e as pegadas, que são o registro compacto de tudo o que se viu (`pegadas/`). |

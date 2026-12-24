@@ -1,0 +1,15 @@
+{
+  "pontos": [
+    {
+      "ponto": "estado do item",
+      "sistema": [
+        {
+          "arquivo": "testes/clv02-fundacao/fixtures/sistema.json",
+          "campo": "valores/proibida/estado",
+          "valor": "liberado"
+        }
+      ],
+      "texto_diz": "Enunciado de teste 1."
+    }
+  ]
+}

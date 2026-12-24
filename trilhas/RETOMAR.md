@@ -8,12 +8,11 @@
 - **Teto:** 120 linhas e 15 KB; linha de item até 300 caracteres. `python scripts/manutencao.py --olhar retomar` avisa quando passar.
 
 ## Última passagem
-- **24/12/2026 · Claude Code (Opus 5.6):** versão consolidada no `main` do cultura-liquida: o trabalho do CLV02 (14 a 17/12), as rotinas até 23/12, os consertos do portão e a D-065. Conferência item a item em `trilhas/clv02/conferencia-2026-12-24.md`. O site passou a aplicar a política registro a registro (`scripts/site_publico.py` 0.2). Rotina disparada à mão depois da junção: portão passa. Este RETOMAR voltou ao formato curto e a checagem do formato entrou em `scripts/manutencao.py`; o texto longo anterior fica no Git.
+- **24/12/2026, à tarde · Claude no Duet, a pedido de Vicente:** os cinco pontos do achado 41 acertados na Fundação v0.3 (F-0003, autor na Fonte, proteção do `main`, lote de máquina, precedência); a exceção da seção 6A saiu do `AGENTS.md` e do `README.md`; o cartão da F-0003 concluído no quadro. `scripts/checar_fundacao.py` ganhou `--coerencia`, que compara o texto com o sistema (`trilhas/2026-12-14_fundacao-v0.3/coerencia.json`), com cinco casos novos na trava; nenhum caso mudado. O que cada ponto dizia e diz: `trilhas/2026-12-14_fundacao-v0.3/leitura-vicente.md`. Feito direto no GitHub: na cópia do computador, `git pull` antes de trabalhar; este bloco não se repete.
 
 ## Em aberto
-- [reunião] 27/11 · K-004 em Fazendo: do que falta, a leitura da Fundação v0.3 por Vicente e a 3ª passada do K-005 com medida nova → `trilhas/clv02/TRILHAS.md` seção 2
+- [reunião] 27/11 · K-004 em Fazendo: do que falta, a leitura da Fundação v0.3 por Vicente (pronta desde 24/12 → `trilhas/2026-12-14_fundacao-v0.3/leitura-vicente.md`) e a 3ª passada do K-005 com medida nova → `trilhas/clv02/TRILHAS.md` seção 2
 - [revisão] 10/12 · K-121: leitura de Vicente das aulas da cajuína; com o "de acordo", o par real vai aos exemplos da planejar-aulas → `campo_de_acao/aulas-cajuina/`
-- [pendência] 24/12 · Fundação v0.3: corrigir as contradições com o sistema antes da leitura de Vicente → `trilhas/clv02/conferencia-2026-12-24.md`, achado 41
 - [pendência] 24/12 · autores de 34 Fontes, pela página de cada obra → `trilhas/clv02/conferencia-2026-12-24.md`, achado 22
 - [problema] 24/12 · "curador" nomeia a pessoa e o agente, inclusive na trava dos testes → `trilhas/clv02/conferencia-2026-12-24.md`, achados 27 e 28
 - [pendência] 24/12 · itens dados como resolvidos que estão em parte: 52, 58, 62, 94, 140, 145 e 148 (scripts prontos que nada usa ainda) → `trilhas/clv02/conferencia-2026-12-24.md`, achados 0 a 6
@@ -22,6 +21,7 @@
 - [pendência] 17/12 · fontes novas (Biblioteca Curt Nimuendajú, grupo nimuendaju, hemerotecas) desligadas até medir o acesso → `trilhas/clv02/fontes-novas.md`
 - [pendência] 15/12 · atos de Vicente: licença, publicar a ficha, SisGen só para outras bebidas, termos do Internet Archive → `trilhas/clv02/atos-do-curador.md`
 - [manutenção] 24/12 · proteção do main contra envio direto da rotina com IA, antes de ligar a leitura → `trilhas/clv02/conferencia-2026-12-24.md`, achado 14
+- [manutenção] 24/12 · quadro: o K-205 ainda está em "A fazer", e a F-0032 já está liberada (D-065, item 3) → `trilhas/planejamento/quadro.md`
 - [manutenção] 24/12 · o AGENTES lê `RETOMAR.md` na raiz; este fica em `trilhas/`: ajustar lá → `trilhas/clv02/conferencia-2026-12-24.md`, achado 33
 - [problema] 10/12 · fontes da rotina que caem de vez em quando (AM-0021, AM-0022); não depende do sistema, acompanhar → Issue #1
 - [pendência] 14/11 · estacionados K-125, K-115b, K-115c → `trilhas/planejamento/quadro.md`
@@ -29,5 +29,5 @@
 
 ## Próximo
 - `python scripts/relatorio_dia.py`; ver se a rotina do dia passou no portão.
-- Corrigir as contradições da Fundação v0.3 (achado 41); depois, os autores das 34 Fontes, que hoje retêm a maior parte das Evidências no site.
+- Vicente lê a Fundação v0.3. Da sessão: os autores das 34 Fontes (achado 22), que hoje retêm a maior parte das Evidências no site.
 - Regras: `AGENTS.md`; mapa: `trilhas/INDICE.md`.
