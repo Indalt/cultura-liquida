@@ -15,6 +15,10 @@ Uma ficha (acervo/fichas/CL-nnnn.md) sai só se:
 O que não sai de jeito nenhum: os campos de campos_proibidos, em qualquer nível dos dados abertos, da tabela
 de Proposições, do grafo e das Evidências, e a linha da ficha rotulada com o nome de um deles
 ("- **<campo>:** ..."); os comentários internos da ficha (<!-- -->).
+O que a política retém, registro a registro (politica_publicacao.pode_publicar): a Proposição e a Evidência
+retidas não saem na tabela, no grafo nem nos dados; a linha da ficha que cita Proposição retida não sai; o
+código de pessoa (P-nnnn) vira "[pessoa]" em todo texto, menos no crédito da ilustração. A página diz quantos registros ficaram de fora.
+O estado da ficha (no título) e o da CLB (acervo/clb) têm de ser o mesmo; se divergem, a ficha não sai.
 Em toda página: a licença (id e atribuição), o aviso legal, as fontes legais e a versão da política.
 Nenhuma página carrega nada de outro endereço (a política de conteúdo do navegador barra; os links para as
 fontes são só links).
@@ -31,7 +35,7 @@ existe só é refeita se tem a marca .site-publico deste gerador.
 
 --conferir <pasta> relê um site pronto contra a política, sem confiar no gerador: licença, aviso, fontes
 legais e versão em toda página; nenhuma chave proibida nos dados; nenhum recurso de fora; nenhum comentário
-interno; e cada ficha publicada com estado publicável no acervo (--raiz).
+interno; nenhum registro retido e nenhum código de pessoa; e cada ficha publicada com estado publicável no acervo (--raiz).
 
 Uso:
   python3 scripts/site_publico.py --saida <pasta> [--politica <arq.json>] [--raiz <pasta>]
@@ -54,15 +58,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _acervo import carregar_acervo, prefixo  # noqa: E402
 from _comum import RAIZ, carregar_json, carregar_valores  # noqa: E402
 from ilustracoes import publicaveis as ilustracoes_publicaveis  # noqa: E402
+from politica_publicacao import retidos as retidos_pela_politica  # noqa: E402
 from validar_acervo import checar_educacao, checar_ficha  # noqa: E402
 import vista_grafo  # noqa: E402
 
-VERSAO = "site-publico-0.1"
+VERSAO = "site-publico-0.2"
 MARCA = ".site-publico"
 POLITICA_PADRAO = "esquemas/politica-publicacao.json"
 CHAVES = {"versao": str, "status_publicaveis": list, "campos_proibidos": list, "licenca": dict,
           "aviso_legal": str, "fontes_legais": list}
 RE_ESTADO = re.compile(r"^#\s+.*?[—-]\s*estado:\s*(.+?)\s*$")
+# "autor: P-nnnn" é o crédito de quem fez a ilustração, e fica
+RE_PESSOA = re.compile(r"(?<!autor: )(?<![\w-])P-[0-9]{4,}(?![\w-])")
 RE_EXTERNO = re.compile(r"""(<(script|img|iframe|link|source|audio|video|embed|object)\b[^>]*\b(src|href|data)\s*=\s*["']?(https?:)?//)"""
                         r"""|@import|url\(\s*["']?(https?:)?//""", re.I)
 CSS = """
@@ -146,6 +153,17 @@ def _inline(s: str, ancoras: set[str]) -> str:
 
 def sem_comentarios(md: str) -> str:
     return re.sub(r"<!--.*?-->", "", md, flags=re.S)
+
+
+def sem_retidas(md: str, retidos: set[str]) -> tuple[str, int]:
+    """O texto sem as linhas que citam Proposição retida, e quantas saíram."""
+    linhas = md.splitlines()
+    ficam = [x for x in linhas if not retidos & set(re.findall(r"PR-[0-9]{4,}", x))]
+    return "\n".join(ficam), len(linhas) - len(ficam)
+
+
+def _gravar(p: Path, texto: str) -> None:
+    p.write_text(RE_PESSOA.sub("[pessoa]", texto), encoding="utf-8")
 
 
 def md_para_html(md: str, proibidos: set[str], ancoras: set[str], pular_titulo: bool = True) -> str:
@@ -312,8 +330,12 @@ def gerar(raiz: Path, pol: dict, saida: Path) -> dict:
     avisos = [f"status '{s}' da política fora do eixo 5 ({', '.join(eixo5)}): nenhuma ficha o terá"
               for s in sorted(publicaveis - set(eixo5))]
     indice = carregar_acervo(raiz)[0]
+    ret = retidos_pela_politica(indice, raiz, pol)
     padrao = carregar_valores()["valores"]["marcacao_frase_proposicao"]["valor"]["padrao"]
     fichas_dir = raiz / "acervo" / "fichas"
+    # a Proposição que sai lista só as Evidências que saem
+    visivel = {i: {**r, "evidencias": [e for e in r["evidencias"] if e not in ret]} if i.startswith("PR-") and r.get("evidencias") else r
+               for i, r in indice.items() if i not in ret}
     saem, fora = [], []
     for arq in sorted(fichas_dir.glob("CL-*.md")) if fichas_dir.exists() else []:
         clb = arq.stem
@@ -325,6 +347,8 @@ def gerar(raiz: Path, pol: dict, saida: Path) -> dict:
             fora.append(f"{clb} (estado '{est}' fora do eixo 5)")
         elif est not in publicaveis:
             fora.append(f"{clb} (status '{est}' fora de status_publicaveis)")
+        elif (est_clb := (indice.get(clb) or {}).get("estado")) not in (None, est):
+            fora.append(f"{clb} (o estado da ficha, '{est}', não bate com o da CLB, '{est_clb}')")
         elif (erros := checar_ficha(arq, indice, padrao)):
             fora.append(f"{clb} (não passa na checagem da ficha: {erros[0]}{f' e mais {len(erros) - 1}' if len(erros) > 1 else ''})")
         else:
@@ -337,8 +361,10 @@ def gerar(raiz: Path, pol: dict, saida: Path) -> dict:
     ils_saem = []
     for clb, md in saem:
         clb_rec = indice.get(clb) or {}
+        citadas = set(re.findall(r"PR-[0-9]{4,}", sem_comentarios(md)))
+        md, linhas_ret = sem_retidas(md, ret)
         prs = sorted({p for p in re.findall(r"PR-[0-9]{4,}", sem_comentarios(md)) if p in indice})
-        d = vista_grafo.dados(raiz, clb, proibidos)
+        d = vista_grafo.dados(raiz, clb, proibidos, ret)
         tem_grafo = d is not None
         no_de: dict[str, list[str]] = {}
         if tem_grafo:
@@ -346,7 +372,7 @@ def gerar(raiz: Path, pol: dict, saida: Path) -> dict:
                 for p in n.get("proposicoes", []):
                     no_de.setdefault(p, []).append(n["id"])
             corpo_g = vista_grafo.corpo(d, f"{clb}.html")
-            (saida / f"grafo-{clb}.html").write_text(pagina(f"Grafo 4D da {clb}", corpo_g, pol), encoding="utf-8")
+            _gravar(saida / f"grafo-{clb}.html", pagina(f"Grafo 4D da {clb}", corpo_g, pol))
         titulo = titulo_da_ficha(md, clb)
         partes = [f"<h1>{_e(titulo)}</h1>"]
         if tem_grafo:
@@ -369,20 +395,27 @@ def gerar(raiz: Path, pol: dict, saida: Path) -> dict:
                 fora.append(f"camada Educação da {clb} (não passa na checagem; a ficha sai sem ela)")
             else:
                 emd = edu.read_text(encoding="utf-8")
+                citadas |= set(re.findall(r"PR-[0-9]{4,}", sem_comentarios(emd)))
+                emd, n = sem_retidas(emd, ret)
+                linhas_ret += n
                 edu_prs = sorted({p for p in re.findall(r"PR-[0-9]{4,}", sem_comentarios(emd)) if p in indice})
                 partes.append('<section id="educacao"><h2>Camada Educação</h2>'
                               + md_para_html(emd, proibidos, set(prs) | set(edu_prs)) + "</section>")
         todas = sorted(set(prs) | set(edu_prs))
-        partes.append(f'<section id="proposicoes"><h2>Proposições citadas</h2>'
+        evs_todas = sorted({ev for p in todas for ev in (indice.get(p) or {}).get("evidencias", [])})
+        evs = [ev for ev in evs_todas if ev in indice and ev not in ret]
+        fica = {"proposicoes": len(citadas & ret), "evidencias": len(set(evs_todas) & ret), "linhas_da_ficha": linhas_ret}
+        nao = (f'<p>Pela política de publicação, não aparecem {fica["proposicoes"]} Proposição(ões), {fica["evidencias"]} '
+               f'Evidência(s) e {linhas_ret} linha(s) do texto.</p>') if any(fica.values()) else ""
+        partes.append(f'<section id="proposicoes"><h2>Proposições citadas</h2>{nao}'
                       f'<p>Os dados abertos desta ficha: <a href="dados/{_e(clb)}.json">dados/{_e(clb)}.json</a>.</p>'
-                      f'{tabela_proposicoes(clb, todas, indice, proibidos, no_de, tem_grafo)}</section>')
-        (saida / f"{clb}.html").write_text(pagina(titulo, "\n".join(partes), pol), encoding="utf-8")
-        evs = sorted({ev for p in todas for ev in (indice.get(p) or {}).get("evidencias", [])})
+                      f'{tabela_proposicoes(clb, todas, visivel, proibidos, no_de, tem_grafo)}</section>')
+        _gravar(saida / f"{clb}.html", pagina(titulo, "\n".join(partes), pol))
         dados = {"gerado_por": f"scripts/site_publico.py ({VERSAO})", "politica": pol["versao"], "licenca": pol["licenca"],
-                 "clb": vista_grafo.limpar(clb_rec, proibidos),
-                 "proposicoes": [vista_grafo.limpar(indice[p], proibidos) for p in todas],
-                 "evidencias": [vista_grafo.limpar(indice[e], proibidos) for e in evs if e in indice]}
-        (saida / "dados" / f"{clb}.json").write_text(json.dumps(dados, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+                 "retidas": fica, "clb": vista_grafo.limpar(clb_rec, proibidos),
+                 "proposicoes": [vista_grafo.limpar(visivel[p], proibidos) for p in todas],
+                 "evidencias": [vista_grafo.limpar(indice[e], proibidos) for e in evs]}
+        _gravar(saida / "dados" / f"{clb}.json", json.dumps(dados, ensure_ascii=False, indent=1) + "\n")
         lista_idx.append(f'<li><a href="{_e(clb)}.html">{_e(titulo)}</a></li>')
         for t in vista_grafo._lista(clb_rec.get("termos")) or vista_grafo._lista(clb_rec.get("termo")):
             termos.setdefault(t, []).append(clb)
@@ -441,6 +474,13 @@ def conferir(saida: Path, pol: dict, raiz: Path) -> list[str]:
         elif isinstance(o, list):
             for i, v in enumerate(o):
                 yield from chaves(v, f"{caminho}/{i}")
+    ret = retidos_pela_politica(carregar_acervo(raiz)[0], raiz, pol)
+    for p in sorted(saida.rglob("*")):
+        if p.is_file() and p.suffix in (".html", ".json") and RE_PESSOA.search(p.read_text(encoding="utf-8", errors="ignore")):
+            erros.append(f"{p.relative_to(saida)}: código de pessoa no texto")
+    for p in pags:  # a âncora de Proposição retida na página
+        for i in sorted(set(re.findall(r'id="(PR-[0-9]{4,})"', p.read_text(encoding="utf-8", errors="ignore"))) & ret):
+            erros.append(f"{p.relative_to(saida)}: {i} é retida pela política")
     for p in sorted((saida / "dados").glob("*.json")) if (saida / "dados").exists() else []:
         try:
             d = carregar_json(p)
@@ -449,6 +489,9 @@ def conferir(saida: Path, pol: dict, raiz: Path) -> list[str]:
             continue
         for c in chaves(d):
             erros.append(f"{p.relative_to(saida)}: campo proibido {c}")
+        for x in [*d.get("proposicoes", []), *d.get("evidencias", [])]:
+            if x.get("id") in ret:
+                erros.append(f"{p.relative_to(saida)}: {x['id']} é retida pela política")
     publicaveis = set(pol["status_publicaveis"])
     for p in sorted(saida.glob("CL-*.html")):
         ficha = raiz / "acervo" / "fichas" / f"{p.stem}.md"

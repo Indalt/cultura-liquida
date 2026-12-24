@@ -103,15 +103,18 @@ def ordem_z(z: str) -> tuple:
     return (1, 0, z or "")
 
 
-def dados(raiz: Path, clb: str, proibidos: set[str] | None = None) -> dict | None:
-    """Tudo o que a vista usa, já sem os campos proibidos. None se a CLB não existe ou não tem nó."""
-    proibidos = proibidos or set()
+def dados(raiz: Path, clb: str, proibidos: set[str] | None = None, retidos: set[str] | None = None) -> dict | None:
+    """Tudo o que a vista usa, já sem os campos proibidos e sem os registros retidos pela política. None se a CLB não existe ou não tem nó."""
+    proibidos, retidos = proibidos or set(), retidos or set()
     if not (raiz / "acervo" / "clb" / f"{clb}.json").exists():
         return None
     gn, ga = raiz / "grafo" / "nos.json", raiz / "grafo" / "arestas.json"
     if not gn.exists():
         return None
     nos = [n for n in carregar_json(gn).get("nos", []) if n.get("clb") == clb]
+    if retidos:  # o nó sai sem as Proposições retidas; o que só tinha retidas não sai
+        nos = [{**n, "proposicoes": [p for p in n.get("proposicoes", []) if p not in retidos]} for n in nos
+               if not n.get("proposicoes") or set(n["proposicoes"]) - retidos]
     if not nos:
         return None
     ids = {n["id"] for n in nos}
@@ -121,14 +124,15 @@ def dados(raiz: Path, clb: str, proibidos: set[str] | None = None) -> dict | Non
     tens_ac = {i for i, r in indice.items() if prefixo(i) == "AR" and r.get("tensao") is True}
     for a in arestas:
         a["_tensao"] = a["id"] in tens_ac or a.get("estado") == "inconsistente"
-    prs = {i: r for i, r in indice.items() if prefixo(i) == "PR" and r.get("clb") == clb}
+    prs = {i: r for i, r in indice.items() if prefixo(i) == "PR" and r.get("clb") == clb and i not in retidos}
     tf, _ = tensoes_do_acervo(indice)
     # as tensões entre Proposições desta CLB (a âncora formal da W sem Evidência em comum não é tensão entre
     # duas partes: fica no relatório de tensoes_formais.py)
     tf = [t for t in tf if t.get("proposicao") in prs
           or ("proposicoes" in t and "elemento" not in t and any(p in prs for p in t["proposicoes"]))]
     return {"clb": clb, "indice": indice, "nos": [limpar(n, proibidos) for n in nos],
-            "arestas": [limpar(a, proibidos) for a in arestas], "prs": prs, "tensoes": tf, "proibidos": proibidos}
+            "arestas": [limpar(a, proibidos) for a in arestas], "prs": prs, "tensoes": tf, "proibidos": proibidos,
+            "retidos": retidos}
 
 
 def nome(d: dict, i: str) -> str:
@@ -208,7 +212,8 @@ def svg(d: dict, ficha_url: str | None) -> str:
 
 def _evidencias(d: dict, evs: list[str], ficha_url: str | None) -> str:
     itens = []
-    for ev in evs:
+    ret = [ev for ev in evs if ev in d.get("retidos", ())]
+    for ev in (x for x in evs if x not in ret):
         e = limpar(d["indice"].get(ev) or {}, d["proibidos"])
         t = limpar(d["indice"].get(e.get("trecho")) or {}, d["proibidos"])
         txt = t.get("texto_exato")
@@ -216,6 +221,8 @@ def _evidencias(d: dict, evs: list[str], ficha_url: str | None) -> str:
         itens.append(f'<li><b>{_e(ev)}</b> ({_e(e.get("sentido"))}; {_e(estado)})'
                      + (f': “{_e(txt)}”' if txt else "")
                      + (f' — {_e(t.get("fonte"))}, {_e(t.get("localizador"))}' if t.get("fonte") else "") + "</li>")
+    if ret:
+        itens.append(f"<li>{len(ret)} Evidência(s) não aparecem, pela política de publicação</li>")
     return "<ul>" + "".join(itens) + "</ul>" if itens else "<p>sem Evidência</p>"
 
 

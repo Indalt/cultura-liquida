@@ -239,7 +239,8 @@ def pode_publicar(reg: dict, raiz: Path = RAIZ, pol: dict | None = None, _barra=
         if fo is None:
             m.append(f"{rid}: Fonte {reg.get('fonte')!r} não encontrada (sem origem, art. 46, III)")
         else:
-            if not (fo.get("referencia") or {}).get("autores"):
+            ref = fo.get("referencia")
+            if not (isinstance(ref, dict) and ref.get("autores")):
                 m.append(f"{rid}: a Fonte {fo.get('id')} não tem o nome do autor (Lei 9.610, art. 46, III)")
             m += pode_publicar(fo, raiz, pol, barra, vistos)
     # Evidência: leva a regra do trecho que cita
@@ -250,6 +251,12 @@ def pode_publicar(reg: dict, raiz: Path = RAIZ, pol: dict | None = None, _barra=
         else:
             m += pode_publicar(tr, raiz, pol, barra, vistos)
     return m
+
+
+def retidos(indice: dict, raiz: Path, pol: dict) -> set[str]:
+    """Os IDs de Proposição, Evidência e Trecho que a política não deixa sair."""
+    barra = faltas_que_barram(raiz)
+    return {i for i, r in indice.items() if i.split("-")[0] in ("PR", "EV", "TR") and pode_publicar(r, raiz, pol, barra)}
 
 
 def estado_publicavel(clb: dict, pol: dict | None = None) -> bool:

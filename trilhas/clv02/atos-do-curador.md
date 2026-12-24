@@ -11,7 +11,7 @@ Estes passos só Vicente pode dar. Ninguém os dá em nome dele: são cadastros,
 ## 2. Marcar a ficha como publicada (K-010, K-118)
 
 - **O que é:** o site só publica a CLB em estado `publicada` (eixo 5). Esse estado é a decisão de publicar, e quem a toma é Vicente.
-- **Onde:** campo `estado` da CLB (por exemplo, `acervo/clb/CL-0001.json`), pelo portão.
+- **Onde:** nos dois lugares, com o mesmo valor: o campo `estado` da CLB (por exemplo, `acervo/clb/CL-0001.json`) e o título da ficha (`acervo/fichas/CL-0001.md`). Se um só mudar, a ficha não sai e o gerador diz por quê.
 - **Antes:** rodar `python3 scripts/politica_publicacao.py clb CL-0001 --listar` para ver quantos registros o site vai omitir e por quê. Hoje a maior parte das omissões vem de Fontes sem o nome do autor (ato 3).
 
 ## 3. Preencher o nome do autor de cada Fonte (F-0025, K-204)
