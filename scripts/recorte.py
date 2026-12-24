@@ -61,6 +61,7 @@ import adaptador_vufind  # noqa: E402
 import deduplicar  # noqa: E402
 import faltas_busca  # noqa: E402
 import pretriagem  # noqa: E402
+from procurar_dado_pessoal import mascarar  # noqa: E402
 from gerar_termo import formas  # noqa: E402
 
 VERSAO = "recorte-0.4"
@@ -295,9 +296,9 @@ def entradas(reg: Registro, r: dict, itens: list[dict]) -> tuple[int, int]:
         en = peg.en_por_identificador.get(it["identificador"])
         nova = False
         if tri["estado"] == pretriagem.SEGUE:
-            extra = {} if ja else {"titulo": " ".join((it.get("titulo") or "").split()), "ano": it.get("ano"),
+            extra = {} if ja else {"titulo": mascarar(" ".join((it.get("titulo") or "").split())), "ano": it.get("ano"),
                                    "pretriagem": {k: tri[k] for k in ("estado", "motivo", "versao_regra")},
-                                   "citacao_resumo": tri.get("citacao")}
+                                   "citacao_resumo": mascarar(tri.get("citacao"))}
             en, nova = deduplicar.registrar(
                 reg.indice, identificador=it["identificador"], url=it["url"], canal="monitoramento e escavação",
                 origem=reg.ex.origem("scripts/recorte.py", deduplicar.VERSAO), ambiente=r["ambiente"],

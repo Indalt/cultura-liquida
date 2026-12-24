@@ -21,7 +21,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _comum import RAIZ  # noqa: E402
 from _coleta import Execucao  # noqa: E402
-from procurar_dado_pessoal import nomes_privados  # noqa: E402
+from procurar_dado_pessoal import mascarar, nomes_privados  # noqa: E402
 
 VERSAO = "portao-camada1-0.1"
 PY = sys.executable
@@ -43,7 +43,7 @@ def main() -> int:
     reprovou = []
     for nome, cmd in checagens:
         r = subprocess.run(cmd, cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
-        saida = ((r.stdout or "") + (r.stderr or "")).strip().splitlines()
+        saida = mascarar(((r.stdout or "") + (r.stderr or "")).strip()).splitlines()  # o achado sai sem o valor: vai ao log e ao Issue
         cauda = saida[-3:]
         falhas = [x.strip() for x in saida if x.startswith("FALHA ")][:10]  # os casos da suíte que falharam
         ex.acoes.append(f"scripts/{nome}")

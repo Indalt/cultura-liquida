@@ -30,6 +30,7 @@ from _comum import RAIZ  # noqa: E402
 PERMITIDOS = {
     "noreply@anthropic.com",           # linha de atribuição dos commits
     "rotina-ia-gemini@users.noreply.github.com",  # autor dos commits da rotina com IA pelo Gemini; endereço sem caixa, não é pessoa
+    "@users.noreply.github.com",       # domínio sem caixa dos robôs do GitHub ("github-actions[bot]@..."); não é pessoa
     "atendimento@cinemateca.org.br",   # e-mail institucional
     # JSON-LD e notação técnica, não são perfis:
     "@context", "@id", "@type", "@graph", "@value", "@language", "@vocab",
@@ -71,6 +72,8 @@ FIXTURES_COM_DADO_FICTICIO = {
     "testes/clv02-legal/contribuicoes/com-email.json",
     # a triagem de contribuição de fora recusa o e-mail fictício (frente planejamento)
     "testes/clv02-planejamento/contribuicao/erro-dado-pessoal.json",
+    # o e-mail fictício de um esquema de exemplo (conferência de higiene)
+    "testes/clv02-higiene/raiz-json-limpa/esquemas/coisa.schema.json",
 }
 
 EXT_ARQUIVO = re.compile(r"\.(md|json|jsonl|py|txt|csv|yml|yaml|html)$", re.I)
@@ -132,6 +135,19 @@ def achar(texto: str) -> list[tuple[int, str, str]]:
                     continue
                 achados.append((n, tipo, s))
     return achados
+
+
+def mascarar(texto: str | None) -> str | None:
+    """O texto com cada dado pessoal trocado por "[tipo omitido]". Uma linha com nome da tabela privada sai inteira."""
+    if not texto:
+        return texto
+    linhas = texto.splitlines()
+    for n, tipo, s in sorted(achar(texto), key=lambda a: -len(a[2])):
+        if s == "(nome omitido)":
+            linhas[n - 1] = "[trecho com nome de pessoa omitido]"
+        else:
+            linhas[n - 1] = linhas[n - 1].replace(s, f"[{tipo.lstrip('@')} omitido]")
+    return "\n".join(linhas)
 
 
 def arquivos_de(caminhos: list[str]) -> list[Path]:

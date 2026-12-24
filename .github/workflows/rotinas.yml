@@ -7,10 +7,9 @@
 # As saídas de trabalho (rotina, portão, junção, comentário) ficam na pasta temporária do runner, fora do Git.
 name: rotinas
 on:
-  # Agenda desligada neste repositório: a coleta agendada roda só no repositório original, para não
-  # coletar duas vezes. Fica só o disparo à mão.
-  # schedule:
-  #   - cron: "17 9 * * *"   # todo dia, 06h17 em Brasília (UTC 09h17)
+  # A agenda diária roda só neste repositório (a casa do projeto).
+  schedule:
+    - cron: "17 9 * * *"   # todo dia, 06h17 em Brasília (UTC 09h17)
   workflow_dispatch:
     inputs:
       falha_provocada:

@@ -1,3 +1,5 @@
 *.pdf binary
 .githooks/* text eol=lf
 acervo/lugares/ibge/*.csv -text
+# os testes comparam bytes e hash: LF também no Windows
+testes/** text=auto eol=lf

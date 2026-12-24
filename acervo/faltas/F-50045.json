@@ -1,11 +1,12 @@
 {
   "id": "F-50045",
-  "tipo": "outro",
+  "tipo": "busca_incompleta",
   "o_que_falta": "busca interrompida por teto: RC-0021 (AM-0021 × CO-0002, 2012-2026)",
   "por_que": "teto de 120 chamadas da rodada (cota desta janela: 4)",
   "onde_aparece": [
     "RC-0021"
   ],
   "criada_por": "scripts/recorte.py (EX-50072)",
-  "data": "2026-12-16"
+  "data": "2026-12-16",
+  "subtipo_busca": "busca interrompida por teto"
 }
