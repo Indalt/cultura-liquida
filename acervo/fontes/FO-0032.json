@@ -13,7 +13,22 @@
   "wayback": "não consultado (o wayback.py não passou pela Entrada)",
   "data_acesso": "2026-10-29",
   "perspectiva": "instituição (perspectiva institucional do registro, apoiada em dossiê, pesquisa e entrevistas)",
-  "deriva_de": [],
+  "deriva_de": [
+    "FO-0034"
+  ],
+  "linhagem": {
+    "estado": "deriva",
+    "provas": [
+      {
+        "documento": "Produção artesanal e práticas socioculturais associadas à cajuína no Piauí (dossiê de registro). Iphan, 2009",
+        "fonte": "FO-0034",
+        "trecho": "Todas as descrições sobre a produção da cajuína e suas práticas estão baseadas no dossiê descritivo e demais produtos da instrução técnica, quando não indicado o contrário",
+        "localizador": "p. 9 do PDF",
+        "como": "a fonte diz"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-1726",
   "protecao": {
     "licenca": "não conferido",

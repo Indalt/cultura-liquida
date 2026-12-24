@@ -13,7 +13,22 @@
   "wayback": "não consultado (o wayback.py não passou pela Entrada)",
   "data_acesso": "2026-10-29",
   "perspectiva": "academia",
-  "deriva_de": [],
+  "deriva_de": [
+    "FO-0005"
+  ],
+  "linhagem": {
+    "estado": "deriva",
+    "provas": [
+      {
+        "documento": "ABREU, F. A. P. de; SILVA NETO, R. M. da. Cajuína. Embrapa Informação Tecnológica, 2007",
+        "fonte": "FO-0005",
+        "trecho": "os procedimentos são descritos em Abreu e Neto (2007)",
+        "localizador": "p. 18 do PDF",
+        "como": "a fonte diz"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-0266",
   "protecao": {
     "licenca": "não conferido",

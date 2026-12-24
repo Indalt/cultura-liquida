@@ -13,7 +13,37 @@
   "wayback": "não consultado (o wayback.py não passou pela Entrada)",
   "data_acesso": "2026-10-29",
   "perspectiva": "instituição (síntese da descrição feita com auxílio de IA e revisada por especialistas, segundo a página)",
-  "deriva_de": [],
+  "deriva_de": [
+    "FO-0034",
+    "FO-0032"
+  ],
+  "linhagem": {
+    "estado": "deriva",
+    "provas": [
+      {
+        "documento": "Processo administrativo nº 01450.14375/2008-87. Iphan",
+        "chave": "iphan-processo-01450-14375-2008-87",
+        "trecho": "Esta descrição faz parte da síntese do conteúdo do processo administrativo nº 01450.14375/2008-87. O texto foi elaborado com o auxílio de inteligência artificial, baseado nos documentos do BCR (Bens Culturais Registrados) e revisado por especialistas humanos",
+        "localizador": "página lida (sem número de página)",
+        "como": "a fonte diz"
+      },
+      {
+        "documento": "Produção artesanal e práticas socioculturais associadas à cajuína no Piauí (dossiê de registro). Iphan, 2009",
+        "fonte": "FO-0034",
+        "trecho": "Dossiê do Registro Dossiê de registro Data do Documento 2009",
+        "localizador": "página lida (sem número de página)",
+        "como": "a fonte diz"
+      },
+      {
+        "documento": "Parecer técnico de registro nº 28/2014. Iphan, 2014",
+        "fonte": "FO-0032",
+        "trecho": "Parecer técnico do Iphan Parecer técnico de registro Data do Documento 07/04/2014",
+        "localizador": "página lida (sem número de página)",
+        "como": "a fonte diz"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-1724",
   "protecao": {
     "licenca": "não conferido",

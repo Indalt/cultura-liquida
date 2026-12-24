@@ -1,8 +1,8 @@
 {
   "habilidade": "gerar-grafo",
-  "nome": "PR-0016 com a FO-0009 derivada da FO-0008 e o μ gravado contando duas",
+  "nome": "PR-0021 com a FO-0014 derivada da FO-0010 e o μ gravado contando duas",
   "sementes": [
-    "PR-0016"
+    "PR-0021"
   ],
   "validadores": [
     [
@@ -15,13 +15,13 @@
   ],
   "mudancas": [
     {
-      "registro": "FO-0009",
+      "registro": "FO-0014",
       "op": "set",
       "caminho": [
         "deriva_de"
       ],
       "valor": [
-        "FO-0008"
+        "FO-0010"
       ]
     }
   ]

@@ -14,6 +14,26 @@
   "data_acesso": "2026-10-29",
   "perspectiva": "academia",
   "deriva_de": [],
+  "linhagem": {
+    "estado": "deriva",
+    "provas": [
+      {
+        "documento": "EMBRAPA. Clones de cajueiro. Fortaleza, 2020",
+        "chave": "embrapa-2020-clones-de-cajueiro",
+        "trecho": "bem aceitas no mercado (EMBRAPA, 2020)",
+        "localizador": "p. 21 do PDF",
+        "como": "a fonte diz"
+      },
+      {
+        "documento": "BERRY, A. D.; SARGENT, S. A. Cashew apple and nut (Anacardium occidentale L.). 2011",
+        "chave": "berry-sargent-2011-cashew-apple",
+        "trecho": "conferindo assim mais valor à safra de caju (Berry e Sargent, 2011)",
+        "localizador": "p. 20 do PDF",
+        "como": "a fonte diz"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-0013",
   "protecao": {
     "licenca": "não conferido",

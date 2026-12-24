@@ -14,6 +14,16 @@
   "data_acesso": "2026-10-29",
   "perspectiva": "instituição",
   "deriva_de": [],
+  "linhagem": {
+    "estado": "não dita",
+    "base": [
+      {
+        "trecho": "As proporções foram baseadas em um delineamento de misturas do tipo centróide simplex",
+        "localizador": "p. 5 do PDF"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-1355",
   "protecao": {
     "licenca": "não conferido",

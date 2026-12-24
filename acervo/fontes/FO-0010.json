@@ -13,7 +13,38 @@
   "wayback": "não consultado (o wayback.py não passou pela Entrada)",
   "data_acesso": "2026-10-29",
   "perspectiva": "instituição",
-  "deriva_de": [],
+  "deriva_de": [
+    "FO-0008",
+    "FO-0005",
+    "FO-0021"
+  ],
+  "linhagem": {
+    "estado": "deriva",
+    "provas": [
+      {
+        "documento": "ABREU, F. A. P. de; SOUZA, A. C. R. de. Cajuína: como produzir com qualidade. Embrapa Agroindústria Tropical, 2004",
+        "fonte": "FO-0008",
+        "trecho": "etapas de fabricação da cajuína recomendadas por Abreu e Souza (2004) e Abreu e Silva Neto (2007)",
+        "localizador": "p. 81 do PDF",
+        "como": "a fonte diz"
+      },
+      {
+        "documento": "ABREU, F. A. P. de; SILVA NETO, R. M. da. Cajuína. Embrapa Informação Tecnológica, 2007",
+        "fonte": "FO-0005",
+        "trecho": "etapas de fabricação da cajuína recomendadas por Abreu e Souza (2004) e Abreu e Silva Neto (2007)",
+        "localizador": "p. 81 do PDF",
+        "como": "a fonte diz"
+      },
+      {
+        "documento": "PAIVA, F. F. de A.; GARRUTI, D. dos S.; SILVA NETO, R. M. da. Aproveitamento industrial do caju. Embrapa-CNPAT; Sebrae, 2000 (Documentos, 38)",
+        "fonte": "FO-0021",
+        "trecho": "O suco extraído deve ser colocado em recipientes limpos, de plástico, vidro, alumínio ou aço inoxidável, mas nunca de ferro",
+        "localizador": "p. 86 do PDF",
+        "como": "texto igual"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-1369",
   "protecao": {
     "licenca": "não conferido",

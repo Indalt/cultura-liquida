@@ -13,7 +13,29 @@
   "wayback": "não consultado (o wayback.py não passou pela Entrada)",
   "data_acesso": "2026-10-29",
   "perspectiva": "academia",
-  "deriva_de": [],
+  "deriva_de": [
+    "FO-0005"
+  ],
+  "linhagem": {
+    "estado": "deriva",
+    "provas": [
+      {
+        "documento": "ABREU, F. A. P. de; SILVA NETO, R. M. da. Cajuína. Embrapa Informação Tecnológica, 2007",
+        "fonte": "FO-0005",
+        "trecho": "consiste em um suco fresco engarrafado, clarificado, cozido em banho -maria, com teores de açúcares do próprio suco , que são obtidos por meio do pedúnculo do caju (SILV A NETO e ABREU, 2007)",
+        "localizador": "p. 21 do PDF",
+        "como": "a fonte diz"
+      },
+      {
+        "documento": "LIMA et al. Redução de vitamina C em suco de caju (Anacardium occidentale L.) industrializado e cajuína. Química Nova, v. 30, n. 5, 2007",
+        "chave": "lima-2007-vitamina-c-cajuina",
+        "trecho": "Esse produto apresenta bom teor de vitamina C, carotenóide s, metais e compostos fenólicos como quercetina (MELO CA V ALCANTE ET AL., 2003; LIMA ET AL., 2007)",
+        "localizador": "p. 15 do PDF",
+        "como": "a fonte diz"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-1155",
   "protecao": {
     "licenca": "não conferido",

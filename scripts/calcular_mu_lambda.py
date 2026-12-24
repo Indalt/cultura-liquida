@@ -2,7 +2,8 @@
 valor mu_lambda de esquemas/valores-provisorios.json).
 
 Linhagem = componente conexo do grafo de deriva_de entre as Fontes (dez textos que copiam o
-mesmo autor contam como um). Para cada Proposição, só contam as Evidências ativas (não
+mesmo autor contam como um). Duas Fontes que tiram do mesmo documento fora do acervo
+(linhagem.provas) também são uma; a prova duvidosa não junta. Para cada Proposição, só contam as Evidências ativas (não
 retiradas) com o Trecho "localizado" (eixo 2) e leitura fiel (eixo 3 sem "leitura divergente");
 as outras ficam visíveis em fora_da_conta, com o motivo. Elas dão as linhagens a favor
 e as divergentes, pelas Fontes dos seus Trechos; cada linhagem conta uma vez, e a que tem
@@ -32,7 +33,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _acervo import carregar_acervo, prefixo  # noqa: E402
+from _acervo import carregar_acervo, documentos_de_fora, prefixo  # noqa: E402
 from _comum import RAIZ, carregar_valores  # noqa: E402
 
 REGRA = carregar_valores()["valores"]["mu_lambda"]["valor"]
@@ -43,7 +44,7 @@ EPS = 1e-9
 
 
 def linhagens(indice: dict) -> dict[str, str]:
-    """Fonte → representante da linhagem (união-busca sobre deriva_de, sem direção)."""
+    """Fonte → representante da linhagem (união-busca sobre deriva_de e os documentos fora do acervo, sem direção)."""
     pai = {i: i for i, r in indice.items() if prefixo(i) == "FO"}
 
     def raiz(x):
@@ -53,11 +54,11 @@ def linhagens(indice: dict) -> dict[str, str]:
         return x
 
     for i in list(pai):
-        for d in indice[i].get("deriva_de", []):
+        for d in [*indice[i].get("deriva_de", []), *documentos_de_fora(indice[i])]:
             a, b = raiz(i), raiz(d)
             if a != b:
                 pai[max(a, b)] = min(a, b)
-    return {i: raiz(i) for i in pai}
+    return {i: raiz(i) for i in pai if not i.startswith("~")}
 
 
 def estado(mu: float, lam: float) -> tuple[str, str | None]:

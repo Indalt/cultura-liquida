@@ -14,6 +14,21 @@
   "data_acesso": "2026-10-29",
   "perspectiva": "não lido",
   "deriva_de": [],
+  "linhagem": {
+    "estado": "por conferir",
+    "provas": [
+      {
+        "documento": "ABREU, F. A. P. de; SOUZA, A. C. R. de. Cajuína: como produzir com qualidade. Embrapa Agroindústria Tropical, 2004",
+        "fonte": "FO-0008",
+        "trecho": "A partir dele podem ser obtidos a castanha de caju, o verdadeiro fruto, e o pedúnculo, também chamado de pseudofruto ou simplesmente caju (Abreu e Souza, 2004)",
+        "localizador": "p. 19 do PDF",
+        "como": "a fonte diz",
+        "duvidosa": true,
+        "por_que": "nenhum trecho desta Fonte foi usado ainda como Evidência; conferir quando for"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-0640",
   "protecao": {
     "licenca": "não conferido",

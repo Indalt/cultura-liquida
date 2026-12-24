@@ -13,7 +13,29 @@
   "wayback": "não consultado (o wayback.py não passou pela Entrada)",
   "data_acesso": "2026-10-29",
   "perspectiva": "academia",
-  "deriva_de": [],
+  "deriva_de": [
+    "FO-0005"
+  ],
+  "linhagem": {
+    "estado": "deriva",
+    "provas": [
+      {
+        "documento": "ABREU, F. A. P. de; SILVA NETO, R. M. da. Cajuína. Embrapa Informação Tecnológica, 2007",
+        "fonte": "FO-0005",
+        "trecho": "O processo de produção inclui uma série de operações, desde da extração do suco, clarificação com gelatina alimentar ou membranas de ultrafiltração e filtração com diversos tipos de filtros, como tecido de algodão, feltro ou tecido não tecido (Abreu, 2007)",
+        "localizador": "p. 19 do PDF",
+        "como": "a fonte diz"
+      },
+      {
+        "documento": "LIMA et al. Redução de vitamina C em suco de caju (Anacardium occidentale L.) industrializado e cajuína. Química Nova, v. 30, n. 5, 2007",
+        "chave": "lima-2007-vitamina-c-cajuina",
+        "trecho": "É um suco fresco que passa por um processo de clarificação e cozimento em banho-maria, preservando os açúcares naturais presentes no suco (LIMA et al, 2007)",
+        "localizador": "p. 18 do PDF",
+        "como": "a fonte diz"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-1543",
   "protecao": {
     "licenca": "não conferido",

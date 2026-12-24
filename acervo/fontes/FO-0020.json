@@ -14,6 +14,25 @@
   "data_acesso": "2026-10-29",
   "perspectiva": "academia",
   "deriva_de": [],
+  "linhagem": {
+    "estado": "deriva",
+    "provas": [
+      {
+        "documento": "BRASIL. Ministério da Agricultura. Instrução Normativa nº 37, de 1º de outubro de 2018",
+        "chave": "mapa-in-37-2018",
+        "trecho": "Não é permitido a adição de açúcares, gás carbônico ou corante amarelo em sua composição (BRASIL, 2018)",
+        "localizador": "p. 25 do PDF",
+        "como": "a fonte diz"
+      }
+    ],
+    "base": [
+      {
+        "trecho": "o presente trabalho destinou-se a verificar os efeitos da adição de suco de caju clarificado (cajuína) no processo, na composição química e propriedades sensoriais da kombucha",
+        "localizador": "p. 6 do PDF"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-0271",
   "protecao": {
     "licenca": "não conferido",

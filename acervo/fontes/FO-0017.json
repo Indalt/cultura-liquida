@@ -14,6 +14,20 @@
   "data_acesso": "2026-10-29",
   "perspectiva": "academia",
   "deriva_de": [],
+  "linhagem": {
+    "estado": "deriva",
+    "provas": [
+      {
+        "documento": "ANCA, 2016 (citada assim)",
+        "chave": "anca-2016",
+        "trecho": "O pedúnculo é ainda pouco explorado na Guiné - Bissau (conforme ANCA, 2016 mais de 95% é jogado fora)",
+        "localizador": "p. 228 do PDF; car. 506667-506870 do texto normalizado (normalizacao-0.2)",
+        "como": "a fonte diz"
+      }
+    ],
+    "diz": "análise documental e entrevistas com dirigentes do setor de caju da Guiné-Bissau (segundo o texto)",
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-0036",
   "protecao": {
     "licenca": "não conferido",

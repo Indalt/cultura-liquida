@@ -13,7 +13,22 @@
   "wayback": "não consultado (o wayback.py não passou pela Entrada)",
   "data_acesso": "2026-10-29",
   "perspectiva": "instituição",
-  "deriva_de": [],
+  "deriva_de": [
+    "FO-0010"
+  ],
+  "linhagem": {
+    "estado": "deriva",
+    "provas": [
+      {
+        "documento": "Cajuína: informações técnicas para a indicação geográfica de procedência do Estado do Piauí. Embrapa Meio-Norte",
+        "fonte": "FO-0010",
+        "trecho": "caracterizada pela geração de emprego e renda para a população rural",
+        "localizador": "p. 2 do PDF",
+        "como": "texto igual"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-1443",
   "protecao": {
     "licenca": "não conferido",

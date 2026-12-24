@@ -10,6 +10,7 @@
     rdfs:label "FO-0001" ;
     rdfs:seeAlso <http://www.repositorio.ufc.br/handle/riufc/58951> ;
     prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1155.json> ;
+    prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0005.json> ;
     dct:created "2026-10-29"^^xsd:date ;
     prov:wasGeneratedBy <https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0046> .
 
@@ -22,6 +23,7 @@
     rdfs:label "FO-0002" ;
     rdfs:seeAlso <http://repositorio.ufc.br/handle/riufc/80267> ;
     prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1543.json> ;
+    prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0005.json> ;
     dct:created "2026-10-29"^^xsd:date ;
     prov:wasGeneratedBy <https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0046> .
 
@@ -34,6 +36,7 @@
     rdfs:label "FO-0003" ;
     rdfs:seeAlso <http://repositorio.ufc.br/handle/riufc/78207> ;
     prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-0266.json> ;
+    prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0005.json> ;
     dct:created "2026-10-29"^^xsd:date ;
     prov:wasGeneratedBy <https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0046> .
 
@@ -58,6 +61,8 @@
     rdfs:label "FO-0005" ;
     rdfs:seeAlso <http://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/110278> ;
     prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-0078.json> ;
+    prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0008.json> ;
+    prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0021.json> ;
     dct:created "2026-10-29"^^xsd:date ;
     prov:wasGeneratedBy <https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0046> .
 
@@ -70,6 +75,7 @@
     rdfs:label "FO-0006" ;
     rdfs:seeAlso <http://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/697354> ;
     prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1314.json> ;
+    prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0005.json> ;
     dct:created "2026-10-29"^^xsd:date ;
     prov:wasGeneratedBy <https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0046> .
 
@@ -82,6 +88,7 @@
     rdfs:label "FO-0007" ;
     rdfs:seeAlso <http://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/1081806> ;
     prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1443.json> ;
+    prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0010.json> ;
     dct:created "2026-10-29"^^xsd:date ;
     prov:wasGeneratedBy <https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0046> .
 
@@ -106,6 +113,7 @@
     rdfs:label "FO-0009" ;
     rdfs:seeAlso <http://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/748513> ;
     prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1315.json> ;
+    prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0005.json> ;
     dct:created "2026-10-29"^^xsd:date ;
     prov:wasGeneratedBy <https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0046> .
 
@@ -118,6 +126,9 @@
     rdfs:label "FO-0010" ;
     rdfs:seeAlso <http://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/915205> ;
     prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1369.json> ;
+    prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0008.json> ;
+    prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0005.json> ;
+    prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0021.json> ;
     dct:created "2026-10-29"^^xsd:date ;
     prov:wasGeneratedBy <https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0046> .
 
@@ -166,6 +177,7 @@
     rdfs:label "FO-0014" ;
     rdfs:seeAlso <https://repositorio.uscs.edu.br/handle/123456789/547> ;
     prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1544.json> ;
+    prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0034.json> ;
     dct:created "2026-10-29"^^xsd:date ;
     prov:wasGeneratedBy <https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0046> .
 
@@ -262,6 +274,7 @@
     rdfs:label "FO-0022" ;
     rdfs:seeAlso <http://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/917912> ;
     prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1370.json> ;
+    prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0006.json> ;
     dct:created "2026-10-29"^^xsd:date ;
     prov:wasGeneratedBy <https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0050> .
 
@@ -370,6 +383,8 @@
     rdfs:label "FO-0031" ;
     rdfs:seeAlso <https://bcr.iphan.gov.br/bens-culturais/producao-tradicional-e-praticas-socioculturais-associadas-a-cajuina-no-piaui/> ;
     prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1724.json> ;
+    prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0034.json> ;
+    prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0032.json> ;
     dct:created "2026-10-29"^^xsd:date ;
     prov:wasGeneratedBy <https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0065> .
 
@@ -382,6 +397,7 @@
     rdfs:label "FO-0032" ;
     rdfs:seeAlso <https://bcr.iphan.gov.br/wp-content/uploads/tainacan-items/65968/66637/Cajuina_de_Parecer-DPI_.pdf> ;
     prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1726.json> ;
+    prov:wasDerivedFrom <https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0034.json> ;
     dct:created "2026-10-29"^^xsd:date ;
     prov:wasGeneratedBy <https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0066> .
 

@@ -13,7 +13,30 @@
   "wayback": "não consultado (o wayback.py não passou pela Entrada)",
   "data_acesso": "2026-10-29",
   "perspectiva": "instituição",
-  "deriva_de": [],
+  "deriva_de": [
+    "FO-0008",
+    "FO-0021"
+  ],
+  "linhagem": {
+    "estado": "deriva",
+    "provas": [
+      {
+        "documento": "ABREU, F. A. P. de; SOUZA, A. C. R. de. Cajuína: como produzir com qualidade. Embrapa Agroindústria Tropical, 2004",
+        "fonte": "FO-0008",
+        "trecho": "foi descoberto pelos nativos destas terras, que o utilizavam das mais diversas formas, seja como fruto (in natura), seja como suco extraído por prensagem manual",
+        "localizador": "p. 10 do PDF",
+        "como": "texto igual"
+      },
+      {
+        "documento": "PAIVA, F. F. de A.; GARRUTI, D. dos S.; SILVA NETO, R. M. da. Aproveitamento industrial do caju. Embrapa-CNPAT; Sebrae, 2000 (Documentos, 38)",
+        "fonte": "FO-0021",
+        "trecho": "A amêndoa pode ser consumida com ou sem sal, em forma de caramelo, com cobertura de chocolate e ainda na forma de farinha, grânulo ou xerém",
+        "localizador": "p. 12 do PDF",
+        "como": "texto igual"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-0078",
   "protecao": {
     "licenca": "não conferido",

@@ -270,6 +270,7 @@
       "valor": {
         "versao_regra": "mu-lambda-0.2",
         "linhagem": "componente conexo do grafo de deriva_de entre as Fontes das Evidências; dez textos que copiam o mesmo autor contam como um",
+        "prova_da_linhagem": "linhagem-0.1: cada obra de que a Fonte tira tem o trecho que prova (campo linhagem da Fonte); duas Fontes que tiram da mesma obra fora do acervo são uma linhagem; a prova duvidosa fica à vista e não junta",
         "saturacao": 2,
         "formula": "μ = min(1, linhagens só a favor / 2); λ = min(1, linhagens só divergentes / 2); Dc = μ − λ; Dct = μ + λ − 1",
         "limites": {

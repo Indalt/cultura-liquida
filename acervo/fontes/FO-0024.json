@@ -14,6 +14,10 @@
   "data_acesso": "2026-10-29",
   "perspectiva": "instituição",
   "deriva_de": [],
+  "linhagem": {
+    "estado": "não dita",
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-1461",
   "protecao": {
     "licenca": "não conferido",

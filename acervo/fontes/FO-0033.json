@@ -14,6 +14,27 @@
   "data_acesso": "2026-10-29",
   "perspectiva": "instituição (perspectiva institucional da revalidação, com trabalho de campo e falas de produtores)",
   "deriva_de": [],
+  "linhagem": {
+    "estado": "por conferir",
+    "provas": [
+      {
+        "documento": "Produção artesanal e práticas socioculturais associadas à cajuína no Piauí (dossiê de registro). Iphan, 2009",
+        "fonte": "FO-0034",
+        "trecho": "Assim como exposto do dossiê de registro, é muito comum as cajuínas receberem o nome das matriarcas da família ou de mulheres importantes para a comunidade",
+        "localizador": "p. 15 do PDF",
+        "como": "a fonte diz",
+        "duvidosa": true,
+        "por_que": "o parecer tem visitas e questionário próprios e às vezes contraria o dossiê, mas parte de questões dele e às vezes o repete; não diz, trecho a trecho, o que vem de cada um"
+      }
+    ],
+    "base": [
+      {
+        "trecho": "momento em que realizamos visitas técnicas em cerca dez unidades de produção",
+        "localizador": "p. 1 do PDF"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-1727",
   "protecao": {
     "licenca": "não conferido",

@@ -8,6 +8,8 @@ arquivos do `localizar_trecho.py --saida` na pasta temporária. Este script, do 
     a Falta "trecho não verificável por máquina" quando o script não localizou, a Evidência e a
     Proposição (as Evidências com a mesma `chave` se juntam na mesma Proposição; uma Proposição já
     gravada com o mesmo atributo e valor é reaproveitada);
+  - grava a linhagem da Fonte (deriva_de e linhagem): a obra citada que está no acervo, a que não está,
+    a dúvida com o porquê e o texto solto por conferir; o lote seguinte da mesma fonte soma, nunca apaga;
   - liga os lugares ditos como texto aos Lugares: "Município, UF" pela tabela do IBGE de 2024
     (`acervo/lugares/ibge/`), o nome da UF como UF; o que não casa entra como nível "outro", sem
     inferência; o lugar que a fonte não diz vira uma Falta por papel (prática, publicação, pesquisa),
@@ -63,7 +65,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _acervo import carregar_acervo, proximo_id  # noqa: E402
+from _acervo import DIZ_ORIGEM, carregar_acervo, montar_linhagem, proximo_id  # noqa: E402
 from _comum import RAIZ, carregar_esquema, carregar_json, validar_objeto  # noqa: E402
 from localizar_trecho import pasta_temporaria  # noqa: E402
 from nomes_provaveis import lugares as lugares_ibge, provaveis  # noqa: E402
@@ -348,8 +350,9 @@ class Gravador:
             if separadas and fo_id not in self.indice:
                 raise SystemExit(f"--clb: {en_id} sem Fonte no acervo; as Evidências separadas vêm de uma fonte já extraída")
             nota_fo = [f"lida pelo ler_fonte.py: {man.get('pdf') or man.get('pagina') or en['url_ou_arquivo']} ({man.get('tipo') or 'sem texto'})"]
-            if fo.get("deriva_de"):
-                nota_fo.append(f"de onde a fonte diz que tira a informação: {fo['deriva_de']}")
+            deriva, linhagem = montar_linhagem(fo.get("deriva_de"), self.novos.get(fo_id) or self.indice.get(fo_id))
+            if isinstance(fo.get("deriva_de"), str) and fo["deriva_de"].strip():
+                nota_fo.append(f"{DIZ_ORIGEM}: {fo['deriva_de']}")
             fonte = {"id": fo_id,
                      "referencia": {"titulo": fo.get("titulo") or en.get("titulo", "não dito"),
                                     "instituicao": fo.get("instituicao") or "não dito",
@@ -360,7 +363,7 @@ class Gravador:
                      "data_fonte": str(fo.get("ano") or en.get("ano") or "não conferido"),
                      "url": en["url_ou_arquivo"], "wayback": en.get("wayback") or "não consultado (o wayback.py não passou pela Entrada)",
                      "data_acesso": self.hoje, "perspectiva": fo.get("perspectiva") or "não dito",
-                     "deriva_de": [], "entrada": en_id, "protecao": prot,
+                     "deriva_de": deriva, "linhagem": linhagem, "entrada": en_id, "protecao": prot,
                      "nota": "; ".join(nota_fo), "origem_registro": self.origem()}
             if not separadas:  # com --clb, a Fonte já gravada fica como está
                 self.novos[fo_id] = fonte

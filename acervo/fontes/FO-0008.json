@@ -14,6 +14,19 @@
   "data_acesso": "2026-10-29",
   "perspectiva": "instituição",
   "deriva_de": [],
+  "linhagem": {
+    "estado": "deriva",
+    "provas": [
+      {
+        "documento": "SILVA NETO, R. M.; ABREU, F. A. P.; PAIVA, F. F. A. Cajuína: como produzir com qualidade. Teresina: Sebrae, 2003",
+        "chave": "sebrae-2003-cajuina-como-produzir",
+        "trecho": "CAJUÍNA: COMO PRODUZIR COM QUALIDADE, que já foi objeto de trabalho implementado pelo Sebrae, direcionado para o Estado do Piauí",
+        "localizador": "p. 6 do PDF",
+        "como": "a fonte diz"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-1294",
   "protecao": {
     "licenca": "não conferido",

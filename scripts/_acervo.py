@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import os
 import re
+import unicodedata
 from pathlib import Path
 
 from _comum import RAIZ, carregar_json, carregar_valores
@@ -107,3 +108,60 @@ def textos(obj, caminho: str = ""):
     elif isinstance(obj, list):
         for i, v in enumerate(obj):
             yield from textos(v, f"{caminho}/{i}")
+
+
+REGRA_LINHAGEM = "linhagem-0.1"
+DIZ_ORIGEM = "de onde a fonte diz que tira a informação"  # o que a leitura anota na nota da Fonte
+
+
+def chave_documento(p: dict) -> str:
+    """A obra citada, para saber se duas Fontes falam da mesma: a chave dada, ou a referência normalizada."""
+    t = unicodedata.normalize("NFD", p.get("chave") or p["documento"])
+    return "-".join(re.findall(r"[a-z0-9]+", "".join(c for c in t if unicodedata.category(c) != "Mn").lower()))
+
+
+def documentos_de_fora(fonte: dict) -> list[str]:
+    """Os documentos fora do acervo de que a Fonte tira a informação, só com prova certa ("~" não é prefixo de registro)."""
+    return ["~" + chave_documento(p) for p in (fonte.get("linhagem") or {}).get("provas", [])
+            if not p.get("fonte") and not p.get("duvidosa")]
+
+
+def montar_linhagem(dito, antes: dict | None = None) -> tuple[list[str], dict]:
+    """(deriva_de, linhagem) pelo que a leitura disse, somado ao que a Fonte já tinha (fonte lida em mais de um lote).
+    `dito`: lista de obras {obra, trecho, localizador, fonte?, chave?, como?, duvidosa?, por_que?}, texto solto ou vazio."""
+    antes = antes or {}
+    lin = dict(antes.get("linhagem") or {})
+    provas = list(lin.get("provas", []))
+    for o in dito if isinstance(dito, list) else []:
+        p = {"documento": o["obra"], **{k: o[k] for k in ("chave", "fonte", "trecho", "localizador") if o.get(k)},
+             "como": o.get("como") or "a fonte diz"}
+        if o.get("duvidosa"):
+            p.update(duvidosa=True, por_que=o.get("por_que") or "a leitura não disse o porquê")
+        if p not in provas:
+            provas.append(p)
+    if isinstance(dito, str) and dito.strip():
+        lin["diz"] = "; ".join(dict.fromkeys([*filter(None, [lin.get("diz")]), dito.strip()]))
+    if provas:
+        lin["provas"] = provas
+    certas = [p for p in provas if not p.get("duvidosa")]
+    if certas:
+        lin["estado"] = "deriva"
+    elif provas or lin.get("diz"):
+        lin["estado"] = "por conferir"
+    lin.setdefault("estado", "não dita")
+    lin["versao_regra"] = REGRA_LINHAGEM
+    deriva = list(dict.fromkeys([*antes.get("deriva_de", []), *(p["fonte"] for p in certas if p.get("fonte"))]))
+    return deriva, lin
+
+
+def problemas_linhagem(fonte: dict) -> list[str]:
+    lin = fonte.get("linhagem")
+    if not lin:
+        return ["linhagem em branco, e a nota diz de onde a fonte tira a informação"] if DIZ_ORIGEM in fonte.get("nota", "") else []
+    certas = [p for p in lin.get("provas", []) if not p.get("duvidosa")]
+    erros = []
+    if {p["fonte"] for p in certas if p.get("fonte")} != set(fonte.get("deriva_de", [])):
+        erros.append("deriva_de não bate com as provas certas da linhagem")
+    if bool(certas) != (lin.get("estado") == "deriva"):
+        erros.append(f"linhagem {lin.get('estado')!r} não bate com as provas: 'deriva' pede prova certa, e só ela")
+    return erros

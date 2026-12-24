@@ -31,7 +31,9 @@ Confere, em ambientes/, entrada/ e acervo/ (pasta ausente não é erro):
       código, o texto literal entre aspas e a página do PDF oficial (checar_educacao).
   15. (frente produto) as ilustrações (acervo/ilustracoes/): cada imagem com o registro de
       origem ao lado, o sha256 batendo, o autor só por código, a licença, e a conferência contra a ficha por
-      outro papel e contra Proposições da própria CLB (scripts/ilustracoes.py).
+      outro papel e contra Proposições da própria CLB (scripts/ilustracoes.py);
+  16. a linhagem da Fonte: a que diz de onde tira a informação não fica com o campo em branco; cada
+      Fonte de deriva_de tem a sua prova certa, e cada prova certa com Fonte está em deriva_de.
 A Falta sem valor e a Falta jurídica com norma e caminho são do falta.schema.json.
 
 Uso:
@@ -47,7 +49,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _acervo import ESQUEMA_POR_PREFIXO, RE_ID, carregar_acervo, faixas, prefixo, textos  # noqa: E402
+from _acervo import (ESQUEMA_POR_PREFIXO, RE_ID, carregar_acervo, faixas, prefixo, problemas_linhagem,  # noqa: E402
+                     textos)
 from _comum import RAIZ, carregar_esquema, carregar_valores, validar_objeto  # noqa: E402
 from procurar_dado_pessoal import achar  # noqa: E402
 from guarda import PASTA as PASTA_PEGADAS, ler as ler_pegadas  # noqa: E402
@@ -190,6 +193,12 @@ def checar_deriva(indice: dict, rel) -> list[str]:
     return erros
 
 
+def checar_linhagem(indice: dict, rel) -> list[str]:
+    """O que a fonte diz sobre a sua origem não fica em branco, e as provas batem com deriva_de."""
+    return [f"{rel(i)}: {e}" for i, r in sorted(indice.items()) if prefixo(i) == "FO" and not r.get("retirado")
+            for e in problemas_linhagem(r)]
+
+
 def checar_pegadas(raiz: Path, indice: dict) -> tuple[set[str], list[str]]:
     """Item 11: as linhas das pegadas e os EN-nnnn que elas guardam."""
     pasta, ens, erros = raiz / PASTA_PEGADAS, set(), []
@@ -281,6 +290,7 @@ def validar(raiz: Path) -> list[str]:
             if not any(pratica(indice.get(ev, {})) for ev in r.get("evidencias", [])):
                 erros.append(f"{rel(id_)}: W sem a voz de quem pratica (papéis: {', '.join(sorted(PAPEIS_DE_QUEM_PRATICA))})")
     erros += checar_deriva(indice, rel)
+    erros += checar_linhagem(indice, rel)
     erros += checar_ambiguos(indice, rel)
     fichas = raiz / "acervo" / "fichas"
     if fichas.exists():

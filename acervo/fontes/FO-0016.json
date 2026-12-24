@@ -14,6 +14,11 @@
   "data_acesso": "2026-10-29",
   "perspectiva": "não lido",
   "deriva_de": [],
+  "linhagem": {
+    "estado": "por conferir",
+    "diz": "sem trecho usado como Evidência; a origem se confere quando houver um",
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-0957",
   "protecao": {
     "licenca": "não conferido",

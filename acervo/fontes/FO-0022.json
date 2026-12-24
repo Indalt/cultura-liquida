@@ -13,7 +13,29 @@
   "wayback": "não consultado (o wayback.py não passou pela Entrada)",
   "data_acesso": "2026-10-29",
   "perspectiva": "instituição",
-  "deriva_de": [],
+  "deriva_de": [
+    "FO-0006"
+  ],
+  "linhagem": {
+    "estado": "deriva",
+    "provas": [
+      {
+        "documento": "SILVA NETO, R. M.; ABREU, F. A. P.; PAIVA, F. F. A. Cajuína. Embrapa Agroindústria Tropical, 2009 (Circular Técnica, 29)",
+        "fonte": "FO-0006",
+        "trecho": "O descastanhamento é realizado utilizando-se fio de náilon transpassado na região de inserção da castanha no pedúnculo, dando-se uma volta completa e, posteriormente, tensionando-o até que a castanha se solte",
+        "localizador": "p. 4 do PDF",
+        "como": "texto igual"
+      },
+      {
+        "documento": "SILVA NETO, R. M.; ABREU, F. A. P.; PAIVA, F. F. A. Cajuína. Embrapa Agroindústria Tropical, 2009 (Circular Técnica, 29)",
+        "fonte": "FO-0006",
+        "trecho": "Damasceno et al., 2008; Silva Neto et al, 2009",
+        "localizador": "p. 2 do PDF",
+        "como": "a fonte diz"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-1370",
   "protecao": {
     "licenca": "não conferido",

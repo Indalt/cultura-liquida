@@ -5,7 +5,7 @@ description: Gera o grafo 4D paraconsistente do projeto Cultura Líquida (pontos
 
 # gerar-grafo
 
-**Versão do harness:** 0.2.1 · **Quem usa:** arquivista · **Rodada:** B · **Estado:** exemplos reais.
+**Versão do harness:** 0.2.2 · **Quem usa:** arquivista · **Rodada:** B · **Estado:** exemplos reais.
 
 ## Objetivo
 Um grafo em que contradições convivem sem trivializar o sistema (princípio 3): μ e λ descrevem quanta documentação há a favor e quanta divergente foi registrada; não são veredito.
@@ -45,6 +45,7 @@ Não estima graus por IA, não julga, não esconde a contradição nem a Falta.
 **Rodada B:** pares reais em [exemplos/casos-rodada-b.json](exemplos/casos-rodada-b.json), rodados pelo `testes/rodada-b/caso_real.py` sobre uma cópia do acervo do momento; o que os casos reais não deram está no [exemplos/LEIA-ME.md](exemplos/LEIA-ME.md). Relatório: `testes/relatorio-rodada-B.md`.
 
 ## Histórico
+- 0.2.2: o par das linhagens passa da PR-0016 à PR-0021: a leitura das Fontes mostrou que as duas da PR-0016 vêm da mesma origem, e o exemplo que passa precisa de duas origens de fato.
 - 0.2.1: passo 5 com o Y pelos Processos registrados (um Elemento por Processo) e o X pelas Proposições do mesmo gesto, depois que a prova `gg-pr0042-cadeia` em Haiku 5.5 fez um Elemento por etapa do fluxograma (12, com 3 sem Y) e deixou o X em Falta.
 - 0.2.0: exemplos reais (PR-0016 e PR-0065); Z e X do Elemento por Proposição que os diga; custo medido.
 - 0.1.0: papel, formato e passos.

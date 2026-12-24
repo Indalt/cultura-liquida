@@ -4,8 +4,8 @@ Pares reais do caso-piloto (K-110), em `casos-rodada-b.json`, rodados pelo `test
 
 | Caso | Espera | De onde vem |
 |---|---|---|
-| `real-pr0016` | passa | PR-0016: duas linhagens a favor (FO-0008 e FO-0009), μ 1,0 |
-| `erro-pr0016-mesma-linhagem` | reprova | erro do brief: a FO-0009 derivada da FO-0008 e o μ gravado contando as duas |
+| `real-pr0021` | passa | PR-0021: duas linhagens a favor (FO-0010 e FO-0014), μ 1,0 |
+| `erro-pr0021-mesma-linhagem` | reprova | erro do brief: a FO-0014 derivada da FO-0010 e o μ gravado contando as duas |
 | `real-pr0065` | passa | PR-0065: tensão interna de linhagem (FO-0032 e FO-0034), fora de μ e λ (D-041) |
 | `erro-pr0065-tensao-apagada` | reprova | a tensão interna escondida |
 

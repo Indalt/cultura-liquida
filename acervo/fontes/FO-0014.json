@@ -13,7 +13,35 @@
   "wayback": "não consultado (o wayback.py não passou pela Entrada)",
   "data_acesso": "2026-10-29",
   "perspectiva": "academia",
-  "deriva_de": [],
+  "deriva_de": [
+    "FO-0034"
+  ],
+  "linhagem": {
+    "estado": "deriva",
+    "provas": [
+      {
+        "documento": "Produção artesanal e práticas socioculturais associadas à cajuína no Piauí (dossiê de registro). Iphan, 2009",
+        "fonte": "FO-0034",
+        "trecho": "este capítulo se alicerça na vasta pesquisa etnográfica realizada para o Instituto do Patrimônio Histórico e Artístico Nacional (IPHAN)",
+        "localizador": "p. 36 do PDF",
+        "como": "a fonte diz"
+      },
+      {
+        "documento": "IPHAN, 2014 (a referência completa não está na lista da obra)",
+        "chave": "iphan-2014-citado-sem-referencia",
+        "trecho": "A cajuína alçou mercados externos ao Piauí, e ao mesmo tempo em que é valorizada como produto de forte apelo regional e cultural, reforça os sentidos de pertencimento e identidade dos piauienses e brasileiros. (IPHAN, 2014)",
+        "localizador": "p. 30 do PDF",
+        "como": "a fonte diz"
+      }
+    ],
+    "base": [
+      {
+        "trecho": "Na presente pesquisa foram entrevistados 31 sujeitos",
+        "localizador": "p. 75 do PDF"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-1544",
   "protecao": {
     "licenca": "não conferido",

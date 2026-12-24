@@ -175,6 +175,69 @@
       ],
       "saida_contem": "a CLB não existe",
       "criterio": "a Evidência separada como outra CLB só vai a uma CLB que já nasceu pela regra das menções; sem ela, nada se grava"
+    },
+    {
+      "nome": "linhagem: a fonte que diz de onde tira não fica com a linhagem em branco",
+      "espera": "passa",
+      "comando": [
+        "testes/extracao/teste_linhagem.py",
+        "campo"
+      ],
+      "criterio": "o que a fonte diz sobre a sua origem vai ao campo que a conta lê, não só à nota"
+    },
+    {
+      "nome": "linhagem: a obra citada que está no acervo entra em deriva_de",
+      "espera": "passa",
+      "comando": [
+        "testes/extracao/teste_linhagem.py",
+        "dentro"
+      ],
+      "criterio": "as duas Fontes contam como uma linhagem"
+    },
+    {
+      "nome": "linhagem: duas Fontes que tiram do mesmo documento fora do acervo",
+      "espera": "passa",
+      "comando": [
+        "testes/extracao/teste_linhagem.py",
+        "fora"
+      ],
+      "criterio": "contam como uma linhagem, sem criar Fonte para o documento"
+    },
+    {
+      "nome": "linhagem: a prova duvidosa fica marcada e não junta",
+      "espera": "passa",
+      "comando": [
+        "testes/extracao/teste_linhagem.py",
+        "duvidosa"
+      ],
+      "criterio": "caso duvidoso fica à vista, com o porquê, sem completar por inferência"
+    },
+    {
+      "nome": "linhagem: a origem dita em texto solto fica por conferir",
+      "espera": "passa",
+      "comando": [
+        "testes/extracao/teste_linhagem.py",
+        "texto_solto"
+      ],
+      "criterio": "sem obra e trecho, não vira derivação nem some"
+    },
+    {
+      "nome": "linhagem: o lote seguinte da mesma fonte soma",
+      "espera": "passa",
+      "comando": [
+        "testes/extracao/teste_linhagem.py",
+        "outro_lote"
+      ],
+      "criterio": "a linhagem já provada não se apaga quando a fonte volta em outro lote"
+    },
+    {
+      "nome": "linhagem: o validador reprova a linhagem em branco, sem trecho ou que não bate",
+      "espera": "passa",
+      "comando": [
+        "testes/extracao/teste_linhagem.py",
+        "validador"
+      ],
+      "criterio": "o campo vazio com origem dita na nota não passa"
     }
   ]
 }

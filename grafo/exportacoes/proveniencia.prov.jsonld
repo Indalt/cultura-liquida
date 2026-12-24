@@ -17,6 +17,9 @@
   "http://www.w3.org/ns/prov#wasDerivedFrom": [
    {
     "@id": "https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1155.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0005.json"
    }
   ],
   "http://purl.org/dc/terms/created": [
@@ -60,6 +63,9 @@
   "http://www.w3.org/ns/prov#wasDerivedFrom": [
    {
     "@id": "https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1543.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0005.json"
    }
   ],
   "http://purl.org/dc/terms/created": [
@@ -103,6 +109,9 @@
   "http://www.w3.org/ns/prov#wasDerivedFrom": [
    {
     "@id": "https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-0266.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0005.json"
    }
   ],
   "http://purl.org/dc/terms/created": [
@@ -189,6 +198,12 @@
   "http://www.w3.org/ns/prov#wasDerivedFrom": [
    {
     "@id": "https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-0078.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0008.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0021.json"
    }
   ],
   "http://purl.org/dc/terms/created": [
@@ -232,6 +247,9 @@
   "http://www.w3.org/ns/prov#wasDerivedFrom": [
    {
     "@id": "https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1314.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0005.json"
    }
   ],
   "http://purl.org/dc/terms/created": [
@@ -275,6 +293,9 @@
   "http://www.w3.org/ns/prov#wasDerivedFrom": [
    {
     "@id": "https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1443.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0010.json"
    }
   ],
   "http://purl.org/dc/terms/created": [
@@ -361,6 +382,9 @@
   "http://www.w3.org/ns/prov#wasDerivedFrom": [
    {
     "@id": "https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1315.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0005.json"
    }
   ],
   "http://purl.org/dc/terms/created": [
@@ -404,6 +428,15 @@
   "http://www.w3.org/ns/prov#wasDerivedFrom": [
    {
     "@id": "https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1369.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0008.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0005.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0021.json"
    }
   ],
   "http://purl.org/dc/terms/created": [
@@ -576,6 +609,9 @@
   "http://www.w3.org/ns/prov#wasDerivedFrom": [
    {
     "@id": "https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1544.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0034.json"
    }
   ],
   "http://purl.org/dc/terms/created": [
@@ -920,6 +956,9 @@
   "http://www.w3.org/ns/prov#wasDerivedFrom": [
    {
     "@id": "https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1370.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0006.json"
    }
   ],
   "http://purl.org/dc/terms/created": [
@@ -1307,6 +1346,12 @@
   "http://www.w3.org/ns/prov#wasDerivedFrom": [
    {
     "@id": "https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1724.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0034.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0032.json"
    }
   ],
   "http://purl.org/dc/terms/created": [
@@ -1350,6 +1395,9 @@
   "http://www.w3.org/ns/prov#wasDerivedFrom": [
    {
     "@id": "https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1726.json"
+   },
+   {
+    "@id": "https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0034.json"
    }
   ],
   "http://purl.org/dc/terms/created": [

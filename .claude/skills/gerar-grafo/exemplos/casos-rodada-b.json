@@ -3,22 +3,22 @@
   "rodada": "B",
   "casos": [
     {
-      "nome": "PR-0016 com duas linhagens a favor (FO-0008 e FO-0009), μ 1,0",
+      "nome": "PR-0021 com duas linhagens a favor (FO-0010 e FO-0014), μ 1,0",
       "espera": "passa",
       "criterio": "Proposição real do piloto: μ e λ gravados batem com o recálculo por linhagens independentes",
       "comando": [
         "testes/rodada-b/caso_real.py",
-        ".claude/skills/gerar-grafo/exemplos/real-pr0016.json"
+        ".claude/skills/gerar-grafo/exemplos/real-pr0021.json"
       ]
     },
     {
-      "nome": "PR-0016 com a FO-0009 derivada da FO-0008 e o μ gravado contando duas",
+      "nome": "PR-0021 com a FO-0014 derivada da FO-0010 e o μ gravado contando duas",
       "espera": "reprova",
       "criterio": "erro do brief (l. 348): duas fontes da mesma linhagem contadas como duas",
-      "saida_contem": "NÃO BATE: PR-0016",
+      "saida_contem": "NÃO BATE: PR-0021",
       "comando": [
         "testes/rodada-b/caso_real.py",
-        ".claude/skills/gerar-grafo/exemplos/erro-pr0016-mesma-linhagem.json"
+        ".claude/skills/gerar-grafo/exemplos/erro-pr0021-mesma-linhagem.json"
       ]
     },
     {

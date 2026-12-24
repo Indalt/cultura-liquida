@@ -14,6 +14,27 @@
   "data_acesso": "2026-10-29",
   "perspectiva": "equipe contratada pelo Iphan (pesquisa de campo, bibliografia e entrevistas; perspectiva institucional do registro)",
   "deriva_de": [],
+  "linhagem": {
+    "estado": "por conferir",
+    "provas": [
+      {
+        "documento": "SILVA NETO, R. M.; ABREU, F. A. P.; PAIVA, F. F. A. Cajuína: como produzir com qualidade. Teresina: Sebrae, 2003",
+        "chave": "sebrae-2003-cajuina-como-produzir",
+        "trecho": "O Manual do SEBRAE sobre as boas práticas de fabricação de cajuína explica que",
+        "localizador": "p. 171 do PDF",
+        "como": "a fonte diz",
+        "duvidosa": true,
+        "por_que": "o dossiê transcreve o manual só para explicar a química do corte, e nenhum trecho usado como Evidência vem dessa transcrição; o resto é pesquisa de campo própria"
+      }
+    ],
+    "base": [
+      {
+        "trecho": "nossas entrevistas com as produtoras continuavam a comprovar a existência da cajuína a partir de pelo menos a década de vinte",
+        "localizador": "p. 57 do PDF"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-1725",
   "protecao": {
     "licenca": "não conferido",

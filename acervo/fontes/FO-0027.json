@@ -14,6 +14,16 @@
   "data_acesso": "2026-10-29",
   "perspectiva": "academia",
   "deriva_de": [],
+  "linhagem": {
+    "estado": "não dita",
+    "base": [
+      {
+        "trecho": "O objetivo do trabalho foi estudar métodos de conservação pós-colheita de pedúnculos de caju, entre eles: radiação gama, quitosana e atmosfera modificada passiva",
+        "localizador": "página lida (sem número de página)"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-0009",
   "protecao": {
     "licenca": "não conferido",

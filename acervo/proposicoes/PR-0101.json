@@ -10,7 +10,7 @@
     "EV-0129",
     "EV-0380"
   ],
-  "mu": 1.0,
+  "mu": 0.5,
   "lambda": 0.0,
   "sustenta_aviso_saude_politica": false,
   "origem_registro": {
@@ -18,6 +18,7 @@
     "data": "2026-10-29",
     "execucao": "EX-0066"
   },
-  "estado": "verdadeiro",
-  "versao_regra": "mu-lambda-0.2"
+  "estado": "intermediário",
+  "versao_regra": "mu-lambda-0.2",
+  "estado_detalhe": "quase-verdadeiro tendendo ao paracompleto"
 }

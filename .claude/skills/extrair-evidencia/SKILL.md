@@ -5,7 +5,7 @@ description: Triagem por valências, quarentena e extração de Evidências com 
 
 # extrair-evidencia
 
-**Versão do harness:** 0.2.3 · **Quem usa:** avaliador · **Rodada:** B · **Estado:** exemplos reais.
+**Versão do harness:** 0.2.4 · **Quem usa:** avaliador · **Rodada:** B · **Estado:** exemplos reais.
 
 ## Objetivo
 De uma Entrada, tirar Evidências verificáveis — cada uma um trecho da fonte — e ligá-las a Proposições (CLB situada × atributo × valor × período), sem julgar a prática.
@@ -26,6 +26,7 @@ De uma Entrada, tirar Evidências verificáveis — cada uma um trecho da fonte 
 5. Registre a voz do trecho; W só se ancora na fala de quem pratica ([PROPOSTA], FH-5).
 6. Ligue cada Evidência a uma Proposição; fonte contrária documenta, não corrige.
 7. **Leitura fiel**: a Proposição diz só o que o trecho diz, sem palavra de outro trecho e sem perder qualificativo; a voz é a de quem fala no trecho (a frase do autor com a referência a outra obra entre parênteses, como "(IPHAN, 2014)", é voz do autor, que cita: entra como Evidência, e a obra citada vai em `fonte.deriva_de`; nunca fica de fora por isso); a marca de aviso, saúde ou política vale igual para todas e vai à Proposição.
+   **De onde a fonte tira:** `fonte.deriva_de` é uma lista, um item por obra: `obra` (a referência como a fonte dá), `trecho` (as palavras em que ela diz que tira dali), `localizador` e, quando houver, `fonte` (o FO da obra que já está no acervo) ou `chave` (um nome curto para a obra de fora, o mesmo em toda Fonte que a cite). Entra a obra de que sai um trecho usado como Evidência ou de que a fonte diz tirar a parte que trata da CLB; citação sobre outro assunto não entra. Na dúvida, `"duvidosa": true` com `por_que`: fica à vista e não junta as Fontes. Fonte que não diz de onde tira: lista vazia, sem inferir.
 8. **Outra CLB no ato**: o trecho que nomeia outra bebida sai separado, com a forma no texto exato (o rótulo só com a palavra que o trecho traz); sem o termo no trecho, sai "sem termo". O curador grava com `mencoes_incidentais.py --separadas` e `gravar_extracao.py --clb`; o que uma Falta de conhecimento tradicional marca fica na pasta local (3).
 9. **Nomes**: `scripts/nomes_provaveis.py` sobre os Trechos do lote antes de devolver.
 10. **Contexto que aponta outra CLB** (R-SEMTERMO de `regras/REGRAS.md`): quando o trecho não nomeia termo e o que diz a bebida está só no contexto (fora do trecho, às vezes na pasta local), não infira o nome: declare, por Proposição, a CLB que o contexto aponta e onde leu (`base`), no formato de `regras/declaracao-contexto-outra-clb.json`; a decisão é do `scripts/clb_sem_termo.py`, pelo trecho (fica, vai à outra CLB ou sai "sem termo"); a decisão "sem termo" se grava no acervo só pelo `clb_sem_termo.py --marcar` (campo `sem_termo` da Proposição), nunca à mão.
@@ -52,6 +53,7 @@ Não julga a prática, não confere trecho por IA, não descarta, não ancora W 
 **Rodada B:** pares reais em [exemplos/casos-rodada-b.json](exemplos/casos-rodada-b.json), rodados pelo `testes/rodada-b/caso_real.py` sobre uma cópia do acervo do momento; o que os casos reais não deram está no [exemplos/LEIA-ME.md](exemplos/LEIA-ME.md). Relatório: `testes/relatorio-rodada-B.md`.
 
 ## Histórico
+- 0.2.4: passo 7, `fonte.deriva_de` vira lista de obras, cada uma com o trecho que prova e a dúvida marcada; o `gravar_extracao.py` grava a linhagem da Fonte com ela.
 - 0.2.3 (CLV02, frente trava): passo 10, a marca "sem termo" gravada pelo `clb_sem_termo.py --marcar`.
 - 0.2.2 (CLV02, frente regras): passo 10, o contexto que aponta outra CLB vira declaração com base e a decisão é do `clb_sem_termo.py`; passo 11, a junção de formas do nome só com trecho da fonte.
 - 0.2.1: passo 7 com a voz do autor que cita outra obra entre parênteses (a rodada 2 do Haiku deixou três frases assim de fora); passo 4 com a **cobertura** (cada afirmação sobre a CLB vira Evidência, conferida contra a saída), reforço do harness pela regra depois que a prova `ee-en1369-en1544` reprovou no Haiku 5.5 por cobrir 6 dos 10 Trechos reais (`testes/relatorio-modelos.md`).

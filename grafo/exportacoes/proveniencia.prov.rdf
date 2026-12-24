@@ -5,6 +5,7 @@
     <rdfs:label>FO-0001</rdfs:label>
     <rdfs:seeAlso rdf:resource="http://www.repositorio.ufc.br/handle/riufc/58951"/>
     <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1155.json"/>
+    <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0005.json"/>
     <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-29</dct:created>
     <prov:wasGeneratedBy rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0046"/>
   </rdf:Description>
@@ -17,6 +18,7 @@
     <rdfs:label>FO-0002</rdfs:label>
     <rdfs:seeAlso rdf:resource="http://repositorio.ufc.br/handle/riufc/80267"/>
     <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1543.json"/>
+    <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0005.json"/>
     <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-29</dct:created>
     <prov:wasGeneratedBy rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0046"/>
   </rdf:Description>
@@ -29,6 +31,7 @@
     <rdfs:label>FO-0003</rdfs:label>
     <rdfs:seeAlso rdf:resource="http://repositorio.ufc.br/handle/riufc/78207"/>
     <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-0266.json"/>
+    <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0005.json"/>
     <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-29</dct:created>
     <prov:wasGeneratedBy rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0046"/>
   </rdf:Description>
@@ -53,6 +56,8 @@
     <rdfs:label>FO-0005</rdfs:label>
     <rdfs:seeAlso rdf:resource="http://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/110278"/>
     <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-0078.json"/>
+    <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0008.json"/>
+    <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0021.json"/>
     <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-29</dct:created>
     <prov:wasGeneratedBy rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0046"/>
   </rdf:Description>
@@ -65,6 +70,7 @@
     <rdfs:label>FO-0006</rdfs:label>
     <rdfs:seeAlso rdf:resource="http://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/697354"/>
     <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1314.json"/>
+    <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0005.json"/>
     <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-29</dct:created>
     <prov:wasGeneratedBy rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0046"/>
   </rdf:Description>
@@ -77,6 +83,7 @@
     <rdfs:label>FO-0007</rdfs:label>
     <rdfs:seeAlso rdf:resource="http://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/1081806"/>
     <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1443.json"/>
+    <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0010.json"/>
     <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-29</dct:created>
     <prov:wasGeneratedBy rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0046"/>
   </rdf:Description>
@@ -101,6 +108,7 @@
     <rdfs:label>FO-0009</rdfs:label>
     <rdfs:seeAlso rdf:resource="http://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/748513"/>
     <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1315.json"/>
+    <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0005.json"/>
     <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-29</dct:created>
     <prov:wasGeneratedBy rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0046"/>
   </rdf:Description>
@@ -113,6 +121,9 @@
     <rdfs:label>FO-0010</rdfs:label>
     <rdfs:seeAlso rdf:resource="http://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/915205"/>
     <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1369.json"/>
+    <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0008.json"/>
+    <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0005.json"/>
+    <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0021.json"/>
     <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-29</dct:created>
     <prov:wasGeneratedBy rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0046"/>
   </rdf:Description>
@@ -161,6 +172,7 @@
     <rdfs:label>FO-0014</rdfs:label>
     <rdfs:seeAlso rdf:resource="https://repositorio.uscs.edu.br/handle/123456789/547"/>
     <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1544.json"/>
+    <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0034.json"/>
     <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-29</dct:created>
     <prov:wasGeneratedBy rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0046"/>
   </rdf:Description>
@@ -257,6 +269,7 @@
     <rdfs:label>FO-0022</rdfs:label>
     <rdfs:seeAlso rdf:resource="http://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/917912"/>
     <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1370.json"/>
+    <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0006.json"/>
     <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-29</dct:created>
     <prov:wasGeneratedBy rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0050"/>
   </rdf:Description>
@@ -365,6 +378,8 @@
     <rdfs:label>FO-0031</rdfs:label>
     <rdfs:seeAlso rdf:resource="https://bcr.iphan.gov.br/bens-culturais/producao-tradicional-e-praticas-socioculturais-associadas-a-cajuina-no-piaui/"/>
     <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1724.json"/>
+    <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0034.json"/>
+    <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0032.json"/>
     <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-29</dct:created>
     <prov:wasGeneratedBy rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0065"/>
   </rdf:Description>
@@ -377,6 +392,7 @@
     <rdfs:label>FO-0032</rdfs:label>
     <rdfs:seeAlso rdf:resource="https://bcr.iphan.gov.br/wp-content/uploads/tainacan-items/65968/66637/Cajuina_de_Parecer-DPI_.pdf"/>
     <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/entrada/EN-1726.json"/>
+    <prov:wasDerivedFrom rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/acervo/fontes/FO-0034.json"/>
     <dct:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-29</dct:created>
     <prov:wasGeneratedBy rdf:resource="https://github.com/Indalt/cultura-liquida/blob/main/trilhas/logs#EX-0066"/>
   </rdf:Description>

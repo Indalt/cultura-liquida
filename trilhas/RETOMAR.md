@@ -8,9 +8,14 @@
 - **Teto:** 120 linhas e 15 KB; linha de item até 300 caracteres. `python scripts/manutencao.py --olhar retomar` avisa quando passar.
 
 ## Última passagem
-- **24/12/2026 · Claude Code (Opus 5.6):** versão consolidada no `main` do cultura-liquida: o trabalho do CLV02 (14 a 17/12), as rotinas até 23/12, os consertos do portão e a D-065. Conferência item a item em `trilhas/clv02/conferencia-2026-12-24.md`. O site passou a aplicar a política registro a registro (`scripts/site_publico.py` 0.2). Rotina disparada à mão depois da junção: portão passa. Este RETOMAR voltou ao formato curto e a checagem do formato entrou em `scripts/manutencao.py`; o texto longo anterior fica no Git.
+- **24/12/2026 · Claude Code (Opus 5.6), ramo `linhagens-das-fontes`, fora do `main`:** a Fonte ganhou o campo `linhagem` (a obra de que tira, com o trecho que prova; a dúvida marcada); `gravar_extracao.py` o preenche, `calcular_mu_lambda.py` o conta e `validar_acervo.py` reprova o campo em branco. As 34 Fontes foram conferidas e os graus recalculados: em "verdadeiro", as Proposições foram de 52 para 9 e as Arestas de 6 para 4. Sete casos de teste novos em `testes/extracao/teste_linhagem.py`; exportações do grafo refeitas.
 
 ## Em aberto
+- [revisão] 24/12 · linhagens: falta o de acordo de Vicente para juntar ao `main`; FO-0011, FO-0033 e FO-0034 ficam separadas e marcadas como dúvida, por confirmação de Vicente → ramo `linhagens-das-fontes`, campo `linhagem` em `acervo/fontes/`
+- [pendência] 24/12 · `montar_casos.py` está atrás do exemplo do RC-0010: rodá-lo desfaz o conserto de 12/11 (a trava pega); pôr nele a mudança antes de regravar → `testes/rodada-b/montar_casos.py`
+- [reunião] 24/12 · cada log de agente muda a média medida e reprova `calibrar_numeros.py --conferir`; refazer a medida é do planejamento. Até lá, falta o log completo do auditor da troca de exemplo (Sonnet 5.5, 68.764 tokens, 13 chamadas) → `scripts/calibrar_numeros.py`
+- [pendência] 24/12 · linhagens: a ficha e as aulas da cajuína ainda dizem os graus antigos ("fontes independentes concordam"); refazer depois do de acordo → `acervo/fichas/CL-0001.md`, `campo_de_acao/aulas-cajuina/`
+- [pendência] 24/12 · linhagens: 4 obras não abriram nesta leitura (FO-0015, 0017, 0018, 0025) ou não têm trecho usado (FO-0012, 0013, 0016, 0026); conferir quando houver Evidência delas → `acervo/fontes/`
 - [reunião] 27/11 · K-004 em Fazendo: do que falta, a leitura da Fundação v0.3 por Vicente e a 3ª passada do K-005 com medida nova → `trilhas/clv02/TRILHAS.md` seção 2
 - [revisão] 10/12 · K-121: leitura de Vicente das aulas da cajuína; com o "de acordo", o par real vai aos exemplos da planejar-aulas → `campo_de_acao/aulas-cajuina/`
 - [pendência] 24/12 · Fundação v0.3: corrigir as contradições com o sistema antes da leitura de Vicente → `trilhas/clv02/conferencia-2026-12-24.md`, achado 41
@@ -28,6 +33,6 @@
 - [trilha] 11/12 · Jogo (frente paralela, fora do quadro): cenários, vozes, teste em celular; base não verificada; imagens esperam chave e teto → `Jogo/README.md`
 
 ## Próximo
-- `python scripts/relatorio_dia.py`; ver se a rotina do dia passou no portão.
-- Corrigir as contradições da Fundação v0.3 (achado 41); depois, os autores das 34 Fontes, que hoje retêm a maior parte das Evidências no site.
-- Regras: `AGENTS.md`; mapa: `trilhas/INDICE.md`.
+- Com o de acordo de Vicente, juntar `linhagens-das-fontes` ao `main` e refazer a ficha e as aulas da cajuína.
+- Corrigir as contradições da Fundação v0.3 (achado 41); depois, os autores das 34 Fontes, que retêm a maior parte das Evidências no site.
+- Regras: `AGENTS.md`; mapa: `trilhas/INDICE.md`; o dia: `python scripts/relatorio_dia.py`.

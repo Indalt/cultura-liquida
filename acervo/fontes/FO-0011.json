@@ -14,6 +14,21 @@
   "data_acesso": "2026-10-29",
   "perspectiva": "instituição",
   "deriva_de": [],
+  "linhagem": {
+    "estado": "por conferir",
+    "provas": [
+      {
+        "documento": "ABREU, F. A. P. de; SOUZA, A. C. R. de. Cajuína: como produzir com qualidade. Embrapa Agroindústria Tropical, 2004",
+        "fonte": "FO-0008",
+        "trecho": "suco de caju puro, clarificado, sem adição de açúcar e conservantes",
+        "localizador": "página lida (sem número de página)",
+        "como": "texto igual",
+        "duvidosa": true,
+        "por_que": "só uma frase curta é igual, e a descrição do programa não cita a obra"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-1413",
   "protecao": {
     "licenca": "não conferido",

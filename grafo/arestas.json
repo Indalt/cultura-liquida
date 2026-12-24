@@ -401,8 +401,7 @@
       "linhagens_a_favor": 0,
       "linhagens_divergentes": 0,
       "tensao_interna": [
-        "FO-0032",
-        "FO-0034"
+        "FO-0014"
       ],
       "fora_da_conta": {}
     },
@@ -418,13 +417,13 @@
       "z": "2008-2014 (trabalho de campo e dossiê)",
       "w": "F-0029",
       "w_estado": "paracompleto",
-      "mu": 1.0,
+      "mu": 0.5,
       "lambda": 0.0,
-      "Dc": 1.0,
-      "Dct": 0.0,
-      "estado": "verdadeiro",
-      "estado_detalhe": null,
-      "linhagens_a_favor": 2,
+      "Dc": 0.5,
+      "Dct": -0.5,
+      "estado": "intermediário",
+      "estado_detalhe": "quase-verdadeiro tendendo ao paracompleto",
+      "linhagens_a_favor": 1,
       "linhagens_divergentes": 0,
       "tensao_interna": [],
       "fora_da_conta": {}
@@ -449,7 +448,7 @@
       "Dct": 0.0,
       "estado": "verdadeiro",
       "estado_detalhe": null,
-      "linhagens_a_favor": 4,
+      "linhagens_a_favor": 2,
       "linhagens_divergentes": 0,
       "tensao_interna": [],
       "fora_da_conta": {}
@@ -474,7 +473,7 @@
       "Dct": 0.0,
       "estado": "verdadeiro",
       "estado_detalhe": null,
-      "linhagens_a_favor": 4,
+      "linhagens_a_favor": 2,
       "linhagens_divergentes": 0,
       "tensao_interna": [],
       "fora_da_conta": {}
@@ -491,13 +490,13 @@
       "z": "décadas de 1920-1960",
       "w": "F-0028",
       "w_estado": "paracompleto",
-      "mu": 1.0,
+      "mu": 0.5,
       "lambda": 0.0,
-      "Dc": 1.0,
-      "Dct": 0.0,
-      "estado": "verdadeiro",
-      "estado_detalhe": null,
-      "linhagens_a_favor": 2,
+      "Dc": 0.5,
+      "Dct": -0.5,
+      "estado": "intermediário",
+      "estado_detalhe": "quase-verdadeiro tendendo ao paracompleto",
+      "linhagens_a_favor": 1,
       "linhagens_divergentes": 0,
       "tensao_interna": [],
       "fora_da_conta": {}

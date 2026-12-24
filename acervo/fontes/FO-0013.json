@@ -14,6 +14,21 @@
   "data_acesso": "2026-10-29",
   "perspectiva": "não lido",
   "deriva_de": [],
+  "linhagem": {
+    "estado": "por conferir",
+    "provas": [
+      {
+        "documento": "ABREU, F. A. P. de. Cajuína. In: VENTURINI FILHO, W. G. (Org.). Tecnologia de bebidas. São Paulo: Edgard Blücher, 2006",
+        "chave": "abreu-2006-cajuina-tecnologia-de-bebidas",
+        "trecho": "a qual era utilizada em comemorações e em ocasiões especiais (Abreu, 2006)",
+        "localizador": "p. 1 do PDF",
+        "como": "a fonte diz",
+        "duvidosa": true,
+        "por_que": "nenhum trecho desta Fonte foi usado ainda como Evidência; conferir quando for"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-0694",
   "protecao": {
     "licenca": "não conferido",

@@ -11,7 +11,7 @@
     "EV-0013",
     "EV-0017"
   ],
-  "mu": 1.0,
+  "mu": 0.5,
   "lambda": 0.0,
   "sustenta_aviso_saude_politica": true,
   "origem_registro": {
@@ -20,6 +20,7 @@
     "execucao": "EX-0046"
   },
   "nota": "Marcada pela A3 da segunda leitura (K-109).",
-  "estado": "verdadeiro",
-  "versao_regra": "mu-lambda-0.2"
+  "estado": "intermediário",
+  "versao_regra": "mu-lambda-0.2",
+  "estado_detalhe": "quase-verdadeiro tendendo ao paracompleto"
 }

@@ -1,8 +1,8 @@
 {
   "habilidade": "gerar-grafo",
-  "nome": "PR-0016 com duas linhagens a favor (FO-0008 e FO-0009), μ 1,0",
+  "nome": "PR-0021 com duas linhagens a favor (FO-0010 e FO-0014), μ 1,0",
   "sementes": [
-    "PR-0016"
+    "PR-0021"
   ],
   "validadores": [
     [

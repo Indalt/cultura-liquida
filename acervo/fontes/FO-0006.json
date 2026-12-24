@@ -13,7 +13,22 @@
   "wayback": "não consultado (o wayback.py não passou pela Entrada)",
   "data_acesso": "2026-10-29",
   "perspectiva": "instituição",
-  "deriva_de": [],
+  "deriva_de": [
+    "FO-0005"
+  ],
+  "linhagem": {
+    "estado": "deriva",
+    "provas": [
+      {
+        "documento": "ABREU, F. A. P. de; SILVA NETO, R. M. da. Cajuína. Embrapa Informação Tecnológica, 2007",
+        "fonte": "FO-0005",
+        "trecho": "Nas regiões produtoras de caju, principalmente nos estados do Piauí, Ceará, e Rio Grande do Norte, a cajuína é um produto muito apreciado pelo seu sabor bastante característico",
+        "localizador": "p. 1 do PDF",
+        "como": "texto igual"
+      }
+    ],
+    "versao_regra": "linhagem-0.1"
+  },
   "entrada": "EN-1314",
   "protecao": {
     "licenca": "não conferido",
