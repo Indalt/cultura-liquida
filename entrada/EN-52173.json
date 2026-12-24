@@ -1,0 +1,37 @@
+{
+  "id": "EN-52173",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50032"
+  ],
+  "data_entrada": "2026-12-23",
+  "url_ou_arquivo": "http://www.alice.cnptia.embrapa.br/alice/handle/doc/1183674",
+  "identificador": "doi:10.1590/1981-6723.14224",
+  "titulo": "Perceptions of local food consumption and sensory acceptance of cashew products among tourists in Ceará, Brazil.",
+  "ano": "2026",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'cajuina' no resumo (CO-0002)",
+    "versao_regra": "pretriagem-0.1"
+  },
+  "citacao_resumo": "…combining an online survey of 132 tourists with sensory tests of five cashew-based products: cashew juice, cajuina, cashew fruit confection, cashew syrup, and a plant-based croquette made from cashew fiber. The survey assessed…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem (bloco 7); licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-23",
+    "execucao": "EX-50077",
+    "versao_regra": "deduplicacao-0.2"
+  }
+}

@@ -8,14 +8,16 @@
   "total_informado": 193,
   "total_visto": 193,
   "saturacao": "exaurido: 193 de 193 visto(s), passada completa e não saturada",
-  "erros": [],
+  "erros": [
+    "HTTP 502 na página 2"
+  ],
   "proxima_acao": "monitoramento: repetir e anotar só o não visto",
   "teto": {
     "chamadas": 120,
     "divisoes_janela": 4
   },
   "estado": "percorrido pela busca",
-  "data": "2026-12-09",
+  "data": "2026-12-23",
   "origem_registro": {
     "criado_por": "scripts/recorte.py",
     "data": "2026-11-08",
