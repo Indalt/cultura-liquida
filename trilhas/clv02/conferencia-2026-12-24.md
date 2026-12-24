@@ -418,3 +418,16 @@ FALTOU:
 - Ninguém provou que a rotina nova coleta com a regra pretriagem-0.2 contra as fontes reais. Na junta, as 29.201 pegadas são todas da regra 0.1, ou seja, o código novo ainda não coletou nada gravado. Sugestão: uma rodada à mão no ramo, sem juntar ao main, antes de religar a agenda.
 - Não olhei nem vi olhado nas seis fatias: as fontes novas (Biblioteca Curt Nimuendajú, grupo nimuendaju, hemerotecas), que entraram na agenda desligadas e sem acesso medido; a pasta testes_clv02 e a pasta contratos, que somam peso à raiz; e a leitura das aulas da cajuína por Vicente (K-121), que é o produto mais perto de ficar pronto.
 ```
+
+## Respostas de Vicente (24/12/2026, manhã)
+
+Só por rastreabilidade; o texto de trabalho usa a essência (D-065).
+
+1. Levar a versão consolidada ao main do cultura-liquida, com as coletas novas e os testes repetidos: "Sim, autorizo".
+2. O @perfil nos 9 comentários do Issue #1: "se nao fizer sentido pros trabalhos pode omitir". O link da obra fica; o @perfil não serve ao trabalho e foi omitido.
+3. A delegação de 14/12: "sim, e essa informacao nao é nova. aqui mesmo decidimos que a maior parte do trabalho é automatizada sem a participação de humanos pra evitar erros e o nosso trabalho é garantir o minimo possivel de erros e se tiver erros que sejam conhecidos e acompanhados, pode ser que os errros nao causem problemas estruturais ou que nao dependam do sistema. verificar se falamos isso mesmo antes, se sim, voce precisa saber mais do que sabe porque a pergunta demonstra desconhecimento sobre o que trabalha".
+4. As falas no documento do Iphan: "o documento é do iphan? as questoes legais e eticas ja devem ter sido tratadas, nao se ocupar nisso com documentos publicos ainda mais sobre instituições. refletir tb".
+
+**Verificação pedida:** estava dito. D-037 (a base não tem revisão de rotina), D-038 (a ferramenta decide os itens pela regra; quem propõe não aprova), D-034 (não se pergunta o que o plano responde) e D-042, item 1 (ler, linkar e citar trecho curto de informação pública não gera Falta). As perguntas 3 e 4 não deviam ter sido feitas. O que não se achou escrito antes, com essas palavras, foi a parte dos erros conhecidos e acompanhados: entra na D-065.
+
+**Reflexão sobre a 4:** a F-0032 fica liberada, como estava. O site já mostra a pessoa só pelo papel, pela política em vigor; cumprir isso é conserto de código, não questão a levar a Vicente.

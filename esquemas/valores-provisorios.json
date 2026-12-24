@@ -781,6 +781,9 @@
         "tamanho_aviso_fracao": 0.5,
         "ramificacao_parada_dias": 7,
         "retomar_velho_dias": 7,
+        "retomar_linhas": 120,
+        "retomar_bytes": 15000,
+        "retomar_item": 300,
         "regra": "contexto: AGENTS.md e CLAUDE.md, carregados em toda conversa e em todo agente; tamanho: o alarme (o guarda_alarme vale sobre estes); aviso a partir da fração do alarme"
       },
       "linha_fundacao": "não fixado pela Fundação (princípios 11 e 16)",

@@ -69,7 +69,6 @@ ESPERADOS_RAIZ = {
     ".git", ".gitignore", ".gitattributes", ".githooks", ".github", ".claude", ".venv", ".env", ".vscode",
     "acervo", "ambientes", "campo_de_acao", "entrada", "esquemas", "grafo", "legado", "scripts", "testes", "trilhas", "wiki-local",
     "regras", "legal",  # as regras da triagem e as conferências legais
-    "RETOMAR.duet.md",  # o resumo de retomada do trabalho entre ferramentas, que aponta para trilhas/
     "contratos", "testes_clv02",  # o contrato em Lean e o teste dele
     "Jogo",  # o protótipo do jogo, no Git a pedido do curador (commit 6f18058e)
     ".saida-testes",  # saída da suíte, no .gitignore
@@ -255,6 +254,25 @@ def olhar_retomar(raiz: Path) -> list[dict]:
     if idade > LIMITES["retomar_velho_dias"]:
         saida.append(achado("retomar", "olhar", f"o RETOMAR.md não muda há {idade} dias", "trilhas/RETOMAR.md",
                               "conferir se ainda vale"))
+    # formato e teto: três partes, uma passagem, item numa linha; o arquivo só com o título ainda não tem o que conferir
+    texto = ler(p)
+    if not re.search(r"^## ", texto, re.M):
+        return saida
+    n, tam = len(texto.splitlines()), len(texto.encode("utf-8"))
+    if n > LIMITES["retomar_linhas"] or tam > LIMITES["retomar_bytes"]:
+        saida.append(achado("retomar", "arrumar", f"o RETOMAR.md tem {n} linhas e {tam} bytes (teto "
+                            f"{LIMITES['retomar_linhas']} e {LIMITES['retomar_bytes']})", "trilhas/RETOMAR.md",
+                            "tirar o que foi resolvido e mover o detalhe para o arquivo apontado"))
+    for titulo in ("## Última passagem", "## Em aberto", "## Próximo"):
+        if titulo not in texto:
+            saida.append(achado("retomar", "arrumar", f"falta a parte {titulo!r}", "trilhas/RETOMAR.md", "seguir o formato do topo"))
+    if sum(x.startswith("- ") for x in secao(texto, "Última passagem").splitlines()) > 1:
+        saida.append(achado("retomar", "arrumar", "mais de uma passagem em 'Última passagem'", "trilhas/RETOMAR.md",
+                            "a nova substitui a anterior; o histórico fica no Git"))
+    for x in secao(texto, "Em aberto").splitlines():
+        if x.strip() and (not x.startswith("- [") or len(x) > LIMITES["retomar_item"]):
+            saida.append(achado("retomar", "arrumar", f"item fora do formato (uma linha, até {LIMITES['retomar_item']} "
+                                f"caracteres): {x[:60]!r}", "trilhas/RETOMAR.md", "`- [tipo] dd/mm · o quê → onde`"))
     return saida
 
 

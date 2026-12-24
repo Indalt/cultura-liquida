@@ -48,6 +48,8 @@ A essência de cada decisão, com o número e a data, está em `trilhas/decisoes
 
 **Como se decide e se trabalha**
 - **A ferramenta decide os itens pela regra; o curador decide as regras.** Quem propõe não aprova; toda decisão automática grava a versão da regra; os números são provisórios e ficam no registro de valores.
+- **O trabalho é automatizado na maior parte, para errar menos.** O erro que houver é conhecido e acompanhado: o estrutural se conserta antes de seguir; o que não é, ou não depende do sistema, segue registrado. Um item com problema se segura sozinho, sem derrubar a rodada.
+- Questão legal ou ética se resolve pela lei e pelas regras do projeto; documento público de instituição não abre questão. Licença, publicação do site e gasto de IA em massa são do curador.
 - A execução não para para aprovar o que já foi decidido. O que a regra não responde diz aonde se quer chegar e vai ao backlog, sem explorar.
 - O curador tem de 1 a 3 h por semana de curadoria e só é chamado por conflito entre regras ou por Falta jurídica a liberar. A base não tem revisão de rotina: a amostra sorteada audita a ferramenta. A segunda leitura é o validador, um verificador de harness diferente e a amostra sorteada.
 - As regras valem "de início" e são proporcionais; a revisão de essencialidade vem depois da fase 1; obrigação legal nunca se despreza.

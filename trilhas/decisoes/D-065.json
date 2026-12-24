@@ -1,0 +1,19 @@
+{
+  "id": "D-065",
+  "data": "2026-12-24",
+  "essencia": "A maior parte do trabalho é automatizada, sem participação de pessoas, para evitar erros. O trabalho do projeto é garantir o mínimo possível de erros e, quando houver, que sejam conhecidos e acompanhados; pode haver erro que não causa problema estrutural ou que não depende do sistema. As questões legais e éticas se resolvem pela leitura das leis e das regras do projeto, sem depender de decisão item a item, e não se gasta trabalho com elas em documento público de instituição.",
+  "diretriz": "(1) Confirma a delegação de 14/12/2026: o que o plano, as leis e as regras éticas respondem se resolve sem perguntar (D-034, D-037, D-038). As regras escritas no CLV02 (regras/REGRAS.md e trilhas/clv02/decisoes/) passam a valer, com os números provisórios. (2) Erro: reduzir ao mínimo; o que sobrar fica registrado e acompanhado, dizendo se é estrutural (conserta-se antes de seguir), se não é (segue, com linha no RETOMAR ou no backlog) ou se não depende do sistema (como a queda de uma fonte). Um item com problema não derruba os outros: segura-se o item, não a rodada. (3) Documento público de instituição, como os do Iphan: ler, linkar e citar não abre questão legal nem ética (D-042, item 1); a F-0032 segue liberada, e o site mostra a pessoa só pelo papel. (4) Continuam com Vicente a licença do acervo, publicar o site e o gasto de IA com a leitura em massa. (5) A casa do projeto é o repositório cultura-liquida, com a versão consolidada; o culturaliquidav02 fica guardado como origem, com as agendas desligadas.",
+  "confirmada_pelo_curador": true,
+  "data_confirmacao": "2026-12-24",
+  "fala_original_ref": "trilhas/clv02/conferencia-2026-12-24.md, seção 'Respostas de Vicente'; falas de 14/12/2026 em trilhas/clv02/RETOMAR.duet.md",
+  "palavras_conferidas": [
+    {
+      "palavra": "sem a participação de humanos",
+      "sentido_confirmado": "na maior parte do trabalho, a decisão de cada item é da regra; as regras seguem sendo de Vicente (D-038)"
+    },
+    {
+      "palavra": "erros conhecidos e acompanhados",
+      "sentido_confirmado": "registrados e seguidos até terem destino, não escondidos nem motivo de parar tudo"
+    }
+  ]
+}
