@@ -1,0 +1,37 @@
+{
+  "id": "EN-52285",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50031"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "https://hdl.handle.net/20.500.12733/1664917",
+  "identificador": "hdl:20.500.12733/1664917",
+  "titulo": "Elastic properties of graphyne-based nanotubes",
+  "ano": "2019",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'cajuina' no resumo (CO-0002)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…and Process No. 429785/2018-6). J.M.S., A.L.A. and E.C.G. thank the Laboratorio de Simulacao Computacional Cajuina (LSCC) at Universidade Federal do Piaui for computational support. V.R.C. acknowledges the financial support of…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

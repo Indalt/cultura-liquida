@@ -6,15 +6,17 @@
   "modo": "termo",
   "cursor": null,
   "total_informado": 179,
-  "total_visto": 179,
-  "saturacao": "exaurido: 179 de 179 visto(s), passada completa e não saturada",
-  "erros": [],
-  "proxima_acao": "monitoramento: repetir e anotar só o não visto",
+  "total_visto": 0,
+  "saturacao": "não exaurido: 0 visto(s) até o erro",
+  "erros": [
+    "HTTP 502 na página 1"
+  ],
+  "proxima_acao": "repetir mais tarde do cursor None: erro da fonte, não barreira",
   "teto": {
     "chamadas": 120,
     "divisoes_janela": 4
   },
-  "estado": "percorrido pela busca",
+  "estado": "aberto",
   "data": "2026-12-23",
   "origem_registro": {
     "criado_por": "scripts/recorte.py",

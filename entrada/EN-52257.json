@@ -1,0 +1,37 @@
+{
+  "id": "EN-52257",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/BJRH-0_aa2effbe2afc7a0c317134e90021f41b",
+  "identificador": "AM-0022:BJRH-0_aa2effbe2afc7a0c317134e90021f41b",
+  "titulo": "Análise bromatologica e microbiologica de barra de cereal adicionada de farinha da larva de tenebrio molitor/ Bromatological and microbiologicalanalysis of added cereal bar of tenebrio molitor larva flour",
+  "ano": "2021",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…sem. Para a elaboração das barras, foram utilizados: aveia em flocos; açúcar mascavo; melado de cana; castanha de caju; castanha do Brasil; amendoim; banana nanica e de larva desidratada em apenas uma amostra. As análises…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

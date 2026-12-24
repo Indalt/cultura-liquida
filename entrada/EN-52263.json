@@ -1,0 +1,37 @@
+{
+  "id": "EN-52263",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "http://tede.fecap.br:8080/handle/123456789/1226",
+  "identificador": "AM-0022:tede.fecap.br/handle/123456789/1226",
+  "titulo": "Planejamento de comunicação para a empresa Naked Nuts",
+  "ano": "2023",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…pela agência experimental de Relações Públicas Angelim para a fabricante e distribuidora de pastas de amendoim e caju, Naked Nuts. Tem como objetivo estudar o contexto da empresa no mercado, com foco no âmbito comunicacional, a fim de…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

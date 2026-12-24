@@ -1,0 +1,37 @@
+{
+  "id": "EN-52270",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "http://hdl.handle.net/10362/177061",
+  "identificador": "hdl:10362/177061",
+  "titulo": "Preparação de uma emulsão aquosa de cardanol e sua aplicação na indústria",
+  "ano": "2024",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…resultado foi obtido no ensaio B-345/23, utilizando como material de partida o líquido da casca da castanha de caju da Índia em vez do cardanol, as condições ótimas encontradas foram, temperatura da água a 15ºC, 0,1% de emulsionante…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "EN-52231",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50013"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "https://repository.ufrpe.br/handle/123456789/666",
+  "identificador": "AM-0022:repository.ufrpe.br/handle/123456789/666",
+  "titulo": "Características fisiológicas e isoenzimáticas de Phomopsis anacardii e Phomopsis mangiferae",
+  "ano": "2001",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "família do insumo 'cajueiro' (de 'caju', TE-0001) no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…gênero Phomopsis envolve um grande número de espécies fitopatogênicas em culturas de importância econômica, como o cajueiro e a mangueira. Com o objetivo de comparar isolados de P. anacardii e P. mangiferae, foram realizados estudos…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

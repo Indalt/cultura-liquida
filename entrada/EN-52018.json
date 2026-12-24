@@ -3,7 +3,8 @@
   "canal": "monitoramento e escavação",
   "ambiente": "AM-0022",
   "recortes": [
-    "RC-50028"
+    "RC-50028",
+    "RC-50032"
   ],
   "data_entrada": "2026-12-08",
   "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UECE-0_e1862817c21fb3d439e6ed7aa4d99b8d",

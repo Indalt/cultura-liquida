@@ -1,0 +1,37 @@
+{
+  "id": "EN-52281",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50031"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/SLMC-1_124cfd71199b0c514f137bbd4c687fda",
+  "identificador": "AM-0022:SLMC-1_124cfd71199b0c514f137bbd4c687fda",
+  "titulo": "Bebidas alcoólicas. v. 1",
+  "ano": "2016",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'cajuína' no resumo (CO-0002)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…aborda sucos de frutas. água (de coco e mineral). bebidas isotônicas. à base de soja. lácteas. estimulantes. cajuína. refrigerante e aquelas regionais produzidas na Amazônia e nos Cerrados. No Volume 3. são abordados temas da…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

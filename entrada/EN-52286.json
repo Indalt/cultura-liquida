@@ -1,0 +1,37 @@
+{
+  "id": "EN-52286",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50031"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "https://repositorio.uepb.edu.br/handle/123456789/61777",
+  "identificador": "AM-0022:repositorio.uepb.edu.br/handle/123456789/61777",
+  "titulo": "Avaliação da estabilidade e aceitabilidade do refrigerante de guaraná",
+  "ano": "2014",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'cajuína' no resumo (CO-0002)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…analises avaliar a estabilidade e aceitabilidade do refrigerante de guaraná. O trabalho foi realizado na Empresa Cajuína São Geraldo em Juazeiro do Norte, CE a bebida foi produzida na empresa, analisando o CO no equipamento, e as…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

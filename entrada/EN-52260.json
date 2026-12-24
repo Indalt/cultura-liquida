@@ -1,0 +1,37 @@
+{
+  "id": "EN-52260",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "http://www.alice.cnptia.embrapa.br/alice/handle/doc/1151151",
+  "identificador": "AM-0022:alice.cnptia.embrapa.br/handle/doc/1151151",
+  "titulo": "Aspectos sociais, econômicos, ambientais, de cultivos e problemas dos fruticultores em Terra Nova do Norte, Mato Grosso.",
+  "ano": "2022",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…fruticultores de Terra Nova do Norte, sendo as mais cultivadas em ordem decrescente: acerola (43,9% dos produtores), caju (38,6%), maracujá (29,8%), pequi (26,3%), goiaba (25,5%), cupuaçu (14%), graviola e abacaxi (ambos 10,5%). A…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

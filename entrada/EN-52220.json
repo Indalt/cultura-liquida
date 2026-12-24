@@ -1,0 +1,36 @@
+{
+  "id": "EN-52220",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50013"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/BRCRIS_54518a18fb99227c3d71984a3e7a34f5",
+  "identificador": "AM-0022:BRCRIS_54518a18fb99227c3d71984a3e7a34f5",
+  "titulo": "Qualidade e Potencial de Utilização de Cajuís (anacardium spp) Oriundos da Vegetação Litorânea do Piauí.",
+  "ano": "2004",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "família do insumo 'cajuís' (de 'caju', TE-0001) no título (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

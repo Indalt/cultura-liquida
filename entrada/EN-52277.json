@@ -1,0 +1,37 @@
+{
+  "id": "EN-52277",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "https://repositorio.ufersa.edu.br/handle/prefix/11173",
+  "identificador": "AM-0022:repositorio.ufersa.edu.br/handle/prefix/11173",
+  "titulo": "Sítio Cajus de Arte e Botânica: anteprojeto residencial e turístico na comunidade Serrinha dos Campos (Francisco Dantas – RN)",
+  "ano": "2024",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…projetual, também demonstrou interesse em incentivar a economia de Serrinha dos Campos por meio das cooperativas de caju, bem como, a partir da proposta de uma ermida religiosa. Vinculando-se ao projeto do complexo, encontra-se também a…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

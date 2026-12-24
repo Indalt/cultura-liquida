@@ -1,0 +1,37 @@
+{
+  "id": "EN-52256",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "http://www.alice.cnptia.embrapa.br/alice/handle/doc/1153899",
+  "identificador": "AM-0022:alice.cnptia.embrapa.br/handle/doc/1153899",
+  "titulo": "Zoneamento territorial de áreas brasileiras aptas à Amblypelta nitida (Stal) (Hemiptera: Coreidae).",
+  "ano": "2023",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…por fruitspotting bugs (FSB). Entre os seus cultivos hospedeiros mais citados estão abacate, ameixa, cacau, caju, caqui, citros (laranja, limão e tangerina), figo, goiaba, kiwi, lichia, macadâmia, mamão, manga, maracujá,…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

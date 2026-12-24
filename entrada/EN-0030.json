@@ -1,0 +1,38 @@
+{
+  "id": "EN-0030",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50012",
+    "RC-50008"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "https://rima.ufrrj.br/jspui/handle/20.500.14407/13661",
+  "identificador": "hdl:20.500.14407/13661",
+  "titulo": "Variabilidade fenotípica de Anacardium othonianum Rizz. no Norte de Minas Gerais.",
+  "ano": "2013",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "família do insumo 'cajuí' (de 'caju', TE-0001) no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "O cajuí (Anacardium othonianum Rizz.) é uma espécie frutífera de ocorrência natural no Cerrado brasileiro. Este é explorado…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "EN-52282",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50031"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UFRJ-9_42e3985cd93a4b9e85b7b5780f30890d",
+  "identificador": "AM-0022:UFRJ-9_42e3985cd93a4b9e85b7b5780f30890d",
+  "titulo": "PESQUISA COMO FUNÇÃO DE ESTADO? REFLEXÕES ETNOGRÁFICAS SOBRE UMA INSTITUIÇÃO IN BETWEEN",
+  "ano": "2018",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'cajuína' no resumo (CO-0002)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…dos técnicos do Ipea na realização de uma etnografia da instituição, denominada por alguns deles de “complexo de cajuína”. Numa clara alusão à música de Caetano Veloso que já nas suas primeiras estrofes indaga: “Existimos: a que será…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

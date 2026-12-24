@@ -1,0 +1,37 @@
+{
+  "id": "EN-52253",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "http://hdl.handle.net/10437/14902",
+  "identificador": "hdl:10437/14902",
+  "titulo": "O papel do Fundo Monetário Internacional na estabilização económica dos Países Menos Desenvolvidos : o caso da Guiné-Bissau",
+  "ano": "2024",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'cajú' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "A Guiné-Bissau é um país pobre que tem um elevadíssimo nível de dependência de uma única exportação que é o cajú, produto cultivado pela grande maioria de camponeses. Sofre ainda de uma base infraestrutural extremamente…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

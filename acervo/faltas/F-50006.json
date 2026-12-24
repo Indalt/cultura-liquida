@@ -8,5 +8,11 @@
   ],
   "criada_por": "scripts/recorte.py (EX-50028)",
   "data": "2026-11-12",
-  "subtipo_busca": "busca interrompida por teto"
+  "subtipo_busca": "busca interrompida por teto",
+  "encerramento": {
+    "data": "2026-12-24",
+    "motivo": "o Recorte RC-50017 ficou 'percorrido pela busca': visto 1500 de 1401",
+    "por": "scripts/recorte.py (EX-50079)",
+    "versao_regra": "faltas-busca-0.1"
+  }
 }

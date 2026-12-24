@@ -3,7 +3,8 @@
   "canal": "monitoramento e escavação",
   "ambiente": "AM-0022",
   "recortes": [
-    "RC-50028"
+    "RC-50028",
+    "RC-50032"
   ],
   "data_entrada": "2026-12-08",
   "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/BRCRIS_4369bce47e611f6a44f021b3dd6d5a3c",

@@ -4,18 +4,20 @@
   "consulta": "CO-0001",
   "periodo": "2012-2019",
   "modo": "termo",
-  "cursor": 11,
-  "total_informado": 1425,
-  "total_visto": 1000,
-  "saturacao": "não exaurido: 1000 de 1425 visto(s)",
-  "erros": [],
-  "proxima_acao": "retomar do cursor 11 com teto novo",
+  "cursor": 12,
+  "total_informado": 1426,
+  "total_visto": 1100,
+  "saturacao": "não exaurido: 1100 de 1426 visto(s)",
+  "erros": [
+    "a página 2 repete a anterior: a fonte não entrega além de 1100 de 1426"
+  ],
+  "proxima_acao": "retomar do cursor 12 com teto novo",
   "teto": {
     "chamadas": 120,
     "divisoes_janela": 0
   },
   "estado": "interrompido por teto",
-  "data": "2026-12-09",
+  "data": "2026-12-24",
   "origem_registro": {
     "criado_por": "scripts/recorte.py",
     "data": "2026-12-03",

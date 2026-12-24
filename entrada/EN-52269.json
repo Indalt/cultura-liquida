@@ -1,0 +1,37 @@
+{
+  "id": "EN-52269",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UFPI-10_6f1550b57a70fa511b8f328a5d86cd81",
+  "identificador": "AM-0022:UFPI-10_6f1550b57a70fa511b8f328a5d86cd81",
+  "titulo": "QUEBRA DE DORMÊNCIA EM SEMENTES DE CHICHÁ SUBMETIDAS A DIFERENTES TRATAMENTOS PRÉ-GERMINATIVOS",
+  "ano": "2020",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…mercado, como a macadâmia (75,5%), a castanha-do-brasil (66%), o pistache (55-60%), o avelã (57-67%) e a castanha de caju (43%), dessa forma, considerando a preferência do consumidor que, em geral, é por produtos com baixo teor de…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

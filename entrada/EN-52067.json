@@ -3,7 +3,8 @@
   "canal": "monitoramento e escavação",
   "ambiente": "AM-0022",
   "recortes": [
-    "RC-50027"
+    "RC-50027",
+    "RC-50031"
   ],
   "data_entrada": "2026-12-09",
   "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/SBGEO-1_922f95dc5033277f608b257ca3b1e386",

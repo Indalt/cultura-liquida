@@ -1,0 +1,37 @@
+{
+  "id": "EN-52245",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UECE-0_9ebf51517e82fcacceee723870ed938f",
+  "identificador": "AM-0022:UECE-0_9ebf51517e82fcacceee723870ed938f",
+  "titulo": "Análises químicas, térmicas e de emissões de pellets de resíduos de biomassas agrícolas do nordeste brasileiro",
+  "ano": "2021",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…residual para três das principais culturas agrícolas do nordeste brasileiro, sendo elas; o coco verde, a castanha de caju e cana de açúcar. A metodologia utilizada foi a densificação manual da biomassa para produção de pellets e em…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

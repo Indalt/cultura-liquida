@@ -1,0 +1,37 @@
+{
+  "id": "EN-52292",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50009"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "https://riu.ufam.edu.br/handle/prefix/8574",
+  "identificador": "AM-0022:riu.ufam.edu.br/handle/prefix/8574",
+  "titulo": "Elaboração de melomel de cupuaçu (Theobroma grandiflorum Schumann) com mel de abelhas-sem-ferrão da Amazônia",
+  "ano": "2024",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'bebida' no resumo (CO-0008)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "Hidromel é uma bebida obtida pela fermentação do mel de abelhas, levedura e água, com graduação alcoólica de 4 a 14%. Quando o mosto é…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

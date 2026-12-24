@@ -1,0 +1,37 @@
+{
+  "id": "EN-52291",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50009"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "https://riu.ufam.edu.br/handle/prefix/7700",
+  "identificador": "AM-0022:riu.ufam.edu.br/handle/prefix/7700",
+  "titulo": "Melomel de taperebá (Spondias mombin) com mel de abelhas-sem-ferrão da Amazônia: desenvolvimento tecnológico, caracterização sensorial e físico-química",
+  "ano": "2024",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'bebida' no resumo (CO-0008)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…de taperebá, foi utilizado 2,8 L de mosto, 1,2 litros de polpa de taperebá e 1 g de levedura, totalizando 4 L de bebida. A bebida foi colocada na geladeira para realizar a fermentação durante 30 dias. Após esse período foi realizada a…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

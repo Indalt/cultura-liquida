@@ -1,0 +1,37 @@
+{
+  "id": "EN-52264",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UFPI-2_f633e95670e921953e89a83924b1ef8c",
+  "identificador": "AM-0022:UFPI-2_f633e95670e921953e89a83924b1ef8c",
+  "titulo": "INVENTÁRIO ETNOBOTÂNICO E USO DAS ESPÉCIES MADEIREIRAS E NÃO MADEIREIRAS NA COMUNIDADE DE OURICURI, PILÕES-PB, NORDESTE DO BRASIL",
+  "ano": "2025",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…(16), Musa X paradisiaca L. (Banana) (15), Myracrodruon urundeuva Allemão (Aroeira) (14) e Anacardium occidentale L. Caju-roxo (14). Desta forma, as famílias botânicas que mais destacadas foram Fabaceae com (11) espécies, Lamiaceae (7),…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

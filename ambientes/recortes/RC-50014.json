@@ -4,24 +4,25 @@
   "consulta": "CO-0001",
   "periodo": "2012-2026",
   "modo": "termo",
-  "cursor": 17,
+  "cursor": 18,
   "total_informado": 2489,
-  "total_visto": 1600,
-  "saturacao": "não exaurido: 1600 visto(s) até o erro",
+  "total_visto": 1700,
+  "saturacao": "saturada: a página 2 repete a anterior: a fonte não entrega além de 1700 de 2489; janela dividida em 2012-2019 e 2020-2026",
   "erros": [
     "a página 2 repete a anterior: a fonte não entrega além de 1200 de 2487",
     "a página 2 repete a anterior: a fonte não entrega além de 1300 de 2487",
     "a página 2 repete a anterior: a fonte não entrega além de 1400 de 2487",
     "a página 2 repete a anterior: a fonte não entrega além de 1500 de 2487",
-    "HTTP 502 na página 17"
+    "HTTP 502 na página 17",
+    "a página 2 repete a anterior: a fonte não entrega além de 1700 de 2489"
   ],
-  "proxima_acao": "repetir mais tarde do cursor 17: erro da fonte, não barreira",
+  "proxima_acao": "não conta como pegada: valem os Recortes da janela dividida",
   "teto": {
     "chamadas": 120,
     "divisoes_janela": 1
   },
-  "estado": "em curso",
-  "data": "2026-12-23",
+  "estado": "aberto",
+  "data": "2026-12-24",
   "origem_registro": {
     "criado_por": "scripts/recorte.py",
     "data": "2026-11-12",

@@ -1,0 +1,36 @@
+{
+  "id": "EN-52213",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50013"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/SBCS-1_fb06df9953c56bb75abb477dd2f908b6",
+  "identificador": "AM-0022:SBCS-1_fb06df9953c56bb75abb477dd2f908b6",
+  "titulo": "Exportação de macronutrientes pela castanha e pseudofruto de dois clones de cajueiro anão-precoce",
+  "ano": "1999",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "família do insumo 'cajueiro' (de 'caju', TE-0001) no título (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

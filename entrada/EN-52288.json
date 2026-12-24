@@ -1,0 +1,37 @@
+{
+  "id": "EN-52288",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50032"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/INDEP-6_1e309739b2484954e9dc49ba0e0bc6e9",
+  "identificador": "AM-0022:INDEP-6_1e309739b2484954e9dc49ba0e0bc6e9",
+  "titulo": "Desafios e Avanços do Proeja: Uma Análise de 2016 a 2023",
+  "ano": "2024",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'cajuína' no resumo (CO-0002)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…(Scielo), Sistema de Información Científica Redalyc, Revista Cadernos da Educação Básica e na Revista Cadernos Cajuína, usando como filtros artigos em língua portuguesa e espanhola, no período 2016-2023. Ao todo, encontramos 155…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

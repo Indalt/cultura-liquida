@@ -1,0 +1,37 @@
+{
+  "id": "EN-52254",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-24",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/IFRN-3_f8d3b690d6c0f3dac28d9898f2ae25ec",
+  "identificador": "AM-0022:IFRN-3_f8d3b690d6c0f3dac28d9898f2ae25ec",
+  "titulo": "O CONHECIMENTO TRADICIONAL PARA CONSTRUÇÃO DE UMA HORTA MEDICINAL EM SALVATERRA, ILHA DE MARAJÓ, PARÁ",
+  "ano": "2021",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'cajú' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…medicinal foi desenvolvida no Campus XIX da Universidade do Estado do Pará, localizado na rodovia PA 154, bairro Cajú, município de Salvaterra-PA. Quanto aos procedimentos, a pesquisa foi bibliográfica com atividades de campo. Em…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-24",
+    "execucao": "EX-50079",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

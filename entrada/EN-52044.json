@@ -3,7 +3,8 @@
   "canal": "monitoramento e escavação",
   "ambiente": "AM-0022",
   "recortes": [
-    "RC-50027"
+    "RC-50027",
+    "RC-50031"
   ],
   "data_entrada": "2026-12-09",
   "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UFU-10_aff88bbde0d388606fa75aa9112c837a",
