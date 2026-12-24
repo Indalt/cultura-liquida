@@ -57,6 +57,11 @@ A essência de cada decisão, com o número e a data, está em `trilhas/decisoes
 - **O que um script faz, a IA não faz.**
 - **Limpar e arrumar a ferramenta não muda comportamento;** lote que quebra volta inteiro. **Caso de teste mudado ou tirado só entra com a confirmação do curador** (`scripts/trava_testes.py`).
 - Claude Code e Antigravity (Gemini) operam em sequência, um por vez, sem paralelismo, lendo este `AGENTS.md` e `.claude/` (sem `.agents/` nem `GEMINI.md`); o bastão passa pelo `trilhas/RETOMAR.md`. Toda tarefa diz o modelo e o esforço da IA.
+- **O Gemini do Antigravity audita, revisa e dá segunda opinião; quem corrige é o Claude**, que confere o retorno antes de virar correção. O pedido traz o modelo na primeira linha (Carbon no máximo para auditoria; Carbon low para tarefa e segunda opinião) e quatro partes:
+  - **Entrego:** os arquivos e o que já foi testado.
+  - **Peço:** as perguntas; como chegar às respostas, ele decide.
+  - **Limite:** só esses arquivos; o que notar fora vai numa linha à parte, sem investigar.
+  - **Recebo:** resposta por pergunta, com a prova e o que não conseguiu conferir. Na segunda opinião, ele responde sem ver a do Claude.
 - Medir e parar antes de acabar, com o estado salvo.
 - O caso usado para provar a ferramenta é teste da ferramenta inteira: não é publicação nem regra. As rotinas acham CLB em geral; os números de um lote ("os 15") nunca são teto de coleta.
 

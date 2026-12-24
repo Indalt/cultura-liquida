@@ -1,0 +1,21 @@
+{
+  "id": "D-066",
+  "data": "2026-12-24",
+  "essencia": "O Gemini do Antigravity audita, revisa e faz as tarefas em que o Claude precisa de uma segunda opinião; quem corrige é o Claude, que confere o retorno antes. O pedido ao Gemini diz com exatidão o que se entrega, o que se pede e o que se espera receber, e preserva a autonomia dele no modo de chegar às respostas, sem o soltar a procurar problema onde não precisa.",
+  "diretriz": "(1) Modelo: Carbon no máximo para auditoria; Carbon low para tarefa e segunda opinião. O Claude indica o modelo na primeira linha do pedido, ou o executa com a autorização de Vicente. (2) O pedido tem quatro partes: entrego (os arquivos e o que já foi testado), peço (as perguntas; como chegar às respostas, ele decide), limite (só esses arquivos; o que notar fora vai numa linha à parte, sem investigar) e recebo (resposta por pergunta, com a prova e o que não conseguiu conferir). (3) O Claude confere o retorno antes de virar correção; na segunda opinião, o Gemini responde sem ver a do Claude. (4) Seguem como estão: um por vez, a pasta única e a passagem pelo RETOMAR (D-060); a auditoria do fim do sprint, que aponta (D-062, item 3); e o que vale para as rotinas automáticas pela API do Gemini (D-054 e D-056), que esta decisão não trata.",
+  "confirmada_pelo_curador": true,
+  "data_confirmacao": "2026-12-24",
+  "fala_original_ref": "trilhas/2026-11-24_acordo-llm/falas-2026-12-24.md (falas 1 a 3)",
+  "palavras_conferidas": [
+    {
+      "palavra": "tarefas",
+      "sentido_confirmado": "as que pedem uma segunda opinião ao Claude; não a execução do trabalho por ordem fechada, que Vicente recusou na mesma conversa (fala 1)"
+    },
+    {
+      "palavra": "autonomia",
+      "sentido_confirmado": "o pedido fecha as perguntas e os arquivos; como chegar às respostas, o Gemini decide"
+    }
+  ],
+  "substitui": "D-060, só no papel do Gemini (deixa de executar o trabalho em alternância com o Claude Code e passa a auditar, revisar e dar segunda opinião)",
+  "marcador": "VIGENTE"
+}
