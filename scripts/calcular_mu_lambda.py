@@ -3,7 +3,8 @@ valor mu_lambda de esquemas/valores-provisorios.json).
 
 Linhagem = componente conexo do grafo de deriva_de entre as Fontes (dez textos que copiam o
 mesmo autor contam como um). Duas Fontes que tiram do mesmo documento fora do acervo
-(linhagem.provas) também são uma; a prova duvidosa não junta. Para cada Proposição, só contam as Evidências ativas (não
+(linhagem.provas) também são uma; a prova duvidosa não junta. A quase cópia é da linhagem da principal, e as suas
+Evidências ficam em fora_da_conta. Para cada Proposição, só contam as Evidências ativas (não
 retiradas) com o Trecho "localizado" (eixo 2) e leitura fiel (eixo 3 sem "leitura divergente");
 as outras ficam visíveis em fora_da_conta, com o motivo. Elas dão as linhagens a favor
 e as divergentes, pelas Fontes dos seus Trechos; cada linhagem conta uma vez, e a que tem
@@ -54,7 +55,8 @@ def linhagens(indice: dict) -> dict[str, str]:
         return x
 
     for i in list(pai):
-        for d in [*indice[i].get("deriva_de", []), *documentos_de_fora(indice[i])]:
+        copia = [d for d in [indice[i].get("fundido_em")] if d]
+        for d in [*indice[i].get("deriva_de", []), *documentos_de_fora(indice[i]), *copia]:
             a, b = raiz(i), raiz(d)
             if a != b:
                 pai[max(a, b)] = min(a, b)
@@ -101,6 +103,10 @@ def graus(evs: list[str], indice: dict, lin: dict, fora_antes: dict | None = Non
         fo = tr.get("fonte")
         if fo not in lin:
             fora[ev] = "fonte fora do acervo"
+            continue
+        if indice[fo].get("retirado"):
+            principal = indice[fo].get("fundido_em")
+            fora[ev] = f"quase cópia de {principal}" if principal else "fonte retirada"
             continue
         (favor if e.get("sentido") == "a favor" else contra).add(lin[fo])
     mista = favor & contra  # tensão interna: não pesa em nenhum lado

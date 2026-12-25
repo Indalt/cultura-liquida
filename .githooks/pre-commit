@@ -1,9 +1,11 @@
 #!/bin/sh
-# Gancho de pre-commit do projeto Cultura Líquida (K-105, bloco 3; l. 707; D-059).
+# Gancho de pre-commit do projeto Cultura Líquida.
 # 1. O validar_acervo.py antes de cada commit; acervo inválido não entra.
-# 2. A trava dos testes (D-059): caso de teste mudado ou tirado só entra com confirmação de Vicente.
-# 3. A suíte de testes, quando o commit toca código, esquemas, testes ou harness (D-059): teste que
-#    deixa de passar barra a mudança até ela ser verificada e confirmada (ou desfeita).
+# 2. A trava dos testes: caso de teste mudado ou tirado só entra com a confirmação do curador.
+# 3. Os casos ligados aos arquivos mudados, quando o commit toca código, esquemas, testes ou harness; sem saber
+#    quais são, a suíte inteira (rodar_testes.py --mudados). Teste que deixa de passar barra a mudança até ela ser
+#    verificada e confirmada (ou desfeita). A suíte inteira roda no GitHub a cada envio (.github/workflows/validar.yml)
+#    e tem de passar antes de o ramo ir ao main.
 # Instalação (uma vez por cópia do repositório): git config core.hooksPath .githooks
 RAIZ="$(git rev-parse --show-toplevel)"
 if [ -x "$RAIZ/.venv/Scripts/python.exe" ]; then PY="$RAIZ/.venv/Scripts/python.exe"
@@ -15,12 +17,12 @@ PYTHONUTF8=1 "$PY" "$RAIZ/scripts/validar_acervo.py" || {
   exit 1
 }
 PYTHONUTF8=1 "$PY" "$RAIZ/scripts/trava_testes.py" --pre-commit || {
-  echo "pre-commit: a trava dos testes reprovou (D-059): verifique por que o caso mudou e grave a confirmação de Vicente (scripts/trava_testes.py --confirmar), ou desfaça a mudança." >&2
+  echo "pre-commit: a trava dos testes reprovou: verifique por que o caso mudou e grave a confirmação do curador (scripts/trava_testes.py --confirmar), ou desfaça a mudança." >&2
   exit 1
 }
 if git diff --cached --name-only | grep -qE '^(scripts|esquemas|testes|\.claude|\.githooks|\.github)/'; then
   SAIDA="$(mktemp)"
-  if ! PYTHONUTF8=1 "$PY" "$RAIZ/scripts/rodar_testes.py" > "$SAIDA" 2>&1; then
+  if ! PYTHONUTF8=1 "$PY" "$RAIZ/scripts/rodar_testes.py" --mudados > "$SAIDA" 2>&1; then
     # só a falha nova barra; a de antes da trava fica em testes/falhas-conhecidas.txt (a lista só diminui)
     NOVAS="$(grep -E '^FALHA' "$SAIDA" | sed -E 's/^FALHA +//; s/ — .*$//' | grep -vxF -f "$RAIZ/testes/falhas-conhecidas.txt")"
     TRAVA="$(grep -E '^TRAVA' "$SAIDA")"
@@ -29,11 +31,12 @@ if git diff --cached --name-only | grep -qE '^(scripts|esquemas|testes|\.claude|
 %s
 ' "$NOVAS" "$TRAVA" >&2
       rm -f "$SAIDA"
-      echo "pre-commit: a suíte de testes reprovou (D-059): a mudança não entra sem verificar e confirmar; desfaça, conserte o código ou confirme a mudança do teste." >&2
+      echo "pre-commit: os testes ligados à mudança reprovaram: a mudança não entra sem verificar e confirmar; desfaça, conserte o código ou confirme a mudança do teste." >&2
       exit 1
     fi
     echo "pre-commit: só as falhas conhecidas (testes/falhas-conhecidas.txt)"
   fi
+  head -1 "$SAIDA"
   tail -1 "$SAIDA"
   rm -f "$SAIDA"
 fi

@@ -238,6 +238,78 @@
         "validador"
       ],
       "criterio": "o campo vazio com origem dita na nota não passa"
+    },
+    {
+     "nome": "passagem igual junta as duas obras na mesma origem",
+     "espera": "passa",
+     "comando": [
+      "testes/extracao/teste_linhagem.py",
+      "mesma_origem"
+     ],
+     "criterio": "no mínimo de janelas, com a prova e o antes e o depois do grau; caixa, acento e pontuação não contam"
+    },
+    {
+     "nome": "abaixo do limite as obras ficam separadas",
+     "espera": "passa",
+     "comando": [
+      "testes/extracao/teste_linhagem.py",
+      "abaixo_do_limite"
+     ],
+     "criterio": "texto institucional repetido não junta obras, e o par fica à vista"
+    },
+    {
+     "nome": "a página do repositório não se compara",
+     "espera": "passa",
+     "comando": [
+      "testes/extracao/teste_linhagem.py",
+      "pagina_fora"
+     ],
+     "criterio": "o texto do próprio repositório, igual em todas as obras, não é a obra; o que fica fora é dito"
+    },
+    {
+     "nome": "a quase cópia fica só com os metadados e não conta",
+     "espera": "passa",
+     "comando": [
+      "testes/extracao/teste_linhagem.py",
+      "quase_copia"
+     ],
+     "criterio": "aponta para a Fonte principal, com o link, e as suas Evidências saem da conta com o motivo"
+    },
+    {
+     "nome": "a obra com parte própria continua Fonte",
+     "espera": "passa",
+     "comando": [
+      "testes/extracao/teste_linhagem.py",
+      "parte_repetida"
+     ],
+     "criterio": "metade repetida dá a mesma origem, não quase cópia"
+    },
+    {
+     "nome": "a obra inteira dentro de outra aponta para a que a contém",
+     "espera": "passa",
+     "comando": [
+      "testes/extracao/teste_linhagem.py",
+      "obra_contida"
+     ],
+     "criterio": "vale a que tem mais texto, mesmo mais nova"
+    },
+    {
+     "nome": "a comparação não mexe na origem declarada nem na dúvida",
+     "espera": "passa",
+     "comando": [
+      "testes/extracao/teste_linhagem.py",
+      "declarada_continua"
+     ],
+     "criterio": "o script só acrescenta a ligação que falta"
+    },
+    {
+     "nome": "a divergência diz quem fala de cada lado",
+     "espera": "passa",
+     "comando": [
+      "testes/extracao/teste_linhagem.py",
+      "divergencia"
+     ],
+     "criterio": "também quando os dois lados estão no mesmo documento, para qualquer bebida"
     }
   ]
 }

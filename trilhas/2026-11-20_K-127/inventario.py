@@ -41,7 +41,7 @@ def usos(alvo: pathlib.Path, nome: str) -> list[str]:
         pad = re.compile(r"(?<![\w-])" + re.escape(nome) + r"(?![\w-])")
     achados = []
     for lugar, arqs in TEXTO.items():
-        n = sum(1 for p, t in arqs if p.resolve() != alvo.resolve() and pad.search(t))
+        n = sum(1 for p, t in arqs if p != alvo and pad.search(t))  # os dois saem da mesma RAIZ
         if n:
             achados.append(f"{lugar} {n}")
     return achados

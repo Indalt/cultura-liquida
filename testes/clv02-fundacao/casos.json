@@ -256,6 +256,19 @@
       ],
       "saida_contem": "o texto não diz",
       "criterio": "ponto que saiu do texto não passa por coerente"
+    },
+    {
+      "nome": "checar_fundacao: a v0.3 de antes das decisões novas não conta as origens de fora do acervo nem as vozes da primeira versão",
+      "espera": "reprova",
+      "comando": [
+        "scripts/checar_fundacao.py",
+        "--commit",
+        "4bc618b2",
+        "--coerencia",
+        "trilhas/2026-12-14_fundacao-v0.3/coerencia.json"
+      ],
+      "saida_contem": "contagem das origens (a obra que não está no acervo): o texto diz 'linhagem independente por `deriva_de`;'",
+      "criterio": "a decisão nova que muda o sistema aparece como contradição enquanto o texto não a conta"
     }
   ]
 }

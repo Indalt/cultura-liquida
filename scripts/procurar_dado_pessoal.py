@@ -100,13 +100,30 @@ def nomes_privados() -> list[str]:
     return _NOMES
 
 
+_CONTATO: set[str] | None = None
+
+
 def contato_publicado() -> set[str]:
-    """Os e-mails que o projeto publica como seu contato no aviso legal: o do responsável, não de terceiro."""
-    p = RAIZ / "esquemas" / "politica-publicacao.json"
-    if not p.exists():
-        return set()
-    aviso = str(json.loads(p.read_text(encoding="utf-8")).get("aviso_legal", ""))
-    return {m.group(0).rstrip(".").lower() for m in PADROES[0][1].finditer(aviso)}
+    """Os e-mails que o projeto publica como seu contato no aviso legal: o do responsável, não de terceiro.
+    Lido uma vez por execução: a função achar roda a cada texto do acervo."""
+    global _CONTATO
+    if _CONTATO is None:
+        p = RAIZ / "esquemas" / "politica-publicacao.json"
+        aviso = str(json.loads(p.read_text(encoding="utf-8")).get("aviso_legal", "")) if p.exists() else ""
+        _CONTATO = {m.group(0).rstrip(".").lower() for m in PADROES[0][1].finditer(aviso)}
+    return _CONTATO
+
+
+_ALGUM: tuple[tuple[str, ...], re.Pattern] | None = None
+
+
+def _algum_nome(nomes: list[str]) -> re.Pattern:
+    """Uma busca só para todos os nomes; só a linha que casa é olhada nome a nome."""
+    global _ALGUM
+    chave = tuple(nomes)
+    if _ALGUM is None or _ALGUM[0] != chave:
+        _ALGUM = (chave, re.compile(r"(?<!\w)(?:" + "|".join(re.escape(f) for f in nomes) + r")(?!\w)"))
+    return _ALGUM[1]
 
 
 def achar(texto: str) -> list[tuple[int, str, str]]:
@@ -114,9 +131,9 @@ def achar(texto: str) -> list[tuple[int, str, str]]:
     achados = []
     permitidos = PERMITIDOS | contato_publicado()
     nomes = nomes_privados()
+    algum = _algum_nome(nomes) if nomes else None
     for n, linha in enumerate(texto.splitlines(), 1):
-        if nomes:
-            baixa = linha.lower()
+        if algum and algum.search(baixa := linha.lower()):
             # o nome não se imprime: só o código da tabela privada diria quem é
             achados += [(n, "nome da tabela privada de pessoas", "(nome omitido)") for f in nomes
                         if re.search(r"(?<!\w)" + re.escape(f) + r"(?!\w)", baixa)]

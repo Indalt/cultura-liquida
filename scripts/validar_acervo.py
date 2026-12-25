@@ -224,8 +224,8 @@ def checar_pegadas(raiz: Path, indice: dict) -> tuple[set[str], list[str]]:
     return ens, erros
 
 
-def validar(raiz: Path) -> list[str]:
-    indice, onde, erros = carregar_acervo(raiz)
+def validar(raiz: Path, carregado: tuple | None = None) -> list[str]:
+    indice, onde, erros = carregado or carregar_acervo(raiz)
     rel = lambda i: str(onde[i][0].relative_to(raiz))  # noqa: E731
     exemplos = faixas()["exemplos de esquema"]
     real = raiz.resolve() == RAIZ.resolve()
@@ -243,8 +243,9 @@ def validar(raiz: Path) -> list[str]:
         m = RE_ID.match(id_)
         if real and exemplos[0] <= int(m.group(2)) <= exemplos[1]:
             erros.append(f"{rel(id_)}: {id_} é da faixa de exemplos de esquema; nenhum registro real a usa")
-        esq = esquemas.setdefault(p, carregar_esquema(ESQUEMA_POR_PREFIXO[p]))
-        erros += [f"{rel(id_)}: {e}" for e in validar_objeto(r, esq)]
+        if p not in esquemas:
+            esquemas[p] = carregar_esquema(ESQUEMA_POR_PREFIXO[p])
+        erros += [f"{rel(id_)}: {e}" for e in validar_objeto(r, esquemas[p])]
         for cam, txt in textos(r):
             if cam.endswith("/nota"):
                 continue
@@ -310,10 +311,11 @@ def main() -> int:
     ap.add_argument("--raiz", type=Path, default=RAIZ)
     a = ap.parse_args()
     raiz = a.raiz if a.raiz.is_absolute() else RAIZ / a.raiz
-    erros = validar(raiz)
+    carregado = carregar_acervo(raiz)
+    erros = validar(raiz, carregado)
     for e in erros:
         print("ERRO", e)
-    n = len(carregar_acervo(raiz)[0])
+    n = len(carregado[0])
     print(f"{VERSAO}: {n} registros; {'válido' if not erros else f'{len(erros)} erro(s)'}")
     return 1 if erros else 0
 

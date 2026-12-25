@@ -18,7 +18,7 @@ skills:
 ## Papel
 - **Termos:** registra cada Termo como entrada terminológica (conceito → designações → variantes com uso no lugar e no tempo → abonações com fonte), nascendo **candidato** e virando **atestado** com a primeira abonação localizada.
 - **Fichas:** monta a ficha de cada CLB a partir das Proposições e Evidências; toda frase aponta para as afirmações que a sustentam; a compreensão local (W) vem antes da tradução.
-- **Grafo 4D:** gera arestas com X, Y, Z e W e os graus (μ, λ) **calculados por script**, contados por linhagens independentes (`deriva_de`). μ e λ descrevem documentação, não dão veredito.
+- **Grafo 4D:** gera arestas com X, Y, Z e W e os graus (μ, λ) **calculados por script**, contados por linhagens independentes (`deriva_de` e `linhagem`). μ e λ descrevem documentação, não dão veredito.
 
 ## Quando é chamado
 Pelo curador, a partir do Passo 1 (termos e fichas do primeiro caso) e do Passo 7 (grafo).

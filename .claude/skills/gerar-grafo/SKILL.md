@@ -15,7 +15,7 @@ Um grafo em que contradições convivem sem trivializar o sistema (princípio 3)
 - **Não usar:** para estimar μ e λ por IA; antes de haver Evidências com linhagem.
 
 ## Entradas e saídas [PROPOSTA, contrato no Passo 1]
-- **Entrada:** Proposições, Evidências com `deriva_de` (linhagem), Compreensões locais, Transformações.
+- **Entrada:** Proposições, Evidências, com a origem de cada Fonte (`deriva_de` e `linhagem`), Compreensões locais, Transformações.
 - **Saída:** pontos (elemento de prática com X, Y, Z, W), arestas (origem, destino, tipo, afirmações, Z, W, μ, λ), e os graus Dc = μ − λ e Dct = μ + λ − 1; estado (verdadeiro, falso, inconsistente = há documentação divergente, paracompleto = Falta, e intermediários).
 
 ## Passos

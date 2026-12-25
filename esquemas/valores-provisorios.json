@@ -1372,6 +1372,22 @@
         "scripts/calibrar_numeros.py"
       ],
       "calibracao": "muda quando as tabelas mudarem de arquivo"
+    },
+    "origem_por_texto": {
+      "valor": {
+        "versao_regra": "origem-por-texto-0.1",
+        "palavras_por_janela": 12,
+        "janelas_mesma_origem": 80,
+        "parte_quase_copia": 0.8,
+        "palavras_na_prova": 40,
+        "regra": "O texto das obras se compara sem caixa, acento, pontuação nem marca de página, em janelas de palavras_por_janela palavras seguidas. Com janelas_mesma_origem janelas iguais ou mais, as duas obras têm a mesma origem e contam uma vez em μ e λ; a mais nova guarda a prova, com até palavras_na_prova palavras da maior passagem igual. A obra que tem no texto de outra a parte_quase_copia do seu texto ou mais é quase cópia: não conta como Fonte, fica só com os metadados e o link e aponta para a principal; quando cada uma está na outra, fica a mais antiga. Compara-se o texto da obra, nunca a página do repositório. A origem que a fonte declara continua valendo, e a dúvida fica marcada, sem juntar as fontes."
+      },
+      "linha_fundacao": "não fixado pela Fundação; princípio 3 (μ e λ por linhagens) e a definição de Fonte",
+      "base": "D-067 (1 e 2); D-041",
+      "quem_usa": [
+        "scripts/deduplicar.py (--fontes)"
+      ],
+      "calibracao": "medido em 25/12/2026 nas obras lidas das 34 Fontes. Janelas: com limite menor que 80, obras diferentes do mesmo órgão se juntavam só pelo texto institucional repetido. Quase cópia: a maior parte repetida entre duas Fontes é 32% (FO-0009 em FO-0005), e nenhuma sai; numa cópia de ensaio com 1% das palavras lidas errado nas duas obras, 79% das janelas continuam iguais, por isso 0,8 pega a cópia inteira com leitura quase limpa e deixa como Fonte a obra que tem um quinto ou mais de texto próprio. O limite alto erra para o lado seguro: a obra que escapa dele já conta uma vez só, pela mesma origem. Rever quando houver a primeira quase cópia real ou obra lida por OCR ruim."
     }
   }
 }

@@ -5,7 +5,7 @@ description: Planeja, sob demanda, um programa de aulas sobre uma cultura líqui
 
 # planejar-aulas
 
-**Versão do harness:** 0.3.0 · **Quem usa:** campo-de-acao · **Script:** `scripts/montar_programa.py` (montar-programa-0.2) · **Estado:** casos de teste do script em `exemplos/casos.json`; sem par real aprovado ainda (o primeiro sai depois da revisão do curador).
+**Versão do harness:** 0.3.1 · **Quem usa:** campo-de-acao · **Script:** `scripts/montar_programa.py` (montar-programa-0.2) · **Estado:** casos de teste do script em `exemplos/casos.json`; sem par real aprovado ainda (o primeiro sai depois da revisão do curador).
 
 ## Objetivo
 Aulas que um professor dá com gosto e uma turma acompanha com interesse: sobre a CLB (o insumo entra como parte dela), seu modo de fazer, seu tempo, quem sabe e o hoje, e sobre **como se sabe** o que se diz dela. A ciência entra como modo de olhar, com o nome que tem na área. O sistema que reuniu as fontes fica fora da sala de aula.
@@ -33,7 +33,7 @@ Aulas que um professor dá com gosto e uma turma acompanha com interesse: sobre 
 1. **O assunto é a CLB e a ciência.** Nada sobre o sistema: nem o nome dele, nem códigos (fora da marca invisível), graus numéricos, nomes de objetos internos, decisões ou pastas. Teste: um professor que nunca ouviu falar do sistema entende cada linha sem consultar nada?
 2. **Só o material.** O que não está no material do bloco não entra: nem data, nem número, nem nome, nem relação de causa ("por isso", "sempre") que a afirmação não diz. O que falta se diz: "as fontes que temos não dizem".
 3. **A ciência pelo nome da área, em palavras simples.** Por exemplo (ilustram, não limitam): fonte primária e secundária, sempre "em relação a qual pergunta"; quem fala na fonte e de que lugar; fontes independentes que concordam, ou uma que copia a outra; fontes que divergem, lado a lado, sem dizer quem tem razão; o que nenhuma fonte diz, dito e não completado.
-4. **O grau e a citação como o material traz:** "uma fonte só, ainda sem confirmação independente", "fontes independentes concordam", "as fontes divergem", "as fontes não bastam para afirmar nem negar"; a citação curta entre parênteses. "Possivelmente" e outras ressalvas da fonte ficam.
+4. **O grau e a citação como o material traz:** "uma fonte só, ainda sem confirmação independente", "fontes independentes concordam", "as fontes divergem: a favor, ...; em sentido contrário, ..." (com quem diz cada lado, também quando os dois estão no mesmo documento), "as fontes não bastam para afirmar nem negar"; a citação curta entre parênteses. "Possivelmente" e outras ressalvas da fonte ficam.
 5. **Cada bloco cuida só do seu assunto.** Uma frase de ligação basta; não recapitula nem antecipa outro bloco.
 6. **Momentos por assunto, sem cronômetro.** O bloco se divide em momentos nomeados pelo assunto. Cada momento começa pelo **que precisa ser dito** (dois a quatro pontos) e segue com **como conduzir** (os passos, nomeados pelo que se faz, sem faixas de minutos). A previsão de tempo é só da aula inteira, e quem a põe é o script. No texto vai só o que é preciso para a aula acontecer: nada sobre o sistema, sobre como tratar o tempo ou sobre o formato do arquivo.
 7. **Tarefa possível com o que o estudante tem.** Registro de fonte: campos que servem a um objeto ou papel de casa (o que é, quem fez, quando, onde fica guardado, sem endereço) e a um site ou vídeo (link, data de acesso, página ou minuto); uma afirmação por linha; "a fonte diz" e "eu digo" em colunas; "não dito" no que não se sabe; "primária ou secundária para a pergunta da aula?"; uma linha para o que a fonte não diz.
@@ -71,6 +71,7 @@ Não produz sem pedido (princípio 15); não publica; não dá parecer jurídico
 `agente: "campo-de-acao"`, `habilidade: "planejar-aulas"`, `entrada_ref` (o pedido e a pasta do programa).
 
 ## Histórico
+- 0.3.1: a divergência sai com o nome de quem diz cada lado, também dentro do mesmo documento.
 - 0.3.0: os minutos são previsão, não limite (a da abertura também); a aula leva só a previsão inteira, posta pelo script, sem aviso de soma; os blocos se dividem por assunto, cada momento começando pelo que precisa ser dito, sem roteiro em minutos; no texto só o que a aula precisa; o `montar_programa.py pdf` dá o HTML e o PDF.
 - 0.2.0: número de aulas livre (montagens); o programa é da CLB; adaptação a qualquer público e educador; a IA escreve só os blocos e o `montar_programa.py` faz material, montagem, referências, nota e conferência contra invenção.
 - 0.1.0: primeira versão.

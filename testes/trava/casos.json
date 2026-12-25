@@ -24,6 +24,33 @@
      "comando": ["scripts/trava_testes.py", "--raiz", "testes/trava/fixtures/mudado", "--confirmar",
                  "--caso", "testes/nucleo/casos.json::a", "--motivo", "teste", "--verificado-por", "auditor",
                  "--confirmado-por", "auditor", "--onde", "teste"],
-     "criterio": "só o curador confirma mudança de teste; a recusa não grava nada"}
+     "criterio": "só o curador confirma mudança de teste; a recusa não grava nada"},
+    {
+     "nome": "o commit roda os casos ligados ao que mudou",
+     "espera": "passa",
+     "comando": [
+      "testes/trava/teste_ligados.py",
+      "ligados"
+     ],
+     "criterio": "o caso que usa o arquivo mudado roda, por qualquer caminho: direto, por importação, por chamada ou por esquema"
+    },
+    {
+     "nome": "sem saber quais são os casos, o commit roda a suíte inteira",
+     "espera": "passa",
+     "comando": [
+      "testes/trava/teste_ligados.py",
+      "na_duvida_tudo"
+     ],
+     "criterio": "arquivo de código que nenhum caso alcança não passa sem teste nenhum"
+    },
+    {
+     "nome": "texto da trilha e registro da trava não pedem caso",
+     "espera": "passa",
+     "comando": [
+      "testes/trava/teste_ligados.py",
+      "fora_do_codigo"
+     ],
+     "criterio": "só conta o que vai no commit e o que é código, esquema, teste ou harness"
+    }
   ]
 }

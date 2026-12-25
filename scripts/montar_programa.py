@@ -64,9 +64,28 @@ def _registro(pasta: str, id_: str) -> dict:
     return json.loads(arq.read_text(encoding="utf-8"))
 
 
+def lados(pr: dict) -> tuple[list[str], list[str]]:
+    """(quem diz a favor, quem diz o contrário), pelas Evidências que contam: o documento, com o papel de quem fala nele
+    quando a fala é de outra pessoa."""
+    favor, contra = [], []
+    for ev_id in pr.get("evidencias", []):
+        ev = _registro("evidencias", ev_id)
+        fo = _registro("fontes", _registro("trechos", ev["trecho"])["fonte"])
+        if ev.get("retirado") or fo.get("retirado") or ev_id in (pr.get("fora_da_conta") or {}):
+            continue
+        voz, quem = ev.get("voz") or {}, citacao_curta(fo["referencia"])[1:-1]
+        if voz.get("tipo") == "pessoa citada em fala direta" and voz.get("papel"):
+            quem = f"{voz['papel']} em {quem}"
+        lado = favor if ev.get("sentido") == "a favor" else contra
+        if quem not in lado:
+            lado.append(quem)
+    return favor, contra
+
+
 def grau_em_palavras(pr: dict) -> str:
-    if (pr.get("lambda") or 0) > 0:
-        return "as fontes divergem"
+    if (pr.get("lambda") or 0) > 0 or pr.get("tensao_interna"):  # tensão interna: os dois lados na mesma origem
+        favor, contra = ("; ".join(x) or "nenhuma fonte" for x in lados(pr))
+        return f"as fontes divergem: a favor, {favor}; em sentido contrário, {contra}"
     return {"verdadeiro": "fontes independentes concordam",
             "intermediário": "uma fonte só, ainda sem confirmação independente",
             "paracompleto": "as fontes não bastam para afirmar nem negar"}.get(pr.get("estado"), pr.get("estado", "?"))
@@ -79,6 +98,8 @@ def fontes_da(pr: dict) -> list[dict]:
         ev = _registro("evidencias", ev_id)
         tr = _registro("trechos", ev["trecho"])
         fo = _registro("fontes", tr["fonte"])
+        if fo.get("retirado"):  # a quase cópia não conta como Fonte
+            continue
         chave = (fo["id"], tr.get("localizador", ""))
         if chave in vistos:
             continue

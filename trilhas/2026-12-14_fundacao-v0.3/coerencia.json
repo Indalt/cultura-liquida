@@ -83,6 +83,87 @@
     }
    ],
    "texto_diz": "acaba a exceção pela qual o roteiro e o brief de execuções valiam sobre o texto"
+  },
+  {
+   "ponto": "contagem das origens (a obra que não está no acervo)",
+   "sistema": [
+    {
+     "arquivo": "esquemas/fonte.schema.json",
+     "campo": "properties/linhagem"
+    },
+    {
+     "arquivo": "scripts/calcular_mu_lambda.py",
+     "contem": "documentos_de_fora(indice[i])"
+    }
+   ],
+   "texto_diz": "ou da mesma obra, mesmo que ela não esteja no acervo (`linhagem`)",
+   "texto_nao_diz": [
+    "a cadeia de textos que derivam uns dos outros \\(`deriva_de`\\)",
+    "linhagem independente por `deriva_de`;"
+   ]
+  },
+  {
+   "ponto": "dúvida sobre a origem",
+   "sistema": [
+    {
+     "arquivo": "esquemas/fonte.schema.json",
+     "campo": "properties/linhagem/properties/provas/items/properties/duvidosa"
+    }
+   ],
+   "texto_diz": "a dúvida, marcada com o porquê, não junta as fontes"
+  },
+  {
+   "ponto": "quase cópia",
+   "sistema": [
+    {
+     "arquivo": "esquemas/valores-provisorios.json",
+     "campo": "valores/origem_por_texto/valor/parte_quase_copia"
+    },
+    {
+     "arquivo": "esquemas/fonte.schema.json",
+     "campo": "properties/fundido_em"
+    }
+   ],
+   "texto_diz": "A obra quase igual a outra não conta como Fonte"
+  },
+  {
+   "ponto": "divergência no mesmo documento",
+   "sistema": [
+    {
+     "arquivo": "scripts/montar_programa.py",
+     "contem": "pr.get(\"tensao_interna\")"
+    },
+    {
+     "arquivo": ".claude/skills/montar-ficha/SKILL.md",
+     "contem": "tensao_interna"
+    }
+   ],
+   "texto_diz": "também quando os dois estão no mesmo documento"
+  },
+  {
+   "ponto": "vozes da primeira versão",
+   "sistema": [
+    {
+     "arquivo": "trilhas/decisoes/D-067.json",
+     "campo": "diretriz",
+     "contem": "a primeira versão traz só o que instituições e academia publicaram"
+    }
+   ],
+   "texto_diz": "a primeira versão traz só o que instituições e academia publicaram, inclusive a fala de quem faz citada nessas obras"
+  },
+  {
+   "ponto": "Registro de Decisões em dia",
+   "sistema": [
+    {
+     "arquivo": "trilhas/decisoes/D-067.json",
+     "campo": "confirmada_pelo_curador",
+     "valor": true
+    }
+   ],
+   "texto_diz": "| D-067 | 25/12/2026 |",
+   "texto_nao_diz": [
+    "o §9 registra as D-031 a D-064"
+   ]
   }
  ]
 }

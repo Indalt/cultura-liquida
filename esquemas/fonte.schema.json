@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "fonte.schema.json",
   "title": "Fonte",
-  "description": "Fonte. A referência completa vai sem nome de pessoa (valores-provisorios: fonte_no_git), salvo o nome do autor da obra como está impresso nela (referencia.autores; Lei 9.610, art. 46, III, CLV02 frente legal); a autoria como pessoa do acervo, só por código opaco. Toda fonte, inclusive a institucional, nasce candidata (Entrada) e só vira Fonte em acervo/ pela regra, pelo portão e pela segunda leitura; a perspectiva diz de onde ela fala e não pontua. Os campos de origem sempre; os de proteção obrigatórios nos contratos que tocam pessoa, comunidade ou texto de terceiro por natureza e permitidos em todos, para o registro que os tocar. Retirada: com retirado = true, só id, origem e fundido_em, sem o conteúdo. Nenhum campo a mais (additionalProperties: false). Valores provisórios por $ref a esquemas/valores-provisorios.json. Versão 0.1.0.",
+  "description": "Fonte. A referência completa vai sem nome de pessoa (valores-provisorios: fonte_no_git), salvo o nome do autor da obra como está impresso nela (referencia.autores; Lei 9.610, art. 46, III, CLV02 frente legal); a autoria como pessoa do acervo, só por código opaco. Toda fonte, inclusive a institucional, nasce candidata (Entrada) e só vira Fonte em acervo/ pela regra, pelo portão e pela segunda leitura; a perspectiva diz de onde ela fala e não pontua. Os campos de origem sempre; os de proteção obrigatórios nos contratos que tocam pessoa, comunidade ou texto de terceiro por natureza e permitidos em todos, para o registro que os tocar. Retirada: com retirado = true, só id, origem e fundido_em, sem o conteúdo. A quase cópia de outra Fonte guarda também os metadados e o link, e aponta para a principal em fundido_em. Nenhum campo a mais (additionalProperties: false). Valores provisórios por $ref a esquemas/valores-provisorios.json. Versão 0.1.0.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -202,14 +202,46 @@
         ]
       },
       "then": {
-        "propertyNames": {
-          "enum": [
-            "id",
-            "retirado",
-            "fundido_em",
-            "origem_registro",
-            "nota"
+        "if": {
+          "required": [
+            "referencia"
           ]
+        },
+        "then": {
+          "description": "a quase cópia de outra Fonte: só os metadados, o link e a Fonte principal",
+          "required": [
+            "fundido_em",
+            "url",
+            "data_fonte",
+            "entrada",
+            "deriva_de"
+          ],
+          "propertyNames": {
+            "enum": [
+              "id",
+              "retirado",
+              "fundido_em",
+              "origem_registro",
+              "nota",
+              "referencia",
+              "data_fonte",
+              "url",
+              "entrada",
+              "deriva_de",
+              "linhagem"
+            ]
+          }
+        },
+        "else": {
+          "propertyNames": {
+            "enum": [
+              "id",
+              "retirado",
+              "fundido_em",
+              "origem_registro",
+              "nota"
+            ]
+          }
         }
       },
       "else": {

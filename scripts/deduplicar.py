@@ -19,27 +19,40 @@ item), sem o conteúdo. A coleta seguinte não recria o item: o `Indice` guarda 
 `registrar` devolve o EN-nnnn retirado, sem Entrada nova; a Entrada fundida (`fundido_em`) leva a chave
 à Entrada em que foi fundida. `--conferir` reprova a Entrada ativa que recria um item retirado.
 
+**A origem e a quase cópia, pelo texto (`--fontes`):** compara o texto das obras lidas, sem caixa, acento, pontuação nem
+marca de página, em janelas de palavras seguidas. Com o mínimo de janelas iguais, as duas obras têm a mesma origem: a mais
+nova ganha a prova "texto igual" na linhagem, e as duas contam uma vez em μ e λ. A obra que tem quase todo o seu texto em
+outra é quase cópia: fica só com os metadados e o link (`retirado`), aponta para a principal (`fundido_em`) e não conta. Os
+limites são o valor origem_por_texto do registro. O script só acrescenta a ligação que falta: a origem que a fonte declara
+e a dúvida marcada ficam como estão. Fica fora, e é dita, a Fonte sem texto lido e a de que só se leu a página do
+repositório, que repete o texto do próprio repositório em todas as obras. Os textos lidos ficam fora do Git.
+
 Uso como biblioteca (recorte.py, assistido.py, entrada_link.py): chave, Indice, registrar.
 Uso como script:
     python scripts/deduplicar.py --conferir [--raiz <pasta>]   # reprova (código 1) se houver duplicata
     python scripts/deduplicar.py --rendimento [--raiz <pasta>]  # itens e descobertas por Consulta
+    python scripts/deduplicar.py --fontes <pasta dos textos> [<outra>...] [--gravar] [--raiz <pasta>]
 """
 from __future__ import annotations
 
 import argparse
 import re
 import sys
+import unicodedata
 import urllib.parse
 from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _comum import RAIZ, carregar_esquema, carregar_json, validar_objeto  # noqa: E402
-from _acervo import proximo_id  # noqa: E402
+from _comum import RAIZ, carregar_esquema, carregar_json, carregar_valores, validar_objeto  # noqa: E402
+from _acervo import carregar_acervo, montar_linhagem, proximo_id  # noqa: E402
+from calcular_mu_lambda import calcular, linhagens  # noqa: E402
 from _coleta import gravar_json  # noqa: E402
 from guarda import Pegadas  # noqa: E402
+from procurar_dado_pessoal import achar  # noqa: E402
 
 VERSAO = "deduplicacao-0.3"
+TEXTO = carregar_valores()["valores"]["origem_por_texto"]["valor"]
 PROTECAO_PADRAO = {
     "licenca": "não conferido", "consentimento": "não se aplica", "restricao_comunitaria": "nenhuma conhecida",
     "precisao_lugar": "não se aplica", "dado_sensivel": False, "crianca_ou_adolescente": False,
@@ -242,13 +255,188 @@ def conferir_pegadas(ind: Indice) -> list[str]:
     return erros
 
 
+# ---------- a origem pelo texto e a quase cópia ----------
+
+RE_PALAVRA = re.compile(r"\[\[p\. (\d+)\]\]|[^\W_]+(?: ?-\s*[^\W_]+)*")
+
+
+def palavras(texto: str) -> list[tuple[str, int, int, str | None]]:
+    """As palavras do texto, sem caixa, acento, pontuação, hífen de quebra nem marca de página, com o lugar de cada
+    uma no original: (palavra, início, fim, página)."""
+    saida, pagina = [], None
+    for m in RE_PALAVRA.finditer(texto):
+        if m.group(1):
+            pagina = m.group(1)
+            continue
+        w = "".join(c for c in unicodedata.normalize("NFKD", m.group(0).lower()) if c.isalnum())
+        saida.append((w, m.start(), m.end(), pagina))
+    return saida
+
+
+class Obra:
+    """O texto de uma obra em janelas de palavras seguidas."""
+
+    def __init__(self, id_: str, ref: dict, texto: str):
+        self.id, self.ref, self.texto = id_, ref, unicodedata.normalize("NFC", texto)  # a letra e o acento num sinal só
+        self.palavras = palavras(self.texto)
+        ws, n = [w for w, *_ in self.palavras], TEXTO["palavras_por_janela"]
+        self.janelas = [hash(tuple(ws[k:k + n])) for k in range(len(ws) - n + 1)]
+        self.conjunto = set(self.janelas)
+        ano = re.search(r"\d{4}", str(ref.get("ano", "")))
+        self.ano = int(ano.group()) if ano else None
+
+    def parte_em(self, outra: "Obra") -> float:
+        return len(self.conjunto & outra.conjunto) / len(self.conjunto) if self.conjunto else 0.0
+
+    def passagem(self, outra: "Obra") -> tuple[str, str]:
+        """(trecho, localizador) da maior passagem que também está na outra, cortada no tamanho da citação da prova.
+        O trecho com dado pessoal não serve de prova: vale a passagem seguinte."""
+        trechos, ini = [], None
+        for k, j in enumerate([*self.janelas, None]):
+            if j in outra.conjunto:
+                ini = k if ini is None else ini
+            elif ini is not None:
+                trechos.append((k - ini, ini))
+                ini = None
+        for tamanho, ini in sorted(trechos, key=lambda t: (-t[0], t[1])):
+            fim = min(ini + tamanho + TEXTO["palavras_por_janela"] - 1, ini + TEXTO["palavras_na_prova"]) - 1
+            _, a, _, pagina = self.palavras[ini]
+            trecho = re.sub(r"\s+", " ", re.sub(r"\[\[p\. \d+\]\]", " ", self.texto[a:self.palavras[fim][2] + 1])).strip(" [")
+            if not achar(trecho):
+                return trecho, f"p. {pagina} do PDF" if pagina else "texto lido (sem número de página)"
+        return "", ""
+
+
+def texto_da_obra(en: str, pastas: list[Path]) -> tuple[str | None, str]:
+    """(texto, "") ou (None, por que fica fora). Só vale o texto da obra: a página do repositório sobre a obra (HTML com
+    os metadados dela) repete o texto do próprio repositório em todas as obras, e não se compara."""
+    from ler_fonte import analisar
+    for p in pastas:
+        txt, pagina = p / f"{en}.txt", p / f"{en}.html"
+        if not txt.exists():
+            continue
+        if not (p / f"{en}.pdf").exists() and pagina.exists() and analisar(pagina.read_text(encoding="utf-8", errors="replace")).metas_obra:
+            return None, "só a página do repositório foi lida, não a obra"
+        return txt.read_text(encoding="utf-8", errors="replace"), ""
+    return None, "sem texto nas pastas dadas"
+
+
+def mais_nova(a: Obra, b: Obra) -> tuple[Obra, Obra]:
+    """(a que tira, a de que se tira): a mais nova tira da mais antiga; sem ano que decida, a que tem a maior parte do seu
+    texto na outra."""
+    if a.ano and b.ano and a.ano != b.ano:
+        return (a, b) if a.ano > b.ano else (b, a)
+    return (a, b) if (a.parte_em(b), a.id) > (b.parte_em(a), b.id) else (b, a)
+
+
+def quase_copias(obras: list[Obra]) -> dict[str, str]:
+    """Obra → a principal, para a que tem no texto de outra a parte do limite ou mais. Quando cada uma está na outra, sai
+    a mais nova; quando só uma está contida na outra, sai a contida."""
+    limite, minimo, copia = TEXTO["parte_quase_copia"], TEXTO["janelas_mesma_origem"], {}
+    for x in sorted(obras, key=lambda o: (-(o.ano or 0), len(o.janelas), o.id)):
+        alvos = [(x.parte_em(y), y.id) for y in obras
+                 if y is not x and y.id not in copia and len(x.conjunto & y.conjunto) >= minimo and x.parte_em(y) >= limite
+                 and (y.parte_em(x) < limite or mais_nova(x, y)[0] is x)]
+        if alvos:
+            copia[x.id] = max(alvos)[1]
+    for x in copia:  # a principal que também é cópia leva à dela
+        while copia[x] in copia:
+            copia[x] = copia[copia[x]]
+    return copia
+
+
+CAMPOS_DA_COPIA = ("id", "referencia", "data_fonte", "url", "entrada", "deriva_de", "linhagem", "origem_registro")
+
+
+def comparar_fontes(raiz: Path, pastas: list[Path], gravar: bool) -> int:
+    """A origem e a quase cópia pelo texto das obras. Só escreve a ligação que falta: a origem já provada e a dúvida
+    ficam como estão."""
+    indice, onde, erros = carregar_acervo(raiz)
+    if erros:
+        print("\n".join(erros))
+        return 1
+    antes = calcular(indice)
+    fontes = {i: r for i, r in indice.items() if i.startswith("FO-") and not r.get("retirado")}
+    obras, versao = [], TEXTO["versao_regra"]
+    com_fonte = {r.get("entrada") for i, r in indice.items() if i.startswith("FO-")}
+    novas = {f.stem for p in pastas for f in p.glob("EN-*.txt")} - com_fonte  # lidas e ainda sem Fonte: só se avisa
+    for i, r in [*sorted(fontes.items()), *((en, indice[en]) for en in sorted(novas) if en in indice)]:
+        texto, por_que = texto_da_obra(r.get("entrada", i), pastas)
+        if texto is None:
+            print(f"fora: {i} ({por_que})")
+        else:
+            obras.append(Obra(i, r.get("referencia") or {"titulo": r.get("titulo", ""), "ano": r.get("ano", "")}, texto))
+    print(f"{versao}: {len(obras)} obra(s) comparada(s), {len(fontes) - sum(o.id in fontes for o in obras)} Fonte(s) fora")
+    pares = [(len(a.conjunto & b.conjunto), a, b) for k, a in enumerate(obras) for b in obras[k + 1:]]
+    pares = sorted((p for p in pares if p[0]), key=lambda p: (-p[0], p[1].id, p[2].id))
+    mudou: set[str] = set()
+    for n, a, b in pares:
+        nova, velha = mais_nova(a, b)
+        dito = f"{nova.id} e {velha.id}: {n} janelas iguais, {nova.parte_em(velha):.0%} de {nova.id} e {velha.parte_em(nova):.0%} de {velha.id}"
+        lin = linhagens(indice)
+        ligadas = a.id in lin and lin[a.id] == lin.get(b.id)
+        if n < TEXTO["janelas_mesma_origem"]:
+            if 2 * n >= TEXTO["janelas_mesma_origem"]:  # perto do limite: fica à vista
+                print(f"abaixo do limite, {'já ligadas por outra prova, que fica' if ligadas else 'separadas'}: {dito}")
+            continue
+        if not {a.id, b.id} <= set(fontes):
+            print(f"mesma origem (ainda sem Fonte): {dito}")
+            continue
+        if ligadas:
+            print(f"mesma origem, já ligadas: {dito}")
+            continue
+        trecho, onde_esta = nova.passagem(velha)
+        ref = velha.ref
+        r = fontes[nova.id]
+        r["deriva_de"], r["linhagem"] = montar_linhagem([{
+            "obra": f"{'; '.join(ref.get('autores') or [ref['instituicao']])}. {ref['titulo']}, {ref['ano']}", "fonte": velha.id,
+            "trecho": trecho or f"{n} janelas iguais (a passagem traz dado pessoal e fica fora)",
+            "localizador": onde_esta or "texto lido", "como": "texto igual"}], r)
+        mudou.add(nova.id)
+        print(f"mesma origem, ligação nova: {dito}")
+    partes = [(x.parte_em(y), x.id, y.id) for _, a, b in pares for x, y in ((a, b), (b, a))]
+    if partes:
+        p, x, y = max(partes)
+        print(f"maior parte repetida: {p:.0%} de {x} está em {y}; a quase cópia começa em {TEXTO['parte_quase_copia']:.0%}")
+    por_id = {o.id: o for o in obras}
+    for x, y in sorted(quase_copias(obras).items()):
+        parte = f"{por_id[x].parte_em(por_id[y]):.0%} do texto está em {y}"
+        if x not in fontes:
+            print(f"quase cópia (ainda sem Fonte): {x}: {parte}; não se extrai: vale a principal")
+            continue
+        evs = [i for i, r in indice.items() if i.startswith("EV-") and indice.get(r.get("trecho"), {}).get("fonte") == x and not r.get("retirado")]
+        r = fontes[x]
+        copia = {k: r[k] for k in CAMPOS_DA_COPIA if k in r} | {"retirado": True, "fundido_em": y, "nota": f"quase cópia: {parte} ({versao})"}
+        r.clear()
+        r.update(copia)
+        mudou.add(x)
+        print(f"quase cópia: {x}: {parte}; fica só com os metadados e o link, e {len(evs)} Evidência(s) dela saem da conta")
+    depois = calcular(indice)
+    trocas = [i for i in sorted(antes) if any(antes[i][k] != depois[i][k] for k in ("mu", "lambda", "estado", "tensao_interna"))]
+    for i in trocas:
+        a, d = antes[i], depois[i]
+        print(f"{i}: μ {a['mu']} → {d['mu']}, λ {a['lambda']} → {d['lambda']}, {a['estado']} → {d['estado']}")
+    print(f"{versao}: {len(mudou)} Fonte(s) {'mudada(s)' if gravar else 'a mudar (sem --gravar, nada se escreve)'}; "
+          f"{len(trocas)} grau(s) {'a regravar com calcular_mu_lambda.py --gravar' if trocas else 'mudam'}")
+    if gravar:
+        for i in sorted(mudou):
+            if e := validar_objeto(indice[i], carregar_esquema("fonte")):
+                raise SystemExit(f"{i} inválida, nada gravado dela: {'; '.join(e)}")
+            gravar_json(onde[i][0], indice[i])
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--raiz", type=Path, default=RAIZ)
     ap.add_argument("--conferir", action="store_true")
     ap.add_argument("--rendimento", action="store_true")
+    ap.add_argument("--fontes", type=Path, nargs="+", metavar="PASTA", help="compara o texto das obras lidas nestas pastas")
+    ap.add_argument("--gravar", action="store_true", help="com --fontes, grava as ligações que faltam e as quase cópias")
     a = ap.parse_args()
     raiz = a.raiz if a.raiz.is_absolute() else RAIZ / a.raiz
+    if a.fontes:
+        return comparar_fontes(raiz, a.fontes, a.gravar)
     ind = Indice(raiz)
     if a.rendimento:
         for c, d in sorted(rendimento(raiz).items()):
