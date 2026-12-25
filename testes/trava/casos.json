@@ -51,6 +51,15 @@
       "fora_do_codigo"
      ],
      "criterio": "só conta o que vai no commit e o que é código, esquema, teste ou harness"
+    },
+    {
+     "nome": "o caso que usa o que outro deixou corre junto com ele",
+     "espera": "passa",
+     "comando": [
+      "testes/trava/teste_ligados.py",
+      "em_cadeia"
+     ],
+     "criterio": "a pasta de saída da suíte e o rótulo do lote passam de um caso para outro; escolher um sem o outro reprova sem erro no código"
     }
   ]
 }

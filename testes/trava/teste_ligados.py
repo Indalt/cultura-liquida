@@ -75,8 +75,25 @@ def fora_do_codigo() -> str:
     return "o texto e o registro da trava não pedem caso, e só conta o que vai no commit"
 
 
+def em_cadeia() -> str:
+    r = projeto()
+    (r / "testes/rotinas").mkdir()
+    (r / "testes/rotinas/casos.json").write_text(json.dumps({"casos": [
+        {"nome": "deixa o lote", "comando": ["scripts/soma.py", "--rotulo", "TESTE-A", "testes/rotinas/a.json"]},
+        {"nome": "outro lote", "comando": ["scripts/soma.py", "--rotulo", "TESTE-A2", "testes/rotinas/a.json"]},
+        {"nome": "usa o lote", "comando": ["scripts/conta.py", "--raiz", "testes/rotinas/raiz", "--apagar", "TESTE-A"]},
+        {"nome": "deixa a pasta", "comando": ["scripts/valida.py", "testes/rotinas/x.json", "--saida=.saida-testes/p"]},
+        {"nome": "usa a pasta", "comando": ["scripts/conta.py", "--raiz", "testes/rotinas/raiz", ".saida-testes/p/sub"]}]}), encoding="utf-8")
+    cadeia = {"deixa o lote", "usa o lote", "deixa a pasta", "usa a pasta"}
+    tem = nomes(r, "scripts/conta.py")
+    assert tem == {"conta", "varre"} | cadeia, f"o caso que usa o que outro deixou correu sem ele, ou veio lote alheio: {tem}"
+    tem = nomes(r, "scripts/valida.py")
+    assert {"deixa a pasta", "usa a pasta"} <= tem and "usa o lote" not in tem, f"mudou quem deixa a pasta e quem a usa não correu: {tem}"
+    return "o caso que usa a pasta ou o lote que outro deixou corre junto com ele, nos dois sentidos"
+
+
 if __name__ == "__main__":
-    casos = {f.__name__: f for f in (ligados, na_duvida_tudo, fora_do_codigo)}
+    casos = {f.__name__: f for f in (ligados, na_duvida_tudo, fora_do_codigo, em_cadeia)}
     try:
         print(f"OK: {casos[sys.argv[1]]()}")
     except AssertionError as e:

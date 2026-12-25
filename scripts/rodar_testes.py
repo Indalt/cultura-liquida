@@ -12,8 +12,8 @@ Formato de casos.json:
 Um caso dá OK quando o resultado é o esperado (inclusive "reprova" esperado).
 
 Com --mudados, roda só os casos ligados aos arquivos que vão no commit: os da pasta de teste mudada, os que rodam o script
-mudado (direto, por importação ou por chamada), os que leem o esquema ou o arquivo mudado e os que rodam sobre o projeto
-de verdade. Se algum arquivo de código mudado não é alcançado por nenhum caso, não dá para saber quais são os seus, e a
+mudado (direto, por importação ou por chamada), os que leem o esquema ou o arquivo mudado, os que rodam sobre o projeto
+de verdade e os que dividem com um desses a pasta de saída ou o rótulo do lote. Se algum arquivo de código mudado não é alcançado por nenhum caso, não dá para saber quais são os seus, e a
 suíte inteira roda. A suíte inteira roda sempre no GitHub, a cada envio.
 
 Uso:
@@ -41,6 +41,7 @@ from trava_testes import PASTAS_DE_TESTE, arquivos_de_casos, conferir as conferi
 
 CODIGO = ("scripts/", "esquemas/", "testes/", ".claude/", ".githooks/", ".github/")  # o que a suíte prova
 CONTROLE = ("testes/trava-testes.json", "testes/confirmacoes-testes.jsonl", "testes/falhas-conhecidas.txt")  # a trava os confere
+DEIXADO = re.compile(r"\.saida-testes/[^/]+|TESTE-[\w-]+")  # o que um caso deixa para outro: a pasta de saída da suíte e o rótulo do lote
 
 
 def mudados_no_commit(raiz: Path) -> list[str]:
@@ -119,16 +120,20 @@ def casos_ligados(raiz: Path, mudados: list[str]) -> tuple[set[tuple[str, int]] 
         return set(), "nenhum arquivo de código, esquema, teste ou harness mudou"
     lig, escolhidos, alcancados, total = Ligacoes(raiz), set(), set(), 0
     for arq in arquivos_de_casos(raiz):
-        rel = arq.relative_to(raiz).as_posix()
-        for k, c in enumerate(carregar_json(arq)["casos"]):
-            total += 1
+        rel, casos, daqui = arq.relative_to(raiz).as_posix(), carregar_json(arq)["casos"], set()
+        total += len(casos)
+        for k, c in enumerate(casos):
             do_projeto = (c.get("comando") or [""])[0].startswith("scripts/") and not any(
                 str(x).startswith(PASTAS_DE_TESTE) for x in c["comando"][1:])
             for m in mudados:
                 if lig.liga(c, rel.rsplit("/", 1)[0], m):
-                    escolhidos.add((rel, k))
+                    daqui.add(k)
                     if not do_projeto or m in lig.alcance(c["comando"][0])[0]:
                         alcancados.add(m)  # quem varre o projeto todo não prova que o arquivo tem caso
+        deixa = [{d for x in c.get("comando") or [] for d in DEIXADO.findall(str(x).replace("\\", "/"))} for c in casos]
+        while novos := {k for k, d in enumerate(deixa) if k not in daqui and any(d & deixa[j] for j in daqui)}:
+            daqui |= novos  # quem deixa e quem usa correm juntos, na ordem do arquivo
+        escolhidos |= {(rel, k) for k in daqui}
     if soltos := [m for m in mudados if m not in alcancados]:
         return None, f"a suíte inteira ({total} casos): nenhum caso diz que alcança {', '.join(soltos[:3])}"
     return escolhidos, f"{len(escolhidos)} de {total} casos, ligados a {len(mudados)} arquivo(s) mudado(s)"

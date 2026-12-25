@@ -706,6 +706,7 @@
   "testes/trava/casos.json::confirmação de quem não é o curador recusada": "5411daf5e2fa4926",
   "testes/trava/casos.json::espera do caso mudada sem confirmação": "0ee81af01d53c82e",
   "testes/trava/casos.json::mudança confirmada pelo curador": "3d341d6e4de8b3d6",
+  "testes/trava/casos.json::o caso que usa o que outro deixou corre junto com ele": "2559c3c27335f7ab",
   "testes/trava/casos.json::o commit roda os casos ligados ao que mudou": "c4aacc3c0a5612a3",
   "testes/trava/casos.json::sem saber quais são os casos, o commit roda a suíte inteira": "dd3af74f42a1913f",
   "testes/trava/casos.json::texto da trilha e registro da trava não pedem caso": "905d37bba325aed6",

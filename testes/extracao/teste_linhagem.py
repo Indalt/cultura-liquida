@@ -296,6 +296,8 @@ def divergencia() -> str:
     ref = json.loads((raiz / "acervo/fontes" / f"{tr}.json").read_text(encoding="utf-8"))["referencia"]
     assert "detentor ou mestre em " in um and um.count(str(ref["ano"])) == outro.count(str(ref["ano"])) == 1, f"falta quem diz cada lado: {dita}"
     assert "P-0001" not in dita, "o código da pessoa saiu na frase"
+    ev(0, voz={"tipo": "autor"})
+    assert frase(tensao_interna=[tr]).endswith("(os dois lados no mesmo documento)"), "a mesma citação nos dois lados parece engano"
     assert frase(estado="intermediário", mu=0.5, **{"lambda": 0.5}).startswith("as fontes divergem: "), "a divergência entre documentos sem os nomes"
     ev(0, sentido="divergente")
     assert "a favor, nenhuma fonte" in frase(estado="intermediário", mu=0.0, **{"lambda": 0.5}), "o lado sem fonte não ficou dito"

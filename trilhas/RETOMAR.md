@@ -8,14 +8,22 @@
 - **Teto:** 120 linhas e 15 KB; linha de item até 300 caracteres. `python scripts/manutencao.py --olhar retomar` avisa quando passar.
 
 ## Última passagem
-- **25/12/2026 · Claude Code (Opus 5.6), ramo `linhagens-das-fontes`, fora do `main`:** juntados no ramo a rotina de 25/12 do `main` e a correção da Fundação v0.3 feita no Duet em 24/12 (os cinco pontos do achado 41, `scripts/checar_fundacao.py --coerencia` e cinco casos na trava; o antes e o depois em `trilhas/2026-12-14_fundacao-v0.3/leitura-vicente.md`). Já no ramo: a contagem das origens (d8915c92) e o registro da D-067 (816f284b).
+- **25/12/2026 · Claude Code (Opus 5.6), ramo `linhagens-das-fontes`, fora do `main`:** a correção da Fundação v0.3 (Duet), a contagem das origens e a D-067 estão no mesmo ramo, e a D-067 foi executada: origem e quase cópia por script (`scripts/deduplicar.py --fontes`; nenhum grau mudou), divergência com o nome de quem diz cada lado (`scripts/montar_programa.py`), pre-commit só com os casos ligados ao que mudou (`scripts/rodar_testes.py --mudados`), a rodada de IA dos cinco casos (EX-0189) e a Fundação com as D-065 a D-067 (`trilhas/2026-12-14_fundacao-v0.3/leitura-vicente.md`).
 
 ## Em aberto
-- [pendência] 25/12 · executar a D-067: script das origens e das quase cópias, frase da divergência, testes no commit, página de vieses e a rodada de IA dos 5 casos (PR-0019, 0065, 0073, 0295, 0401) → `trilhas/decisoes/D-067.json`
-- [revisão] 24/12 · linhagens: falta o de acordo de Vicente para juntar ao `main` → ramo `linhagens-das-fontes`, campo `linhagem` em `acervo/fontes/`
+- [revisão] 25/12 · o conjunto (Fundação, origens, D-067) espera o sim de Vicente para ir ao `main`; o sim não aprova o texto da Fundação → ramo `linhagens-das-fontes`
+- [revisão] 25/12 · os cinco casos: 2 contradições (PR-0065, 0401), 2 nenhuma das duas (PR-0019, 0295), 1 sem decisão (PR-0073); a PR-0295 tem o trecho marcado como contrário, e ele diz o mesmo que ela → `trilhas/logs/2026-12-25_general-purpose.jsonl`, EX-0189
+- [reunião] 25/12 · FO-0007 e FO-0010: 49 janelas iguais, abaixo de 80, ligadas por prova anterior; separá-las levaria a PR-0006 a "verdadeiro" → `trilhas/logs/2026-12-25_curador.jsonl`, EX-0190
+- [reunião] 25/12 · três pontos em que as decisões novas contradizem a Fundação: quem opera o quê, "paracompleto" quando há os dois lados, onde a leitura em massa roda → `trilhas/2026-12-14_fundacao-v0.3/leitura-vicente.md`
+- [reunião] 25/12 · divisão do trabalho entre Antigravity e Duet: entendimento devolvido a Vicente; vira decisão só depois do sim → `AGENTS.md`, "Como se decide e se trabalha"
+- [pendência] 25/12 · dizer na defesa do projeto que a primeira versão traz só as vozes publicadas por instituições e academia → D-067, item 5; `00_Fundacao_Cultura_Liquida.md`, §2.3
+- [duet] 25/12 · `fila_ia.py` não reconhece "família do insumo": 94 Entradas na faixa errada; testes antes → `trilhas/insumos-planejamento.md`, insumo 149
+- [duet] 25/12 · conferir-fato: trocar o cabeçalho de navegador pelo que identifica o robô, com o espelho da Câmara → `trilhas/insumos-planejamento.md`, insumo 150
+- [reunião] 25/12 · a faixa 2 da fila pega qualquer título com "bebida" (57 obras) → `trilhas/insumos-planejamento.md`, insumo 151
+- [reunião] 25/12 · leitura em massa: Colab (Vicente, 24/12) ou rotina do Claude (D-056); acertar antes de qualquer leitura → `trilhas/insumos-planejamento.md`, insumo 152
 - [pendência] 24/12 · `montar_casos.py` está atrás do exemplo do RC-0010: rodá-lo desfaz o conserto de 12/11 (a trava pega); pôr nele a mudança antes de regravar → `testes/rodada-b/montar_casos.py`
 - [reunião] 24/12 · cada log de agente muda a média medida e reprova `calibrar_numeros.py --conferir`; refazer a medida é do planejamento. Até lá, falta o log completo do auditor da troca de exemplo (Sonnet 5.5, 68.764 tokens, 13 chamadas) → `scripts/calibrar_numeros.py`
-- [pendência] 24/12 · linhagens: a ficha e as aulas da cajuína ainda dizem os graus antigos ("fontes independentes concordam"); refazer depois do de acordo → `acervo/fichas/CL-0001.md`, `campo_de_acao/aulas-cajuina/`
+- [pendência] 24/12 · a ficha e as aulas da cajuína ainda dizem os graus antigos e, na PR-0065 e na PR-0401, "paracompleto" ou "não bastam"; refazer depois do sim → `acervo/fichas/CL-0001.md`, `campo_de_acao/aulas-cajuina/`
 - [pendência] 24/12 · linhagens: 4 obras não abriram nesta leitura (FO-0015, 0017, 0018, 0025) ou não têm trecho usado (FO-0012, 0013, 0016, 0026); conferir quando houver Evidência delas → `acervo/fontes/`
 - [reunião] 27/11 · K-004 em Fazendo: do que falta, a leitura da Fundação v0.3 por Vicente (pronta desde 24/12 → `trilhas/2026-12-14_fundacao-v0.3/leitura-vicente.md`) e a 3ª passada do K-005 com medida nova → `trilhas/clv02/TRILHAS.md` seção 2
 - [revisão] 10/12 · K-121: leitura de Vicente das aulas da cajuína; com o "de acordo", o par real vai aos exemplos da planejar-aulas → `campo_de_acao/aulas-cajuina/`
@@ -34,6 +42,6 @@
 - [trilha] 11/12 · Jogo (frente paralela, fora do quadro): cenários, vozes, teste em celular; base não verificada; imagens esperam chave e teto → `Jogo/README.md`
 
 ## Próximo
-- Executar a D-067 no ramo; com o de acordo de Vicente, juntar ao `main` e refazer a ficha e as aulas da cajuína.
+- Com o sim de Vicente, juntar o ramo ao `main` e refazer a ficha CL-0001 e as aulas da cajuína com os graus e as frases novas.
 - Vicente lê a Fundação v0.3. Da sessão: os autores das 34 Fontes (achado 22), que retêm a maior parte das Evidências no site.
 - Regras: `AGENTS.md`; mapa: `trilhas/INDICE.md`; o dia: `python scripts/relatorio_dia.py`.

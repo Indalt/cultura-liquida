@@ -84,8 +84,10 @@ def lados(pr: dict) -> tuple[list[str], list[str]]:
 
 def grau_em_palavras(pr: dict) -> str:
     if (pr.get("lambda") or 0) > 0 or pr.get("tensao_interna"):  # tensão interna: os dois lados na mesma origem
-        favor, contra = ("; ".join(x) or "nenhuma fonte" for x in lados(pr))
-        return f"as fontes divergem: a favor, {favor}; em sentido contrário, {contra}"
+        favor, contra = lados(pr)
+        mesmo = " (os dois lados no mesmo documento)" if set(favor) & set(contra) else ""
+        favor, contra = ("; ".join(x) or "nenhuma fonte" for x in (favor, contra))
+        return f"as fontes divergem: a favor, {favor}; em sentido contrário, {contra}{mesmo}"
     return {"verdadeiro": "fontes independentes concordam",
             "intermediário": "uma fonte só, ainda sem confirmação independente",
             "paracompleto": "as fontes não bastam para afirmar nem negar"}.get(pr.get("estado"), pr.get("estado", "?"))
