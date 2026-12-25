@@ -195,6 +195,67 @@
       ],
       "saida_contem": "falta AM-0069",
       "criterio": "tabela que perdeu um ambiente reprova"
+    },
+    {
+      "nome": "checar_fundacao: a Fundação v0.3 diz o mesmo que o sistema (Falta do repositório público, autor na Fonte, proteção do main, lote de máquina, precedência)",
+      "espera": "passa",
+      "comando": [
+        "scripts/checar_fundacao.py",
+        "00_Fundacao_Cultura_Liquida.md",
+        "--coerencia",
+        "trilhas/2026-12-14_fundacao-v0.3/coerencia.json"
+      ],
+      "saida_contem": "\"achados\": 0",
+      "criterio": "conferência de 24/12/2026, achado 41: o texto e o sistema não se contradizem nos cinco pontos"
+    },
+    {
+      "nome": "checar_fundacao: a v0.3 de antes das correções contradiz o sistema",
+      "espera": "reprova",
+      "comando": [
+        "scripts/checar_fundacao.py",
+        "--commit",
+        "4bc618b2",
+        "--coerencia",
+        "trilhas/2026-12-14_fundacao-v0.3/coerencia.json"
+      ],
+      "saida_contem": "lote de máquina de 15",
+      "criterio": "o caso real: a versão gravada no commit 4bc618b2 passava na conferência de termos e contradizia o sistema"
+    },
+    {
+      "nome": "checar_fundacao: coerência com o sistema de exemplo passa",
+      "espera": "passa",
+      "comando": [
+        "scripts/checar_fundacao.py",
+        "testes/clv02-fundacao/fixtures/v03-minima.md",
+        "--coerencia",
+        "testes/clv02-fundacao/fixtures/coerencia-ok.json"
+      ],
+      "saida_contem": "\"achados\": 0",
+      "criterio": "os dois lados dizem o mesmo"
+    },
+    {
+      "nome": "checar_fundacao: o sistema mudou e o texto não",
+      "espera": "reprova",
+      "comando": [
+        "scripts/checar_fundacao.py",
+        "testes/clv02-fundacao/fixtures/v03-minima.md",
+        "--coerencia",
+        "testes/clv02-fundacao/fixtures/coerencia-sistema-mudou.json"
+      ],
+      "saida_contem": "o sistema não está como o texto diz",
+      "criterio": "a contradição que nasce do lado do sistema também reprova"
+    },
+    {
+      "nome": "checar_fundacao: o texto não conta o ponto",
+      "espera": "reprova",
+      "comando": [
+        "scripts/checar_fundacao.py",
+        "testes/clv02-fundacao/fixtures/v03-minima.md",
+        "--coerencia",
+        "testes/clv02-fundacao/fixtures/coerencia-texto-calado.json"
+      ],
+      "saida_contem": "o texto não diz",
+      "criterio": "ponto que saiu do texto não passa por coerente"
     }
   ]
 }

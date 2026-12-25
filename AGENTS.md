@@ -1,6 +1,6 @@
 # AGENTS.md — regras do projeto Cultura Líquida
 
-Resumo das regras para qualquer agente que trabalhe nesta pasta. A fonte de verdade é a Fundação (`00_Fundacao_Cultura_Liquida.md`); na dúvida, vale a Fundação. Nas linhas da seção 6A do brief de execuções, o roteiro e o brief valem sobre a Fundação até a próxima versão dela.
+Resumo das regras para qualquer agente que trabalhe nesta pasta. A fonte de verdade é a Fundação (`00_Fundacao_Cultura_Liquida.md`); na dúvida, vale a Fundação.
 
 ## Memória e regra
 - **A memória do projeto fica toda na pasta `trilhas/`**, com o índice em `trilhas/INDICE.md`: o diário, as decisões com número e data e a essência de cada uma, as falas do curador, o estado do trabalho (`trilhas/RETOMAR.md`), os registros dos agentes e o histórico. Para achar a origem de uma regra, o brief de execuções ou qualquer trilha, comece pelo índice.

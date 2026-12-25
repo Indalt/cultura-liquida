@@ -18,7 +18,10 @@ Versão 0.3 (cabeçalho "Versão 0.3" nas primeiras linhas; v0.1 e v0.2 seguem c
   - nenhuma palavra de método fora dos Anexos A e B (o texto fala a língua do domínio);
   - opcional (--mapa M.json): cada item {"v","secao","ancora"} tem o trecho dentro da seção que ele muda;
   - opcional (--referencias R.json): cada referência está no Anexo C com o seu nível, e a não conferida
-    ("usar_como_apoio": false) não aparece fora do Anexo C.
+    ("usar_como_apoio": false) não aparece fora do Anexo C;
+  - opcional (--coerencia C.json): para cada ponto em que o texto conta como o sistema está, o arquivo do
+    sistema está mesmo assim ("sistema"), o texto o diz ("texto_diz") e não diz o contrário
+    ("texto_nao_diz", expressões regulares). Presença de termo não prova coerência: esta parte compara os dois lados.
 
 Saída: relatório JSON no formato de esquemas/achado-verificacao.schema.json (stdout ou --saida).
 Código 0 = nenhum achado; 1 = há achados (o que é esperado na v0.1).
@@ -26,6 +29,7 @@ Código 0 = nenhum achado; 1 = há achados (o que é esperado na v0.1).
 Uso:
     python scripts/checar_fundacao.py [arquivo] [--essencias E.json ...] [--falas F.json] [--saida R.json]
                                       [--so-essencias] [--commit <commit>] [--mapa M.json] [--referencias R.json]
+                                      [--coerencia C.json]
 """
 from __future__ import annotations
 
@@ -101,7 +105,8 @@ def versao_do_texto(linhas: list[str]) -> str:
 
 def checar(caminho: Path, essencias=None, falas: Path | None = None,
            so_essencias: bool = False, commit: str | None = None,
-           mapa: Path | None = None, referencias: Path | None = None) -> dict:
+           mapa: Path | None = None, referencias: Path | None = None,
+           coerencia: Path | None = None) -> dict:
     texto = ler(caminho, commit).replace("\r\n", "\n")
     linhas = texto.split("\n")
     versao = versao_do_texto(linhas)
@@ -125,6 +130,8 @@ def checar(caminho: Path, essencias=None, falas: Path | None = None,
         _checar_mapa(linhas, achados, cmd, mapa)
     if referencias:
         _checar_referencias(linhas, achados, cmd, referencias)
+    if coerencia:
+        _checar_coerencia(linhas, achados, cmd, coerencia)
     return {
         "arquivo": caminho.name,
         "data": date.today().isoformat(),
@@ -265,6 +272,52 @@ def _checar_referencias(linhas, achados, cmd, refs: Path) -> None:
                                           f"{r['rotulo']}: referência não conferida usada fora do Anexo C", c, i + 1, l))
 
 
+def _sistema_difere(s: dict) -> str | None:
+    """O que no arquivo do sistema não está como o ponto diz; None quando está."""
+    caminho = RAIZ / s["arquivo"]
+    if not caminho.is_file():
+        return f"{s['arquivo']} não existe"
+    if "campo" in s:
+        v = carregar_json(caminho)
+        for parte in s["campo"].split("/"):
+            if not isinstance(v, dict) or parte not in v:
+                return f"{s['arquivo']}: sem o campo {s['campo']}"
+            v = v[parte]
+        if "valor" in s and v != s["valor"]:
+            return f"{s['arquivo']}: {s['campo']} é {str(v)[:60]!r}, e não {s['valor']!r}"
+        conteudo = v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)
+    else:
+        conteudo = caminho.read_text(encoding="utf-8")
+    if "contem" in s and s["contem"] not in conteudo:
+        return f"{s['arquivo']}: não diz {s['contem']!r}"
+    if "nao_contem" in s and s["nao_contem"] in conteudo:
+        return f"{s['arquivo']}: ainda diz {s['nao_contem']!r}"
+    return None
+
+
+def _checar_coerencia(linhas, achados, cmd, coerencia: Path) -> None:
+    """Cada ponto que o texto conta sobre o sistema bate com o sistema, nos dois sentidos."""
+    c = cmd + f" --coerencia {coerencia.as_posix()}"
+    texto = _fora_dos_anexos_verbatim(linhas)
+    for p in carregar_json(coerencia)["pontos"]:
+        diz = next(((n, l) for n, l in texto if p["texto_diz"] in l), None)
+        if not diz:
+            achados.append(achado(len(achados) + 1, "ausencia",
+                                  f"{p['ponto']}: o texto não diz {p['texto_diz']!r}", c))
+        for rx in p.get("texto_nao_diz", []):
+            for n, l in texto:
+                m = re.search(rx, l)
+                if m:
+                    achados.append(achado(len(achados) + 1, "contradicao",
+                                          f"{p['ponto']}: o texto diz {m.group(0)[:80]!r}, e o sistema não está assim", c, n, l))
+        for s in p["sistema"]:
+            difere = _sistema_difere(s)
+            if difere:
+                n, l = diz or (1, linhas[0])
+                achados.append(achado(len(achados) + 1, "contradicao",
+                                      f"{p['ponto']}: o sistema não está como o texto diz ({difere})", c, n, l))
+
+
 def _checar_essencias(texto, linhas, achados, cmd, primeira, essencias, falas) -> None:
     if essencias:
         for e in carregar_json(essencias)["essencias"]:
@@ -312,8 +365,9 @@ def main() -> int:
     ap.add_argument("--commit", help="ler o arquivo como está neste commit (git show), em vez da cópia de trabalho")
     ap.add_argument("--mapa", type=Path, help="itens da próxima versão com o trecho que os aplica (v0.3)")
     ap.add_argument("--referencias", type=Path, help="referências conferidas e o nível de cada uma (v0.3)")
+    ap.add_argument("--coerencia", type=Path, help="pontos em que o texto e o sistema têm de dizer o mesmo (v0.3)")
     a = ap.parse_args()
-    rel = checar(Path(a.arquivo), a.essencias, a.falas, a.so_essencias, a.commit, a.mapa, a.referencias)
+    rel = checar(Path(a.arquivo), a.essencias, a.falas, a.so_essencias, a.commit, a.mapa, a.referencias, a.coerencia)
     js = json.dumps(rel, ensure_ascii=False, indent=2)
     if a.saida:
         a.saida.write_text(js + "\n", encoding="utf-8")

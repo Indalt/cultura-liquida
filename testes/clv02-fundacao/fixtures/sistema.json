@@ -1,0 +1,10 @@
+{
+  "valores": {
+    "lote": {
+      "valor": 16
+    },
+    "proibida": {
+      "estado": "em andamento"
+    }
+  }
+}
