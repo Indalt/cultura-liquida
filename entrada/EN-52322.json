@@ -1,0 +1,37 @@
+{
+  "id": "EN-52322",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-25",
+  "url_ou_arquivo": "https://repositorio.ufpb.br/jspui/handle/123456789/32962",
+  "identificador": "AM-0022:repositorio.ufpb.br/handle/123456789/32962",
+  "titulo": "Avaliação da contaminação do solo por formas evolutivas parasitárias em Praças Públicas da Cidade de João Pessoa, Paraíba",
+  "ano": "2024",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…amostras de solo de seis praças: Parque Solon de Lucena (Centro), Praça da Independência (Tambiá), Praça do Caju (Bessa), Praça Alcides Carneiro (Manaíra), Praça Nossa Senhora da Paz (Bancários) e Praça Bela (Funcionários II). Os…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-25",
+    "execucao": "EX-50082",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

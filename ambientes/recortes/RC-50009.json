@@ -4,10 +4,10 @@
   "consulta": "CO-0008",
   "periodo": "todo",
   "modo": "descritores",
-  "cursor": 11,
+  "cursor": null,
   "total_informado": 1035,
-  "total_visto": 1000,
-  "saturacao": "não exaurido: 1000 visto(s) até o erro",
+  "total_visto": 1100,
+  "saturacao": "exaurido: 1100 de 1035 visto(s), passada completa e não saturada",
   "erros": [
     "a página 8 repete a anterior: a fonte não entrega além de 1000 de 1020",
     "a página 11 repete a anterior: a fonte não entrega além de 1000 de 1028",
@@ -16,17 +16,18 @@
     "HTTP 502 na página 5",
     "HTTP 502 na página 11"
   ],
-  "proxima_acao": "repetir mais tarde do cursor 11: erro da fonte, não barreira",
+  "proxima_acao": "monitoramento: repetir e anotar só o não visto",
   "teto": {
     "chamadas": 120,
     "divisoes_janela": 4
   },
-  "estado": "em curso",
-  "data": "2026-12-24",
+  "estado": "percorrido pela busca",
+  "data": "2026-12-25",
   "origem_registro": {
     "criado_por": "scripts/recorte.py",
     "data": "2026-11-08",
     "execucao": "EX-50014",
     "versao_regra": "recorte-0.3"
-  }
+  },
+  "explicacao_total_visto": "a fonte mudou o total entre as páginas: o visto soma o que cada página trouxe"
 }

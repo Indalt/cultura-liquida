@@ -6,9 +6,9 @@
 
 <!-- detectar-clb: início (gerado por scripts/detectar_clb.py; não editar à mão) -->
 
-## Candidatas para leitura, achadas no texto das Entradas (detectar-clb-0.1, 2026-12-24)
+## Candidatas para leitura, achadas no texto das Entradas (detectar-clb-0.1, 2026-12-25)
 
-24 nome(s) novo(s) em 3330 Entrada(s); 2 nome(s) já registrado(s) e 61 descrição(ões) sem nome ficam só no relatório. Nenhuma é conclusão.
+24 nome(s) novo(s) em 3366 Entrada(s); 2 nome(s) já registrado(s) e 61 descrição(ões) sem nome ficam só no relatório. Nenhuma é conclusão.
 
 - sem CL: nome "cerveja" (sem Termo); origem: detectar-clb-0.1 no texto de EN-51091, EN-51092, EN-51103, EN-51108, EN-51114 e mais 8 (resumo), padrão aposto; pede leitura: o nome não está num Trecho localizado, e o Termo candidato só nasce dele
 - sem CL: nome "cachaça" (sem Termo); origem: detectar-clb-0.1 no texto de EN-50845, EN-50895, EN-50970, EN-51132, EN-51230 (resumo), padrão aposto; pede leitura: o nome não está num Trecho localizado, e o Termo candidato só nasce dele

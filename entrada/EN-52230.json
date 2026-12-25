@@ -3,7 +3,8 @@
   "canal": "monitoramento e escavação",
   "ambiente": "AM-0022",
   "recortes": [
-    "RC-50013"
+    "RC-50013",
+    "RC-50017"
   ],
   "data_entrada": "2026-12-24",
   "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UFERSA-1_0f5eb3b01573778ea43d1c71cd8fd9f7",

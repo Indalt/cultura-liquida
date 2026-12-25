@@ -1,0 +1,37 @@
+{
+  "id": "EN-52321",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-25",
+  "url_ou_arquivo": "https://arca.fiocruz.br/handle/icict/62322",
+  "identificador": "AM-0022:arca.fiocruz.br/handle/icict/62322",
+  "titulo": "O Lazareto da Jurujuba na imprensa do Rio de Janeiro oitocentista: “logar mais proprio para estender redes de pescarias que para fundar-se um tal estabelecimento”",
+  "ano": "2022",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…presidente da Junta de Higiene Pública, um lazareto para cerca de 30 enfermos em uma casa alugada na península do Caju, no Saco da Jurujuba, em Niterói, na província do Rio de Janeiro, e então denominado Lazareto da Jurujuba. Buscamos…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-25",
+    "execucao": "EX-50082",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "EN-52298",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50013"
+  ],
+  "data_entrada": "2026-12-25",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/USP_79dd71386c4160f6ee7134e469a5ac85",
+  "identificador": "AM-0022:USP_79dd71386c4160f6ee7134e469a5ac85",
+  "titulo": "Estudo farmacognóstico e toxicológico de Anacardium occidentale Linn. (Anacardiaceae) Clone CCP-76",
+  "ano": "2006",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "família do insumo 'cajueiro' (de 'caju', TE-0001) no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…compostos fenólicos isolados de diferentes partes de Anacardium occidentale conhecido popularmente no Brasil como cajueiro mostraram atividades antiúlcera e antibacteriana. O objetivo deste trabalho foi a verificação destas atividades…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-25",
+    "execucao": "EX-50082",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}
