@@ -175,3 +175,53 @@ Leitura do curador: fecha a rodada única do Passo 2 do K-011 e autoriza a grava
 > Depois vêm a comparação por script, o documento único (passo 4) e a reunião do K-004 com nós três.
 
 Leitura do curador: registrada na trilha sem criar decisão nova (cumprindo a D-060 e a §3, item 2, de `trilhas/planejamento/rodadas/2026-11-25_K-011/revisao-claude-26-11.md`): `scripts/orcamento.py` permanece intacto até a reunião do K-004, onde será formalmente descontinuado junto com a confirmação de Vicente para os 6 casos da trava (`.claude/skills/executar-brief/exemplos/casos.json`, D-059), mantendo-se a regra de que toda tarefa indica o modelo e o esforço da LLM que vai executá-la. Autoriza a gravação de `trilhas/planejamento/rodadas/2026-11-25_K-011/passo3-proposta.jsonl` (35 insumos + 4 achados da §3 da revisão), log com modelo, esforço e `"não medido"` no alcance, execução da suíte com `.venv`, commit, `git push` e passagem de bastão ao Claude Code (Opus 5.5, esforço médio) para a releitura cega em `passo3-releitura.jsonl`.
+
+## Fala 15 (25/12/2026 — o que um documento sobre organização, trocas e fechamento territorial pede ao sistema)
+
+> A ideia deste documento analisado é melhorar as habilidade que o sistema já previa, no sentido de termos outros modos de legitimidade além do institucional e colonial, compondo o eixe das dimensoes para organização.
+
+**Leitura devolvida:** o registro institucional é um modo de legitimar um saber, não o único. O curador propôs registrar o modo de legitimação de cada saber dentro de W.
+
+## Fala 16 (25/12/2026)
+
+> esse peso que o sistema dá pode não ser um peso geral, como deve ser para cada viés? nao era isso que ja estava no sistema? [...] (espacialidade aqui é a ideia de termos regimes concomitantes que não anulam uns aos outros).
+>
+> o iphan não deve ser a única fonte de voz de pessoas e o sistema deve contar documentos mesmo, e sobre a ideia de viés geral esse é o único ponto que se pode ter uma certa ressalva já que quem conta sem filtros de quem escreve é raramente obtido quase sempre temos um "tradutor" na organização ou no registramento.
+>
+> a dimensao W é a espacialidade, talvez não seja possivel reconhecer a legitimidade que se deseja e eu acho que pensamos em apenas registrar sem cortar porque nao tem a legitimidade confirmada.
+>
+> Isso de se reconhecer enquanto quem descreve não deve ser uma regra contraditoria ou impeditiva, já que se há um reconhecimento interno que é passado para as instituições pode significar que essas pessoas que fazem parte de suas organizações não sistematizadas se interessam em ser "lidas" e reconhecidas, sendo possivel assim sistematizar no modelo institucional, ou no nosso modelo, com a ressalva de não adequar o que é registrado a esse modelo.
+
+**Leitura devolvida:** a conta de documentos e origens fica como está; os regimes convivem; o que é registrado não se ajusta a modelo nenhum. O curador propôs ainda uma conta por regime e uma marca de quem registrou a fala, que a fala 17 dispensou.
+
+## Fala 17 (25/12/2026)
+
+> 3 fontes pode ser feito com um py? porque eu nao acho que ganhamos aqui com analises de ia
+>
+> sobre regimes (basta nomear a fonte, nao? ao inves de procurar dizer o que é fato comprovado se melhora ou nao)
+>
+> nao precisa ter a marca de tradutor, isso nao é uma regra. foi apenas um modo de falar
+>
+> vozes fora do iphan (se quiser ter uma sistematizacao que integre as vozes precisamos nomear as vozes dentro de um trabalho sobre um objeto.) o fato é que podemos escolher que o sistema tenha no primeiro momento apenas as vozes institucionais e ser ser declarado [...] mas sabemos que precisamos deixar passar as vozes de quem faz e se organiza para além das instituições e isso ficaria marcado na defesa do projeto.
+>
+> 1 a conta continua como esta
+>
+> 2 foi isso o que pensamos mas devemos refletir antes de fazer e analisar as regras anteriores do projeto. estou achando que sao muitos testes e nao sei se todos sao necessarios ainda com o avanço
+>
+> 6 para o sistema como um todo inclusive o sistema que produz campo de acao incluindo aulas. quis dizer que nao se deve pensar apenas no exemplo que é a cajuina que na verdade é apenas um piloto para verificar se o cultura liquida funciona.
+
+**Leitura devolvida:** o script compara os textos, e a dúvida fica separada sem IA; nomear a fonte basta; a primeira versão tem só as vozes publicadas por instituições e pela academia, e isso se declara; não se cria registro de modo de legitimação agora; aqui rodam só os testes ligados à mudança, e todos rodam no GitHub antes do `main`.
+
+## Fala 18 (25/12/2026 — confirmação)
+
+> 1 - é isso mesmo que devemos ter, com a ressalva de que nao se pode ter copias muito parecidas como fontes, eu acho que podemos identificar com o script e criar um acervo apenas com metadados ao inves do documento inteiro e estes metadados levam ao documento que esta neste acervo para que se tenha acesso ao documento em si para nao criar complexidade a mais que pode tornar repetitivo o que nao precisa disso.
+>
+> 2 sim, mas ao nomear pode se adequar a um regime? mas este caso e outros é uma questao de terminologia, nao? acho que vale uma rodada de ia com modelo forte para entender se há contradicao ou ambiguidade que possa precisar de analise (acho que o que precisa de ia precisa de bastante objetividade quase como um py pra ia nao sair procurando o que nao precisa ou respondendo o que nao se perguntou).
+>
+> 4 ok acho que é isso mesmo
+>
+> ok sobre os testes - estou com duvida se usamos ia para realizar os testes, eu acho que nao deveria.
+>
+> sigamos para o que precisa ser feito apos as decisoes em um novo prompt
+
+**Confirmação registrada como D-067 (`trilhas/decisoes/D-067.json`).** A execução fica para uma conversa nova.

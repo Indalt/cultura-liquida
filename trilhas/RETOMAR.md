@@ -8,10 +8,11 @@
 - **Teto:** 120 linhas e 15 KB; linha de item até 300 caracteres. `python scripts/manutencao.py --olhar retomar` avisa quando passar.
 
 ## Última passagem
-- **24/12/2026 · Claude Code (Opus 5.6), ramo `linhagens-das-fontes`, fora do `main`:** a Fonte ganhou o campo `linhagem` (a obra de que tira, com o trecho que prova; a dúvida marcada); `gravar_extracao.py` o preenche, `calcular_mu_lambda.py` o conta e `validar_acervo.py` reprova o campo em branco. As 34 Fontes foram conferidas e os graus recalculados: em "verdadeiro", as Proposições foram de 52 para 9 e as Arestas de 6 para 4. Sete casos de teste novos em `testes/extracao/teste_linhagem.py`; exportações do grafo refeitas.
+- **25/12/2026 · Claude Code (Opus 5.6), ramo `linhagens-das-fontes`, fora do `main`:** registrada a D-067 (fonte nomeada, quase cópia só com metadados, vozes da primeira versão, IA com pergunta fechada, testes), com as falas em `trilhas/2026-11-22_logica/falas-vicente.md`. Nenhum código mudou. O commit anterior do ramo (d8915c92) traz a contagem das origens: Proposições em "verdadeiro" de 52 para 9, Arestas de 6 para 4; suíte no GitHub: 688 OK, 3 pendentes.
 
 ## Em aberto
-- [revisão] 24/12 · linhagens: falta o de acordo de Vicente para juntar ao `main`; FO-0011, FO-0033 e FO-0034 ficam separadas e marcadas como dúvida, por confirmação de Vicente → ramo `linhagens-das-fontes`, campo `linhagem` em `acervo/fontes/`
+- [pendência] 25/12 · executar a D-067: script das origens e das quase cópias, frase da divergência, testes no commit, página de vieses e a rodada de IA dos 5 casos (PR-0019, 0065, 0073, 0295, 0401) → `trilhas/decisoes/D-067.json`
+- [revisão] 24/12 · linhagens: falta o de acordo de Vicente para juntar ao `main` → ramo `linhagens-das-fontes`, campo `linhagem` em `acervo/fontes/`
 - [pendência] 24/12 · `montar_casos.py` está atrás do exemplo do RC-0010: rodá-lo desfaz o conserto de 12/11 (a trava pega); pôr nele a mudança antes de regravar → `testes/rodada-b/montar_casos.py`
 - [reunião] 24/12 · cada log de agente muda a média medida e reprova `calibrar_numeros.py --conferir`; refazer a medida é do planejamento. Até lá, falta o log completo do auditor da troca de exemplo (Sonnet 5.5, 68.764 tokens, 13 chamadas) → `scripts/calibrar_numeros.py`
 - [pendência] 24/12 · linhagens: a ficha e as aulas da cajuína ainda dizem os graus antigos ("fontes independentes concordam"); refazer depois do de acordo → `acervo/fichas/CL-0001.md`, `campo_de_acao/aulas-cajuina/`
@@ -33,6 +34,6 @@
 - [trilha] 11/12 · Jogo (frente paralela, fora do quadro): cenários, vozes, teste em celular; base não verificada; imagens esperam chave e teto → `Jogo/README.md`
 
 ## Próximo
-- Com o de acordo de Vicente, juntar `linhagens-das-fontes` ao `main` e refazer a ficha e as aulas da cajuína.
+- Executar a D-067 no ramo; com o de acordo de Vicente, juntar ao `main` e refazer a ficha e as aulas da cajuína.
 - Corrigir as contradições da Fundação v0.3 (achado 41); depois, os autores das 34 Fontes, que retêm a maior parte das Evidências no site.
 - Regras: `AGENTS.md`; mapa: `trilhas/INDICE.md`; o dia: `python scripts/relatorio_dia.py`.

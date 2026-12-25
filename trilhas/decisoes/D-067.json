@@ -1,0 +1,29 @@
+{
+  "id": "D-067",
+  "data": "2026-12-25",
+  "essencia": "A fonte se nomeia e não se julga: quando as fontes divergem, o texto diz quem diz o quê, e uma não anula a outra. A origem das fontes se confere por script, sem IA, e a quase cópia não conta como fonte: fica só com os metadados, que levam ao documento. A primeira versão traz só as vozes publicadas por instituições e pela academia, e isso se declara; as outras vozes ficam para a fase seguinte. O que precisa de IA vai com pergunta fechada. Os testes não usam IA. Vale para o sistema inteiro; a cajuína é o piloto.",
+  "diretriz": "(1) Origem das fontes: um script compara os textos e acha a cópia. A origem que a fonte declara sai da mesma leitura que extrai as Evidências, sem análise a mais. Na dúvida, as fontes ficam separadas e marcadas, sem ir a IA. A conta de documentos e origens (D-041) continua como está. (2) Quase cópia: a obra quase igual a outra não entra como Fonte. O script a identifica, com o limite no registro de valores provisórios, e ela fica só com os metadados, que levam ao documento onde ele está e à Fonte de que é cópia. (3) Divergência: nomear a fonte basta, com quem diz, onde e quando, e é isso que situa o regime. Não há conta por regime nem marca de quem traduziu a fala, e o sistema não decide qual lado é fato comprovado. O texto diz 'as fontes divergem' (D-063) também quando os dois lados estão no mesmo documento. (4) Uma rodada de IA com modelo forte, de lista e perguntas fechadas, olha só as afirmações do acervo com divergência registrada e diz se há contradição, ambiguidade de termo ou nenhuma das duas, com as palavras que provam. A IA não procura outros casos nem responde o que não se perguntou. (5) Vozes: a primeira versão traz só o que instituições e academia publicaram, inclusive a fala de quem faz citada nessas obras, ligada à obra e à página, com a pessoa por código. O limite se declara na página de vieses e na defesa do projeto. As vozes de quem se organiza fora das instituições ficam para a fase seguinte. (6) O modo de legitimação não vira registro nesta versão, e nenhum saber se corta por não ter a legitimidade confirmada. O que é registrado não se ajusta ao modelo do projeto nem ao institucional. (7) Testes: são scripts, sem IA. Neste computador rodam o validador, a trava e os casos ligados ao que mudou; a suíte inteira roda no GitHub a cada envio e tem de passar antes de o ramo ir ao main. Nenhum teste se apaga por esta decisão. (8) Vale para todas as CLB e para todo o sistema, inclusive o campo de ação e as aulas.",
+  "confirmada_pelo_curador": true,
+  "data_confirmacao": "2026-12-25",
+  "fala_original_ref": "trilhas/2026-11-22_logica/falas-vicente.md (falas 15 a 18)",
+  "palavras_conferidas": [
+    {
+      "palavra": "tradutor",
+      "sentido_confirmado": "modo de falar de quem escreve ou registra a fala de outra pessoa; não é regra nem marca no registro (fala 17)"
+    },
+    {
+      "palavra": "espacialidade",
+      "sentido_confirmado": "regimes que existem ao mesmo tempo e não anulam uns aos outros; é a dimensão W (fala 16)"
+    },
+    {
+      "palavra": "vozes institucionais",
+      "sentido_confirmado": "o que instituições e academia publicaram, com a fala de quem faz citada nessas obras (leitura devolvida, confirmada na fala 18, ponto 4)"
+    },
+    {
+      "palavra": "a conta",
+      "sentido_confirmado": "a contagem de documentos e origens que dá os graus; continua como está (fala 17)"
+    }
+  ],
+  "substitui": "D-059, só no item 6 da diretriz: o pre-commit deixa de rodar a suíte inteira e roda os casos ligados à mudança; a trava dos casos e a confirmação do curador continuam",
+  "marcador": "VIGENTE"
+}
