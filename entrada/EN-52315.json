@@ -1,0 +1,37 @@
+{
+  "id": "EN-52315",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-25",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UECE-0_0bac03df1ecd6c23c3bb858401068c45",
+  "identificador": "AM-0022:UECE-0_0bac03df1ecd6c23c3bb858401068c45",
+  "titulo": "Saberes etnobotânicos dos alunos das escolas públicas de São Gonçalo do Amarante-CE sobre plantas alimentícias não convencionais",
+  "ano": "2022",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…já viu ou consumiu algum tipo de PANC, pois de 27 espécies listadas, todas foram reconhecidas por estes, sendo o caju, murici-da-praia, murici-pitanga, ameixa, jatobá e jenipapo as mais representativas. Então, pode-se concluir que os…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-25",
+    "execucao": "EX-50082",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

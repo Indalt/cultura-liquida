@@ -4,18 +4,18 @@
   "consulta": "CO-0002",
   "periodo": "2020-2026",
   "modo": "termo",
-  "cursor": 11,
+  "cursor": 12,
   "total_informado": 4161,
-  "total_visto": 1000,
-  "saturacao": "não exaurido: 1000 de 4161 visto(s)",
+  "total_visto": 1100,
+  "saturacao": "não exaurido: 1100 de 4161 visto(s)",
   "erros": [],
-  "proxima_acao": "retomar do cursor 11 com teto novo",
+  "proxima_acao": "retomar do cursor 12 com teto novo",
   "teto": {
     "chamadas": 120,
     "divisoes_janela": 0
   },
   "estado": "interrompido por teto",
-  "data": "2026-12-24",
+  "data": "2026-12-25",
   "origem_registro": {
     "criado_por": "scripts/recorte.py",
     "data": "2026-12-07",

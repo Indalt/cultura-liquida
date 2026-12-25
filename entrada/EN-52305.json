@@ -1,0 +1,37 @@
+{
+  "id": "EN-52305",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-25",
+  "url_ou_arquivo": "https://oasisbr.ibict.br/vufind/Record/UFOR_7bd4cb290e054e661562d18ba0d1c8be",
+  "identificador": "AM-0022:UFOR_7bd4cb290e054e661562d18ba0d1c8be",
+  "titulo": "Um modelo de tomada de decisão para desenvolvimento de coproduto industrial na agricultura",
+  "ano": "2025",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…(CE), considerando as principais lavouras da região em um raio de até 300 km. Os resultados indicaram a castanha de caju, no município de Bela Cruz, e o milho, em Boa Viagem, como as alternativas mais promissoras para o desenvolvimento…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-25",
+    "execucao": "EX-50082",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

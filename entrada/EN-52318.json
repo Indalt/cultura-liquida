@@ -1,0 +1,37 @@
+{
+  "id": "EN-52318",
+  "canal": "monitoramento e escavação",
+  "ambiente": "AM-0022",
+  "recortes": [
+    "RC-50028"
+  ],
+  "data_entrada": "2026-12-25",
+  "url_ou_arquivo": "https://repositorio.ifgoiano.edu.br/handle/prefix/1109",
+  "identificador": "AM-0022:repositorio.ifgoiano.edu.br/handle/prefix/1109",
+  "titulo": "DESENVOLVIMENTO DE ESTRATÉGIAS PROMOCIONAIS EM EMPREENDIMENTOS AGROINDUSTRIAIS DE PEQUENO PORTE: ANÁLISE DESCRITIVA DA EMPRESA LEVES CASTANHAS",
+  "ano": "2020",
+  "pretriagem": {
+    "estado": "segue",
+    "motivo": "forma 'caju' no resumo (CO-0001)",
+    "versao_regra": "pretriagem-0.2"
+  },
+  "citacao_resumo": "…castanhas, proporcionando aos clientes um mix de produtos diversificado incluindo, castanhas do Pará, castanhas de caju e castanhas de barú. Dada a relevância propõe-se, neste trabalho, desenvolver estratégias promocionais com foco na…",
+  "estado": "bruto",
+  "sustenta_aviso_saude_politica": false,
+  "protecao": {
+    "licenca": "não conferido",
+    "consentimento": "não se aplica",
+    "restricao_comunitaria": "nenhuma conhecida",
+    "precisao_lugar": "não se aplica",
+    "dado_sensivel": false,
+    "crianca_ou_adolescente": false,
+    "pedido_de_retirada": "nenhum"
+  },
+  "nota": "a marca de aviso, saúde ou política é posta na triagem; licença e proteção a conferir na triagem",
+  "origem_registro": {
+    "criado_por": "scripts/recorte.py",
+    "data": "2026-12-25",
+    "execucao": "EX-50082",
+    "versao_regra": "deduplicacao-0.3"
+  }
+}

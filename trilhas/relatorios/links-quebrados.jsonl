@@ -104,3 +104,5 @@
 {"data": "2026-12-16", "entrada": "EN-51206", "url": "http://hdl.handle.net/10183/72653", "detalhe": "RemoteDisconnected: Remote end closed connection without response", "versao": "links-0.1"}
 {"data": "2026-12-16", "entrada": "EN-51195", "url": "https://repositorio.ufpe.br/handle/123456789/8527", "detalhe": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>", "versao": "links-0.1"}
 {"data": "2026-12-24", "entrada": "EN-1543", "url": "http://repositorio.ufc.br/handle/riufc/80267", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-25", "entrada": "EN-51544", "url": "http://repositorio.ufc.br/handle/riufc/85054", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
+{"data": "2026-12-25", "entrada": "EN-51545", "url": "http://repositorio.ufc.br/handle/riufc/87251", "detalhe": "URLError: <urlopen error timed out>", "versao": "links-0.1"}
